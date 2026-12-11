@@ -443,8 +443,9 @@ any advisors**. The copy kept by the Internet Archive on 2026-11-19
 David Chalmers and Jeff Sebo, and a person at Anthropic. Eleven places on the site called someone an
 advisor to the group, so each now says the person was listed as one in November 2026 and links the
 archived copy; the item on the welfare-assessment entry says the current page lists no advisors,
-with a dated note on that entry's page. Each place also now names the tie that still holds, the
-2024 report written with the group's head. Every other link to the old team address now goes to the
+with a dated note on that entry's page. The ten places that refer to Chalmers or Sebo also now name the tie
+that still holds, the 2024 report written with the group's head. The eleventh, the person at
+Anthropic, wrote no such report and is given no tie. Every other link to the old team address now goes to the
 current page. The About page's count of sources tied to the group does not change: Chalmers and
 Sebo also wrote the 2024 report "Taking AI Welfare Seriously" (https://arxiv.org/abs/2411.00986)
 with the group's head, which is a tie the About page names. But the About page's sentence still

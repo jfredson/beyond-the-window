@@ -15,7 +15,8 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
   - The research group Eleos AI Research no longer lists advisors on its team page. Eleven
     places on eight entries called someone an advisor to it; each now says the person was listed
     as one in November 2026, links the Internet Archive's copy of the page from 2026-11-19, and
-    names the tie that still holds: each also wrote a 2024 report with the group's head. On
+    where the person is David Chalmers or Jeff Sebo (ten of the eleven), names the tie that still
+    holds: each also wrote a 2024 report with the group's head. On
     the entry about welfare assessments, the item saying the page lists a person at Anthropic
     among its advisors was a fact no longer true, so it was corrected, and the entry's page shows
     the correction. The same item now gives the group's current funding policy beside its 2025
