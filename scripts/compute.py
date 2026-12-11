@@ -1195,8 +1195,9 @@ def first_caution_sources(records: list[dict]) -> tuple[int, int, dict[str, int]
 
 # ---- the About page's sentence on where the second caution's items come from ---------------
 # The About page says how many items under the second caution come from Eleos AI Research, from
-# its head, or from people who advise it, work for it, or have written a report with its head.
-# John ruled on 2026-11-21 that the sentence keeps its words, its figures follow the records, and
+# its head, or from people who work for it or have written a report with its head. John ruled on
+# 2026-12-11 that it no longer names people who advise it
+# (docs/rulings/2026-12-11-about-sentence-drops-advise.md). John ruled on 2026-11-21 that the sentence keeps its words, its figures follow the records, and
 # the build stops only when that group is no longer the largest single source under the second
 # caution ("Yes, keep it", docs/rulings/2026-11-21-four-second-caution-sources-are-added.md).
 # This replaces "stops at half or less". When it stops, the sentence goes back to John for
