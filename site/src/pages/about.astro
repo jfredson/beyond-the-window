@@ -80,7 +80,8 @@ const largestOther = Math.max(0, ...otherCounts.values());
 if (largestOther >= firstFromHead.length) throw new Error('the one writer the part on sources names is no longer the largest single source under the first caution, so that sentence goes back to John for rewording before the site is built');
 if (essays !== 2) throw new Error('the part on sources says "two essays", and the records no longer show two');
 // The second: the research group's own pages; an essay and papers by its head; and papers and
-// essays by people who advise it, work for it, or have written a report with its head. Each tie
+// essays by people who work for it or have written a report with its head (until 2026-12-11 the
+// sentence also named people who advise it; see docs/rulings/2026-12-11-about-sentence-drops-advise.md). Each tie
 // is stated on the entry that uses the source. Until 2026-11-19 this pattern also took in a study
 // with an author at the first developer, and the sentence said "and from people at" that
 // developer. Only one item comes from that study, so the words claimed more than the records
@@ -276,8 +277,8 @@ const fixesState =
       from two essays by the head of <a href={FIRST_CAUTION_DEVELOPER.url} rel="noopener">{FIRST_CAUTION_DEVELOPER.name}</a>,
       another developer. Of the {second.length} items recorded under the second caution,
       {secondFromCircle.length} come from <a href={RESEARCH_GROUP.url} rel="noopener">{RESEARCH_GROUP.name}</a>,
-      a research group that studies AI welfare, from its head, or from people who advise it, work
-      for it, or have written a report with its head. Each entry states these ties beside the
+      a research group that studies AI welfare, from its head, or from people who work for it or
+      have written a report with its head. Each entry states these ties beside the
       source they belong to.
     </p>
 
