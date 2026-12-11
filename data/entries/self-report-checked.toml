@@ -65,7 +65,7 @@ source = "introspection"
 
 [[cautions]]
 kind = "unnoticed"
-text = "[The head](https://eleosai.org/team) of [Eleos AI Research](https://eleosai.org/), an outside research group that [evaluated one of this developer's models](https://eleosai.org/post/claude-4-interview-notes/) before its release in 2025, writes in a working paper that a model might express distress with nothing behind it that bears on its welfare, or have such states without expressing them. This one sentence is the only statement found for this entry of what could go unnoticed."
+text = "[The head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), an outside research group that [evaluated one of this developer's models](https://eleosai.org/post/claude-4-interview-notes/) before its release in 2025, writes in a working paper that a model might express distress with nothing behind it that bears on its welfare, or have such states without expressing them. This one sentence is the only statement found for this entry of what could go unnoticed."
 source = "interventions"
 
 [checks]

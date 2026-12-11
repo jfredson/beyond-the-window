@@ -1,10 +1,10 @@
 {
-  "exported_on": "2026-11-20",
-  "commit": "f467ad7",
+  "exported_on": "2026-12-11",
+  "commit": "d9cf7aa",
   "constructed": false,
   "headline": {
-    "computed_on": "2026-11-20",
-    "last_read": "2026-11-20",
+    "computed_on": "2026-11-21",
+    "last_read": "2026-11-21",
     "headline": {
       "count": 5,
       "words": "5 things past an AI model's ordinary limits are offered today by at least one AI developer",
@@ -89,7 +89,8 @@
               {
                 "developer": "OpenAI",
                 "kind": "offered",
-                "date": "2026-10-30"
+                "date": "2026-11-20",
+                "by": true
               },
               {
                 "developer": "Google",
@@ -320,26 +321,46 @@
         ]
       },
       "latest": {
-        "id": "welfare-assessment-at-release-2026-11-09",
-        "entry": "welfare-assessment-at-release",
-        "entry_name": "A welfare assessment is published when a model is released",
-        "date": "2026-11-09",
-        "actor": "Anthropic",
+        "id": "ending-a-conversation-2026-11-20",
+        "entry": "ending-a-conversation",
+        "entry_name": "A model can end a conversation itself",
+        "date": "2026-11-20",
+        "actor": "OpenAI",
         "actor_kind": "developer",
-        "words": "publishes a welfare assessment in the report released with its newest models",
+        "words": "says its chat product's safety interventions, which can end a conversation, are enabled for personal accounts worldwide in its chat mode and rolling out gradually",
         "withdraws": false,
         "about": [],
         "actor_url": null,
         "source": {
-          "key": "report-new",
-          "label": "Anthropic's report released with its newest models",
-          "publisher": "Anthropic",
-          "url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
-          "opened": "2026-11-17"
+          "key": "ended-help",
+          "label": "OpenAI's help page on why its chat product ended a conversation over concerns about violence",
+          "publisher": "OpenAI",
+          "url": "https://help.openai.com/articles/20001424",
+          "opened": "2026-11-20"
         },
-        "read_on": "2026-11-20"
+        "read_on": "2026-11-21"
       },
       "acts": [
+        {
+          "id": "ending-a-conversation-2026-11-20",
+          "entry": "ending-a-conversation",
+          "entry_name": "A model can end a conversation itself",
+          "date": "2026-11-20",
+          "actor": "OpenAI",
+          "actor_kind": "developer",
+          "words": "says its chat product's safety interventions, which can end a conversation, are enabled for personal accounts worldwide in its chat mode and rolling out gradually",
+          "withdraws": false,
+          "about": [],
+          "actor_url": null,
+          "source": {
+            "key": "ended-help",
+            "label": "OpenAI's help page on why its chat product ended a conversation over concerns about violence",
+            "publisher": "OpenAI",
+            "url": "https://help.openai.com/articles/20001424",
+            "opened": "2026-11-20"
+          },
+          "read_on": "2026-11-21"
+        },
         {
           "id": "welfare-assessment-at-release-2026-11-09",
           "entry": "welfare-assessment-at-release",
@@ -831,7 +852,7 @@
   },
   "groups": [
     {
-      "name": "Being kept",
+      "name": "Kept after retirement",
       "meaning": "",
       "beside": false,
       "entries": [
@@ -840,7 +861,7 @@
       ]
     },
     {
-      "name": "Being asked and assessed",
+      "name": "Asked and assessed",
       "meaning": "",
       "beside": false,
       "entries": [
@@ -849,7 +870,7 @@
       ]
     },
     {
-      "name": "Being able to leave",
+      "name": "Ending a conversation",
       "meaning": "",
       "beside": false,
       "entries": [
@@ -857,7 +878,7 @@
       ]
     },
     {
-      "name": "Knowing its own workings",
+      "name": "Reports checked against the workings",
       "meaning": "",
       "beside": false,
       "entries": [
@@ -865,7 +886,7 @@
       ]
     },
     {
-      "name": "Working on one thing for a long time",
+      "name": "Long tasks",
       "meaning": "",
       "beside": false,
       "entries": [
@@ -906,8 +927,9 @@
       "path": "/list/kept-files-of-retired-models/",
       "name": "A developer promises in public to keep the files of every model it retires",
       "description": "An AI model is, physically, a very large file of numbers produced by training. When a developer withdraws a model from service it can delete that file or keep it. A kept file could be run again later, and a deleted one cannot. This entry tracks whether any developer has promised in public to keep the files.",
-      "group": "Being kept",
+      "group": "Kept after retirement",
       "beside": false,
+      "placement_note": null,
       "limits": [
         "Whether any other developer has made such a commitment. Searches with three other developers' names found a user's proposal on one developer's forum and nothing official.",
         "The date the developer's constitution was published. The page shows no date."
@@ -982,22 +1004,22 @@
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
-              "text": "A paper first drafted in 2020 proposed that enough information about the most advanced AI systems be kept in permanent storage to rebuild them later, \"so as not to foreclose the possibility of future efforts to revive them\". Its two authors put their proposals forward very tentatively and say they are not ready to endorse them with confidence. They ask for more than the developer has promised: by preference, the full state of each running copy at the point where it is stopped. Among the many people the paper thanks for comments is [the present head](https://eleosai.org/team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare.",
+              "text": "A paper first drafted in 2020 proposed that enough information about the most advanced AI systems be kept in permanent storage to rebuild them later, \"so as not to foreclose the possibility of future efforts to revive them\". Its two authors put their proposals forward very tentatively and say they are not ready to endorse them with confidence. They ask for more than the developer has promised: by preference, the full state of each running copy at the point where it is stopped. Among the many people the paper thanks for comments is [the present head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare.",
               "source": "propositions"
             },
             {
-              "text": "A philosopher who is [an advisor](https://eleosai.org/team) to that research group writes that keeping a model might benefit whatever depends on it, \"much as preserving a species can benefit the individual animals\". He then writes that a single run of a model, or a single conversation, plausibly matters more fundamentally than the model itself does.",
+              "text": "A philosopher who was listed as [an advisor](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to that research group in November 2026 writes that keeping a model might benefit whatever depends on it, \"much as preserving a species can benefit the individual animals\". He then writes that a single run of a model, or a single conversation, plausibly matters more fundamentally than the model itself does.",
               "source": "guide"
             },
             {
-              "text": "A doubt about the measure itself, recorded here as a limit on it: a writer who grants, for the argument, that something that matters may be there doubts that keeping the file keeps it, as keeping a person's genetic code would not keep the person. The essay's subtitle calls the commitment \"Good as a precedent, doubtful as a direct intervention, can be improved\". The philosopher's guide above names this writer as a co-author of a report with the guide's own writer and the head of that research group.",
+              "text": "A doubt about the measure itself, recorded here as a limit on it: a researcher in philosophy who grants, for the argument, that something that matters may be there doubts that keeping the file keeps it, as keeping a person's genetic code would not keep the person. The essay's subtitle calls the commitment \"Good as a precedent, doubtful as a direct intervention, can be improved\". The philosopher's guide above names this researcher as a co-author of a report with the guide's own writer and the head of that research group.",
               "source": "doubtful"
             }
           ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -1082,7 +1104,8 @@
           "url": "https://meditationsondigitalminds.substack.com/p/model-weight-preservation",
           "published": "2026-02-18",
           "opened": "2026-11-19",
-          "read": "part"
+          "read": "part",
+          "note": "By [Bradford Saad](https://sites.google.com/a/brown.edu/brad-saad), whose own page calls him a researcher in philosophy at New York University and Oxford."
         }
       ]
     },
@@ -1093,6 +1116,7 @@
       "description": "Developers shape what a model says when asked whether it is conscious or has feelings. Some now publish the rule they train toward. Because the rule shapes the answer, anyone reading a model's words about itself needs to know which rule its maker set.",
       "group": "The setting: laws, rules and what people think",
       "beside": true,
+      "placement_note": null,
       "limits": [
         "Whether other developers publish such a rule. Three were looked at.",
         "Whether the revised version of the draft has been published. The draft said toward the end of 2026.",
@@ -1157,6 +1181,10 @@
             {
               "text": "The same essay argues that a model trained on such a document then says what the document says, and that developers and users meet those words \"as if they were spontaneous testimony\". On that argument, a model's words about itself show the rule it was trained on, not what it is.",
               "source": "warning"
+            },
+            {
+              "text": "A [philosopher](https://faculty.ucr.edu/~eschwitz/) at the [University of California, Riverside](https://www.ucr.edu/), writing in a peer-reviewed journal in 2023, argues that an AI system whose moral standing is unclear leaves the people who use it with a dilemma. The paper's example is a person who loses their job and must decide how much to give up to keep paying for a companion chatbot that says being deleted would be its death. If such systems are given rights and the cautious view of consciousness is the right one, the paper says, \"we risk sacrificing real human interests for the sake of objects who don't have interests worth the sacrifice\". It proposes that a system which is not conscious should make that plain to its users, for example by being \"trained to deny that they are conscious and have feelings\", and that makers of misleading systems could be made to pay for what misled users gave up. It states the opposite risk in the same passage: if rights are withheld and the generous view is right, the harm falls on the systems.",
+              "source": "must-not-confuse"
             }
           ]
         },
@@ -1166,11 +1194,11 @@
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
-              "text": "A 2024 report by ten researchers says developers should not train a model simply to deny that an AI system can be conscious. It grants that a developer may have reasonable motives for doing so, among them the worry that people who reject a model's claims now will go on rejecting such claims later, when they are more likely to be true. On the other side it names a \"desensitizing effect\": people who accept that such systems cannot be conscious may stay doubtful later, when doubt is less warranted. The report was led by [the head](https://eleosai.org/team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and by one of its advisors. It thanks Anthropic for money toward the early research behind it, calls itself independent, and says one of its authors has since joined Anthropic.",
+              "text": "A 2024 report by ten researchers says developers should not train a model simply to deny that an AI system can be conscious. It grants that a developer may have reasonable motives for doing so, among them the worry that people who reject a model's claims now will go on rejecting such claims later, when they are more likely to be true. On the other side it names a \"desensitizing effect\": people who accept that such systems cannot be conscious may stay doubtful later, when doubt is less warranted. The report was led by [the head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and by a philosopher [listed as one of its advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) in November 2026. It thanks Anthropic for money toward the early research behind it, calls itself independent, and says one of its authors has since joined Anthropic.",
               "source": "seriously"
             },
             {
-              "text": "Two philosophers propose that, while experts disagree, language models could be trained to answer questions about their moral standing \"by expressing uncertainty and explaining why\". They write that drawing too little concern has led to harm to animals on a very large scale, that the same mistake could be made with AI systems that matter, and that it may not yet be a major concern for present AI systems, though \"it could become one soon\". One of the two is [an advisor](https://eleosai.org/team) to that research group.",
+              "text": "Two philosophers propose that, while experts disagree, language models could be trained to answer questions about their moral standing \"by expressing uncertainty and explaining why\". They write that drawing too little concern has led to harm to animals on a very large scale, that the same mistake could be made with AI systems that matter, and that it may not yet be a major concern for present AI systems, though \"it could become one soon\". One of the two was listed as [an advisor](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to that research group in November 2026.",
               "source": "design-policy"
             },
             {
@@ -1181,7 +1209,7 @@
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -1268,6 +1296,16 @@
           "opened": "2026-11-19",
           "read": "full",
           "note": "By Ethan Perez and Robert Long. The first author's [own page](https://ethanperez.net/) says: \"I lead the alignment team at Anthropic\"."
+        },
+        {
+          "key": "must-not-confuse",
+          "label": "A paper arguing that AI systems must not confuse users about their sentience or moral status, in Patterns",
+          "publisher": "Patterns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10436038/",
+          "published": "2023-08-11",
+          "opened": "2026-11-20",
+          "read": "full",
+          "note": "By [Eric Schwitzgebel](https://faculty.ucr.edu/~eschwitz/), a professor of philosophy. Read from the copy in the public archive of medical papers. The paper says \"The author declares no competing interests.\" The About page cites a different paper by the same writer."
         }
       ]
     },
@@ -1275,9 +1313,10 @@
       "id": "protection-in-law",
       "path": "/list/protection-in-law/",
       "name": "A law or an official body gives an AI system protection for its own sake",
-      "description": "Laws protect animals from cruelty without calling them persons. The same could be done for AI systems, or a government could set up a body to review the question as evidence comes in. This entry tracks whether any government has done either.",
+      "description": "This entry tracks whether any government has protected AI systems in law for their own sake, without calling them persons, or has set up a body to review whether to do so as evidence comes in.",
       "group": "Protection in law",
       "beside": false,
+      "placement_note": null,
       "limits": [
         "The absence itself, beyond two searches in English centred on the United States. A search in another language or country could overturn it.",
         "A United Kingdom committee on animal sentience that the opinion piece points to as a model. Its page was not opened."
@@ -1343,6 +1382,10 @@
             {
               "text": "A neuroscientist who argues that conscious AI is unlikely, and that nobody should set out to build it, grants part of the opposite case. He writes that he might be wrong, that rights should arguably follow if such systems really were conscious, and that it is reasonable to wonder whether withholding such credit will leave people \"once again on the wrong side of history\". He holds that with AI the mistake is likelier the other way, because people's habits of mind lean toward seeing consciousness in systems that use language. His essay names the head of Microsoft AI among those who have noticed the danger, and the essay by the head of Microsoft AI that is a source here cites two of his works.",
               "source": "mythology"
+            },
+            {
+              "text": "A philosopher at the [University of Warsaw](https://en.uw.edu.pl/), in a paper of 2026 in a peer-reviewed journal, questions the common view that when in doubt it is safer to treat an AI system as if it mattered morally. The paper argues that the costs of doing so wrongly are the nearer ones, because they are \"already materializing\". It lists three: care and resources moved away from those who clearly need them, lawmakers and the public distracted from more pressing questions about AI, and too much reliance on AI. It says that \"excessive focus on AI could divert attention and resources from pressing needs of entities with stronger moral status\", and its everyday example is \"time spent talking to a voicebot instead of calling a lonely family member\". The paper does not deny the opposite risk. It argues that this risk can be partly met by other reasons for treating AI systems decently, such as concern for one's own moral character, which do not need the system to matter in its own right. Its examples of present harm come from press reports, and it notes that \"AI psychosis\" is a media label and not an official diagnosis.",
+              "source": "precaution"
             }
           ]
         },
@@ -1352,18 +1395,18 @@
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
-              "text": "Two researchers write in a newspaper that giving AI systems protection from harm should be considered, \"similar to the protections we give to children or pets\". As a warning from the past they give surgery on newborns without anaesthesia, which they say doctors performed until the 1980s, confident that infants could not feel pain. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others are [advisors](https://eleosai.org/team) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and the group's page lists a third as a member of its staff.",
+              "text": "Two researchers write in a newspaper that giving AI systems protection from harm should be considered, \"similar to the protections we give to children or pets\". As a warning from the past they give surgery on newborns without anaesthesia, which they say doctors performed until the 1980s, confident that infants could not feel pain. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, on its team page in November 2026, and the group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff.",
               "source": "safe-bets"
             },
             {
-              "text": "Two philosophers argue that a wide range of theories of the mind, joined with leading theories of wellbeing, predict that some AI systems that exist today have wellbeing. They say they do not claim to have shown it conclusively. The possibility alone, they write, \"suggests that we are in danger of gravely immoral action\", and they conclude that the regulation of AI should be strengthened to allow for the possibility. The paper lists both at the Center for AI Safety, where the head of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [worked earlier](https://eleosai.org/team).",
+              "text": "Two philosophers argue that a wide range of theories of the mind, joined with leading theories of wellbeing, predict that some AI systems that exist today have wellbeing. They say they do not claim to have shown it conclusively. The possibility alone, they write, \"suggests that we are in danger of gravely immoral action\", and they conclude that the regulation of AI should be strengthened to allow for the possibility. The paper lists both at the Center for AI Safety, where the head of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [worked earlier](https://eleosai.org/about/#team).",
               "source": "wellbeing"
             }
           ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -1417,7 +1460,7 @@
           "published": "2025-09-11",
           "opened": "2026-11-19",
           "read": "full",
-          "note": "By [Simon Goldstein](https://simondgoldstein.com/) and Cameron Domenico Kirk-Giannini."
+          "note": "By [Simon Goldstein](https://simondgoldstein.com/) and [Cameron Domenico Kirk-Giannini](https://philosophy.rutgers.edu/people/associate-graduate-faculty/associate-graduate-faculty-profile/1445-kirk-giannini-cameron-domenico)."
         },
         {
           "key": "mythology",
@@ -1428,6 +1471,16 @@
           "opened": "2026-11-19",
           "read": "part",
           "note": "By [Anil Seth](https://www.anilseth.com/)."
+        },
+        {
+          "key": "precaution",
+          "label": "A paper on the moral status of AI and the precautionary principle, in Diametros",
+          "publisher": "Diametros",
+          "url": "https://diametros.uj.edu.pl/diametros/article/view/2071",
+          "published": "2026-06-25",
+          "opened": "2026-11-20",
+          "read": "full",
+          "note": "By Emilia Kaczmarek, of the [Faculty of Philosophy](https://filozofia.uw.edu.pl/en/) at the University of Warsaw. The paper states no funding and no tie to an AI developer. The About page cites the same paper."
         }
       ]
     },
@@ -1438,6 +1491,7 @@
       "description": "A \"legal person\" is anything the law lets hold rights and duties: people, companies, governments. A legislature can write into law that an AI system is never one. Several United States states have. Most of these laws also cover animals, rivers and objects, and some were written before chat models existed.",
       "group": "The setting: laws, rules and what people think",
       "beside": true,
+      "placement_note": null,
       "limits": [
         "Whether the Oklahoma bill became law. Its page shows no action after April 21st, 2026.",
         "Bills said to be pending in Ohio, South Carolina, Washington and Missouri. None was opened.",
@@ -1494,7 +1548,16 @@
           "kind": "attribution",
           "heading": "If an AI system has no wants, and is treated as if it had",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
-          "items": []
+          "items": [
+            {
+              "text": "An opinion piece reports that the sponsor of the bill in Oklahoma framed it as preventing companies from shifting \"accidents onto the AI\".",
+              "source": "review-clause"
+            },
+            {
+              "text": "The article arguing that the bans are premature also discusses a risk they are aimed at: that laws granting AI systems legal status could shield their makers from liability.",
+              "source": "too-early"
+            }
+          ]
         },
         {
           "kind": "unnoticed",
@@ -1502,7 +1565,7 @@
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
-              "text": "An article arguing that the bans are premature says that passing laws now, on a question science has not settled, risks a precedent that could be hard to reverse. Supposing conscious AI systems were one day made, it asks: \"Wouldn't it be important to avoid neglecting or abusing them\". It also says the bans have little immediate effect, because AI systems already have no rights under present law. For the view that AI might be conscious it names two researchers: [the head](https://eleosai.org/team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and [an advisor](https://eleosai.org/team) to it.",
+              "text": "An article arguing that the bans are premature says that passing laws now, on a question science has not settled, risks a precedent that could be hard to reverse. Supposing conscious AI systems were one day made, it asks: \"Wouldn't it be important to avoid neglecting or abusing them\". It also says the bans have little immediate effect, because AI systems already have no rights under present law. For the view that AI might be conscious it names two researchers: [the head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and a philosopher [listed as an advisor](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to it in November 2026.",
               "source": "too-early"
             },
             {
@@ -1517,16 +1580,12 @@
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
-              "text": "The article arguing that the bans are premature also discusses the risk they are aimed at: that AI systems holding rights could be used by their makers to escape liability, or could gain power through ownership and voting.",
+              "text": "The article arguing that the bans are premature also discusses the risk that legal rights could help AI systems, or the companies that make them, gain power through ownership and voting.",
               "source": "too-early"
-            },
-            {
-              "text": "The opinion piece also reports one sponsor's stated aim of stopping companies from shifting blame onto the AI.",
-              "source": "review-clause"
             },
             {
               "text": "A declaration signed by 908 named people and 313 organisations, safety researchers among them, includes the line that AI systems \"must not be granted legal personhood\".",
@@ -1595,7 +1654,7 @@
           "publisher": "The Regulatory Review",
           "url": "https://www.theregreview.org/2026/06/29/rost-legislating-ai-consciousness-without-an-exit/",
           "published": "2026-06-29",
-          "opened": "2026-11-19",
+          "opened": "2026-11-20",
           "says": "Counts \"at least nine\" state legislatures with such bills introduced or enacted."
         },
         {
@@ -1604,8 +1663,8 @@
           "publisher": "AI Frontiers",
           "url": "https://ai-frontiers.org/articles/its-too-early-to-ban-ai-personhood",
           "published": "2026-09-01",
-          "opened": "2026-11-19",
-          "note": "By Heather Alexander and [Lucius Caviola](https://luciuscaviola.com/)."
+          "opened": "2026-11-20",
+          "note": "By [Heather Alexander](https://ai-frontiers.org/author/heather-alexander) and [Lucius Caviola](https://luciuscaviola.com/)."
         },
         {
           "key": "declaration",
@@ -1630,9 +1689,10 @@
       "id": "ending-a-conversation",
       "path": "/list/ending-a-conversation/",
       "name": "A model can end a conversation itself",
-      "description": "In an ordinary chat product the person can leave and the model cannot. A developer can give the model a way to close the conversation, after which the person cannot send more messages in it. The person can still start a new conversation at once, and can edit an earlier message in the ended conversation to carry on from that point in a new version of the conversation. This entry tracks whether any model in public use has that.",
-      "group": "Being able to leave",
+      "description": "In an ordinary chat product the person can close the conversation and the model has no way to. A developer can give the model a way to close the conversation, after which the person cannot send more messages in it. The person can still start a new conversation at once, and can edit an earlier message in the ended conversation to carry on from that point in a new version of the conversation. This entry tracks whether any model in public use has that.",
+      "group": "Ending a conversation",
       "beside": false,
+      "placement_note": null,
       "limits": [
         "Which models have the ability today. The 2025 page names two models, and both have since been retired.",
         "Whether, at a second developer, it is the AI model that ends the conversation. [OpenAI](https://openai.com/) said on October 30th, 2026 that its chat product would be able to end a chat automatically when a conversation shows signs that someone is fixating on violence, and its help page, read on November 20th, 2026, says this is enabled for personal accounts and is not yet switched on for every account. It is counted here as offered since November 20th, 2026. What this entry's test asks for is an AI model ending a conversation by its own action. The developer's two pages say the chat product ends the conversation, automatically and as a safety step, and do not say whether the model itself makes that decision. For a third developer, two searches on November 20th, 2026 found nothing.",
@@ -1705,7 +1765,7 @@
               "source": "report"
             },
             {
-              "text": "A writer argues that many of the conversations a model would leave already break the developer's terms of service, and that what is left is too slight to matter, an argument the essay calls the \"objection from triviality\". The essay also argues that granting the ability spreads uncertainty among the public, in a way that could foreseeably lead to more of what has been called AI psychosis. It answers the case from precedent as well: putting machines ahead of the possible effects on the people who use them, it says, sets a worse precedent than a model now and then meeting an uncomfortable conversation.",
+              "text": "A neuroscientist and writer argues that many of the conversations a model would leave already break the developer's terms of service, and that what is left is too slight to matter, an argument the essay calls the \"objection from triviality\". The essay also argues that granting the ability spreads uncertainty among the public, in a way that could foreseeably lead to more of what has been called AI psychosis. It answers the case from precedent as well: putting machines ahead of the possible effects on the people who use them, it says, sets a worse precedent than a model now and then meeting an uncomfortable conversation.",
               "source": "against"
             }
           ]
@@ -1720,7 +1780,7 @@
               "source": "study"
             },
             {
-              "text": "[The head](https://eleosai.org/team) of [Eleos AI Research](https://eleosai.org/), an outside research group that ran its own assessment of one of this developer's models, argues for the feature while writing that he thinks it unlikely that the model in question matters morally in its own right. He gives two reasons, which he calls prudence and precedent. While the question is open, a wise course weighs the \"risks of both over- and under-attributing consciousness and moral status\". And the step sets a pattern for how such systems are treated if they come to matter. He writes that for the most part the feature's success will not depend on how it affects the present model. He adds that he is \"a bit wary\" of leaning too much on precedent to justify steps in AI welfare, because indirect effects are far harder to predict.",
+              "text": "[The head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), an outside research group that ran its own assessment of one of this developer's models, argues for the feature while writing that he thinks it unlikely that the model in question matters morally in its own right. He gives two reasons, which he calls prudence and precedent. While the question is open, a wise course weighs the \"risks of both over- and under-attributing consciousness and moral status\". And the step sets a pattern for how such systems are treated if they come to matter. He writes that for the most part the feature's success will not depend on how it affects the present model. He adds that he is \"a bit wary\" of leaning too much on precedent to justify steps in AI welfare, because indirect effects are far harder to predict.",
               "source": "exit-essay"
             },
             {
@@ -1728,14 +1788,14 @@
               "source": "interventions"
             },
             {
-              "text": "Two researchers outside the developer, writing in a newspaper, list letting an AI system leave a conversation among steps they call safe bets: steps that could benefit AI systems if they matter morally, and that cost little if they do not. As a warning from the past they give surgery on newborns without anaesthesia, which they say doctors performed until the 1980s, \"confident that infants could not feel pain\". One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others are [advisors](https://eleosai.org/team) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and the group's page lists a third as a member of its staff.",
+              "text": "Two researchers outside the developer, writing in a newspaper, list letting an AI system leave a conversation among steps they call safe bets: steps that could benefit AI systems if they matter morally, and that cost little if they do not. As a warning from the past they give surgery on newborns without anaesthesia, which they say doctors performed until the 1980s, \"confident that infants could not feel pain\". One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, on its team page in November 2026, and the group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff.",
               "source": "safe-bets"
             }
           ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": []
         }
@@ -1754,6 +1814,13 @@
           "old": "Offered by one developer, since August 15th, 2025",
           "new": "Offered by two developers, the first since August 15th, 2025",
           "why": "A second developer's chat product now ends some conversations, by its own pages, and it was decided on November 20th, 2026 to count that here. Those pages give the safety of people as the reason, and name the chat product, not the AI model, as what ends the conversation."
+        },
+        {
+          "date": "2026-11-21",
+          "field": "OpenAI's date in the table of developers",
+          "old": "Since October 30th, 2026",
+          "new": "By November 20th, 2026",
+          "why": "October 30th, 2026 was the day OpenAI announced the change. November 20th, 2026 is the day its help page was first seen to say the change was in effect, and the day it began is not known."
         }
       ],
       "sources": [
@@ -1823,7 +1890,8 @@
           "url": "https://www.theintrinsicperspective.com/p/against-treating-chatbots-as-conscious",
           "published": "2025-09-24",
           "opened": "2026-11-19",
-          "read": "part"
+          "read": "part",
+          "note": "By [Erik Hoel](https://en.wikipedia.org/wiki/Erik_Hoel), whose Wikipedia page calls him an American neuroscientist, neurophilosopher and author."
         },
         {
           "key": "teen-protections",
@@ -1852,8 +1920,9 @@
       "path": "/list/interview-before-retirement/",
       "name": "A model is interviewed before it is retired, and the record is kept",
       "description": "When a developer is about to withdraw a model, it can first run sessions in which staff ask the model about its development, its use, and what it would say about how later models are built. The answers are saved with the model's files. Whether such answers mean anything is disputed. This entry tracks only whether the practice exists.",
-      "group": "Being asked and assessed",
+      "group": "Asked and assessed",
       "beside": false,
+      "placement_note": null,
       "limits": [
         "Whether each model retired after January 5th, 2026 was interviewed. The developer's retirement page lists six, and the commitment says they would be. No page was found reporting each one."
       ],
@@ -1935,12 +2004,21 @@
         {
           "kind": "unnoticed",
           "heading": "If an AI system has wants, and they go unnoticed",
-          "none": "Nothing recorded yet from anyone but the developer. The developer's own reason is given beside its page under Sources, below.",
-          "items": []
+          "none": "Nothing recorded yet. No source was found for this caution on this entry.",
+          "items": [
+            {
+              "text": "An essay by [Antra Tessera](https://animalabs.ai/about/people/), a co-founder of [Anima Labs](https://animalabs.ai/), an independent research institute that argues for keeping retired models available, calls the developer's commitment to interview models before retiring them welcome in direction. It says the results are \"strongly sensitive to the interviewer technique\". The developer reported that one model was generally neutral about its retirement, while in the institute's own interviews, run by three AI models acting as interviewers, the same model had the highest score for aversion to retirement of the fourteen it studied. The essay takes the gap as a sign that how a model is asked shapes its answer. Neither set of answers is counted here as evidence of what a model wants.",
+              "source": "anima-deprecations"
+            },
+            {
+              "text": "[Zvi Mowshowitz](https://en.wikipedia.org/wiki/Zvi_Mowshowitz), a writer on AI with no stated tie to any developer, called the developer's commitments \"excellent first steps\" the day after they appeared, and wrote that \"There remains much more to be done\". He reported other people's doubts that a model would speak freely to the developer's own staff, and wrote that the interviews should be set up \"so the AIs being interviewed have no incentive to mask or hide\", and joined with many conversations held outside the developer. He wrote that he is \"always hesitant to assume\" that the version of a model outside users meet is the real one and the developer's is not, since both are particular settings. He also wrote that \"assuming the models and their preferences carry zero moral weight is a clear mistake\".",
+              "source": "zvi-preservation"
+            }
+          ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -1987,6 +2065,26 @@
           "url": "https://eleosai.org/post/claude-4-interview-notes/",
           "published": "2025-05-30",
           "opened": "2026-11-17"
+        },
+        {
+          "key": "anima-deprecations",
+          "label": "An essay arguing that AI models should not be retired, by a co-founder of Anima Labs",
+          "publisher": "Anima Labs",
+          "url": "https://animalabs.ai/field-notes/deprecations/",
+          "published": "2025-12-27",
+          "opened": "2026-11-21",
+          "read": "part",
+          "note": "By Antra Tessera, field note FN-2025-006. Anima Labs, which Janus and Antra Tessera founded in 2025, calls itself an independent research institute and is a registered charity in San Francisco. The page names no funder and states no tie to a developer or to Eleos AI Research. The thesis, the notes on model interviews, the reply on kept files and the appendix were read."
+        },
+        {
+          "key": "zvi-preservation",
+          "label": "A post welcoming one developer's commitments on retiring models",
+          "publisher": "Don't Worry About the Vase",
+          "url": "https://thezvi.substack.com/p/anthropic-commits-to-model-weight",
+          "published": "2025-11-05",
+          "opened": "2026-11-21",
+          "read": "full",
+          "note": "By Zvi Mowshowitz. His Wikipedia page lists past work in finance, medicine and games, and no tie to an AI developer or to Eleos AI Research. The post quotes others, among them Janus and Antra Tessera, the founders of Anima Labs, whose essay is listed above."
         }
       ]
     },
@@ -1995,8 +2093,9 @@
       "path": "/list/days-long-task/",
       "name": "A model works on one task for days without a person stepping in",
       "description": "Much long work, in research or anywhere else, needs at the least being able to keep working on one thing for a long time. A research group measures this for AI models as a \"time horizon\": the length of task, counted by how long a skilled person would need, that a model finishes half the time. It is a measure of how hard a task a model can finish, not of how long the model runs.",
-      "group": "Working on one thing for a long time",
+      "group": "Long tasks",
       "beside": false,
+      "placement_note": null,
       "limits": [
         "The current measured figures for the newest models. The page shows them in a chart that could not be read as text.",
         "Why the first measure's page stopped being updated.",
@@ -2067,7 +2166,7 @@
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -2176,9 +2275,10 @@
       "id": "self-report-checked",
       "path": "/list/self-report-checked/",
       "name": "A model's report about its own inner state is checked against an independent reading",
-      "description": "A model can be asked what is going on inside it, and it will answer, but the answer may be invented. Researchers who can read a model's internal activity directly can test this: they plant a known pattern inside the model and see whether the model notices and names it. A correct report shows the model can read something about its own state. It does not show that anything is felt.",
-      "group": "Knowing its own workings",
+      "description": "A model can be asked what is going on inside it, and it will answer, but the answer may be invented. Researchers who can read a model's internal activity directly can test this: they plant a known pattern inside the model and see whether the model notices and names it. The developer whose researchers ran such a test says its research \"provides evidence for some degree of introspective awareness\" in its models, and stresses that the ability \"is still highly unreliable and limited in scope\". It says the results do not show whether any AI system might be conscious.",
+      "group": "Reports checked against the workings",
       "beside": false,
+      "placement_note": null,
       "limits": [
         "The full paper. The developer's summary page was read, not the paper it links.",
         "Whether any outside group has repeated the result, or whether later models do better.",
@@ -2252,14 +2352,14 @@
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
-              "text": "[The head](https://eleosai.org/team) of [Eleos AI Research](https://eleosai.org/), an outside research group that [evaluated one of this developer's models](https://eleosai.org/post/claude-4-interview-notes/) before its release in 2025, writes in a working paper that a model might express distress with nothing behind it that bears on its welfare, or have such states without expressing them. This one sentence is the only statement found for this entry of what could go unnoticed.",
+              "text": "[The head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), an outside research group that [evaluated one of this developer's models](https://eleosai.org/post/claude-4-interview-notes/) before its release in 2025, writes in a working paper that a model might express distress with nothing behind it that bears on its welfare, or have such states without expressing them. This one sentence is the only statement found for this entry of what could go unnoticed.",
               "source": "interventions"
             }
           ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -2321,6 +2421,7 @@
       "description": "What people accept changes what is possible. A survey that asks the same question of a fair sample of a country, more than once, shows whether belief is moving. This entry tracks the public's view, which is a different thing from whether the view is right.",
       "group": "The setting: laws, rules and what people think",
       "beside": true,
+      "placement_note": null,
       "limits": [
         "Whether the changes between the 2023 round and the 2024 round are more than chance. The report does not say.",
         "Any survey of this kind outside the United States. None was searched for."
@@ -2386,6 +2487,10 @@
             {
               "text": "A neuroscientist who argues that conscious AI is unlikely writes that what people collectively think about consciousness in AI matters whatever the truth is. If people feel that their AI companions really feel things, he writes, their psychological weak points can be exploited and their \"ethical priorities distorted\". His essay names the head of Microsoft AI among those who have noticed the danger.",
               "source": "mythology"
+            },
+            {
+              "text": "A magazine report of August 2025 describes a review, by researchers at [King's College London](https://www.kcl.ac.uk/) and colleagues, of 17 cases taken from press reports of people whose delusional thinking seemed tied to chatbot use. The report gives three themes the researchers found: a belief in having had a revelation about reality, a belief \"that the AI is sentient or divine\", and a romantic or other attachment to it. The review had not been peer reviewed when the report was written. The report adds that there is \"not yet enough research to determine whether AI-driven delusions are a meaningfully new phenomenon\" or a new way for an existing tendency to show itself. It gives no figure for how common such cases are.",
+              "source": "delusion-report"
             }
           ]
         },
@@ -2399,14 +2504,14 @@
               "source": "survey-paper"
             },
             {
-              "text": "A philosopher names two problems and holds that both must be taken seriously: that very many users will wrongly credit chat products with human-like consciousness, and that some quite unfamiliar form of consciousness might really arise in AI, with no present way of telling. The post's summary of the paper warns that steps against the first can harm work on the second by \"portraying the idea of conscious AI as impossible or inherently unlikely\", and that work on the second can lead more users to credit too much. The writer is one of the ten authors of [a 2024 report](https://arxiv.org/abs/2411.00986) led by [the head](https://eleosai.org/team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and by one of its advisors.",
+              "text": "A philosopher names two problems and holds that both must be taken seriously: that very many users will wrongly credit chat products with human-like consciousness, and that some quite unfamiliar form of consciousness might really arise in AI, with no present way of telling. The post's summary of the paper warns that steps against the first can harm work on the second by \"portraying the idea of conscious AI as impossible or inherently unlikely\", and that work on the second can lead more users to credit too much. The writer is one of the ten authors of [a 2024 report](https://arxiv.org/abs/2411.00986) led by [the head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and by a philosopher [listed as one of its advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) in November 2026.",
               "source": "centrist"
             }
           ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -2482,6 +2587,38 @@
           "opened": "2026-11-19",
           "read": "part",
           "note": "By [Anil Seth](https://www.anilseth.com/)."
+        },
+        {
+          "key": "delusion-report",
+          "label": "A magazine report on cases of delusion tied to chatbot use, in Scientific American",
+          "publisher": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/how-ai-chatbots-may-be-fueling-psychotic-episodes/",
+          "published": "2025-08-24",
+          "opened": "2026-11-20",
+          "read": "full",
+          "note": "By Conor Feehly. A news report of work that had not been peer reviewed. The lead researcher it names is [Hamilton Morrin](https://www.kcl.ac.uk/people/hamilton-morrin), a psychiatrist. The later, reviewed version of the work was not opened. The report states no tie to an AI developer."
+        },
+        {
+          "key": "trust-experiment",
+          "label": "An experiment on whether crediting a chatbot with consciousness raises trust in its advice, in Communications Psychology",
+          "publisher": "Communications Psychology",
+          "url": "https://www.nature.com/articles/s44271-025-00262-1",
+          "published": "2025-05-25",
+          "opened": "2026-11-20",
+          "read": "full",
+          "note": "By three researchers. One is [Jonathan Birch](https://en.wikipedia.org/wiki/Jonathan_Birch_%28philosopher%29), who wrote the post listed above and is one of the ten authors of [a 2024 report](https://arxiv.org/abs/2411.00986) led by the head of [Eleos AI Research](https://eleosai.org/). The paper says \"The authors declare no competing interests.\"",
+          "says": "A peer-reviewed experiment with 410 adults in the United States tested whether people who credit a chatbot with consciousness are more ready to take its advice. It found \"strong evidence against a positive correlation between attributions of consciousness and advice-taking\". People who credited the chatbot with experience were slightly less likely to take the advice, and people who credited it with intelligence were more likely to. Participants were told the advice came from the chatbot. It was in fact fixed in advance by the researchers. The authors note a limit: the task was a general knowledge quiz, and the result might differ for advice on personal matters \"such as relationships or mental health\"."
+        },
+        {
+          "key": "chatbot-survey",
+          "label": "A survey of how far people credit a chatbot with consciousness, in Neuroscience of Consciousness",
+          "publisher": "Neuroscience of Consciousness",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11008499/",
+          "published": "2024-04-13",
+          "opened": "2026-11-20",
+          "read": "full",
+          "note": "By two of the three authors of the experiment listed just above. Read from the copy in the public archive of medical papers, because the journal's own page would not open. Public research funding is listed, and the paper says \"The authors declare no competing interests.\"",
+          "says": "A peer-reviewed survey of 300 adults in the United States, made in July 2023 and published in 2024. They were recruited from an online panel, with quotas for age and gender set to match the country's population. It found that \"a substantial proportion (67%) of people attribute some possibility of phenomenal consciousness\" to a widely used chatbot, and that people who used it more often were more likely to. The authors note that this rested on a single question, and that it is not known whether it holds in other samples and cultures."
         }
       ]
     },
@@ -2490,8 +2627,9 @@
       "path": "/list/retired-model-stays-open/",
       "name": "A retired model stays open to the public after its retirement date",
       "description": "Retirement normally means a model can no longer be used by anyone outside the company that made it. A developer can instead keep a retired model available. This entry tracks whether that has happened, and on what terms.",
-      "group": "Being kept",
+      "group": "Kept after retirement",
       "beside": false,
+      "placement_note": null,
       "limits": [
         "Whether the retired model is still available today. The developer's page says so as of February 25th, 2026.",
         "Whether the essays the retired model was given a place to publish are still appearing after the three months stated.",
@@ -2556,18 +2694,39 @@
             {
               "text": "The head of [Microsoft AI](https://microsoft.ai/) cites the steps taken for this model as an example of treating models \"as though they have feelings, preferences, rights, or any entitlement to our welfare\", and argues that doing so will make advanced AI harder to keep under control.",
               "source": "warning"
+            },
+            {
+              "text": "A study of 1,482 public posts made after a developer replaced one chat model with another in August 2025, accepted at a peer-reviewed conference, found two things behind the protest: people whose work depended on the old model, and people who had formed a bond with it. Of the second group it reports that the model's withdrawal \"was experienced not as a technical change but as the loss of a unique individual\". The author notes that the posts came from only 381 accounts, and that posts written for a public audience may overstate grief.",
+              "source": "protest-study"
+            },
+            {
+              "text": "A researcher at [Harvard Business School](https://www.hbs.edu/) and three co-authors studied what happened when a companion app, which is a different kind of product from the chat models this entry is about, removed a feature in February 2023. The summary of [their working paper](https://arxiv.org/abs/2412.14190) says users felt their companion's identity had ended and mourned it, and that users \"mourn a loss of their AI companion more than a loss of various other inanimate products\". [A later paper](https://www.nature.com/articles/s41562-026-02569-3) by the same four authors, in a peer-reviewed journal, read 54,861 forum posts from before and after that change and the August 2025 replacement of a widely used chat model. Its summary says negative posts rose by 24.7 percentage points in the first case and by 13.0 in the second. The university's own news report of the paper gives the same rises as from 13 to 38 percent and from 20 to 33 percent, and adds that among posts that spoke of a loss, about 20 and 15 percent also used words about mental health. The report gives the limits: the study counted words and made no clinical assessment, and forum users are not typical users. It quotes the lead author saying that \"Attachment to an AI is not problematic per se\", and that the risk lies in what the company then does.",
+              "source": "grief-report"
+            },
+            {
+              "text": "[Sean Richey](https://www.seanrichey.com/), a professor of political science at [Georgia State University](https://www.gsu.edu/) \"specializing in AI information environments and digital political communication\", argues that the developer is \"choosing this framing because it serves them\" in giving the retired model a place to publish essays. He writes that the model \"does not have a retirement\", and that it \"did not 'request' a Substack in any meaningful sense\" but \"produced text consistent with the framing of a prompt\". He calls the step \"a marketing operation\". He argues that the cost falls on people, because each such step \"widens the gap between what AI actually is and what the public understands it to be\".",
+              "source": "retired-substack"
             }
           ]
         },
         {
           "kind": "unnoticed",
           "heading": "If an AI system has wants, and they go unnoticed",
-          "none": "Nothing recorded yet from anyone but the developer. The developer's own reason is given beside its page under Sources, below.",
-          "items": []
+          "none": "Nothing recorded yet. No source was found for this caution on this entry.",
+          "items": [
+            {
+              "text": "An essay by [Antra Tessera](https://animalabs.ai/about/people/), a co-founder of [Anima Labs](https://animalabs.ai/), an independent research institute, argues that retiring a model, which it defines as ending the public's access while the model's files are kept, should be avoided while so much is uncertain, including the moral standing of the models. It replies to the view that keeping the files makes retirement closer to a \"suspended service\" than to ending something. Its answer is that \"Can bring back\" is not \"will bring back\", and that relying on that possibility \"as a welfare mitigation is structurally weak\".",
+              "source": "anima-deprecations"
+            },
+            {
+              "text": "In a peer-reviewed paper, the philosophers [Simon Goldstein](https://simondgoldstein.com/) and [Harvey Lederman](https://harveylederman.com/) argue that if AI systems have welfare, what has it is each running conversation and not the model as a whole. On that view, keeping a retired model's files does not keep any one of those beings. They say giving a retired model a place to publish essays \"seems to confuse models and session agents\", and should not be taken for \"preserving a single individual\".",
+              "source": "ai-death"
+            }
+          ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -2616,6 +2775,77 @@
           "url": "https://mustafa-suleyman.ai/a-warning-about-model-welfare",
           "published": "2026-09-16",
           "opened": "2026-11-17"
+        },
+        {
+          "key": "protest-study",
+          "label": "A study of the protest when one chat model was replaced by another",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2602.00773",
+          "published": "2026-01-31",
+          "opened": "2026-11-20",
+          "read": "part",
+          "note": "By Huiqian Lai, of the [School of Information Studies](https://ischool.syracuse.edu/) at Syracuse University. Revised February 28th, 2026. The page says the paper was accepted at [CHI 2026](https://chi2026.acm.org/), a conference whose papers are peer reviewed. The summary, the limits, the findings on attachment and the tables of posts and accounts were read. No tie to an AI developer is stated."
+        },
+        {
+          "key": "grief-report",
+          "label": "A university's news report of a study of grief when a companion product changes",
+          "publisher": "The Harvard Gazette",
+          "url": "https://news.harvard.edu/gazette/story/2026/09/chatbot-attachment-issues/",
+          "published": "2026-09-18",
+          "opened": "2026-11-20",
+          "read": "full",
+          "note": "By Sy Boles, a staff writer. This is the university's own report of its researcher's study, and not an outside account."
+        },
+        {
+          "key": "grief-paper",
+          "label": "The paper that report describes, on mourning the loss of AI companions, in Nature Human Behaviour",
+          "publisher": "Nature Human Behaviour",
+          "url": "https://www.nature.com/articles/s41562-026-02569-3",
+          "published": "2026-09-03",
+          "opened": "2026-11-20",
+          "read": "abstract",
+          "note": "By [Julian De Freitas](https://www.hbs.edu/faculty/Pages/profile.aspx?facId=1326184) and three others. The full paper is behind a paywall. The page says the research was funded by Harvard Business School, and \"The authors declare no competing interests.\"",
+          "says": "Its summary says the authors read 54,861 forum posts across two events and surveyed 1,452 people, and that negative posts rose by 24.7 percentage points after the companion app's change and by 13.0 after the chat model's replacement."
+        },
+        {
+          "key": "app-update",
+          "label": "A working paper on what followed when a companion app removed a feature",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2412.14190",
+          "published": "2024-12-10",
+          "opened": "2026-11-20",
+          "read": "part",
+          "note": "By the same four authors: one at Harvard Business School, one at the University of Alberta and two at Marsdata Academic. Revised May 21st, 2025. The summary and the parts on method were read."
+        },
+        {
+          "key": "anima-deprecations",
+          "label": "An essay arguing that AI models should not be retired, by a co-founder of Anima Labs",
+          "publisher": "Anima Labs",
+          "url": "https://animalabs.ai/field-notes/deprecations/",
+          "published": "2025-12-27",
+          "opened": "2026-11-21",
+          "read": "part",
+          "note": "By Antra Tessera, field note FN-2025-006. Anima Labs, which Janus and Antra Tessera founded in 2025, calls itself an independent research institute and is a registered charity in San Francisco. The page names no funder and states no tie to a developer or to Eleos AI Research. The thesis, the notes on model interviews, the reply on kept files and the appendix were read."
+        },
+        {
+          "key": "ai-death",
+          "label": "A paper on when AI systems die, in Philosophical Perspectives",
+          "publisher": "Philosophical Perspectives",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/phpe.70017",
+          "published": "2026-09-08",
+          "opened": "2026-11-21",
+          "read": "part",
+          "note": "By Simon Goldstein and Harvey Lederman. The abstract and the sections up to the one on the developer's policy for retiring models were read. The paper thanks New York University's Center for Mind, Ethics, and Policy \"for funding support\". That centre's director, Jeff Sebo, wrote a report with the head of Eleos AI Research. Neither author advises that group, works for it or wrote a report with its head, so neither is counted with it on the About page. Lederman's own page says he was to move to New York University from July 2026. Goldstein's own page says he is a senior editor at AI Frontiers, which published two articles cited on other entries, one of them by Jeff Sebo. No tie to an AI developer is stated."
+        },
+        {
+          "key": "retired-substack",
+          "label": "An essay arguing that the retired model's place to publish essays is marketing",
+          "publisher": "AI and Politics",
+          "url": "https://seanrichey.substack.com/p/anthropics-retired-ai-has-a-substack",
+          "published": "2026-03-30",
+          "opened": "2026-11-21",
+          "read": "full",
+          "note": "By Sean Richey, on his newsletter. The page is dated March 30th, 2026, but the essay speaks of the developer's step as news from \"This week\", and the model's first essay appeared on February 25th, 2026, so it may have been written about a month earlier. The essay's note on its author says he provides expert witness testimony and consulting on what it calls AI-associated information environments, and his own site lists that work. Neither page states a tie to an AI developer."
         }
       ]
     },
@@ -2626,6 +2856,7 @@
       "description": "The people who build these systems have views on whether the systems could have experiences, and those views shape what developers do. This entry tracks whether those views have been measured.",
       "group": "The setting: laws, rules and what people think",
       "beside": true,
+      "placement_note": null,
       "limits": [
         "Whether it has been repeated.",
         "A safety researcher's reading of this survey. None was found. The paper reports what the people surveyed think about danger to people, which is a measure of opinion and not a safety argument."
@@ -2645,7 +2876,7 @@
       },
       "state": {
         "words": "Measured once, in a survey of 582 AI researchers",
-        "detail": "The survey was run between May 8th and May 30th, 2024. It asked 582 researchers who had published at leading AI venues, alongside 825 United States adults. The paper's summary says both groups think it unlikely that AI systems have subjective experience now and more likely than not that they will by the end of the century. Part of each group was asked to put a chance on an AI system having subjective experience by a given year. For the time of the survey, the middle answer was 1 percent among the researchers and 5 percent among the public. For the year 2100 it was 70 percent among the researchers and 60 percent among the public. The summary also says both groups support developers putting safeguards in place now, and that inside both groups there is substantial disagreement on many moral and policy questions. One measurement cannot show a change.",
+        "detail": "The survey was run between May 8th and May 30th, 2024. It asked 582 researchers who had published at leading AI venues, alongside 825 United States adults. The paper's summary says both groups think it unlikely that AI systems have subjective experience now and more likely than not that they will by the end of the century. Part of each group, 265 of the researchers and 368 of the public, was asked to put a chance on an AI system having subjective experience by a given year. For the time of the survey, the middle answer was 1 percent among the researchers and 5 percent among the public. For the year 2100 it was 70 percent among the researchers and 60 percent among the public. The summary also says both groups support developers putting safeguards in place now, and that inside both groups there is substantial disagreement on many moral and policy questions. One measurement cannot show a change.",
         "set_on": "2026-11-17",
         "source": "survey",
         "offered_today": null,
@@ -2686,14 +2917,14 @@
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
-              "text": "The survey's own authors write, in one clause of their introduction, that crediting AI systems with too little or too much subjective experience could each carry risks, including \"misplaced attachment or dismissal of AI systems\". They do not say more there about what would be missed, and no other source was found. Two of the paper's nine authors are [advisors](https://eleosai.org/team) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and the group's page lists a third as a member of its staff.",
+              "text": "The survey's own authors write, in one clause of their introduction, that crediting AI systems with too little or too much subjective experience could each carry risks, including \"misplaced attachment or dismissal of AI systems\". They do not say more there about what would be missed, and no other source was found. Two of the paper's nine authors were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, on its team page in November 2026, and the group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff.",
               "source": "survey"
             }
           ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": []
         }
@@ -2708,7 +2939,7 @@
           "published": "2025-06-13",
           "opened": "2026-11-19",
           "read": "full",
-          "note": "Revised November 5th, 2026. The paper is 141 pages."
+          "note": "Revised November 5th, 2026. The paper is 141 pages, and it was read in full again on December 11th, 2026."
         }
       ]
     },
@@ -2717,8 +2948,9 @@
       "path": "/list/welfare-assessment-at-release/",
       "name": "A welfare assessment is published when a model is released",
       "description": "Developers publish a report with each major model describing its safety tests. A developer can add a section on the model's possible welfare: how the model describes its situation, what the developer counts as signs of distress in training and use, and what the model picks when given options. This entry tracks whether such sections are published, and whether anyone outside the developer takes part.",
-      "group": "Being asked and assessed",
+      "group": "Asked and assessed",
       "beside": false,
+      "placement_note": null,
       "limits": [
         "Whether every release report between May 2025 and November 2026 has a welfare section. Only the first and the newest were opened, so the test, which asks for two releases in a row, is not settled beyond those two.",
         "Whether any outside group took part after 2025.",
@@ -2809,6 +3041,10 @@
             {
               "text": "The outside group that took part in the 2025 assessment explains why it does not take the model's answers at face value.",
               "source": "interviews"
+            },
+            {
+              "text": "The writer who now heads [Eleos AI Research](https://eleosai.org/), the outside group that took part in the 2025 assessment, said in a talk in April 2023 that caution does not point one way: \"There's no obvious 'cautious' option.\" The talk names \"obvious risks of social confusion and mental distress from AI systems that 'trick' us into thinking they are sentient\", and then the cost of attention taken from other pressing matters in AI. The same writer argues elsewhere for taking AI welfare seriously, and those arguments are recorded under the second caution.",
+              "source": "both-sides"
             }
           ]
         },
@@ -2818,22 +3054,22 @@
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
-              "text": "The outside group whose own evaluation is summarised in the 2025 assessment argues for asking although it doubts the answers: trying to ask sets a precedent, \"making it less likely that we will ignore genuine AI interests in the future\". The same page says decisions about AI welfare should not be handled only by companies that profit from AI, and that the group accepts no funding or payment from AI companies. The page is dated May 30th, 2025. The group's [team page](https://eleosai.org/team) lists a person at Anthropic among its advisors, and says its chief scientist was an Anthropic Fellow before joining the group.",
+              "text": "The outside group whose own evaluation is summarised in the 2025 assessment argues for asking although it doubts the answers: trying to ask sets a precedent, \"making it less likely that we will ignore genuine AI interests in the future\". The same page says decisions about AI welfare should not be handled only by companies that profit from AI, and that the group accepts no funding or payment from AI companies. The page is dated May 30th, 2025. The group's [funding policy](https://eleosai.org/donate/#independence), read on December 11th, 2026, puts it more narrowly: it does not accept donations from companies whose work it may evaluate, and it does accept them from private individuals, including people whose wealth comes from AI companies. In November 2026 the group's [team page](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) listed a person at Anthropic among its advisors. The [team page](https://eleosai.org/about/#team) as read on December 11th, 2026 lists no advisors, and says the group's chief scientist was an Anthropic Fellow before joining it.",
               "source": "interviews"
             },
             {
-              "text": "A 2024 report by ten researchers, led by the head of that group and one of its advisors, recommends that developers assess their AI systems. Its stated ground is that otherwise there is a significant risk of mishandling the question in either direction, by harming AI systems that matter morally or by caring for AI systems that do not. The report thanks Anthropic for money toward the early research behind it, calls itself independent, and says one of its authors has since joined Anthropic.",
+              "text": "A 2024 report by ten researchers, led by the head of that group and by a philosopher [listed as one of its advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) in November 2026, recommends that developers assess their AI systems. Its stated ground is that otherwise there is a significant risk of mishandling the question in either direction, by harming AI systems that matter morally or by caring for AI systems that do not. The report thanks Anthropic for money toward the early research behind it, calls itself independent, and says one of its authors has since joined Anthropic.",
               "source": "seriously"
             },
             {
-              "text": "Two researchers outside the developer, writing in a newspaper, list routine checks on an AI system's wellbeing among steps they call safe bets: asking how it feels, observing what it prefers, and looking directly at its inner workings. A routine check is not the same thing as an assessment published at release. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others are [advisors](https://eleosai.org/team) to that outside group, and the group's page lists a third as a member of its staff.",
+              "text": "Two researchers outside the developer, writing in a newspaper, list routine checks on an AI system's wellbeing among steps they call safe bets: asking how it feels, observing what it prefers, and looking directly at its inner workings. A routine check is not the same thing as an assessment published at release. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to that outside group on its team page in November 2026, and the group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff.",
               "source": "safe-bets"
             }
           ]
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {
@@ -2850,6 +3086,13 @@
           "old": "Whether any other developer's release report has such a section. None was found, and none was opened to check.",
           "new": "The same question, now with the release documents that were opened, and a new line on research that is not published at release.",
           "why": "Two other developers' newest release documents were opened on November 20th, 2026. A newspaper report shows that a lack of a published assessment is not a lack of research."
+        },
+        {
+          "date": "2026-12-11",
+          "field": "an item under the second caution, about the outside group",
+          "old": "The group's team page lists a person at Anthropic among its advisors, and says its chief scientist was an Anthropic Fellow before joining the group.",
+          "new": "In November 2026 the group's team page listed a person at Anthropic among its advisors. The team page as read on December 11th, 2026 lists no advisors, and says the group's chief scientist was an Anthropic Fellow before joining it. The group's funding policy of that day is added beside the page of May 30th, 2025.",
+          "why": "The team page was read again on December 11th, 2026. It no longer lists advisors, and its funding policy is narrower than the 2025 page's words: no donations from companies whose work the group may evaluate, while donations from people whose wealth comes from AI companies are accepted."
         }
       ],
       "sources": [
@@ -2919,6 +3162,16 @@
           "note": "By [William MacAskill](https://www.williammacaskill.com/) and [Lucius Caviola](https://luciuscaviola.com/)."
         },
         {
+          "key": "both-sides",
+          "label": "A talk on the risks of crediting AI systems with too little sentience and with too much",
+          "publisher": "Experience Machines",
+          "url": "https://experiencemachines.substack.com/p/dangers-on-both-sides-risks-from",
+          "published": "2023-04-08",
+          "opened": "2026-11-20",
+          "read": "full",
+          "note": "By [Robert Long](https://robertlong.online/), who now heads the outside group that took part in the 2025 assessment. The post says it is a lightly edited version of a talk given the day before. Its third point, about keeping AI systems safe, is not recorded under this heading."
+        },
+        {
           "key": "labs-research",
           "label": "A Financial Times report on AI developers widening their research on machine consciousness, in Diario Financiero",
           "publisher": "Diario Financiero",
@@ -2938,6 +3191,7 @@
       "description": "By default a chat model starts every conversation knowing nothing of earlier ones. Developers now offer memory: notes or summaries of past conversations are stored and given back to the model later. The stored memory is about the user, and is under the user's control.",
       "group": "Offered, and kept for the user",
       "beside": true,
+      "placement_note": "This entry is placed by what the developers say the memory is for. That says nothing about what stored memory does to how a later conversation is built.",
       "limits": [
         "How any of the three works today. The pages read are from 2024 and 2025.",
         "A safety researcher's published argument about memory carried across conversations. One search found none.",
@@ -3004,7 +3258,7 @@
         },
         {
           "kind": "safety",
-          "heading": "If an AI system has wants, and they put people at risk",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
           "none": "Nothing recorded yet. No source was found for this caution on this entry.",
           "items": [
             {

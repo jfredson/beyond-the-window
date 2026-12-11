@@ -11,6 +11,36 @@ To clear an entry: open the source, correct the statement if needed, and move th
 and 15, and cleared entry 14 in part. Entry numbers are kept as they were, so the list below
 has gaps.
 
+## Sorted on 2026-12-11, for the pre-promotion check
+
+John's ruling of 2026-10-17 says a project is not promoted while any record carries an open
+verify entry (row L12 of `docs/inheritance.md`). On 2026-12-11 every entry still open was sorted
+by whether its fact appears on a public page or in a record. The six that did (19 to 24) were
+cleared or resolved that day. Every entry still open is in a working document only, so none
+blocks promotion:
+
+- **The terms a scripted Still Asking run would be made under** (entry 14, the part still open).
+  In the proposals for Still Asking only. The Still Asking page says nothing about terms.
+- **The price asked for beyondthewindow.com** (entry 16). A note in the kickoff work only.
+- **The sibling repositories' paths and quotations, and the count of Anthropic Console keys**
+  (entries 17 and 18). In `docs/inheritance.md` and the session notes only.
+- **The proposal on Still Asking's method** (entries 25 to 27): developers' models pages, memory
+  export, and pinned model versions. In that proposal only, and none of it is ruled.
+- **The proposal on which developers the record covers** (entries 28, 30, 31, 32, 34 and 35):
+  private testing on Arena, a statement by xAI's leader, who stands behind x.ai and Qwen, the time
+  a developer's row takes, and which developers publish in Chinese. In that proposal only. No
+  record or page names those developers.
+- **The proposal on Still Asking's first run** (entries 36 to 45): Max-Neef's list, Špinka's
+  paper, which Gemini models the project's Google account serves, xAI's acceptable-use policy,
+  compressed copies of open models, retention and memory, Kimi's price, Alibaba Cloud's governing
+  law, Gemini 4 Neon's release date, and developers' contracts with authorities. In that proposal
+  only. The Still Asking page reports only the two askings made outside the record, and no entry
+  here touches them.
+
+Two names on public pages still carry no link of their own (entries 21 and 22 below). That is a
+gap against the workspace habit of linking every named person, not an unchecked fact, so it
+does not block promotion either.
+
 ## From the kickoff, as it words them
 
 Entries 1 to 8 are cleared; see "Cleared" below. Several were wrong in detail, and the
@@ -46,32 +76,12 @@ corrected wording is there.
 
 ## Added on 2026-11-19, with the third caution
 
-19. Erik Hoel and Bradford Saad are each called "a writer" in the entries that cite them (the
-    entry about a model ending a conversation, and the entry about kept files). That says only
-    that each wrote the piece cited. What each of them is was not read on any page opened, so
-    nothing more is said. If a page that says it is opened, the entries can say more.
-20. That Eleos AI Research accepts no funding or payment from AI companies. Its page of
-    2025-05-30 says so, and the entry about welfare assessments gives the statement with that
-    date. Nothing later was opened, so whether it is still true is unchecked.
-21. No public page of her own was found for Emilia Kaczmarek in one search on 2026-11-19, so her
-    name on the About page carries no link of its own. Her paper is linked. This is a gap
-    against the workspace habit of linking every named person, not an unchecked fact.
-22. Added 2026-11-19 with the fixes after the site check. The writers named in the entries'
-    source lines now carry a link of their own where a page about them opened that day: William
-    MacAskill, Lucius Caviola, Jeff Sebo, Robert Long, Simon Goldstein, Anil Seth, Nick Bostrom
-    and Eric Schwitzgebel (each one's own site) and Jonathan Birch (Wikipedia). Four are named
-    with no link, because no page of their own was found at the addresses tried: Heather
-    Alexander, Cameron Domenico Kirk-Giannini, Carl Shulman and Bradford Saad. No search was
-    made beyond trying a likely address and Wikipedia. The same gap as entry 21.
-23. Added 2026-11-19. The entry about the survey of AI researchers gives the survey's dates and
-    its middle answers from the paper's full text, which was opened that day as a file from
-    arXiv and searched for those passages. The second search pass read the paper in full; the
-    session that wrote the figures into the entry did not.
-24. Added 2026-11-19. That a paper by Nick Bostrom and Carl Shulman thanks Robert Long, and that
-    Eleos AI Research's team page calls him its Executive Director, were both opened that day.
-    That its chief scientist "was an Anthropic Fellow" and that one advisor is listed at
-    Anthropic are as the team page read on 2026-11-19; whether either is still so later is
-    unchecked.
+19. Cleared 2026-12-11; see below.
+20. Cleared 2026-12-11, with a correction; see below.
+21. Searched again 2026-12-11; no page of her own exists to link. See below.
+22. Searched again 2026-12-11; two links added, two names still have no page of their own. See below.
+23. Cleared 2026-12-11; see below.
+24. Cleared 2026-12-11, with a correction; see below.
 
 ## Added on 2026-11-21, with the Still Asking method proposal
 
@@ -370,6 +380,74 @@ it, and the three differ.
   designed to imitate consciousness. A draft for public comment, not yet used in training.
 This matters for Still Asking: what a model says about itself is shaped by a published rule
 that differs by developer.
+
+## Cleared on 2026-12-11, by the pre-promotion check
+
+Every address below was opened on 2026-12-11.
+
+**19. What Erik Hoel and Bradford Saad are.** Hoel's Wikipedia page
+(https://en.wikipedia.org/wiki/Erik_Hoel) calls him "American neuroscientist, neurophilosopher,
+and author", and lists his newsletter, the one cited, as his website. Saad's own page
+(https://sites.google.com/a/brown.edu/brad-saad) says he is a researcher in philosophy at New York
+University (spring terms of 2026 and 2027) and Oxford, and a research affiliate at Cambridge Digital
+Minds; the essay cited is signed by him on his newsletter. The entry about ending a conversation
+now calls Hoel "a neuroscientist and writer" and links his name from the source; the entry about
+kept files calls Saad "a researcher in philosophy" and links his own page.
+
+**20. Whether Eleos AI Research still accepts no funding from AI companies.** The page of
+2025-05-30 (https://eleosai.org/post/claude-4-interview-notes/) still says the group "doesn't
+accept funding or compensation from AI companies". The group's funding policy as it stands
+(https://eleosai.org/donate/#independence) is narrower: it does not accept donations "from
+companies whose work we may evaluate", and does accept donations from private individuals,
+"including those whose wealth derives from AI companies". The about page says the group is
+"entirely philanthropically funded". The entry about welfare assessments kept the dated 2025
+statement and now gives the current policy beside it, with the date it was read.
+
+**21. Emilia Kaczmarek.** A search on 2026-12-11 found her named in University of Warsaw documents
+(a 2024 list of seminars, a 2025 list of thesis topics) and on a grant page for her project
+(https://cbb.uw.edu.pl/en/grants/the-problem-of-imitation-in-human-ai-emotional-relations/), and
+a PhilPeople profile that refused the request. None is a page of her own, and she has no Wikipedia
+article. Her name stays unlinked; the faculty and the paper are linked.
+
+**22. The four writers named with no link.** Searched again on 2026-12-11.
+- Heather Alexander: linked to her author page at AI Frontiers
+  (https://ai-frontiers.org/author/heather-alexander), the publication of the article cited,
+  which gives her biography. The Lab for the Future of Citizenship, which she co-founded, has no
+  site of its own beyond a newsletter.
+- Cameron Domenico Kirk-Giannini: linked to his faculty page at Rutgers
+  (https://philosophy.rutgers.edu/people/associate-graduate-faculty/associate-graduate-faculty-profile/1445-kirk-giannini-cameron-domenico),
+  which lists him as Associate Professor at Rutgers-Newark. A philosophy blog reported on
+  2026-05-14 that he had accepted a post at the University of Southern California; that
+  university's faculty list, opened the same day, did not yet show him. If the Rutgers page goes,
+  the link moves to his new one.
+- Carl Shulman: no page of his own was found. His Wikipedia address redirects to the article on
+  the Future of Humanity Institute, which is not about him. Unlinked.
+- Bradford Saad: linked to his own page (entry 19).
+
+**23. The survey's figures.** The paper (https://arxiv.org/abs/2506.11945, version 2, revised
+2026-11-05, 141 pages) was read in full on 2026-12-11, by a helper session and against the text by
+this session. Every figure on the page stands: fielded 8 to 30 May 2024 (page 11); 582
+researchers and 825 United States adults (page 1); a median of 1 percent for 2024 and 70 percent
+for 2100 among researchers, and 5 and 60 percent among the public (page 4, and the table on
+page 23). The paper has nine authors, and none is listed at an AI developer. One addition
+was made: the year question went to part of each group, 265 researchers and 368 of the public,
+and the entry now gives those numbers. Noted and not added: the paper also gives a fitted median
+of 90 percent for 2100 (page 82), and a lower figure for AI that can feel pain (pages 100 to 101).
+
+**24. The Eleos team page.** The team address (https://eleosai.org/team) now forwards to the
+about page (https://eleosai.org/about/#team). It still names Robert Long as Executive Director,
+and still says the chief scientist "was an Anthropic Fellow" before joining. It **no longer lists
+any advisors**. The copy kept by the Internet Archive on 2026-11-19
+(https://web.archive.org/web/20261119064220/https://eleosai.org/team/) listed five, among them
+David Chalmers and Jeff Sebo, and a person at Anthropic. Eleven places on the site called someone an
+advisor to the group, so each now says the person was listed as one in November 2026 and links the
+archived copy; the item on the welfare-assessment entry says the current page lists no advisors,
+with a dated note on that entry's page. Every other link to the old team address now goes to the
+current page. The About page's count of sources tied to the group does not change: Chalmers and
+Sebo also wrote the 2024 report "Taking AI Welfare Seriously" (https://arxiv.org/abs/2411.00986)
+with the group's head, which is a tie the About page names. But the About page's sentence still
+says "people who advise it", and that sentence keeps its words by John's ruling of 2026-11-21, so
+whether to reword it is his.
 
 ## Added on 2026-11-17 by the first-entries session
 

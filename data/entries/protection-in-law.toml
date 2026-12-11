@@ -65,7 +65,7 @@ url = "https://arxiv.org/abs/2509.11913"
 published = "2025-09-11"
 opened = 2026-11-19
 read = "full"
-note = "By [Simon Goldstein](https://simondgoldstein.com/) and Cameron Domenico Kirk-Giannini."
+note = "By [Simon Goldstein](https://simondgoldstein.com/) and [Cameron Domenico Kirk-Giannini](https://philosophy.rutgers.edu/people/associate-graduate-faculty/associate-graduate-faculty-profile/1445-kirk-giannini-cameron-domenico)."
 
 [[sources]]
 key = "mythology"
@@ -108,12 +108,12 @@ source = "mythology"
 
 [[cautions]]
 kind = "unnoticed"
-text = "Two researchers write in a newspaper that giving AI systems protection from harm should be considered, \"similar to the protections we give to children or pets\". As a warning from the past they give surgery on newborns without anaesthesia, which they say doctors performed until the 1980s, confident that infants could not feel pain. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others are [advisors](https://eleosai.org/team) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and the group's page lists a third as a member of its staff."
+text = "Two researchers write in a newspaper that giving AI systems protection from harm should be considered, \"similar to the protections we give to children or pets\". As a warning from the past they give surgery on newborns without anaesthesia, which they say doctors performed until the 1980s, confident that infants could not feel pain. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, on its team page in November 2026, and the group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff."
 source = "safe-bets"
 
 [[cautions]]
 kind = "unnoticed"
-text = "Two philosophers argue that a wide range of theories of the mind, joined with leading theories of wellbeing, predict that some AI systems that exist today have wellbeing. They say they do not claim to have shown it conclusively. The possibility alone, they write, \"suggests that we are in danger of gravely immoral action\", and they conclude that the regulation of AI should be strengthened to allow for the possibility. The paper lists both at the Center for AI Safety, where the head of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [worked earlier](https://eleosai.org/team)."
+text = "Two philosophers argue that a wide range of theories of the mind, joined with leading theories of wellbeing, predict that some AI systems that exist today have wellbeing. They say they do not claim to have shown it conclusively. The possibility alone, they write, \"suggests that we are in danger of gravely immoral action\", and they conclude that the regulation of AI should be strengthened to allow for the possibility. The paper lists both at the Center for AI Safety, where the head of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [worked earlier](https://eleosai.org/about/#team)."
 source = "wellbeing"
 
 # Added 2026-11-20 with the sources marked above (docs/rulings/2026-11-20-eight-checked-sources-are-added.md).

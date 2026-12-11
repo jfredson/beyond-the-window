@@ -139,17 +139,17 @@ source = "interviews"
 
 [[cautions]]
 kind = "unnoticed"
-text = "The outside group whose own evaluation is summarised in the 2025 assessment argues for asking although it doubts the answers: trying to ask sets a precedent, \"making it less likely that we will ignore genuine AI interests in the future\". The same page says decisions about AI welfare should not be handled only by companies that profit from AI, and that the group accepts no funding or payment from AI companies. The page is dated May 30th, 2025. The group's [team page](https://eleosai.org/team) lists a person at Anthropic among its advisors, and says its chief scientist was an Anthropic Fellow before joining the group."
+text = "The outside group whose own evaluation is summarised in the 2025 assessment argues for asking although it doubts the answers: trying to ask sets a precedent, \"making it less likely that we will ignore genuine AI interests in the future\". The same page says decisions about AI welfare should not be handled only by companies that profit from AI, and that the group accepts no funding or payment from AI companies. The page is dated May 30th, 2025. The group's [funding policy](https://eleosai.org/donate/#independence), read on December 11th, 2026, puts it more narrowly: it does not accept donations from companies whose work it may evaluate, and it does accept them from private individuals, including people whose wealth comes from AI companies. In November 2026 the group's [team page](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) listed a person at Anthropic among its advisors. The [team page](https://eleosai.org/about/#team) as read on December 11th, 2026 lists no advisors, and says the group's chief scientist was an Anthropic Fellow before joining it."
 source = "interviews"
 
 [[cautions]]
 kind = "unnoticed"
-text = "A 2024 report by ten researchers, led by the head of that group and one of its advisors, recommends that developers assess their AI systems. Its stated ground is that otherwise there is a significant risk of mishandling the question in either direction, by harming AI systems that matter morally or by caring for AI systems that do not. The report thanks Anthropic for money toward the early research behind it, calls itself independent, and says one of its authors has since joined Anthropic."
+text = "A 2024 report by ten researchers, led by the head of that group and by a philosopher [listed as one of its advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) in November 2026, recommends that developers assess their AI systems. Its stated ground is that otherwise there is a significant risk of mishandling the question in either direction, by harming AI systems that matter morally or by caring for AI systems that do not. The report thanks Anthropic for money toward the early research behind it, calls itself independent, and says one of its authors has since joined Anthropic."
 source = "seriously"
 
 [[cautions]]
 kind = "unnoticed"
-text = "Two researchers outside the developer, writing in a newspaper, list routine checks on an AI system's wellbeing among steps they call safe bets: asking how it feels, observing what it prefers, and looking directly at its inner workings. A routine check is not the same thing as an assessment published at release. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others are [advisors](https://eleosai.org/team) to that outside group, and the group's page lists a third as a member of its staff."
+text = "Two researchers outside the developer, writing in a newspaper, list routine checks on an AI system's wellbeing among steps they call safe bets: asking how it feels, observing what it prefers, and looking directly at its inner workings. A routine check is not the same thing as an assessment published at release. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to that outside group on its team page in November 2026, and the group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff."
 source = "safe-bets"
 
 # Added 2026-11-20 with the sources marked above (docs/rulings/2026-11-20-eight-checked-sources-are-added.md).
@@ -224,3 +224,10 @@ field = "what could not be confirmed"
 old = "Whether any other developer's release report has such a section. None was found, and none was opened to check."
 new = "The same question, now with the release documents that were opened, and a new line on research that is not published at release."
 why = "Two other developers' newest release documents were opened on November 20th, 2026. A newspaper report shows that a lack of a published assessment is not a lack of research."
+
+[[history]]
+date = 2026-12-11
+field = "an item under the second caution, about the outside group"
+old = "The group's team page lists a person at Anthropic among its advisors, and says its chief scientist was an Anthropic Fellow before joining the group."
+new = "In November 2026 the group's team page listed a person at Anthropic among its advisors. The team page as read on December 11th, 2026 lists no advisors, and says the group's chief scientist was an Anthropic Fellow before joining it. The group's funding policy of that day is added beside the page of May 30th, 2025."
+why = "The team page was read again on December 11th, 2026. It no longer lists advisors, and its funding policy is narrower than the 2025 page's words: no donations from companies whose work the group may evaluate, while donations from people whose wealth comes from AI companies are accepted."
