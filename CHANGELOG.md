@@ -2,10 +2,35 @@
 
 Every change to the records, the method or the site gets a dated line here, saying which
 number moved or that none did. The site has been public at beyondthewindow.org since
-2026-11-19. Since then one entry has been corrected, in the line for 2026-11-21 below. Two wordings on the Still Asking page were
+2026-11-19. Since then two entries have been corrected, in the lines for 2026-11-21 and 2026-12-11 below. Two wordings on the Still Asking page were
 changed after it was public, and both are in the lines for 2026-11-19 below, with the words
 before and after in the ruling they name. The paragraph on that page about questions asked
 outside the record was replaced on 2026-11-20, and that is in the line for that day.
+
+## 2026-12-11
+
+- **The pre-promotion check: the six open facts on public pages were checked against their
+  sources** (`docs/verify-list.md`, entries 19 to 24, and the section "Sorted on 2026-12-11").
+  Every source was opened again on 2026-12-11.
+  - The research group Eleos AI Research no longer lists advisors on its team page. Eleven
+    places on eight entries called someone an advisor to it; each now says the person was listed
+    as one in November 2026, links the Internet Archive's copy of the page from 2026-11-19, and
+    where the person is David Chalmers or Jeff Sebo (ten of the eleven), names the tie that still
+    holds: each also wrote a 2024 report with the group's head. On
+    the entry about welfare assessments, the item saying the page lists a person at Anthropic
+    among its advisors was a fact no longer true, so it was corrected, and the entry's page shows
+    the correction. The same item now gives the group's current funding policy beside its 2025
+    statement: no donations from companies whose work it may evaluate, while donations from
+    people whose wealth comes from AI companies are accepted.
+  - Links to the group's old team address now go to its current page.
+  - Erik Hoel is now called a neuroscientist and writer, and Bradford Saad a researcher in
+    philosophy, from their own pages, which are linked. Heather Alexander and Cameron Domenico
+    Kirk-Giannini are now linked. Carl Shulman and Emilia Kaczmarek still have no page of their
+    own to link.
+  - The researcher survey's figures were read in the full paper and stand. Its entry now says
+    the figures count the answers of 265 researchers and 368 members of the public.
+
+  No number moved: the count is 5, and the About page's figures are unchanged. Not pushed.
 
 ## 2026-11-21
 
