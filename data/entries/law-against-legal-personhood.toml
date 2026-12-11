@@ -136,7 +136,7 @@ source = "declaration"
 
 [[cautions]]
 kind = "unnoticed"
-text = "An article arguing that the bans are premature says that passing laws now, on a question science has not settled, risks a precedent that could be hard to reverse. Supposing conscious AI systems were one day made, it asks: \"Wouldn't it be important to avoid neglecting or abusing them\". It also says the bans have little immediate effect, because AI systems already have no rights under present law. For the view that AI might be conscious it names two researchers: [the head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and a philosopher [listed as an advisor](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to it in November 2026."
+text = "An article arguing that the bans are premature says that passing laws now, on a question science has not settled, risks a precedent that could be hard to reverse. Supposing conscious AI systems were one day made, it asks: \"Wouldn't it be important to avoid neglecting or abusing them\". It also says the bans have little immediate effect, because AI systems already have no rights under present law. For the view that AI might be conscious it names two researchers: [the head](https://eleosai.org/about/#team) of [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, and a philosopher [listed as an advisor](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to it in November 2026, who also wrote [a 2024 report](https://arxiv.org/abs/2411.00986) with the group's head."
 source = "too-early"
 
 [[cautions]]

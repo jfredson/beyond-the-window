@@ -399,7 +399,7 @@ kept files calls Saad "a researcher in philosophy" and links his own page.
 accept funding or compensation from AI companies". The group's funding policy as it stands
 (https://eleosai.org/donate/#independence) is narrower: it does not accept donations "from
 companies whose work we may evaluate", and does accept donations from private individuals,
-"including those whose wealth derives from AI companies". The about page says the group is
+"including those whose wealth derives from AI companies". The donate page says the group is
 "entirely philanthropically funded". The entry about welfare assessments kept the dated 2025
 statement and now gives the current policy beside it, with the date it was read.
 
@@ -430,8 +430,9 @@ this session. Every figure on the page stands: fielded 8 to 30 May 2024 (page 11
 researchers and 825 United States adults (page 1); a median of 1 percent for 2024 and 70 percent
 for 2100 among researchers, and 5 and 60 percent among the public (page 4, and the table on
 page 23). The paper has nine authors, and none is listed at an AI developer. One addition
-was made: the year question went to part of each group, 265 researchers and 368 of the public,
-and the entry now gives those numbers. Noted and not added: the paper also gives a fitted median
+was made: the figures count the answers of 265 researchers and 368 members of the public (the
+table on page 23), after answers that gave a later year a lower chance were left out; more were
+asked (269 and 385, page 25). The entry now says so. Noted and not added: the paper also gives a fitted median
 of 90 percent for 2100 (page 82), and a lower figure for AI that can feel pain (pages 100 to 101).
 
 **24. The Eleos team page.** The team address (https://eleosai.org/team) now forwards to the
@@ -442,7 +443,8 @@ any advisors**. The copy kept by the Internet Archive on 2026-11-19
 David Chalmers and Jeff Sebo, and a person at Anthropic. Eleven places on the site called someone an
 advisor to the group, so each now says the person was listed as one in November 2026 and links the
 archived copy; the item on the welfare-assessment entry says the current page lists no advisors,
-with a dated note on that entry's page. Every other link to the old team address now goes to the
+with a dated note on that entry's page. Each place also now names the tie that still holds, the
+2024 report written with the group's head. Every other link to the old team address now goes to the
 current page. The About page's count of sources tied to the group does not change: Chalmers and
 Sebo also wrote the 2024 report "Taking AI Welfare Seriously" (https://arxiv.org/abs/2411.00986)
 with the group's head, which is a tie the About page names. But the About page's sentence still

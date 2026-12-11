@@ -14,7 +14,8 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
   Every source was opened again on 2026-12-11.
   - The research group Eleos AI Research no longer lists advisors on its team page. Eleven
     places on eight entries called someone an advisor to it; each now says the person was listed
-    as one in November 2026 and links the Internet Archive's copy of the page from 2026-11-19. On
+    as one in November 2026, links the Internet Archive's copy of the page from 2026-11-19, and
+    names the tie that still holds: each also wrote a 2024 report with the group's head. On
     the entry about welfare assessments, the item saying the page lists a person at Anthropic
     among its advisors was a fact no longer true, so it was corrected, and the entry's page shows
     the correction. The same item now gives the group's current funding policy beside its 2025
@@ -26,7 +27,7 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
     Kirk-Giannini are now linked. Carl Shulman and Emilia Kaczmarek still have no page of their
     own to link.
   - The researcher survey's figures were read in the full paper and stand. Its entry now says
-    the year question went to 265 of the researchers and 368 of the public.
+    the figures count the answers of 265 researchers and 368 members of the public.
 
   No number moved: the count is 5, and the About page's figures are unchanged. Not pushed.
 
