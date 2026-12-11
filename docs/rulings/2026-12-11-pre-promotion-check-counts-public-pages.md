@@ -19,14 +19,12 @@ a record. They are listed in the verify list's section "Sorted on 2026-12-11".
 
 ## What was put to him
 
-Two readings of "passes only at none":
+The question, word for word: "Does the check count only public pages and records, so the Beyond
+the Window share post can go up?" There were two buttons: "Yes, public pages only" and "No, every
+entry counts".
 
-- **Public pages and records only.** An entry blocks promotion only if its fact appears on a public
-  page or in a record. Entries in proposals and working notes do not block, because nothing a
-  stranger reads rests on them, and each must still be cleared before its proposal is ruled or its
-  fact reaches a page.
-- **Every entry in the list.** Promotion waits until the whole list is empty, which would hold the
-  site back on work that is not public, such as the proposals for Still Asking.
+Before he was asked, the session had said that the check passes if the rule counts records and
+public pages, and is blocked if "none" means every entry in the list.
 
 ## His words
 
@@ -34,8 +32,11 @@ Two readings of "passes only at none":
 
 ## What follows
 
-- The pre-promotion check passed on 2026-12-11, and row L12 is marked passed.
-- The check is run again, on this reading, before any later promotion.
-- An entry in a proposal or a working note still blocks that proposal from being ruled, and its fact
-  from reaching a public page, under the sourcing rule. This ruling changes only what blocks
+- From his answer: the pre-promotion check passed on 2026-12-11, and row L12 is marked passed. The
+  question tied this to the share post for Beyond the Window, so on his answer the check no longer
+  holds that post back.
+- The session's reading, not ruled: the check is run again on this reading before any later
   promotion.
+- The session's reading, not ruled: an entry in a proposal or a working note still blocks that
+  proposal from being ruled, and its fact from reaching a public page, under the sourcing rule.
+  On this reading, the ruling changes only what blocks promotion.
