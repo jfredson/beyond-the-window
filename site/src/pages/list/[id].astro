@@ -11,7 +11,9 @@
 // The sentence that opens the part on what is on record about AI models was reworded on
 // 2026-11-19 to say what has not been asked (docs/reviews/2026-11-19-check-of-site-changes.md,
 // must-fix 1). John ruled the line on 2026-11-19
-// (docs/rulings/2026-11-19-about-page-sentences-stand.md, "Yes, they stand").
+// (docs/rulings/2026-11-19-about-page-sentences-stand.md, "Yes, they stand"). Its reason, "the written method for
+// asking does not exist yet", went out of date when John ruled the method on 2026-11-21, and on 2026-12-11 it
+// became "the questions, the models to ask first, and the terms and cost of asking have not been settled yet" (approved by John on 2026-12-11 with the Still Asking page, "Approve both").
 // Record prose may carry links for the things it names; everything else in it is escaped
 // (prose() in lib/data.ts).
 import Base from '../../layouts/Base.astro';
@@ -137,7 +139,7 @@ const sourceLine = (src: Source) =>
       <div class="shead"><h2>What Is on Record About AI Models, By Kind</h2><span>kept apart, never added together</span></div>
       <p>
         No AI model has yet been asked any of the questions this record will keep, because the
-        written method for asking does not exist yet. {anyEvidence
+        questions, the models to ask first, and the terms and cost of asking have not been settled yet. {anyEvidence
           ? 'What appears below is what published sources report, described as what each source reports.'
           : 'Nothing is recorded below for this entry.'} The
         four kinds are always listed in the same order, starting with the kind that does not depend
