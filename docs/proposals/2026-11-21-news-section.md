@@ -301,6 +301,15 @@ site-wide, would block every post today, for three entries no post need name.
 
 ## 4. To do before the first post, whatever is ruled
 
+**Built 2026-12-11**, after John's ruling of that day (`docs/rulings/2026-12-11-the-news-section.md`),
+which took questions 5 and 6 as proposed. Item 1 is `scripts/social-image.mjs --posts` and
+`.githooks/pre-commit`. Item 2 is rule 15 of `scripts/check_site.py`. Item 3 is the "In the news"
+line in `site/src/pages/list/[id].astro` and the post link in `site/src/components/ActList.astro`
+(page of acts only), both through `site/src/lib/news.ts`. Item 4 is in `scripts/check_news.py`
+(`records_to_verify`, and the refusal of an entry marked `some_unchecked`, named under `records:`
+or linked in the post). Rule 4 of the site check was changed for post pages as question 2 was
+ruled. Tests for all of it are in `scripts/test_news.py`.
+
 These need no ruling now; they are the work that should land before the opening post goes to John.
 
 1. Copy the siblings' drawing script for each post's preview picture, and its commit hook (part 2,

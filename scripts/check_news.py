@@ -2,8 +2,9 @@
 """Beyond the Window: refuse a news post that cannot be trusted (tracker pattern, rule 4.16).
 
 Copied on 2026-11-21 from Outrunning Ageing's scripts/check_news.py (its main branch), the model
-the sibling sites copied, and adapted to this site's records. The kinds and the changes below are
-PROPOSED (docs/proposals/2026-11-21-news-section.md).
+the sibling sites copied, and adapted to this site's records. The kinds and the changes below were
+proposed in docs/proposals/2026-11-21-news-section.md and ruled by John on 2026-12-11
+(docs/rulings/2026-12-11-the-news-section.md).
 
 Plain Python, standard library only. Run from anywhere, after scripts/export.py has written
 site/src/data/window.json (the build's prebuild does both, in that order):
@@ -39,6 +40,17 @@ publishes from. It is allowed anywhere else, such as scripts/fixtures/news. The 
 site (scripts/check_site.py, rule 14) refuses a built page that shows one, so a made-up post cannot
 be published by building with NEWS_POSTS pointed at the fixtures either.
 
+Two refusals ruled by John on 2026-12-11 (docs/rulings/2026-12-11-the-news-section.md, point 6,
+"the strict reading", as on the AGI Zeitgeist):
+- No post at all while any record, shown on the site or held back from it, carries a fact still to
+  verify (a line in its `verify` list: a fact set down before its source was opened). The check
+  reads every record in data/entries/ for this, and the served file's count of records left out
+  with facts to verify as well, so that neither can be missed.
+- No post that names an entry whose record of checks says `some_unchecked`: changes were made after
+  a second check and that check did not cover all of them. Naming means listing the entry under
+  `records:` or linking its page (/list/<id>/) in the post, since either sends readers to exactly
+  that entry. The refusal lifts when a later check covers the changes and the flag is taken off.
+
 Pictures (tracker pattern, rule 4.23). A post may show real photographs of its event. The check
 refuses a post whose picture: is not written as a <figure> with an <img> and a <figcaption>; is
 loaded from another site and not from /news/ here; has no description (alt); has no entry under
@@ -52,6 +64,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import tomllib
 import os
 import re
 import sys
@@ -60,6 +73,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISHED = ROOT / "site" / "src" / "content" / "news"
+ENTRIES = ROOT / "data" / "entries"
+ENTRY_LINK_RE = re.compile(r"/list/([a-z0-9]+(?:-[a-z0-9]+)*)/")
 KINDS = {"start-here", "count-moved", "state-changed", "entry-added", "method-changed", "story"}
 NO_RECORD_KINDS = {"start-here", "story"}  # the kinds that need not name an entry
 WINDOW_DAYS = 14
@@ -233,7 +248,27 @@ def check_photos(name: str, fm: dict, body: str, pictures_dir: Path | None) -> l
     return problems
 
 
-def check(posts_dir: Path, window: dict, pictures_dir: Path | None = None) -> tuple[list[str], int]:
+def records_to_verify(entries_dir: Path, window: dict) -> list[str]:
+    """Every record that still carries a fact to verify, shown or held back (ruling of 2026-12-11,
+    point 6). Read from the records themselves, and from the served file's count as well."""
+    found: list[str] = []
+    if entries_dir.is_dir():
+        for f in sorted(entries_dir.glob("*.toml")):
+            try:
+                rec = tomllib.loads(f.read_text(encoding="utf-8"))
+            except tomllib.TOMLDecodeError:
+                found.append(f"{f.stem} (its record could not be read)")
+                continue
+            if rec.get("verify"):
+                found.append(rec.get("id") or f.stem)
+    left_out = ((window.get("headline") or {}).get("records") or {}).get("left_out_unverified") or 0
+    if left_out and not found:
+        found.append(f"{left_out} record(s) the served file counts as left out with facts to verify")
+    return found
+
+
+def check(posts_dir: Path, window: dict, pictures_dir: Path | None = None,
+          to_verify: list[str] | None = None) -> tuple[list[str], int]:
     problems: list[str] = []
     by_id = {e["id"]: e for e in window.get("entries") or []}
     acts = ((window.get("headline") or {}).get("readings") or {}).get("acts") or []
@@ -267,6 +302,11 @@ def check(posts_dir: Path, window: dict, pictures_dir: Path | None = None) -> tu
         for rid in recs:
             if rid not in by_id:
                 problems.append(f"{name}: names an entry that does not exist: {rid}")
+        # The ruling of 2026-12-11, point 6: an entry whose later changes are not all checked yet.
+        for rid in sorted(set(recs) | set(ENTRY_LINK_RE.findall(body))):
+            if ((by_id.get(rid) or {}).get("checks") or {}).get("some_unchecked") is True:
+                problems.append(f"{name}: names {rid}, whose changes since its second check are not all "
+                                f"checked yet (some_unchecked); a post waits until a check covers them")
         sources = fm.get("sources") or []
         if not any(isinstance(s, dict) and str(s.get("url", "")).startswith("https://") for s in sources):
             problems.append(f"{name}: cites no source with an https address")
@@ -286,6 +326,9 @@ def check(posts_dir: Path, window: dict, pictures_dir: Path | None = None) -> tu
                 problems.append(f"{name}: paragraph {i} states a figure with no link to a source or an entry: {para[:70]!r}")
     if openers > 1:
         problems.append(f"{posts_dir}: {openers} posts of kind start-here; there is one per site")
+    if files and to_verify:  # the ruling of 2026-12-11, point 6: the strict reading
+        problems.append(f"{posts_dir}: no post goes out while any record carries a fact still to verify, "
+                        f"and these do: {', '.join(to_verify)}")
     return problems, len(files)
 
 
@@ -296,6 +339,7 @@ def main(argv: list[str]) -> int:
         default_posts = str((ROOT / "site" / default_posts).resolve())
     ap.add_argument("--posts", default=default_posts or str(PUBLISHED))
     ap.add_argument("--records", default=str(ROOT / "site" / "src" / "data" / "window.json"))
+    ap.add_argument("--entries", default=str(ENTRIES), help="the folder of records read for facts still to verify")
     ap.add_argument("--pictures", default=str(ROOT / "site" / "public" / "news"), help="the folder the site serves at /news/, where a post's pictures are kept")
     a = ap.parse_args(argv)
     rp = Path(a.records)
@@ -303,7 +347,8 @@ def main(argv: list[str]) -> int:
         print(f"{rp} is missing; run scripts/export.py first", file=sys.stderr)
         return 2
     window = json.loads(rp.read_text(encoding="utf-8"))
-    problems, n = check(Path(a.posts), window, pictures_dir=Path(a.pictures) if a.pictures else None)
+    problems, n = check(Path(a.posts), window, pictures_dir=Path(a.pictures) if a.pictures else None,
+                        to_verify=records_to_verify(Path(a.entries), window))
     if problems:
         print("\n".join(problems), file=sys.stderr)
         print(f"{len(problems)} problem(s) in {n} post(s)", file=sys.stderr)

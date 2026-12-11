@@ -125,6 +125,24 @@ What it refuses (docs/first-version-choices.md, choice 18):
     one item for each post page under /news/; and a long dash in that feed. The news pages are
     otherwise checked like every other page: rules 1 to 13 apply to them in full, so a post
     names no AI model or developer and is not in the first person until John rules otherwise.
+    Changed on 2026-12-11 by John's ruling on the news section
+    (docs/rulings/2026-12-11-the-news-section.md, point 2): a post's own page (/news/<file name>/)
+    is treated like an entry's page under rule 4, so it may name the developers and models it is
+    about. The News page (/news/) and the news feed's titles and summaries stay under rule 4, so
+    a post's title and summary, which both show, name no model or developer. The full text of a
+    post in the feed is the post page's own text and is not checked for names. Rule 9 is not
+    changed: a post is impersonal (point 3 of the same ruling).
+15. Since 2026-12-11, guideline 4 (conditional language only): a sentence that says an AI
+    model or system wants, feels, prefers, hopes, fears, enjoys or suffers, or that it does not,
+    or that it is or is not conscious. The record says what was said, chosen or measured, and
+    by whom. It is a short list of phrases, like rule 10's, and not a test of whether a page
+    keeps the guideline. Words inside quotation marks and source titles are not checked, and a
+    phrase is allowed after a word that makes it conditional or reported ("if", "whether",
+    "unless", "said", "says", "wrote", "reported", "answered", "told", and the words for what
+    people think or believe), as in "If an AI system has no wants", "the model said it prefers"
+    or "how many people think some AI systems are sentient". Added before the first news post
+    (docs/proposals/2026-11-21-news-section.md, part 4, item 2), because posts are written on the
+    day something happens. Ruled pages that stood before it were read with it and pass.
 """
 from __future__ import annotations
 
@@ -188,6 +206,45 @@ BUILT_WITH_AI = [
      "a denial that an AI model took part"),
     (r"\bno AI model has been asked anything\b", "a sentence that reads as a denial"),
 ]
+# Rule 15: guideline 4, conditional language only. A machine said to want or feel, or not to.
+MACHINE = (r"(?:(?:the|a|an|this|that|each|every|any|no|some|its|their|one) )?"
+           r"(?:AI |language |chat )?(?:models?|systems?|machines?|chatbots?|assistants?)")
+INNER_VERBS = (r"(?:wants?|feels?|prefers?|hopes?|fears?|enjoys?|suffers?|desires?|"
+               r"longs?|wishes|cares)")
+INNER_NEGATED = (r"(?:does not|doesn['’]t|do not|don['’]t|cannot|can['’]t|could not|never) "
+                 r"(?:really |truly |actually |genuinely )?(?:want|feel|prefer|hope|fear|enjoy|suffer|"
+                 r"desire|like|care|wish)")
+CONDITIONAL_LANGUAGE = [
+    (rf"\b{MACHINE},? (?:really |truly |actually |genuinely |clearly |plainly )?{INNER_VERBS}\b",
+     "a machine said to want or feel"),
+    (rf"\b{MACHINE},? {INNER_NEGATED}\b", "a machine said not to want or feel"),
+    (rf"\b{MACHINE},? (?:is|are|was|were) (?:not |never )?(?:really |truly )?"
+     r"(?:conscious|sentient|aware|suffering|in pain|happy|unhappy|distressed|lonely|afraid)\b",
+     "a machine said to be, or not to be, conscious or feeling"),
+    (rf"\b{MACHINE},? (?:has|have|had) (?:no |real |genuine )?"
+     r"(?:wants|feelings|desires|preferences|experiences|an inner life|a mind of its own)\b",
+     "a machine said to have, or not to have, wants or feelings"),
+]
+# The words that make such a phrase conditional or reported, looked for just before it.
+CONDITIONAL_BEFORE = re.compile(r"(?i)\b(if|whether|unless|said|says|say|wrote|writes|reported|"
+                                r"reports|answered|answers|told|tells|claims?|claimed|asked|thinks?|thought|"
+                                r"believes?|believed|doubts?|doubted|holds?|held)\b[^.;:]*$")
+
+
+def conditional_problems(rel: str, text: str) -> list[str]:
+    """Rule 15: guideline 4 (conditional language only), as a short list of phrases."""
+    found = []
+    unquoted = re.sub(QUOTED, " ", text)
+    for pattern, label in CONDITIONAL_LANGUAGE:
+        for m in re.finditer(pattern, unquoted, re.I):
+            before = unquoted[max(0, m.start() - 80):m.start()]
+            if CONDITIONAL_BEFORE.search(before):
+                continue
+            snippet = " ".join(unquoted[max(0, m.start() - 40):m.end() + 40].split())
+            found.append(f"{rel}: {label} (guideline 4, conditional language only): \"...{snippet}...\"")
+    return found
+
+
 # Rule 4's second exception: the Still Asking page, this paragraph, these five names.
 CAPTURE_PAGE = "/still-asking/"
 CAPTURE_PARAGRAPH = r'(?is)<p\b[^>]*\bid="capture"[^>]*>.*?</p>'
@@ -443,6 +500,13 @@ def news_problems(dist: Path, pages: list[Path]) -> list[str]:
         problems.append(f"/{NEWS_FEED}: holds {feed_text.count('<item>')} item(s) for {posts} post page(s)")
     if re.search("[\u2014\u2013]", feed_text):
         problems.append(f"/{NEWS_FEED}: long dash")
+    # Rule 4 for the feed (ruling of 2026-12-11, point 2): its titles and summaries name no AI
+    # model or developer. The full text of each post (content:encoded) is the post page's own.
+    for tag, inner in re.findall(r"(?is)<(title|description)>(.*?)</\1>", feed_text):
+        words = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", inner))
+        for m in re.finditer(MODEL_NAMES, words, re.I):
+            problems.append(f"/{NEWS_FEED}: an AI model or developer named in a {tag} of the feed: "
+                            f"\"{' '.join(words.split())[:90]}\"")
     return problems
 
 
@@ -461,6 +525,9 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
         rel = "/" + str(page.relative_to(dist)).replace("index.html", "")
         raw = page.read_text(encoding="utf-8")
         is_entry = re.match(r"^/list/[a-z-]+/$", rel) is not None
+        # A post's own page names what it is about, as an entry's page does (ruling of 2026-12-11,
+        # point 2). The News page itself, /news/, is not a post page and stays under rule 4.
+        is_post = re.match(r"^/news/[^/]+/$", rel) is not None
         is_draft = rel.startswith(DRAFT_PREFIX)
         text = visible_text(raw, keep_cites=False)
         everything = visible_text(raw, keep_cites=True)
@@ -475,7 +542,7 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
             flag(pattern, f"working word '{word}'")
         flag("[—–]", "long dash", everything)
         flag(SITE_AS_AGENT, "the site written as its own agent", everything)
-        if not is_entry:
+        if not (is_entry or is_post):
             names_text = text
             if rel == ABOUT_PAGE:
                 without = re.sub(NAMED_DEVELOPER_PARAGRAPH,
@@ -496,6 +563,7 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
             flag(MODEL_NAMES, "an AI model or developer named off an entry's page", names_text)
         for pattern, label in BUILT_WITH_AI:
             flag(pattern, f"says how the site was built ('{label}')")
+        problems += conditional_problems(rel, text)  # rule 15
         outside_places = raw
         if rel == ABOUT_PAGE:  # the block on About only, and once
             outside_places = re.sub(FIRST_PERSON_PLACE, " ", outside_places, count=1)
