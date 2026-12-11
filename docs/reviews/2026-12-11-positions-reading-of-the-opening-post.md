@@ -335,3 +335,13 @@ The summary line was tested under that title. The tester's improved version said
 new model's possible wellbeing", which the record does not support (it holds two such reports, of
 May 2025 and 2026-11-09), so it was changed to "reports on the possible wellbeing of models it
 released". That wording is therefore untested in its final form.
+
+Third blind test, the same day. On the writer's recommendation John chose "What are AI companies
+doing about their models' retirement and possible welfare? The record so far" (98 characters):
+"possible" so that the title does not assume a model has a welfare (guideline 4), and "Start here:"
+dropped, because the News page already pins the post under that label and the card says so. A
+fresh reader that saw only the title, the summary line and the rules said keep both. The title
+passes rules 1 to 6; rule 7 cannot be applied yet. "Possible" read as natural, not as hedging.
+The summary line, unchanged since the second test, passes in its final form. The tester's one
+optional fix ("kept copies of models it retires instead of deleting them", in place of "kept the
+files of models it retires") is untested and is put to John.

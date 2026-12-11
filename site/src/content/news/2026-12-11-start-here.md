@@ -1,5 +1,5 @@
 ---
-title: "What are AI companies doing about their models' retirement and welfare? Start here: the record so far"
+title: "What are AI companies doing about their models' retirement and possible welfare? The record so far"
 date: 2026-12-11
 kind: start-here
 summary: "As of November 21st, 2026, at least one AI company kept the files of models it retires, interviewed them before retirement, and published reports on the possible wellbeing of models it released. Beyond the Window, a record of how AI developers treat their models, notes each step with its date, its source and its critics."
