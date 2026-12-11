@@ -29,7 +29,7 @@ clause in a summary sentence for a tie that adds no one to the count.
 
 ## His words
 
-"Go, drop \"advise\""
+> Go, drop "advise"
 
 ## What changed
 
