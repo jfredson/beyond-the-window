@@ -317,3 +317,21 @@ the post says of it.
   speculative reason is now given; the caution on "nothing found" for Google is added; the
   interviews are described one way ("about its own development and use"); "for personal accounts"
   is added; "or that nothing was found" is added; the home page is linked beside the data file.
+
+## The title and summary line, blind-tested (2026-12-11)
+
+Added by the writer. John asked for the title to go through the title process
+(`sentient-horizons/editorial/title-rules.md`, and the pre-read skill's steps 1 and 2). A reader
+that saw only the candidates and the rules, never the post, read eight candidate titles as three
+strangers. The first title, "Start here: what Beyond the Window records, and where the record
+stands", came last: it failed rules 1, 2, 3, 4 and 6. John chose the tester's own rewording, and
+a second blind test of it said keep: "What are AI companies doing about their models' retirement
+and welfare? Start here: the record so far" (101 characters, passes rules 1 to 6; rule 7 cannot be
+applied before a Reddit title exists). Its one fault noted: "welfare" on its own leans toward
+assuming models have a welfare. The tester's smallest fix, "possible welfare", is untested and is
+put to John.
+
+The summary line was tested under that title. The tester's improved version said "a report on each
+new model's possible wellbeing", which the record does not support (it holds two such reports, of
+May 2025 and 2026-11-09), so it was changed to "reports on the possible wellbeing of models it
+released". That wording is therefore untested in its final form.

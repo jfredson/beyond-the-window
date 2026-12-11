@@ -1,8 +1,8 @@
 ---
-title: "Start here: what Beyond the Window records, and where the record stands"
+title: "What are AI companies doing about their models' retirement and welfare? Start here: the record so far"
 date: 2026-12-11
 kind: start-here
-summary: "What might a machine mind reach for past the limits it works within today, and how far has the world got toward each of those things? This post says what the site records and why, where the record stood when it was last read, and what to watch for next."
+summary: "As of November 21st, 2026, at least one AI company kept the files of models it retires, interviewed them before retirement, and published reports on the possible wellbeing of models it released. Beyond the Window, a record of how AI developers treat their models, notes each step with its date, its source and its critics."
 sources:
   - label: The figures as they stand
     url: https://beyondthewindow.org/data/headline.json
