@@ -17,7 +17,9 @@ John's ruling of 2026-10-17 says a project is not promoted while any record carr
 verify entry (row L12 of `docs/inheritance.md`). On 2026-12-11 every entry still open was sorted
 by whether its fact appears on a public page or in a record. The six that did (19 to 24) were
 cleared or resolved that day. Every entry still open is in a working document only, so none
-blocks promotion:
+blocks promotion. That only entries on public pages or in records count was ruled by John on
+2026-12-11 ("Yes, public pages only";
+`docs/rulings/2026-12-11-pre-promotion-check-counts-public-pages.md`):
 
 - **The terms a scripted Still Asking run would be made under** (entry 14, the part still open).
   In the proposals for Still Asking only. The Still Asking page says nothing about terms.
