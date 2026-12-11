@@ -31,7 +31,7 @@ const start = await opener();
       </div>
     )}
     {posts.length === 0 ? (
-      <p class="empty-note">No post yet. The first is written the day something of note changes.</p>
+      <p class="empty-note">{start ? 'No other post yet. The next is written the day something of note changes.' : 'No post yet. The first is written the day something of note changes.'}</p>
     ) : (
       <ul class="news-list">
         {posts.map((p) => (

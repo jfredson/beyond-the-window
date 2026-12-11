@@ -16,7 +16,8 @@
 // Galaxy's form. The preview picture and the feed of acts were added on 2026-11-20. On 2026-11-21
 // the news section added two things, in Outrunning Ageing's form: a page may pass its own preview
 // picture (a news post's card, once cards are drawn), and every page names the news feed beside
-// the feed of acts.
+// the feed of acts. On 2026-12-11, by John's ruling on the news section (point 1), the footer
+// gained a News link and its "Feed" became "Feed of acts", so that a reader can tell the two feeds apart.
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import { data, longDate, builtFrom, SITE_NAME } from '../lib/data';
@@ -100,7 +101,8 @@ const currentYear = new Date().getFullYear();
           <p class="footer-links">
             <a href="/list/">The list</a>
             <a href="/acts/">Everything, by date</a>
-            <a href="/acts.xml">Feed</a>
+            <a href="/acts.xml">Feed of acts</a>
+            <a href="/news/">News</a>
             <a href="/still-asking/">Still Asking</a>
             <a href="/about/">About</a>
             <a href="/about/#not-known">What is not known yet</a>
