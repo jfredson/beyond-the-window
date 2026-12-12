@@ -1,10 +1,10 @@
 {
   "exported_on": "2026-12-11",
-  "commit": "2e44a14",
+  "commit": "b75f7bd",
   "constructed": false,
   "headline": {
-    "computed_on": "2026-11-21",
-    "last_read": "2026-11-21",
+    "computed_on": "2026-12-11",
+    "last_read": "2026-12-11",
     "headline": {
       "count": 5,
       "words": "5 things past an AI model's ordinary limits are offered today by at least one AI developer",
@@ -2652,7 +2652,7 @@
       },
       "state": {
         "words": "Happened once, for one model, at one developer",
-        "detail": "A page [Anthropic](https://www.anthropic.com/) published on February 25th, 2026 says one of its retired models remains open to paying users of its chat product, and to others on request. The developer says it is not committing to do the same for every model. Elsewhere it has gone the other way: on January 29th, 2026 [OpenAI](https://openai.com/) announced that on February 13th, 2026 it would withdraw from its chat product an older model that it had earlier restored after users objected. It said nothing would change for now in the service through which developers use its models.",
+        "detail": "A page [Anthropic](https://www.anthropic.com/) published on February 25th, 2026 says one of its retired models remains open to paying users of its chat product, and to others on request. The developer says it is not committing to do the same for every model. Since that model's retirement on January 5th, 2026, the developer has retired seven more from the services it runs for developers, between February 19th and November 30th, 2026, and neither its list of retired models nor its February page says that any of them is kept open in the same way. The list says the last of the seven is still offered through one cloud provider, which sets its own dates for retiring models. Elsewhere it has gone the other way: on January 29th, 2026 [OpenAI](https://openai.com/) announced that on February 13th, 2026 it would withdraw from its chat product an older model that it had earlier restored after users objected. It said nothing would change for now in the service through which developers use its models.",
         "offered_today": true,
         "offered_by": [
           {
@@ -2753,10 +2753,10 @@
           "label": "Anthropic's list of the models it has retired or will retire",
           "publisher": "Anthropic",
           "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
-          "opened": "2026-11-17",
+          "opened": "2026-12-11",
           "from_maker": true,
-          "note": "No date on the page.",
-          "says": "Lists that model as retired on January 5th, 2026, and says that requests to retired models fail."
+          "note": "No date on the page. First opened on November 17th, 2026, and opened again on December 11th, 2026 for the seven later retirements.",
+          "says": "Lists that model as retired on January 5th, 2026, and seven more retired from the services the developer runs for developers between February 19th and November 30th, 2026, none of them said to stay open. It does not say that the first model stays open either; that is in the February page. Says the last of the seven, retired on November 30th, 2026, is still offered as an older model by one cloud provider, which sets its own retirement dates. Says that requests to retired models fail."
         },
         {
           "key": "older-models",
