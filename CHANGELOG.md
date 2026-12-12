@@ -11,12 +11,14 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 - **Two sentences on the seven later retirements were added to the entry about a retired model
   staying open** (`docs/rulings/2026-12-11-seven-later-retirements-are-added.md`). The developer's
-  list of retired models, opened again on 2026-12-11, shows seven more retired from its own
-  services between February 19th and November 30th, 2026, none said to stay open, and the last of
+  list of retired models, opened again on 2026-12-11, shows seven more retired from the services
+  it runs for developers between February 19th and November 30th, 2026, none said to stay open, and the last of
   them still offered by one cloud provider on its own schedule. The answer proposed for the limit
   on the retired model's essays is held, because its source could not be opened (`docs/verify-list.md`,
   entry 46). No number moved: the count is 5. The home page's date the record was last read moved
-  from November 21st to December 11th, 2026. Not checked by a different session. Not pushed.
+  from November 21st to December 11th, 2026. Checked by a different session on 2026-12-11, which
+  reworded the two sentences without changing what they claim
+  (`docs/reviews/2026-12-11-check-of-the-seven-later-retirements.md`). Not pushed.
 - **The pre-promotion check: the six open facts on public pages were checked against their
   sources** (`docs/verify-list.md`, entries 19 to 24, and the section "Sorted on 2026-12-11").
   Every source was opened again on 2026-12-11.

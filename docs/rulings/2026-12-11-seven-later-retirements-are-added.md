@@ -42,3 +42,8 @@ The two proposals as written in the note. John: "Let's move forward on the propo
 
 A check of the two sentences by a different session, and the read against John's published
 positions, as the repository's guidelines require. Neither has been done.
+
+*Both done on 2026-12-11 by a different session
+(`docs/reviews/2026-12-11-check-of-the-seven-later-retirements.md`). It reworded the first
+sentence in three places and the source's note in one, and found no disagreement with John's
+published positions. Merging still waits for John's go, because a merge publishes the site.*
