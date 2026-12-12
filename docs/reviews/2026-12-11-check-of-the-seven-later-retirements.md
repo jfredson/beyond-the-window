@@ -76,8 +76,9 @@ is kept. No disagreement to report.
 ## e. Checks run after the fixes
 
 `python3 scripts/export.py`, `python3 scripts/compute.py --check`, `python3 scripts/test_compute.py`,
-a site build and `python3 scripts/check_site.py --dist site/dist`. Results are in the pull
-request comment.
+a site build and `python3 scripts/check_site.py --dist site/dist`. The records check passes
+(count 5, the headline file matches the records), 85 tests pass, and the built site passes (19
+pages, 132 outside addresses). The reworded sentence is on the built entry page.
 
 ## Left alone
 
