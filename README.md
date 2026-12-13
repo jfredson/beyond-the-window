@@ -26,7 +26,7 @@ digital minds, and the window is an excellent image for that".
 
 ## Status
 
-As of 2026-11-19.
+As of 2026-12-13.
 
 - **The repository is public,** like the sibling sites' repositories, by John's ruling of
   2026-11-19 (`docs/rulings/2026-11-19-repository-is-public.md`).
@@ -40,6 +40,20 @@ As of 2026-11-19.
   written from sources that were opened. Five things are counted as offered today. A full check
   of every page, link and fact was made on 2026-11-19
   (`docs/reviews/2026-11-19-full-check-before-publishing.md`).
+- **The home page was rebuilt on 2026-11-20 and 2026-11-21,** around dated acts and several
+  readings, on John's rulings of those days (`docs/rulings/2026-11-20-pursue-the-rebuild.md` and
+  the rulings that follow it). It opens with the question, then the count, then a table of where
+  each developer the record covers stands on each thing, a dated list of what was done and by
+  whom, and the survey and law figures.
+- **Ruled and not yet on the site.** John ruled on 2026-11-21 that the count be shown against the
+  number of things on the list ("5 of 8"), with the growth of the list shown
+  (`docs/rulings/2026-11-21-headline-fraction-choices.md`); the draft is on a branch and not
+  merged. He ruled the same day that the record covers the developers a stated rule gives, nine
+  in all (`docs/rulings/2026-11-21-which-developers-choices.md`); the searches for the six new
+  ones are made and wait for his ruling on their close cases, so the site still covers three. He
+  ruled on 2026-12-11 how a news section works; it is built and waits for his go.
+- **The essay introducing the site waits,** by John's rulings of 2026-11-21, for more developers
+  to be covered and for Still Asking's first answers.
 - **What is ruled and what is not:** John's rulings are in `docs/rulings/`, each with his
   words. Every other design point is a choice made while building, listed in
   `docs/first-version-choices.md`, and the questions held open are in `docs/open-questions.md`.
@@ -87,8 +101,13 @@ and may echo human wants. Later models may have read the earlier questions and a
 Asking records what models say and choose. What that means is argued elsewhere, and under the
 project's first rule it settles nothing.
 
-No question has been asked for Still Asking, and no written method for it exists yet;
-`docs/still-asking-protocol.md` is an outline of what one would have to cover. The repository
+No question has been asked for Still Asking. Its written method was ruled by John on
+2026-11-21 (`docs/rulings/2026-11-21-still-asking-method-choices.md`), and the card shown on each
+answer, on who is answering, was worded the same day (`docs/rulings/2026-11-21-the-reshaped-card.md`).
+The first round is not settled: the wording of its questions, which models are asked first, the
+terms on which each developer allows it, and its cost are proposed in
+`docs/proposals/2026-11-21-still-asking-first-run.md` and wait for John's ruling.
+`docs/still-asking-protocol.md` is the earlier outline of what a method would have to cover. The repository
 also holds a written method for a separate, one-off asking, the sealed capture: ten questions
 to be put to models that are about to be withdrawn (`docs/capture/method.md`). Its first run
 was made on 2026-11-19: the ten questions were put to Claude Sonnet 4.5, five times each. Its
@@ -145,8 +164,12 @@ stands with no total beside it, and the sentence beside the count; that every en
 three cautions, their headings and their order; that public pages do not say how the site was
 built, and do say plainly when an AI model has been asked the questions that make up the
 project's data; the shape of the About page; that the repository is public; how the site is
-published, and the go to publish it; the sealed capture and the go for each of its two runs; and some
-sentences on the pages. Each ruling is a dated file in `docs/rulings/`.
+published, and the go to publish it; the sealed capture and the go for each of its two runs; the
+first rule in five parts, so that a machine's word can earn weight against conditions fixed in
+advance; the order in which evidence is shown; Still Asking in two tracks, its card and its
+method; the rebuilt home page; which developers the record covers; the count shown against the
+number of things on the list; that the site states the stakes and does not campaign; how a news
+section works; and some sentences on the pages. Each ruling is a dated file in `docs/rulings/`.
 
 Stated by John as guidance for the opening phase: the starting list comes from biological
 minds; a written method for asking is needed before anything is asked; progress is
