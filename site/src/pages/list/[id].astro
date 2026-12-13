@@ -1,5 +1,5 @@
 ---
-// One page per entry. In order: the plain name and the paragraph; where it stands, with its
+// One page per entry. In order: the plain name and the paragraph, and the news posts that name it; where it stands, with its
 // date and source; what would count and what settles it; what is on record about AI models
 // themselves, in four kinds that are kept apart and never added together; the three cautions;
 // what could not be confirmed; the sources.
@@ -18,12 +18,16 @@
 // (prose() in lib/data.ts).
 import Base from '../../layouts/Base.astro';
 import { data, longDate, worldDate, sourceOf, prose, plain, type Entry, type Source } from '../../lib/data';
+import { postsAbout, postPath } from '../../lib/news';
 
 export function getStaticPaths() {
   return data.entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props as { entry: Entry };
+// The news posts that name this entry (ruling of 2026-12-11, point 5; tracker pattern, rule 4.14):
+// computed from the posts, never written into the record. Shows nothing until a post names it.
+const inTheNews = await postsAbout(entry.id);
 const s = entry.state;
 const stateSource = sourceOf(entry, s.source);
 // The three labels lost the word "progress" on 2026-11-20, by John's ruling ("Yes, drop it",
@@ -100,6 +104,9 @@ const sourceLine = (src: Source) =>
         {entry.first_pass && <span class="chip">First pass</span>}
         {entry.constructed && <span class="chip no">Constructed example</span>}
       </div>
+      {inTheNews.length > 0 && (
+        <div class="in-the-news"><span class="k">In the news</span>{inTheNews.map((p, i) => <>{i > 0 ? <br /> : ''}<a href={postPath(p)}>{p.data.title}</a> · {longDate(p.data.date)}</>)}</div>
+      )}
     </header>
 
     <section class="state">
