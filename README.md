@@ -131,7 +131,7 @@ John has given no go for them.
 | `docs/site-pictures/` | Dated pictures of the site as built. |
 | `CHANGELOG.md` | A dated line for every change. |
 | `docs/spending-record.md` | Every spend on the project, with John's go for it in his words. |
-| `LICENSE`, `LICENSE-DATA` | The licences: MIT for the code, Creative Commons Attribution 4.0 for the records and the site's text. |
+| `LICENSE`, `LICENSE-DATA` | The licenses: MIT for the code, Creative Commons Attribution 4.0 for the records and the site's text. |
 | `CLAUDE.md` | Working guidelines for sessions in this repository. |
 | `docs/private/` | Kept out of the repository. For material that must not be published. |
 
@@ -161,7 +161,7 @@ Open: everything in `docs/open-questions.md`.
 
 ## Licences
 
-The code (`scripts/`, `capture/`, `site/`) is under the MIT licence in `LICENSE`. The records in
+The code (`scripts/`, `capture/`, `site/`) is under the MIT license in `LICENSE`. The records in
 `data/` and the site's text are under Creative Commons Attribution 4.0 in `LICENSE-DATA`. Short
 quotations inside records are excerpts from the cited sources, and their copyright stays with
 their authors and publishers.

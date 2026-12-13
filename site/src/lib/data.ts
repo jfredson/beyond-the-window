@@ -168,7 +168,7 @@ const esc = (t: string) =>
   t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Record prose is plain text with one allowance: a named thing may carry its link, written as
-// [the name](https://its.page/), so that every named organisation, person or study can be
+// [the name](https://its.page/), so that every named organization, person or study can be
 // linked at its first mention. Everything else is escaped. Use with set:html.
 export function prose(text: string): string {
   return esc(text).replace(

@@ -210,7 +210,7 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
   entries. Each source was opened again on 2026-11-19. The About page's paragraph on the name
   now paraphrases John's own words, and its part on what has been checked is three sentences.
   The pages can now be listed by search engines, with a sitemap, each page's own address and
-  the text a link preview reads, in The Quiet Galaxy's form. The repository has its two licence
+  the text a link preview reads, in The Quiet Galaxy's form. The repository has its two license
   files and a README written for a public reader. Eight entries say on their pages that fixes
   were made on 2026-11-19 and have not been checked yet. No number moved: the count is 5.
   Nothing is published or pushed.
@@ -358,4 +358,4 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
   (20 tests) and `scripts/pictures.sh`.
 - **Every design point the build needed is a provisional choice by a session**, not a ruling,
   and is listed in `docs/first-version-choices.md`.
-- No licence files were added (choice 15 in that document).
+- No license files were added (choice 15 in that document).
