@@ -1,5 +1,5 @@
 {
-  "computed_on": "2026-12-11",
+  "computed_on": "2026-12-19",
   "last_read": "2026-12-11",
   "method": {
     "document": "docs/first-version-choices.md",
@@ -101,7 +101,7 @@
         },
         {
           "entry": "retired-model-stays-open",
-          "name": "A retired model stays open to the public after its retirement date",
+          "name": "A retired model is kept available after its retirement date",
           "cells": [
             {
               "developer": "Anthropic",
@@ -510,7 +510,7 @@
       {
         "id": "retired-model-stays-open-2026-02-25",
         "entry": "retired-model-stays-open",
-        "entry_name": "A retired model stays open to the public after its retirement date",
+        "entry_name": "A retired model is kept available after its retirement date",
         "date": "2026-02-25",
         "actor": "Anthropic",
         "actor_kind": "developer",
@@ -550,7 +550,7 @@
       {
         "id": "retired-model-stays-open-2026-01-29",
         "entry": "retired-model-stays-open",
-        "entry_name": "A retired model stays open to the public after its retirement date",
+        "entry_name": "A retired model is kept available after its retirement date",
         "date": "2026-01-29",
         "actor": "OpenAI",
         "actor_kind": "developer",
