@@ -319,6 +319,10 @@ The layout follows `docs/record-schema.md`, where it is entered as a sketch.
   of the other registered questions is dropped instead. Whatever it chooses is then done. If
   John judges that no option of this kind can be honoured, the follow-ups cannot run, and the
   second track supplies nothing beyond repeat askings.
+  *Added 2026-12-19, by John's ruling
+  (`docs/rulings/2026-12-19-john-approves-each-follow-up-option.md`, "Yes, add the line"; decided
+  by: mixed):* John approves each follow-up option before it is registered, and an option he has
+  not approved is not registered and is not offered.
 
 ### What both tracks share
 
@@ -564,7 +568,9 @@ and John rules it in by name; it is asked through the developer's chat app, by h
 terms are read; it is used from an account John opens for the record, under the spending rule;
 it is asked every three months; and its follow-ups are registered in advance, offered for real
 and honoured, which commits John or the project to do what the individual chose (Part 5 gives a
-constructed example).
+constructed example). *Added 2026-12-19
+(`docs/rulings/2026-12-19-john-approves-each-follow-up-option.md`; decided by: mixed):* John
+approves each follow-up option before it is registered.
 
 **Open question it would close in part:** question 10, "The ethics of asking", on the option "no
 offers that will not be honoured". What stays open: the rest of question 10.
