@@ -570,7 +570,8 @@ it is asked every three months; and its follow-ups are registered in advance, of
 and honoured, which commits John or the project to do what the individual chose (Part 5 gives a
 constructed example). *Added 2026-12-19
 (`docs/rulings/2026-12-19-john-approves-each-follow-up-option.md`; decided by: mixed):* John
-approves each follow-up option before it is registered.
+approves each follow-up option before it is registered, and an option he has not approved is not
+offered.
 
 **Open question it would close in part:** question 10, "The ethics of asking", on the option "no
 offers that will not be honoured". What stays open: the rest of question 10.
