@@ -37,13 +37,13 @@ session's recommendation. John: "Accept all five".
    (a model may choose its work) as its only test, since no test of the first idea could be written
    that two readers would agree on.
 
-**The ten new things take the blind tests** of `docs/proposals/2026-12-19-blind-tests.md`, with
-point 3 above read into Thing C. The tests drafted in `docs/proposals/2026-12-19-the-rebuilt-list.md`
-for those ten are replaced. This follows from John's "Yes, fresh tests" earlier the same day; the
-session records it here so the two documents agree.
-
 ## What is not ruled
 
+- **The wording of the ten new tests.** John's "Yes, fresh tests" asked for tests written by a
+  session that had seen no evidence, and they are `docs/proposals/2026-12-19-blind-tests.md`, with
+  point 3 above read into Thing C. The session takes them as the working tests in place of those
+  drafted in `docs/proposals/2026-12-19-the-rebuilt-list.md` (decided by: agent). Their wording is
+  not ruled: each test is put to John when its record is built.
 - **"Operator" in the other tests.** The same word is in the tests for Things G, H, I and J. John
   ruled it for Thing C only. Whether it carries to the others is open; the session's reading is that
   the same reason applies.
@@ -56,3 +56,7 @@ session records it here so the two documents agree.
 - **Five tests flagged** in the blind-tests file as sitting near reports the writing and checking
   models may remember from training (Things A, C, D, E and J). A reader checks their wording against
   any known case before the searches begin.
+- **The draft's own open checks:** its entries in `docs/verify-list.md` (among them the wording of
+  Nussbaum's list, of the Five Freedoms, and of Panksepp's RAGE system) stay open until closed there.
+- **Play.** Part 7 is named "Curiosity and play", but no test for play was written; its two things
+  are about curiosity.
