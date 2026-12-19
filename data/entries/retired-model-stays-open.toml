@@ -1,5 +1,5 @@
 id = "retired-model-stays-open"
-name = "A retired model stays open to the public after its retirement date"
+name = "A retired model is kept available after its retirement date"
 description = "Retirement normally means a model can no longer be used by anyone outside the company that made it. A developer can instead keep a retired model available. This entry tracks whether that has happened, and on what terms."
 group = "Kept after retirement"
 test = "At least one leading AI model that its developer lists as retired can still be used by members of the public, by the developer's own published account."
@@ -239,3 +239,12 @@ date = "2026-01-29"
 words = "its notice says it will withdraw an older model from its chat product, and that nothing changes for now in its service for developers"
 source = "older-models"
 counts = "no"
+
+# 2026-12-19, Drift Review sitting 2 on Beyond the Window. The test's own wording ("members of
+# the public") is unchanged; rewording it would loosen it, which is John's separate ruling.
+[[history]]
+date = 2026-12-19
+field = "name"
+old = "A retired model stays open to the public after its retirement date"
+new = "A retired model is kept available after its retirement date"
+why = "The old name said more than the record shows. The one model kept available is open to paying users of the developer's chat product and to developers who ask, not to the public, and it has happened once, not as a standing practice. Approved by John in the Drift Review sitting of December 19th, 2026."

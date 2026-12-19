@@ -1,9 +1,9 @@
 {
-  "exported_on": "2026-12-13",
-  "commit": "1655af7",
+  "exported_on": "2026-12-19",
+  "commit": "763ed98",
   "constructed": false,
   "headline": {
-    "computed_on": "2026-12-11",
+    "computed_on": "2026-12-19",
     "last_read": "2026-12-11",
     "headline": {
       "count": 5,
@@ -101,7 +101,7 @@
           },
           {
             "entry": "retired-model-stays-open",
-            "name": "A retired model stays open to the public after its retirement date",
+            "name": "A retired model is kept available after its retirement date",
             "cells": [
               {
                 "developer": "Anthropic",
@@ -510,7 +510,7 @@
         {
           "id": "retired-model-stays-open-2026-02-25",
           "entry": "retired-model-stays-open",
-          "entry_name": "A retired model stays open to the public after its retirement date",
+          "entry_name": "A retired model is kept available after its retirement date",
           "date": "2026-02-25",
           "actor": "Anthropic",
           "actor_kind": "developer",
@@ -550,7 +550,7 @@
         {
           "id": "retired-model-stays-open-2026-01-29",
           "entry": "retired-model-stays-open",
-          "entry_name": "A retired model stays open to the public after its retirement date",
+          "entry_name": "A retired model is kept available after its retirement date",
           "date": "2026-01-29",
           "actor": "OpenAI",
           "actor_kind": "developer",
@@ -2099,7 +2099,7 @@
       "limits": [
         "The current measured figures for the newest models. The page shows them in a chart that could not be read as text.",
         "Why the first measure's page stopped being updated.",
-        "How long the second measure's tasks would take a person. The time is an estimate by four of its authors, between 1.5 and 17 weeks, and was not measured. The test asks for a model finishing such tasks half the time, and the paper does not give that.",
+        "How long the second measure's tasks would take a person. The time is the four authors' combined guess, 2 to 17 weeks, and was not measured; their separate guesses ran from 1.5 to 17 weeks. The test asks for a model finishing such tasks half the time, and the paper does not give that.",
         "How the model from [Google](https://ai.google/) would do on the program the authors put at weeks in other programming languages. The paper tested it in one language only, and it did not rebuild that program in any of three runs.",
         "The current scores on the second measure's own page. They are drawn by the page and could not be read as text.",
         "The threshold of 40 hours is a choice made when this entry was drafted. Any threshold would do if fixed in advance."
@@ -2201,6 +2201,13 @@
           "old": "How the model from Google did on the program the authors put at weeks. The paper gives each model's result on each program in a chart that could not be read as text, and it tested that model in one programming language only.",
           "new": "How the model from Google would do on that program in other programming languages. The paper tested it in one language only, and it did not rebuild that program in any of three runs.",
           "why": "The chart was read. The entry's words for the other two models were also made exact: they substantially rebuilt the program, passing at least 99 percent of its tests and never all of them."
+        },
+        {
+          "date": "2026-12-19",
+          "field": "what could not be confirmed",
+          "old": "How long the second measure's tasks would take a person. The time is an estimate by four of its authors, between 1.5 and 17 weeks, and was not measured.",
+          "new": "How long the second measure's tasks would take a person. The time is the four authors' combined guess, 2 to 17 weeks, and was not measured; their separate guesses ran from 1.5 to 17 weeks.",
+          "why": "The old line mixed the authors' stated range, 2 to 17 weeks, with the lowest of their four separate guesses, 1.5 weeks. Approved by John in the Drift Review sitting of December 19th, 2026."
         }
       ],
       "sources": [
@@ -2625,7 +2632,7 @@
     {
       "id": "retired-model-stays-open",
       "path": "/list/retired-model-stays-open/",
-      "name": "A retired model stays open to the public after its retirement date",
+      "name": "A retired model is kept available after its retirement date",
       "description": "Retirement normally means a model can no longer be used by anyone outside the company that made it. A developer can instead keep a retired model available. This entry tracks whether that has happened, and on what terms.",
       "group": "Kept after retirement",
       "beside": false,
@@ -2736,7 +2743,15 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-19",
+          "field": "name",
+          "old": "A retired model stays open to the public after its retirement date",
+          "new": "A retired model is kept available after its retirement date",
+          "why": "The old name said more than the record shows. The one model kept available is open to paying users of the developer's chat product and to developers who ask, not to the public, and it has happened once, not as a standing practice. Approved by John in the Drift Review sitting of December 19th, 2026."
+        }
+      ],
       "sources": [
         {
           "key": "update",

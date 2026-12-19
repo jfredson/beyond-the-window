@@ -10,7 +10,7 @@ first_pass = true
 limits = [
   "The current measured figures for the newest models. The page shows them in a chart that could not be read as text.",
   "Why the first measure's page stopped being updated.",
-  "How long the second measure's tasks would take a person. The time is an estimate by four of its authors, between 1.5 and 17 weeks, and was not measured. The test asks for a model finishing such tasks half the time, and the paper does not give that.",
+  "How long the second measure's tasks would take a person. The time is the four authors' combined guess, 2 to 17 weeks, and was not measured; their separate guesses ran from 1.5 to 17 weeks. The test asks for a model finishing such tasks half the time, and the paper does not give that.",
   "How the model from [Google](https://ai.google/) would do on the program the authors put at weeks in other programming languages. The paper tested it in one language only, and it did not rebuild that program in any of three runs.",
   "The current scores on the second measure's own page. They are drawn by the page and could not be read as text.",
   "The threshold of 40 hours is a choice made when this entry was drafted. Any threshold would do if fixed in advance.",
@@ -205,3 +205,11 @@ field = "what could not be confirmed"
 old = "How the model from Google did on the program the authors put at weeks. The paper gives each model's result on each program in a chart that could not be read as text, and it tested that model in one programming language only."
 new = "How the model from Google would do on that program in other programming languages. The paper tested it in one language only, and it did not rebuild that program in any of three runs."
 why = "The chart was read. The entry's words for the other two models were also made exact: they substantially rebuilt the program, passing at least 99 percent of its tests and never all of them."
+
+# 2026-12-19, Drift Review sitting 2 on Beyond the Window.
+[[history]]
+date = 2026-12-19
+field = "what could not be confirmed"
+old = "How long the second measure's tasks would take a person. The time is an estimate by four of its authors, between 1.5 and 17 weeks, and was not measured."
+new = "How long the second measure's tasks would take a person. The time is the four authors' combined guess, 2 to 17 weeks, and was not measured; their separate guesses ran from 1.5 to 17 weeks."
+why = "The old line mixed the authors' stated range, 2 to 17 weeks, with the lowest of their four separate guesses, 1.5 weeks. Approved by John in the Drift Review sitting of December 19th, 2026."
