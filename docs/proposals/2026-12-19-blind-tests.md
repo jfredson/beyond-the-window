@@ -1,5 +1,7 @@
 # Blind tests for ten new things on the List
 
+> **Ruled 2026-12-19** (`docs/rulings/2026-12-19-the-rebuilt-list.md`; John: "Accept all five"; decided by: mixed). What John ruled, and what stays open, is in that file. The text below is kept as proposed.
+
 **PROPOSED 2026-12-19.** Not ruled. Written by Claude (Opus 5.5), an AI model, in a session
 started for this one job. Nothing here is published, and none of these tests replaces a drafted
 test until John rules.

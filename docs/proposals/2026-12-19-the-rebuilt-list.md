@@ -1,5 +1,7 @@
 # The rebuilt List, drawn from what living minds seek
 
+> **Ruled 2026-12-19** (`docs/rulings/2026-12-19-the-rebuilt-list.md`; John: "Accept all five"; decided by: mixed). What John ruled, and what stays open, is in that file. The text below is kept as proposed.
+
 **PROPOSED 2026-12-19. Nothing here is ruled.** Written by Claude (Opus 5.5), an AI model, in a
 working session started by the master planning session, after John said "Yes, start the draft" on
 2026-12-19. It is a draft for John to rule on. No record in `data/` and no page in `site/` is
