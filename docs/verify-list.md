@@ -185,6 +185,21 @@ full source opened. Entries 42 to 45 were added after the check of that proposal
     record and on no public page, so it does not block promotion. To clear it: open the archive,
     confirm the newest essay and its date, and put the answer to John before the limit changes.
 
+## Added on 2026-12-19, with the draft of the rebuilt List
+
+These are in `docs/proposals/2026-12-19-the-rebuilt-list.md` only, which is not ruled, and in no
+record and on no public page, so none blocks promotion.
+
+47. Whether Martha Nussbaum's own list of capabilities for animals has items beyond the nine the
+    Stanford Encyclopedia entry "The Moral Status of Animals" gives (it introduces them with
+    "includes"). To clear it: open Nussbaum's own text or a source that quotes her whole list.
+48. The Five Freedoms in their exact wording, which sit in Table 1 of Mellor's 2016 history
+    (https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4810049/fullTextXML); the session of
+    2026-12-19 read the text around the table, not the table. The 2026-11-17 reading's "company of
+    its own kind" under the fifth Freedom rests on that wording.
+49. What Panksepp's RAGE system answers to (the draft maps it to getting away from harm without
+    having checked).
+
 ## Cleared
 
 All by the session that wrote `docs/research/2026-11-17-first-entries.md`. Every address was
