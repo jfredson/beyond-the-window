@@ -157,6 +157,9 @@ mixed.**
   John or the project to do what the individual chose.** It closes open question 10 in part, on
   "no offers that will not be honoured". Every spend still needs John's own go under the spending
   rule, and opening the account is his.
+  *Added 2026-12-19 (decided by: mixed):* John approves each follow-up option before it is
+  registered, and an option he has not approved is not offered
+  (`docs/rulings/2026-12-19-john-approves-each-follow-up-option.md`).
 - **Choice 13. A statement checked against later behaviour.** The ruled second kind of evidence
   keeps its wording; a statement checked against later behaviour goes under plain statements,
   with a link to the choice under choices made at a cost.
