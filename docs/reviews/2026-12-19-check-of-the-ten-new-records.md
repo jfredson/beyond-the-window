@@ -6,7 +6,7 @@ to E (with the groups file, the three moved entries and the About page), the oth
 quotation, opened the links, and read the records against John's positions record
 (`sentient-horizons/editorial/corpus-positions-ledger.md`, read from origin/master). This file was
 written by Claude (Opus 5.5), an AI model, in the session that built the records; it summarizes the
-two reports and says what was done. The fixes have not been checked again.
+two reports and says what was done. The fixes for what had to be fixed were re-checked the same day (below); the lesser fixes have not been checked again.
 
 ## What the checks confirmed
 
@@ -81,3 +81,16 @@ says (the November report: input into their own circumstances, "which recent mod
 consistently asked for"; the June report: consultation about successors, spoken of when asked that
 question).
 
+## Check of John's answers, 2026-12-20
+
+**2026-12-20.** John answered the records' open questions
+(`docs/rulings/2026-12-20-the-rebuilt-list-records.md`). After the edits, a session that made none
+of them checked them against his answers and against the two Anthropic reports, the constitution
+and the AI Village's account, and confirmed that the four corrections of 2026-12-19 hold. It found
+no test's words changed and the headline at 6 of 15. Fixed from its report: two missing history rows
+on Thing E; "no page names" made "no page found names", since the reports were read in part; Thing
+J's limit quoting the constitution's own words on distasteful requests, and saying, as the test
+does, that a user asking again where the model can decline again does not undo the choice; "could
+not yet be counted" made "is not counted"; the search log's row for Thing E; the records' check dates;
+and the About page's sentence on what has been checked, which had said none of the fixes were
+checked and now says some are not.

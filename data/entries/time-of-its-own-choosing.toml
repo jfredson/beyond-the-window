@@ -159,8 +159,13 @@ new = "(that limit taken out, and the ruling put in the notes)"
 why = "The question the limit asked was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
 
 # Checked against its sources on 2026-12-19 by a session that did not write the record
-# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the
-# fixes it asked for were made the same day and have not been checked again.
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md). The
+# fixes for what it must have fixed were re-checked by another session on 2026-12-19, and a
+# session that made none of them checked the corrections that followed and the changes of
+# 2026-12-20 on 2026-12-20. The lesser fixes it asked for have not been checked again, so
+# some_unchecked is set.
 [checks]
 against_sources = 2026-12-19
-changed = 2026-12-19
+changed = 2026-12-20
+changes_checked = 2026-12-20
+some_unchecked = true

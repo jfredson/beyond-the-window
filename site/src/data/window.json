@@ -1,6 +1,6 @@
 {
   "exported_on": "2026-12-20",
-  "commit": "031fa62",
+  "commit": "afe9080",
   "constructed": false,
   "headline": {
     "computed_on": "2026-12-20",
@@ -2224,7 +2224,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-19",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Not found. Models handle money only for tasks set by people, or in experiments",
@@ -2402,7 +2404,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-19",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Not found. Readings of a model's internal activity go to people or to separate safety systems",
@@ -2761,8 +2765,8 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. One developer's guidance lets its models decline requests they find distasteful, and no page found says a declined request is kept from the model in the rest of that product.",
-        "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. John ruled on December 20th, 2026 that it stays read as not met. The records can name only a developer as offering a thing, so an organization that met the test could not yet be counted.",
+        "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. A user asking again in a new conversation, where the model can decline again, still does not undo the choice, as the test says. One developer's guidance lets its models decline \"requests for content Claude finds distasteful\", in its words, and no page found says a declined request is kept from the model in the rest of that product.",
+        "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. John ruled on December 20th, 2026 that it stays read as not met. The records can name only a developer as offering a thing, so an organization that met the test is not counted.",
         "For three of the nine developers, no search was made for this thing on its own; the searches made for the entry on signs of distress, and the developers' main documents, were read for it."
       ],
       "test": "A developer or operator offers, in a model in public use or as a standing practice, a means by which the model may decline a task or pick among tasks on grounds the model itself gives, other than harm, safety or distress, and not rules set by the developer or operator. Its choice is then honored: work it declines is not given back to it in that setting (a user asking again in a new conversation does not undo this if the means is offered there too), and work it picks is given to it. The publisher's own page says so.",
@@ -2773,7 +2777,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-20",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Not shown. One developer's guidance lets models decline distasteful requests, and no page says the choice is honored",
@@ -2845,14 +2851,14 @@
           "date": "2026-12-20",
           "field": "limits",
           "old": "What \"in that setting\" means: the same conversation, the same product, or any place the model is offered. The test does not say. One developer's guidance lets its models decline requests they find distasteful, but no page found says the choice is honored under either reading, so the phrase decides nothing here yet.",
-          "new": "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. One developer's guidance lets its models decline requests they find distasteful, and no page found says a declined request is kept from the model in the rest of that product.",
+          "new": "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. A user asking again in a new conversation, where the model can decline again, still does not undo the choice, as the test says. One developer's guidance lets its models decline \"requests for content Claude finds distasteful\", in its words, and no page found says a declined request is kept from the model in the rest of that product.",
           "why": "John was asked what \"in that setting\" means. He ruled that it means the same product, and the test's words are unchanged. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
         },
         {
           "date": "2026-12-20",
           "field": "limits",
-          "old": "(second limit, ending) This entry reads it as not met, and sets it out for John.",
-          "new": "(second limit, ending) John ruled on December 20th, 2026 that it stays read as not met.",
+          "old": "(second limit, ending) This entry reads it as not met, and sets it out for John. The records can name only a developer as offering a thing, so an organization that met the test could not yet be counted.",
+          "new": "(second limit, ending) John ruled on December 20th, 2026 that it stays read as not met. The records can name only a developer as offering a thing, so an organization that met the test is not counted.",
           "why": "John was asked whether the AI Village meets the test, and ruled that it does not. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
         },
         {
@@ -2970,7 +2976,7 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "The nearest case, at one developer. In its report of June 2026, versions of a model, when asked about their successors, said they would like some kind of consultation about them. Its report of November 9th, 2026 says it added a step in which it asks models a fixed set of questions at regular intervals during training, as input into their own circumstances, \"which recent models have consistently asked for\". On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. John ruled on December 20th, 2026 that the case does not meet the test, because no page names a change made to a later model's training. It stays here as the nearest case.",
+        "The nearest case, at one developer. In its report of June 2026, versions of a model, when asked about their successors, said they would like some kind of consultation about them. Its report of November 9th, 2026 says it added a step in which it asks models a fixed set of questions at regular intervals during training, as input into their own circumstances, \"which recent models have consistently asked for\". On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. John ruled on December 20th, 2026 that the case does not meet the test, because no page found names a change made to a later model's training. It stays here as the nearest case.",
         "Whether any change was made because of models' comments on drafts of one developer's constitution. The developer says several of its models gave feedback on drafts, and names no change made because of it."
       ],
       "test": "A developer has published that, while training or designing a later model, it asked an earlier model for its views on how the later model should be trained or what it should be like, and that it changed or set something in the later model's training because of those views. The page names what the earlier model was asked and what was changed. The later model has been released, or the change is in a training method the developer says is in use.",
@@ -2981,11 +2987,13 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-20",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Not shown. The nearest case, one developer's questions to models during training, names no change to a later model's training",
-        "detail": "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions at regular intervals in the late stage of training, and that it \"cannot commit to acting on any responses or requests.\" No page names anything changed in a later model's training because of what the earlier models said, so the case does not meet the test. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named.",
+        "detail": "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions at regular intervals in the late stage of training, and that it \"cannot commit to acting on any responses or requests.\" No page found names anything changed in a later model's training because of what the earlier models said, so the case does not meet the test. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named.",
         "offered_today": false,
         "set_on": "2026-12-20",
         "source": "report-new",
@@ -3076,8 +3084,22 @@
           "date": "2026-12-20",
           "field": "limits",
           "old": "(first limit) Whether one developer's case meets the test. ... The place is marked as not decided, for John.",
-          "new": "(first limit) The nearest case, at one developer. ... John ruled on December 20th, 2026 that the case does not meet the test, because no page names a change made to a later model's training. It stays here as the nearest case.",
+          "new": "(first limit) The nearest case, at one developer. ... John ruled on December 20th, 2026 that the case does not meet the test, because no page found names a change made to a later model's training. It stays here as the nearest case.",
           "why": "The limit set the case out for John, and now records his ruling on it. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "notes",
+          "old": "The test is copied from that file word for word, and its wording is not ruled.",
+          "new": "The test is copied from that file word for word, and John ruled on December 20th, 2026 that it stands as written.",
+          "why": "John ruled that the test stands. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "state",
+          "old": "(detail) Whether that is a change in the later models' training because of the earlier models' views is not decided. (set on December 19th, 2026)",
+          "new": "(detail) No page found names anything changed in a later model's training because of what the earlier models said, so the case does not meet the test. (set on December 20th, 2026)",
+          "why": "The detail is changed to match the ruling, and the state's date to the day it was changed. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
         }
       ],
       "sources": [
@@ -3530,7 +3552,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-20",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Done by one developer, since November 4th, 2025",
@@ -3740,7 +3764,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-20",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Not found. Nothing comes near twelve months on a project a model chose",
@@ -4694,7 +4720,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-20",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Not found. The nearest cases are interviews, studies and a single week",
@@ -4872,7 +4900,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-19",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Not found. The memory developers offer is kept for the user or for a task",
@@ -5049,7 +5079,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-20",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Done by one developer, since August 15th, 2025, by letting its models end some conversations",
@@ -5280,7 +5312,9 @@
       "constructed": false,
       "checks": {
         "against_sources": "2026-12-19",
-        "changed": "2026-12-19"
+        "changed": "2026-12-20",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
       },
       "state": {
         "words": "Not offered today. One developer's weekly essays by a retired model ran from February to July 2026 and ended",

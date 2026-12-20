@@ -141,8 +141,13 @@ developer = "Google"
 words = "Two searches for a model holding money or computing time of its own, one of them for the developer's rules on payments made by agents. Every case the searches returned spends a user's money on a task the user set; no page of the developer's was opened for this place."
 
 # Checked against its sources on 2026-12-19 by a session that did not write the record
-# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the
-# fixes it asked for were made the same day and have not been checked again.
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md). The
+# fixes for what it must have fixed were re-checked by another session on 2026-12-19, and a
+# session that made none of them checked the corrections that followed and the changes of
+# 2026-12-20 on 2026-12-20. The lesser fixes it asked for have not been checked again, so
+# some_unchecked is set.
 [checks]
 against_sources = 2026-12-19
 changed = 2026-12-19
+changes_checked = 2026-12-20
+some_unchecked = true

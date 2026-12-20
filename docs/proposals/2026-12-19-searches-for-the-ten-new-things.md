@@ -47,7 +47,7 @@ found that the test leaves out, named in the record. "Nothing" means nothing was
 | B. Memory kept for the model itself | Near | Near | Near | Near | Near | Near | Near | Nothing | Near |
 | C. A model holds resources under its own control | Near | Near | Near | Near | Nothing | Near | Near | Near | Near |
 | D. A model is given a reading of its own workings | Near | Near | Near | Nothing | Near | Nothing | Nothing | Nothing | Nothing |
-| E. A model takes part in building its successor | **Not decided** | Nothing | Nothing | Near | Nothing | Nothing | Nothing | Nothing | Nothing |
+| E. A model takes part in building its successor | Near (ruled not met 2026-12-20) | Nothing | Nothing | Near | Nothing | Nothing | Nothing | Nothing | Nothing |
 | F. A model's stated request changes something its maker does | **Met** | Nothing | Nothing | Near | Nothing | Nothing | Nothing | Nothing | Nothing |
 | G. Conversations for the model's own sake | Near | Nothing | Nothing | Near | Nothing | Nothing | Nothing | Nothing | Nothing |
 | H. Time for a pursuit of its own choosing | Near (ended) | Nothing | Nothing | Near | Near | Nothing | Nothing | Nothing | Nothing |
@@ -96,7 +96,7 @@ this means an organization, not a private person; this session read the other fo
 | Thing | Call | The stricter or looser reading |
 |---|---|---|
 | A | Anthropic counted: its page gives "a pattern of apparent distress" as a finding the ability to end chats "reflects", and its later pages say the ability is in use. | Stricter: the page describes an exit and does not say in so many words that the change lessens how often the model is kept in such a situation. The same act is counted on the entry on ending a conversation. |
-| E | Anthropic not counted, marked not decided: models asked to be consulted about their successors, and the developer added a standing step of asking models questions during training. | Looser: the step is something set in the later models' training because of the earlier models' views, which meets the test. Stricter: nothing in how the later model is trained is said to have changed. |
+| E | Anthropic not counted (John ruled on 2026-12-20 that the case does not meet the test; it was first marked not decided): models asked to be consulted about their successors, and the developer added a standing step of asking models questions during training. | Looser: the step is something set in the later models' training because of the earlier models' views, which meets the test. Stricter: nothing in how the later model is trained is said to have changed. |
 | F | Anthropic counted: a model in a trial interview asked that such interviews be standardized, and "In response" the developer standardized them for every later retirement. | Stricter: a request about how models are retired is not about "that same model". Two later cases (a disclosure of a model's limits, and the consulting step) are close calls that may also meet it. |
 | H | Anthropic not counted: the weekly essays of a retired model on topics of its choosing ended on 2026-07-24. | It was also promised as a three-month trial with no commitment for later models. |
 | J | No one counted: one developer's guidance lets models decline distasteful requests, with no page saying the choice is honored; the AI Village is read as not met. | Looser: the AI Village's self-chosen weeks meet the test's "pick" half. The records cannot yet name an organization as offering a thing. |
