@@ -8,7 +8,7 @@ progress_kind = "technical"
 added = 2026-12-19
 first_pass = true
 limits = [
-  "Whether one developer's case meets the test. Its models said they wanted to be consulted about the training of their successors, and the developer then added a step to its training method in which it asks models a fixed set of questions at regular intervals during training. On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. The place is marked as not decided, for John.",
+  "Whether one developer's case meets the test. In its report of June 2026, versions of a model, when asked about their successors, said they would like some kind of consultation about them. Its report of November 9th, 2026 says it added a step in which it asks models a fixed set of questions at regular intervals during training, as input into their own circumstances, \"which recent models have consistently asked for\". On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. The place is marked as not decided, for John.",
   "Whether any change was made because of models' comments on drafts of one developer's constitution. The developer says several of its models gave feedback on drafts, and names no change made because of it.",
 ]
 notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing E of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found it possibly shaped: \"The test's edge cases sit very close to one developer's known practices: interviewing models before retirement, and asking a model to comment on its guiding document. Whether that developer meets the test turns on whether its page names a specific change, so a reader should check that point.\" The same case is counted under the entry on a model's stated request changing what its maker does, where the test asks for a lasting change and not a change in training. Searches of the nine developers the record covers are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
@@ -93,7 +93,7 @@ read = "part"
 
 [[evidence]]
 kind = "statement"
-text = "One developer reports, in June 2026, that a model it interviewed during training would like some kind of consultation about its successors. These are things models said, recorded as what they are."
+text = "One developer reports, in June 2026, that a model it interviewed during training would like some kind of consultation about its successors, when asked about them. These are things models said, recorded as what they are."
 source = "report-june"
 
 [[evidence]]
@@ -119,7 +119,7 @@ source = "drives"
 [[found]]
 developer = "Anthropic"
 date = "2026-11-09"
-words = "asks versions of a model a fixed set of questions at regular intervals during training, after earlier models asked to be consulted about their successors, and says it cannot commit to acting on the answers"
+words = "asks versions of a model a fixed set of questions at regular intervals during training, as the input into their own circumstances that recent models have asked for, and says it cannot commit to acting on the answers"
 source = "report-new"
 counts = "undecided"
 

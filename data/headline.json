@@ -282,7 +282,7 @@
               "developer": "Anthropic",
               "kind": "unruled",
               "date": "2026-11-09",
-              "words": "asks versions of a model a fixed set of questions at regular intervals during training, after earlier models asked to be consulted about their successors, and says it cannot commit to acting on the answers"
+              "words": "asks versions of a model a fixed set of questions at regular intervals during training, as the input into their own circumstances that recent models have asked for, and says it cannot commit to acting on the answers"
             },
             {
               "developer": "OpenAI",

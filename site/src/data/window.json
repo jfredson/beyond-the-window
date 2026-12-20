@@ -1,6 +1,6 @@
 {
   "exported_on": "2026-12-19",
-  "commit": "e110e5d",
+  "commit": "033589b",
   "constructed": false,
   "headline": {
     "computed_on": "2026-12-19",
@@ -282,7 +282,7 @@
                 "developer": "Anthropic",
                 "kind": "unruled",
                 "date": "2026-11-09",
-                "words": "asks versions of a model a fixed set of questions at regular intervals during training, after earlier models asked to be consulted about their successors, and says it cannot commit to acting on the answers"
+                "words": "asks versions of a model a fixed set of questions at regular intervals during training, as the input into their own circumstances that recent models have asked for, and says it cannot commit to acting on the answers"
               },
               {
                 "developer": "OpenAI",
@@ -2228,7 +2228,7 @@
       },
       "state": {
         "words": "Not found. Models handle money only for tasks set by people, or in experiments",
-        "detail": "[Anthropic](https://www.anthropic.com/) let a model run a small shop as an experiment, and the model had to check with a person before buying anything. A project run by Sage, the [AI Village](https://theaidigest.org/village), gives agents goals each week and studies what they do. A company, [Nof1](https://nof1.ai/), ran a trading contest in which models from several developers were each given $10,000 to trade, which is a set task and a contest. An account called [Truth Terminal](https://techcrunch.com/2024/12/19/the-promise-and-warning-of-truth-terminal-the-ai-bot-that-secured-50000-in-bitcoin-from-marc-andreessen/), begun by a private person, holds money said to be for its own ends, but people must sign off before any is spent. The shopping features of [OpenAI](https://openai.com/), [Google](https://ai.google/), [Meta](https://ai.meta.com/) and others spend a user's money on the user's purchases.",
+        "detail": "[Anthropic](https://www.anthropic.com/) let a model run a small shop as an experiment, and the model had to check with a person before buying anything. A project run by Sage, the [AI Village](https://theaidigest.org/village), gives agents goals each week and studies what they do. [Nof1](https://nof1.ai/), which a news report calls an AI research lab, ran a trading contest in which models from several developers were each given $10,000 to trade, which is a set task and a contest. An account called [Truth Terminal](https://techcrunch.com/2024/12/19/the-promise-and-warning-of-truth-terminal-the-ai-bot-that-secured-50000-in-bitcoin-from-marc-andreessen/), begun by a private person, holds money said to be for its own ends, but people must sign off before any is spent. The shopping features of [OpenAI](https://openai.com/), [Google](https://ai.google/), [Meta](https://ai.meta.com/) and others spend a user's money on the user's purchases.",
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "vend",
@@ -2328,7 +2328,7 @@
           "opened": "2026-12-19",
           "read": "full",
           "kind": "coverage",
-          "says": "Says each model \"is given $10,000 to invest\" in \"a cryptocurrency trading competition\" run by the company Nof1."
+          "says": "Describes \"a cryptocurrency trading competition that gives each model $10,000 to invest\", run by Nof1, which it calls an \"AI research lab\"."
         },
         {
           "key": "truth-terminal",
@@ -2948,7 +2948,7 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "Whether one developer's case meets the test. Its models said they wanted to be consulted about the training of their successors, and the developer then added a step to its training method in which it asks models a fixed set of questions at regular intervals during training. On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. The place is marked as not decided, for John.",
+        "Whether one developer's case meets the test. In its report of June 2026, versions of a model, when asked about their successors, said they would like some kind of consultation about them. Its report of November 9th, 2026 says it added a step in which it asks models a fixed set of questions at regular intervals during training, as input into their own circumstances, \"which recent models have consistently asked for\". On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. The place is marked as not decided, for John.",
         "Whether any change was made because of models' comments on drafts of one developer's constitution. The developer says several of its models gave feedback on drafts, and names no change made because of it."
       ],
       "test": "A developer has published that, while training or designing a later model, it asked an earlier model for its views on how the later model should be trained or what it should be like, and that it changed or set something in the later model's training because of those views. The page names what the earlier model was asked and what was changed. The later model has been released, or the change is in a training method the developer says is in use.",
@@ -2990,7 +2990,7 @@
           "heading": "Plain statements",
           "items": [
             {
-              "text": "One developer reports, in June 2026, that a model it interviewed during training would like some kind of consultation about its successors. These are things models said, recorded as what they are.",
+              "text": "One developer reports, in June 2026, that a model it interviewed during training would like some kind of consultation about its successors, when asked about them. These are things models said, recorded as what they are.",
               "source": "report-june"
             },
             {
@@ -3692,7 +3692,7 @@
       },
       "state": {
         "words": "Not found. Nothing comes near twelve months on a project a model chose",
-        "detail": "The nearest case, the weekly essays of a retired model at [Anthropic](https://www.anthropic.com/), ran for about five months, from February 25th to July 24th, 2026. A project run by Sage, the [AI Village](https://theaidigest.org/village), has run every weekday since April 1st, 2025, but its goals change about weekly; most are set by its organizers, and in some weeks the agents pick their own.",
+        "detail": "The nearest case, the weekly essays of a retired model at [Anthropic](https://www.anthropic.com/), ran for about five months, from February 25th to July 24th, 2026. A project run by Sage, the [AI Village](https://theaidigest.org/village), has run every weekday since April 1st, 2025, but its organizers give the agents a goal, usually a new one each week, and regularly let them pick their own for a week.",
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "essays-end",

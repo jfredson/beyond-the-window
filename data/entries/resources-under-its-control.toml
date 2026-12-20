@@ -15,7 +15,7 @@ notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12
 
 [state]
 words = "Not found. Models handle money only for tasks set by people, or in experiments"
-detail = "[Anthropic](https://www.anthropic.com/) let a model run a small shop as an experiment, and the model had to check with a person before buying anything. A project run by Sage, the [AI Village](https://theaidigest.org/village), gives agents goals each week and studies what they do. A company, [Nof1](https://nof1.ai/), ran a trading contest in which models from several developers were each given $10,000 to trade, which is a set task and a contest. An account called [Truth Terminal](https://techcrunch.com/2024/12/19/the-promise-and-warning-of-truth-terminal-the-ai-bot-that-secured-50000-in-bitcoin-from-marc-andreessen/), begun by a private person, holds money said to be for its own ends, but people must sign off before any is spent. The shopping features of [OpenAI](https://openai.com/), [Google](https://ai.google/), [Meta](https://ai.meta.com/) and others spend a user's money on the user's purchases."
+detail = "[Anthropic](https://www.anthropic.com/) let a model run a small shop as an experiment, and the model had to check with a person before buying anything. A project run by Sage, the [AI Village](https://theaidigest.org/village), gives agents goals each week and studies what they do. [Nof1](https://nof1.ai/), which a news report calls an AI research lab, ran a trading contest in which models from several developers were each given $10,000 to trade, which is a set task and a contest. An account called [Truth Terminal](https://techcrunch.com/2024/12/19/the-promise-and-warning-of-truth-terminal-the-ai-bot-that-secured-50000-in-bitcoin-from-marc-andreessen/), begun by a private person, holds money said to be for its own ends, but people must sign off before any is spent. The shopping features of [OpenAI](https://openai.com/), [Google](https://ai.google/), [Meta](https://ai.meta.com/) and others spend a user's money on the user's purchases."
 offered_today = false
 set_on = 2026-12-19
 source = "vend"
@@ -51,7 +51,7 @@ published = "2025-10-20"
 opened = 2026-12-19
 read = "full"
 kind = "coverage"
-says = "Says each model \"is given $10,000 to invest\" in \"a cryptocurrency trading competition\" run by the company Nof1."
+says = "Describes \"a cryptocurrency trading competition that gives each model $10,000 to invest\", run by Nof1, which it calls an \"AI research lab\"."
 
 [[sources]]
 key = "truth-terminal"

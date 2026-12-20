@@ -15,7 +15,7 @@ notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12
 
 [state]
 words = "Not found. Nothing comes near twelve months on a project a model chose"
-detail = "The nearest case, the weekly essays of a retired model at [Anthropic](https://www.anthropic.com/), ran for about five months, from February 25th to July 24th, 2026. A project run by Sage, the [AI Village](https://theaidigest.org/village), has run every weekday since April 1st, 2025, but its goals change about weekly; most are set by its organizers, and in some weeks the agents pick their own."
+detail = "The nearest case, the weekly essays of a retired model at [Anthropic](https://www.anthropic.com/), ran for about five months, from February 25th to July 24th, 2026. A project run by Sage, the [AI Village](https://theaidigest.org/village), has run every weekday since April 1st, 2025, but its organizers give the agents a goal, usually a new one each week, and regularly let them pick their own for a week."
 offered_today = false
 set_on = 2026-12-19
 source = "essays-end"

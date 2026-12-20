@@ -68,3 +68,16 @@ Also found by the site's own build check after the records were written: words k
 - **Meta's report of 2026-10-23.** No working public address was found; the search log says so.
 - **Thing A's second caution** rests on a paper by authors tied to Anthropic and on the Lawfare essay
   by two philosophers; the ties are stated.
+
+## Re-check of the fixes
+
+**2026-12-19.** A separate reader re-checked the thirteen must-fix mends against the opened sources.
+Twelve held. Four corrections followed the same day: the Protos quotation on Thing C made exact ("a
+cryptocurrency trading competition that gives each model $10,000 to invest"), with Nof1 described as
+the report does, an "AI research lab"; Thing I's account of the AI Village's goals said as its page
+says it, without "most"; the search log's lines on DeepSeek's memory brought into line with its own
+table; and Thing E's two lines on what Anthropic's models asked for reworded to what each report
+says (the November report: input into their own circumstances, "which recent models have
+consistently asked for"; the June report: consultation about successors, spoken of when asked that
+question).
+

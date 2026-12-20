@@ -70,9 +70,11 @@ found that the test leaves out, named in the record. "Nothing" means nothing was
   and no page of xAI's says such a feature exists. Grok's memory, as reported by news, is for the
   user. Near on B, D, H and J.
 - **Moonshot, Alibaba, DeepSeek, Zhipu.** Their technical reports and model pages (Kimi K2 and K3, Qwen3, DeepSeek-V3.2
-  and V4, GLM-5) hold nothing on distress, welfare, a model's requests or its views on successors. Their
-  chat products' memory is for the user (B), and their agents' payments are made for the user's
-  tasks (C). A contest run by the company Nof1 gave models from several developers, DeepSeek's and
+  and V4, GLM-5) hold nothing on distress, welfare, a model's requests or its views on successors. The
+  chat memory of Moonshot and Alibaba is for the user, and Zhipu's memory for coding agents is for the
+  task (B); DeepSeek's guide says its server keeps no record between requests, and no memory feature
+  of its own was found. Their agents' payments are made for the user's tasks (C). A contest run by
+  Nof1, which a news report calls an AI research lab, gave models from several developers, DeepSeek's and
   Alibaba's among them, $10,000 each to trade, which is a set task in a contest.
 
 ### Organizations that run models
