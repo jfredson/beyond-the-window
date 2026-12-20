@@ -87,8 +87,8 @@ publisher's own page:
    Watching how the model uses the setting, and adjusting its care from that, is allowed. A record
    kept, or later read, does not rule a practice out if conditions 2 and 4 hold.
 4. **The model chooses.** The page says that the model decides whether to take part and when to
-   stop. Play that is required, or whose course is set by a person, does
-   not count.
+   stop. Play that is required, or that a person steers while the model plays, does not count.
+   The rules of a game, set when it was made, are not steering.
 
 **What makes it "in effect".** The setting exists and is open to the model at the date of the page,
 under a standing commitment or as a regular practice, and the page is still published. A plan, a
@@ -297,3 +297,19 @@ after the check.
 - Under guideline 2, part (d), a test is never loosened while a model appears close to passing it.
   Neither check, nor this session, knows of any case close to passing; no evidence has been opened.
   Whether the loosening stands, and whether point 2 or the three bar points need changes, is John's.
+
+## Clarified by John's ruling of 2026-12-20
+
+After the second check, John chose to clarify condition 4 and merge ("Clarify and merge", from
+options the planning session wrote; decided by: mixed). The second check had said "whose course is
+set by a person" could be read to rule out every designed game, since people set every game's rules.
+The meaning intended was always a person steering the play, so the wording now says that.
+
+- Old: "Play that is required, or whose course is set by a person, does not count."
+- New: "Play that is required, or that a person steers while the model plays, does not count. The
+  rules of a game, set when it was made, are not steering."
+
+This is a clarification, not a change to the bar. The second check's other two points, "names it
+first" in condition 2 and research described as care, were left as they are. Condition 2 keeps the
+same standard as the tests for Things G and H, and condition 2 with the near miss on studies already
+keeps out a setting that is mainly for study. No evidence was opened for this change.
