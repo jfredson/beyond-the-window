@@ -8,11 +8,11 @@ progress_kind = "technical"
 added = 2026-12-19
 first_pass = true
 limits = [
-  "What \"in that setting\" means: the same conversation, the same product, or any place the model is offered. The test does not say. One developer's guidance lets its models decline requests they find distasteful, but no page found says the choice is honored under either reading, so the phrase decides nothing here yet.",
-  "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. This entry reads it as not met, and sets it out for John. The records can name only a developer as offering a thing, so an organization that met the test could not yet be counted.",
+  "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. One developer's guidance lets its models decline requests they find distasteful, and no page found says a declined request is kept from the model in the rest of that product.",
+  "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. John ruled on December 20th, 2026 that it stays read as not met. The records can name only a developer as offering a thing, so an organization that met the test could not yet be counted.",
   "For three of the nine developers, no search was made for this thing on its own; the searches made for the entry on signs of distress, and the developers' main documents, were read for it.",
 ]
-notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing J of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. John ruled that this is the only test in its part; the part's first idea, doing what a model was shaped to do, has none. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found the test not shaped, and found \"in that setting\" undefined. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing J of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. John ruled that this is the only test in its part; the part's first idea, doing what a model was shaped to do, has none. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found the test not shaped, and found \"in that setting\" undefined. John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
 
 [state]
 words = "Not shown. One developer's guidance lets models decline distasteful requests, and no page says the choice is honored"
@@ -147,6 +147,27 @@ words = "No search for this thing on its own; the three searches made for the en
 date = 2026-12-19
 developer = "Google"
 words = "No search for this thing on its own; the three searches made for the entry on signs of distress were read for it, and the developer's safety framework report on Gemini 3 Pro opened. Nothing found."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "What \"in that setting\" means: the same conversation, the same product, or any place the model is offered. The test does not say. One developer's guidance lets its models decline requests they find distasteful, but no page found says the choice is honored under either reading, so the phrase decides nothing here yet."
+new = "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. One developer's guidance lets its models decline requests they find distasteful, and no page found says a declined request is kept from the model in the rest of that product."
+why = "John was asked what \"in that setting\" means. He ruled that it means the same product, and the test's words are unchanged. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "(second limit, ending) This entry reads it as not met, and sets it out for John."
+new = "(second limit, ending) John ruled on December 20th, 2026 that it stays read as not met."
+why = "John was asked whether the AI Village meets the test, and ruled that it does not. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+[[history]]
+date = 2026-12-20
+field = "notes"
+old = "(no note on what \"operator\" means)"
+new = "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged."
+why = "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
 
 # Checked against its sources on 2026-12-19 by a session that did not write the record
 # (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the

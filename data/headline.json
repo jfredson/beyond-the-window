@@ -1,5 +1,5 @@
 {
-  "computed_on": "2026-12-19",
+  "computed_on": "2026-12-20",
   "last_read": "2026-12-19",
   "method": {
     "document": "docs/first-version-choices.md",
@@ -39,8 +39,8 @@
       "offering": 2,
       "counts": {
         "offered": 7,
-        "unruled": 1,
-        "not_counted": 11,
+        "unruled": 0,
+        "not_counted": 12,
         "taken_back": 0,
         "nothing_found": 23,
         "not_searched": 0
@@ -50,8 +50,8 @@
           "name": "Anthropic",
           "url": "https://www.anthropic.com/",
           "offered": 6,
-          "unruled": 1,
-          "not_counted": 7,
+          "unruled": 0,
+          "not_counted": 8,
           "taken_back": 0,
           "nothing_found": 0,
           "not_searched": 0
@@ -280,7 +280,7 @@
           "cells": [
             {
               "developer": "Anthropic",
-              "kind": "unruled",
+              "kind": "not_counted",
               "date": "2026-11-09",
               "words": "asks versions of a model a fixed set of questions at regular intervals during training, as the input into their own circumstances that recent models have asked for, and says it cannot commit to acting on the answers"
             },

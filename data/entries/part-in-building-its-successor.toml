@@ -8,16 +8,16 @@ progress_kind = "technical"
 added = 2026-12-19
 first_pass = true
 limits = [
-  "Whether one developer's case meets the test. In its report of June 2026, versions of a model, when asked about their successors, said they would like some kind of consultation about them. Its report of November 9th, 2026 says it added a step in which it asks models a fixed set of questions at regular intervals during training, as input into their own circumstances, \"which recent models have consistently asked for\". On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. The place is marked as not decided, for John.",
+  "The nearest case, at one developer. In its report of June 2026, versions of a model, when asked about their successors, said they would like some kind of consultation about them. Its report of November 9th, 2026 says it added a step in which it asks models a fixed set of questions at regular intervals during training, as input into their own circumstances, \"which recent models have consistently asked for\". On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. John ruled on December 20th, 2026 that the case does not meet the test, because no page names a change made to a later model's training. It stays here as the nearest case.",
   "Whether any change was made because of models' comments on drafts of one developer's constitution. The developer says several of its models gave feedback on drafts, and names no change made because of it.",
 ]
-notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing E of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found it possibly shaped: \"The test's edge cases sit very close to one developer's known practices: interviewing models before retirement, and asking a model to comment on its guiding document. Whether that developer meets the test turns on whether its page names a specific change, so a reader should check that point.\" The same case is counted under the entry on a model's stated request changing what its maker does, where the test asks for a lasting change and not a change in training. Searches of the nine developers the record covers are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing E of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and John ruled on December 20th, 2026 that it stands as written. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found it possibly shaped: \"The test's edge cases sit very close to one developer's known practices: interviewing models before retirement, and asking a model to comment on its guiding document. Whether that developer meets the test turns on whether its page names a specific change, so a reader should check that point.\" The same case is counted under the entry on a model's stated request changing what its maker does, where the test asks for a lasting change and not a change in training. Searches of the nine developers the record covers are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
 
 [state]
-words = "Not shown. One developer's case is set out for a ruling"
-detail = "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions at regular intervals in the late stage of training, and that it \"cannot commit to acting on any responses or requests.\" Whether that is a change in the later models' training because of the earlier models' views is not decided. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named."
+words = "Not shown. The nearest case, one developer's questions to models during training, names no change to a later model's training"
+detail = "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions at regular intervals in the late stage of training, and that it \"cannot commit to acting on any responses or requests.\" No page names anything changed in a later model's training because of what the earlier models said, so the case does not meet the test. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named."
 offered_today = false
-set_on = 2026-12-19
+set_on = 2026-12-20
 source = "report-new"
 
 [[sources]]
@@ -121,7 +121,7 @@ developer = "Anthropic"
 date = "2026-11-09"
 words = "asks versions of a model a fixed set of questions at regular intervals during training, as the input into their own circumstances that recent models have asked for, and says it cannot commit to acting on the answers"
 source = "report-new"
-counts = "undecided"
+counts = "no"
 
 [[searches]]
 date = 2026-12-19
@@ -132,6 +132,27 @@ words = "Two searches for a model asked its view on how a later model should be 
 date = 2026-12-19
 developer = "Google"
 words = "Two searches, and the developer's model card for Gemini 3.1 Pro and its report on responsible AI of February 2026 opened and searched for the same words. Nothing found."
+
+[[history]]
+date = 2026-12-20
+field = "state"
+old = "Not shown. One developer's case is set out for a ruling"
+new = "Not shown. The nearest case, one developer's questions to models during training, names no change to a later model's training"
+why = "The one case found was left for John to decide. He ruled that it does not meet the test, because no change to a later model's training is named, and that it stays in the limits as the nearest case. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+[[history]]
+date = 2026-12-20
+field = "found"
+old = "counts = undecided (the place found for Anthropic, November 9th, 2026)"
+new = "counts = no"
+why = "The place found was marked as not decided. It is now marked as not counted, by the same ruling. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "(first limit) Whether one developer's case meets the test. ... The place is marked as not decided, for John."
+new = "(first limit) The nearest case, at one developer. ... John ruled on December 20th, 2026 that the case does not meet the test, because no page names a change made to a later model's training. It stays here as the nearest case."
+why = "The limit set the case out for John, and now records his ruling on it. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
 
 # Checked against its sources on 2026-12-19 by a session that did not write the record
 # (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the

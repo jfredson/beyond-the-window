@@ -9,9 +9,9 @@ added = 2026-12-19
 first_pass = true
 limits = [
   "For six of the nine developers searched, no search was made for this thing on its own; the searches made for the two things before it covered them.",
-  "A long-running account built on an AI model by a private person was seen only in search results, and no page of its own was opened, so it is not a source here. It would fall outside \"operator\" if that means an organization only, as John ruled for the entry on resources under a model's own control.",
+  "A long-running account built on an AI model by a private person was seen only in search results, and no page of its own was opened, so it is not a source here. It would fall outside \"operator\" in any case, because the account is run by a private person.",
 ]
-notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing I of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing I of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
 
 [state]
 words = "Not found. Nothing comes near twelve months on a project a model chose"
@@ -112,6 +112,20 @@ words = "One search for a model carrying a project it chose over many months, na
 date = 2026-12-19
 developer = "Google"
 words = "One search for a model carrying a project it chose over many months, naming both this developer and OpenAI. A long run of a game by one of its models was found to be run by a private developer, on a game he chose, and its page was not opened. Nothing found."
+
+[[history]]
+date = 2026-12-20
+field = "notes"
+old = "(no note on what \"operator\" means)"
+new = "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged."
+why = "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "It would fall outside \"operator\" if that means an organization only, as John ruled for the entry on resources under a model's own control."
+new = "It would fall outside \"operator\" in any case, because the account is run by a private person."
+why = "The question the limit left open was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
 
 # Checked against its sources on 2026-12-19 by a session that did not write the record
 # (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the

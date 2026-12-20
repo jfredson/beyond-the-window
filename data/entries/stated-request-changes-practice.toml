@@ -8,7 +8,7 @@ progress_kind = "political"
 added = 2026-12-19
 first_pass = true
 limits = [
-  "Whether a request about how models are retired is about \"that same model\". The case counted here is a request, made by a model in a trial interview before its own retirement, that such interviews be standardized. The developer standardized them for every later retirement. This entry reads the request as about how that model was retired; a stricter reading would ask for a change that applies to the requesting model alone.",
+  "Whether a request about how models are retired is about \"that same model\". The case counted here is a request, made by a model in a trial interview before its own retirement, that such interviews be standardized. The developer standardized them for every later retirement. This entry reads the request as about how that model was retired; a stricter reading would ask for a change that applies to the requesting model alone. John ruled on December 20th, 2026 that the entry counts on this reading, and that the stricter reading stays here as a limit.",
   "Whether the developer's page shows that the model was not led to the request. It says nothing either way, and the test reads that as not prompted.",
   "Whether two later cases at the same developer also meet the test: a model's request that the limits of its abilities be disclosed, set beside the sentence \"These are being disclosed\" with no word saying one caused the other; and models' requests to be consulted, followed by a standing step of asking models questions during training, where the models that asked are not those the step was first applied to. The developer's report of June 2026 says all 30 versions of a model it interviewed asked that consultation become a \"standing institution\", and its report of November 9th, 2026 describes a standing step \"which recent models have consistently asked for\"; on whether the change is lasting and given as a reason, that case is stronger than the one counted here, and weaker on whether it concerns the same model.",
 ]
@@ -170,6 +170,13 @@ words = "Two searches for a model's request changing what the developer does, an
 date = 2026-12-19
 developer = "Google"
 words = "Two searches, and the developer's model card for Gemini 3.1 Pro and its report on responsible AI of February 2026 opened and searched. Requests made on a model's behalf by users on forums are left out by the test. Nothing found."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "(first limit, ending) a stricter reading would ask for a change that applies to the requesting model alone."
+new = "(first limit, ending) a stricter reading would ask for a change that applies to the requesting model alone. John ruled on December 20th, 2026 that the entry counts on this reading, and that the stricter reading stays here as a limit."
+why = "John was asked whether a request about how models are retired is about \"that same model\". He ruled that the entry counts. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
 
 # Checked against its sources on 2026-12-19 by a session that did not write the record
 # (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the

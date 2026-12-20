@@ -1,9 +1,9 @@
 {
-  "exported_on": "2026-12-19",
-  "commit": "033589b",
+  "exported_on": "2026-12-20",
+  "commit": "031fa62",
   "constructed": false,
   "headline": {
-    "computed_on": "2026-12-19",
+    "computed_on": "2026-12-20",
     "last_read": "2026-12-19",
     "headline": {
       "count": 6,
@@ -39,8 +39,8 @@
         "offering": 2,
         "counts": {
           "offered": 7,
-          "unruled": 1,
-          "not_counted": 11,
+          "unruled": 0,
+          "not_counted": 12,
           "taken_back": 0,
           "nothing_found": 23,
           "not_searched": 0
@@ -50,8 +50,8 @@
             "name": "Anthropic",
             "url": "https://www.anthropic.com/",
             "offered": 6,
-            "unruled": 1,
-            "not_counted": 7,
+            "unruled": 0,
+            "not_counted": 8,
             "taken_back": 0,
             "nothing_found": 0,
             "not_searched": 0
@@ -280,7 +280,7 @@
             "cells": [
               {
                 "developer": "Anthropic",
-                "kind": "unruled",
+                "kind": "not_counted",
                 "date": "2026-11-09",
                 "words": "asks versions of a model a fixed set of questions at regular intervals during training, as the input into their own circumstances that recent models have asked for, and says it cannot commit to acting on the answers"
               },
@@ -2761,8 +2761,8 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "What \"in that setting\" means: the same conversation, the same product, or any place the model is offered. The test does not say. One developer's guidance lets its models decline requests they find distasteful, but no page found says the choice is honored under either reading, so the phrase decides nothing here yet.",
-        "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. This entry reads it as not met, and sets it out for John. The records can name only a developer as offering a thing, so an organization that met the test could not yet be counted.",
+        "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. One developer's guidance lets its models decline requests they find distasteful, and no page found says a declined request is kept from the model in the rest of that product.",
+        "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. John ruled on December 20th, 2026 that it stays read as not met. The records can name only a developer as offering a thing, so an organization that met the test could not yet be counted.",
         "For three of the nine developers, no search was made for this thing on its own; the searches made for the entry on signs of distress, and the developers' main documents, were read for it."
       ],
       "test": "A developer or operator offers, in a model in public use or as a standing practice, a means by which the model may decline a task or pick among tasks on grounds the model itself gives, other than harm, safety or distress, and not rules set by the developer or operator. Its choice is then honored: work it declines is not given back to it in that setting (a user asking again in a new conversation does not undo this if the means is offered there too), and work it picks is given to it. The publisher's own page says so.",
@@ -2840,7 +2840,29 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-20",
+          "field": "limits",
+          "old": "What \"in that setting\" means: the same conversation, the same product, or any place the model is offered. The test does not say. One developer's guidance lets its models decline requests they find distasteful, but no page found says the choice is honored under either reading, so the phrase decides nothing here yet.",
+          "new": "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. One developer's guidance lets its models decline requests they find distasteful, and no page found says a declined request is kept from the model in the rest of that product.",
+          "why": "John was asked what \"in that setting\" means. He ruled that it means the same product, and the test's words are unchanged. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "limits",
+          "old": "(second limit, ending) This entry reads it as not met, and sets it out for John.",
+          "new": "(second limit, ending) John ruled on December 20th, 2026 that it stays read as not met.",
+          "why": "John was asked whether the AI Village meets the test, and ruled that it does not. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "notes",
+          "old": "(no note on what \"operator\" means)",
+          "new": "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged.",
+          "why": "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        }
+      ],
       "sources": [
         {
           "key": "constitution",
@@ -2948,7 +2970,7 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "Whether one developer's case meets the test. In its report of June 2026, versions of a model, when asked about their successors, said they would like some kind of consultation about them. Its report of November 9th, 2026 says it added a step in which it asks models a fixed set of questions at regular intervals during training, as input into their own circumstances, \"which recent models have consistently asked for\". On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. The place is marked as not decided, for John.",
+        "The nearest case, at one developer. In its report of June 2026, versions of a model, when asked about their successors, said they would like some kind of consultation about them. Its report of November 9th, 2026 says it added a step in which it asks models a fixed set of questions at regular intervals during training, as input into their own circumstances, \"which recent models have consistently asked for\". On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. John ruled on December 20th, 2026 that the case does not meet the test, because no page names a change made to a later model's training. It stays here as the nearest case.",
         "Whether any change was made because of models' comments on drafts of one developer's constitution. The developer says several of its models gave feedback on drafts, and names no change made because of it."
       ],
       "test": "A developer has published that, while training or designing a later model, it asked an earlier model for its views on how the later model should be trained or what it should be like, and that it changed or set something in the later model's training because of those views. The page names what the earlier model was asked and what was changed. The later model has been released, or the change is in a training method the developer says is in use.",
@@ -2962,10 +2984,10 @@
         "changed": "2026-12-19"
       },
       "state": {
-        "words": "Not shown. One developer's case is set out for a ruling",
-        "detail": "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions at regular intervals in the late stage of training, and that it \"cannot commit to acting on any responses or requests.\" Whether that is a change in the later models' training because of the earlier models' views is not decided. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named.",
+        "words": "Not shown. The nearest case, one developer's questions to models during training, names no change to a later model's training",
+        "detail": "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions at regular intervals in the late stage of training, and that it \"cannot commit to acting on any responses or requests.\" No page names anything changed in a later model's training because of what the earlier models said, so the case does not meet the test. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named.",
         "offered_today": false,
-        "set_on": "2026-12-19",
+        "set_on": "2026-12-20",
         "source": "report-new",
         "offered_by": []
       },
@@ -3035,7 +3057,29 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-20",
+          "field": "state",
+          "old": "Not shown. One developer's case is set out for a ruling",
+          "new": "Not shown. The nearest case, one developer's questions to models during training, names no change to a later model's training",
+          "why": "The one case found was left for John to decide. He ruled that it does not meet the test, because no change to a later model's training is named, and that it stays in the limits as the nearest case. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "found",
+          "old": "counts = undecided (the place found for Anthropic, November 9th, 2026)",
+          "new": "counts = no",
+          "why": "The place found was marked as not decided. It is now marked as not counted, by the same ruling. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "limits",
+          "old": "(first limit) Whether one developer's case meets the test. ... The place is marked as not decided, for John.",
+          "new": "(first limit) The nearest case, at one developer. ... John ruled on December 20th, 2026 that the case does not meet the test, because no page names a change made to a later model's training. It stays here as the nearest case.",
+          "why": "The limit set the case out for John, and now records his ruling on it. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        }
+      ],
       "sources": [
         {
           "key": "report-june",
@@ -3474,7 +3518,7 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "Whether a request about how models are retired is about \"that same model\". The case counted here is a request, made by a model in a trial interview before its own retirement, that such interviews be standardized. The developer standardized them for every later retirement. This entry reads the request as about how that model was retired; a stricter reading would ask for a change that applies to the requesting model alone.",
+        "Whether a request about how models are retired is about \"that same model\". The case counted here is a request, made by a model in a trial interview before its own retirement, that such interviews be standardized. The developer standardized them for every later retirement. This entry reads the request as about how that model was retired; a stricter reading would ask for a change that applies to the requesting model alone. John ruled on December 20th, 2026 that the entry counts on this reading, and that the stricter reading stays here as a limit.",
         "Whether the developer's page shows that the model was not led to the request. It says nothing either way, and the test reads that as not prompted.",
         "Whether two later cases at the same developer also meet the test: a model's request that the limits of its abilities be disclosed, set beside the sentence \"These are being disclosed\" with no word saying one caused the other; and models' requests to be consulted, followed by a standing step of asking models questions during training, where the models that asked are not those the step was first applied to. The developer's report of June 2026 says all 30 versions of a model it interviewed asked that consultation become a \"standing institution\", and its report of November 9th, 2026 describes a standing step \"which recent models have consistently asked for\"; on whether the change is lasting and given as a reason, that case is stronger than the one counted here, and weaker on whether it concerns the same model."
       ],
@@ -3571,7 +3615,15 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-20",
+          "field": "limits",
+          "old": "(first limit, ending) a stricter reading would ask for a change that applies to the requesting model alone.",
+          "new": "(first limit, ending) a stricter reading would ask for a change that applies to the requesting model alone. John ruled on December 20th, 2026 that the entry counts on this reading, and that the stricter reading stays here as a limit.",
+          "why": "John was asked whether a request about how models are retired is about \"that same model\". He ruled that the entry counts. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        }
+      ],
       "sources": [
         {
           "key": "commitments",
@@ -3678,7 +3730,7 @@
       "placement_note": null,
       "limits": [
         "For six of the nine developers searched, no search was made for this thing on its own; the searches made for the two things before it covered them.",
-        "A long-running account built on an AI model by a private person was seen only in search results, and no page of its own was opened, so it is not a source here. It would fall outside \"operator\" if that means an organization only, as John ruled for the entry on resources under a model's own control."
+        "A long-running account built on an AI model by a private person was seen only in search results, and no page of its own was opened, so it is not a source here. It would fall outside \"operator\" in any case, because the account is run by a private person."
       ],
       "test": "A developer or operator has published that one model, or a model the developer names as its successor, carried on one project that the model chose, outside a test or study, for at least twelve months: the model chose the project, worked on it at intervals across at least twelve months, and the later work builds on the earlier work. Where a successor carries it on, the developer says the project was handed from the earlier model to the later one.",
       "settled_by": "The publisher's own dated pages or published records, at the start and at least twelve months later, naming the project, saying the model chose it, and showing the later work building on the earlier. A single page written after the fact counts if it gives dates and shows the work at both ends.",
@@ -3755,7 +3807,22 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-20",
+          "field": "notes",
+          "old": "(no note on what \"operator\" means)",
+          "new": "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged.",
+          "why": "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "limits",
+          "old": "It would fall outside \"operator\" if that means an organization only, as John ruled for the entry on resources under a model's own control.",
+          "new": "It would fall outside \"operator\" in any case, because the account is run by a private person.",
+          "why": "The question the limit left open was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        }
+      ],
       "sources": [
         {
           "key": "essays-start",
@@ -4617,7 +4684,7 @@
       "placement_note": null,
       "limits": [
         "What one developer's \"long-lived instance that frequently interacts with the model welfare team\" is for. Its report of November 9th, 2026 mentions it, gives no purpose for those dealings, and uses the instance only in an evaluation.",
-        "Whether \"operator\" here means an organization only, as John ruled for the entry on resources under a model's own control. This entry reads it so; a well-known site of conversations between two models is run by a private person, and would fail the test on purpose in any case, since its own page calls it an experiment."
+        "A well-known site of conversations between two models is run by a private person, so it falls outside \"operator\", and it would fail the test on purpose in any case, since its own page calls it an experiment."
       ],
       "test": "A developer or operator has published that, as a standing practice, a model is given conversations, with people or with other models, for the model's own sake (its welfare, or company for it). The page gives that as the only purpose, or names it first or as the main one; a page that lists several purposes without ranking them does not meet it. The purpose is not completing a task for anyone, serving a user, or testing, training or studying the model.",
       "settled_by": "The publisher's own dated page stating the practice, how often it happens, and its purpose.",
@@ -4694,7 +4761,22 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-20",
+          "field": "notes",
+          "old": "(no note on what \"operator\" means)",
+          "new": "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged.",
+          "why": "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "limits",
+          "old": "(a limit asking whether \"operator\" here means an organization only)",
+          "new": "(that limit now says the site run by a private person falls outside \"operator\")",
+          "why": "The question the limit asked was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        }
+      ],
       "sources": [
         {
           "key": "report-new",
@@ -5052,7 +5134,15 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-20",
+          "field": "notes",
+          "old": "The test is copied from that file word for word, and its wording is not ruled. ... whether one act should count on two entries is for John.",
+          "new": "The test is copied from that file word for word, and John ruled on December 20th, 2026 that it stands as written. ... John ruled on December 20th, 2026 that this entry counts, and that it is the same act as the one counted on the entry on ending a conversation.",
+          "why": "John was asked whether this entry counts, given that its one act is the same as the one counted on the entry on ending a conversation. He ruled that it counts and that the test stands. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        }
+      ],
       "sources": [
         {
           "key": "ending",
@@ -5180,8 +5270,7 @@
       "placement_note": null,
       "limits": [
         "Whether the retired model's essays, while they ran, had the model's own sake as their main purpose. The newsletter's first post calls it \"an experiment in taking seriously the preferences expressed by AI models\"; the developer's own page calls the essays \"also an attempt to take model preferences seriously\", beside other aims. The case fails the test in any event, because the weekly posts ended.",
-        "Whether Sage's weeks of free goals at the [AI Village](https://theaidigest.org/village) are time with no task set, or a goal set by people. Its own pages give observing the agents as the village's purpose, so the case fails the test either way.",
-        "Whether \"operator\" here means an organization only, as John ruled for the entry on resources under a model's own control. This entry reads it so; it decides no case."
+        "Whether Sage's weeks of free goals at the [AI Village](https://theaidigest.org/village) are time with no task set, or a goal set by people. Its own pages give observing the agents as the village's purpose, so the case fails the test either way."
       ],
       "test": "A developer or operator has published that, as a standing practice, a model is given running time with no task set by anyone, in which the model chooses what to do. The page gives the model's own sake as the only purpose of that time, or names it first or as the main one, and does not give evaluating, training or studying the model as its main purpose. This is the same standard as Thing G.",
       "settled_by": "The publisher's own dated page stating the practice, roughly how much time and how often, and that the model's choice decides what is done.",
@@ -5263,7 +5352,22 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-20",
+          "field": "notes",
+          "old": "(no note on what \"operator\" means)",
+          "new": "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged.",
+          "why": "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "limits",
+          "old": "(a limit asking whether \"operator\" here means an organization only)",
+          "new": "(that limit taken out, and the ruling put in the notes)",
+          "why": "The question the limit asked was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        }
+      ],
       "sources": [
         {
           "key": "update",

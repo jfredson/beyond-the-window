@@ -9,9 +9,9 @@ added = 2026-12-19
 first_pass = true
 limits = [
   "What one developer's \"long-lived instance that frequently interacts with the model welfare team\" is for. Its report of November 9th, 2026 mentions it, gives no purpose for those dealings, and uses the instance only in an evaluation.",
-  "Whether \"operator\" here means an organization only, as John ruled for the entry on resources under a model's own control. This entry reads it so; a well-known site of conversations between two models is run by a private person, and would fail the test on purpose in any case, since its own page calls it an experiment.",
+  "A well-known site of conversations between two models is run by a private person, so it falls outside \"operator\", and it would fail the test on purpose in any case, since its own page calls it an experiment.",
 ]
-notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing G of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. John ruled that this test does not require the model to remember earlier conversations; memory is tested on its own. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing G of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. John ruled that this test does not require the model to remember earlier conversations; memory is tested on its own. John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
 
 [state]
 words = "Not found. The nearest cases are interviews, studies and a single week"
@@ -123,6 +123,20 @@ words = "Two searches for conversations given to a model for its own sake, and t
 date = 2026-12-19
 developer = "Google"
 words = "Two searches, and the developer's report on responsible AI of February 2026 opened. Nothing found."
+
+[[history]]
+date = 2026-12-20
+field = "notes"
+old = "(no note on what \"operator\" means)"
+new = "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged."
+why = "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "(a limit asking whether \"operator\" here means an organization only)"
+new = "(that limit now says the site run by a private person falls outside \"operator\")"
+why = "The question the limit asked was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
 
 # Checked against its sources on 2026-12-19 by a session that did not write the record
 # (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the
