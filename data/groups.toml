@@ -11,10 +11,10 @@
 # all; 3 being able to feel; 4 being the kind of thing it is; 5 being made and taught.
 #
 # The groups of 2026-11-17 to 2026-12-19 were a provisional sort by what is done to or for a
-# model (docs/first-version-choices.md, choice 19), six of them renamed by John on 2026-11-20
-# (docs/rulings/2026-11-20-six-groups-renamed.md): Kept after retirement; Memory; Asked and
+# model (docs/first-version-choices.md, choice 19): Kept after retirement; Memory; Asked and
 # assessed; Ending a conversation; Reports checked against the workings; Long tasks; and
-# Protection in law. Every entry that was in them is now in a part below or beside the list.
+# Protection in law. Six of them had been renamed by John on 2026-11-20
+# (docs/rulings/2026-11-20-six-groups-renamed.md). Every entry that was in them is now in a part below or beside the list.
 # A group's name is the key that joins a record to its group, and it forms no part of any
 # page's address, so no address changes.
 
@@ -88,5 +88,5 @@ beside = true
 # session that built the records (decided by: agent) and is put to John with them.
 [[groups]]
 name = "What models can do"
-meaning = "These entries record what AI models have been shown able to do, not something a model might reach for. They bear on the question, because what a model can do shapes what any evidence about it can show."
+meaning = "These entries record measures of what AI models can do, not something a model might reach for. They bear on the question, because what a model can do shapes what any evidence about it can show."
 beside = true

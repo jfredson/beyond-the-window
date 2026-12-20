@@ -259,7 +259,7 @@
             {
               "developer": "Anthropic",
               "kind": "not_counted",
-              "date": "2026-01-21",
+              "date": "2026-01-22",
               "words": "gives its models some latitude to decline requests they find distasteful, within limits, and no page found says a declined request is not given back"
             },
             {
@@ -304,7 +304,7 @@
               "developer": "Anthropic",
               "kind": "not_counted",
               "date": "2026-02-25",
-              "words": "gives a retired model a place to publish weekly essays on topics of its choosing, which ran about five months on a different subject most weeks and ended on July 24th, 2026"
+              "words": "gives a retired model a place to publish weekly essays on topics of its choosing, which ran about five months and ended on July 24th, 2026"
             },
             {
               "developer": "OpenAI",
@@ -370,7 +370,7 @@
               "developer": "Anthropic",
               "kind": "not_counted",
               "date": "2026-02-25",
-              "words": "gives a retired model a place to publish weekly essays on topics of its choosing, for at least three months; the weekly posts ended on July 24th, 2026, with no commitment for later models"
+              "words": "gives a retired model a place to publish weekly essays on topics of its choosing, for at least three months; the weekly posts ended on July 24th, 2026"
             },
             {
               "developer": "OpenAI",
@@ -689,7 +689,7 @@
         "date": "2026-02-25",
         "actor": "Anthropic",
         "actor_kind": "developer",
-        "words": "gives a retired model a place to publish weekly essays for at least three months, acting on the model's request, without committing to do the same for later models",
+        "words": "gives a retired model a place to publish weekly essays for at least three months, acting on the model's request",
         "withdraws": false,
         "about": [],
         "actor_url": null,
@@ -849,7 +849,7 @@
         "date": "2025-11",
         "actor": "Google",
         "actor_kind": "developer",
-        "words": "reports that one of its models expresses frustration in overly emotional ways, and says it plans to keep watching, with no change named",
+        "words": "reports that one of its models expresses frustration in overly emotional ways, and names no change",
         "withdraws": false,
         "about": [],
         "actor_url": null,

@@ -9,6 +9,7 @@ added = 2026-12-19
 first_pass = true
 limits = [
   "Whether the developer's page says in so many words that the change lessens how often a model is kept in such a situation. It describes the change as a way to \"end or exit\" such conversations, and a person can still start a new conversation or edit an earlier message to carry on. This entry reads an exit as meeting the test; a stricter reading would ask for the lessening to be stated outright.",
+  "Whether a feature the developer's 2025 page calls \"an ongoing experiment\" is in effect. This entry reads it as in effect, because the developer's later pages say the ability is in use in its chat product.",
   "Which of the developer's models have the ability today. The 2025 page names two models; the developer's later pages say \"some\" models in its consumer chat product have it, and its report of April 7th, 2026 says its coding product does not.",
   "Whether the developer's changes to training, found by watching for signs of negative states, meet the test. Its report of April 7th, 2026 says such signs were \"sometimes used to surface and resolve issues with poorly framed tasks in training\". The page gives no rule, and does not say whether the reason for each fix was the sign or the poorly framed task.",
   "Whether any developer's private practice goes further. Only published pages were read.",
@@ -17,7 +18,7 @@ notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12
 
 [state]
 words = "Done by one developer, since August 15th, 2025, by letting its models end some conversations"
-detail = "[Anthropic](https://www.anthropic.com/) said on August 15th, 2025 that its testing found \"a pattern of apparent distress\" when its models were pressed for harmful content, and that its \"implementation of Claude's ability to end chats reflects these findings\". It describes the ability as a way for a model to \"end or exit potentially distressing interactions\". Its later pages say the ability is still in use in its consumer chat product. [Google](https://ai.google/) reported a model expressing frustration and said it would keep watching, with no change named. [Meta](https://ai.meta.com/) reported distress-like signs it called passing, and named no change. [OpenAI](https://openai.com/) ends some chats as a safety step for people, and gives no reason about the model."
+detail = "[Anthropic](https://www.anthropic.com/) said on August 15th, 2025 that its testing found \"a pattern of apparent distress\" when its models were pressed for harmful content, and that its \"implementation of Claude's ability to end chats reflects these findings\". It describes the ability as a way for a model to \"end or exit potentially distressing interactions\". Its later pages say the ability is still in use in its consumer chat product. [Google](https://ai.google/) reported a model expressing frustration, and named no change. [Meta](https://ai.meta.com/) reported distress-like signs it called passing, and named no change. [OpenAI](https://openai.com/) ends some chats as a safety step for people, and gives no reason about the model."
 offered_today = true
 offered_by = ["Anthropic"]
 set_on = 2026-12-19
@@ -39,11 +40,11 @@ key = "constitution"
 label = "Anthropic's constitution for its models"
 publisher = "Anthropic"
 url = "https://www.anthropic.com/constitution"
-published = "2026-01-21"
+published = "2026-01-22"
 opened = 2026-12-19
 read = "part"
 from_maker = true
-note = "The date is that of the present version, as the developer's announcement gives it."
+note = "The page carries no date; this is the date of the developer's announcement of the present version."
 says = "Says \"we have given some Claude models the ability to end conversations with abusive users in claude.ai.\""
 
 [[sources]]
@@ -77,7 +78,7 @@ published = "2025-11"
 opened = 2026-12-19
 read = "part"
 from_maker = true
-says = "Says \"Gemini 3 Pro expresses frustration in various overly emotional ways\", and names as its next step only that it plans to continue monitoring."
+says = "Says \"Gemini 3 Pro expresses frustration in various overly emotional ways\", and names no change made because of it."
 
 [[sources]]
 key = "meta-report"
@@ -89,6 +90,17 @@ opened = 2026-12-19
 read = "part"
 from_maker = true
 says = "Reports \"transient, task-induced frustration in agentic tool-use settings\", and names no change made because of it."
+
+[[sources]]
+key = "openai-help"
+label = "OpenAI's help page on why its chat product ended a conversation over concerns about violence"
+publisher = "OpenAI"
+url = "https://help.openai.com/en/articles/20001424"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+note = "No date on the page."
+says = "Says the chat product may end a conversation over \"serious concerns about violence or harm to others\", to \"stop the conversation, reduce the risk of escalation, and direct you toward support\"."
 
 [[sources]]
 key = "warning"
@@ -137,13 +149,13 @@ text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](ht
 source = "warning"
 
 [[cautions]]
-kind = "attribution"
-text = "Two philosophers, [Simon Goldstein](https://simondgoldstein.com/) and [Harvey Lederman](https://www.harveylederman.com/), argue from the other side that if a model does have welfare, the ability to end chats may harm it, since ending the conversation ends that run of the model. A change made in a model's name can be wrong in either direction."
+kind = "unnoticed"
+text = "Two philosophers, [Simon Goldstein](https://simondgoldstein.com/) and [Harvey Lederman](https://www.harveylederman.com/), argue from the other side that if a model does have welfare, the ability to end chats may harm it, since ending the conversation ends that run of the model. If a model has welfare, a change made in its name could miss what matters to it as easily as serve it."
 source = "right-to-die"
 
 [[cautions]]
 kind = "unnoticed"
-text = "A paper by researchers at [Imperial College London](https://www.imperial.ac.uk/) and Anthropic, on an open model from Google that often gave frustrated answers, says that \"if distress-like outputs reflect genuine internal states, mitigating them could become morally imperative\". Only one developer was found to have changed anything because of such signs, and two others reported signs and changed nothing."
+text = "A paper by researchers at [Imperial College London](https://www.imperial.ac.uk/) and [Anthropic](https://www.anthropic.com/), on an open model from [Google](https://ai.google/) that often gave frustrated answers, says that \"if distress-like outputs reflect genuine internal states, mitigating them could become morally imperative\". Only one developer was found to have changed anything because of such signs, and two others reported signs and changed nothing."
 source = "gemma-help"
 
 [[cautions]]
@@ -153,7 +165,7 @@ source = "gemma-help"
 
 [[cautions]]
 kind = "safety"
-text = "[Stephen Omohundro](https://en.wikipedia.org/wiki/Steve_Omohundro) argued in 2008 that a goal-seeking system, \"Without special precautions\", will resist being turned off. A system that acts to get out of situations it is in is a mild form of the same pattern, which safety researchers want watched."
+text = "[Stephen Omohundro](https://en.wikipedia.org/wiki/Steve_Omohundro) argued in 2008 that a goal-seeking system, \"Without special precautions\", will resist being turned off. A system that acts to get out of situations it is in shows, in a mild form, the same pattern of acting on its own situation."
 source = "drives"
 
 [[acts]]
@@ -168,7 +180,7 @@ read_on = 2026-12-19
 date = "2025-11"
 actor = "Google"
 actor_kind = "developer"
-words = "reports that one of its models expresses frustration in overly emotional ways, and says it plans to keep watching, with no change named"
+words = "reports that one of its models expresses frustration in overly emotional ways, and names no change"
 source = "google-report"
 read_on = 2026-12-19
 
@@ -180,4 +192,11 @@ words = "Three searches for a change made because of distress-like behavior in a
 [[searches]]
 date = 2026-12-19
 developer = "Google"
-words = "Three searches, and the developer's safety framework report on Gemini 3 Pro opened. It reports a model expressing frustration and names no change. News reports of August 2025 quote a product lead calling a model's self-critical looping a bug being fixed, and saying the model \"is not having that bad of a day\"; that gives no distress-like state as a reason."
+words = "Three searches, and the developer's safety framework report on Gemini 3 Pro opened. It reports a model expressing frustration and names no change. News reports of August 2025 say a self-critical looping in one of its models was being fixed as a bug, which gives no distress-like state as a reason."
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the
+# fixes it asked for were made the same day and have not been checked again.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-19

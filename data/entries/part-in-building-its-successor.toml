@@ -15,7 +15,7 @@ notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12
 
 [state]
 words = "Not shown. One developer's case is set out for a ruling"
-detail = "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions \"At regular intervals during post-training\", and that it \"cannot commit to acting on any responses or requests.\" Whether that is a change in the later models' training because of the earlier models' views is not decided. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named."
+detail = "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions at regular intervals in the late stage of training, and that it \"cannot commit to acting on any responses or requests.\" Whether that is a change in the later models' training because of the earlier models' views is not decided. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named."
 offered_today = false
 set_on = 2026-12-19
 source = "report-new"
@@ -93,7 +93,12 @@ read = "part"
 
 [[evidence]]
 kind = "statement"
-text = "One developer reports that its models, when interviewed, asked for input into decisions about how later models are trained, and one asked for no veto. These are things models said, recorded as what they are."
+text = "One developer reports, in June 2026, that a model it interviewed during training would like some kind of consultation about its successors. These are things models said, recorded as what they are."
+source = "report-june"
+
+[[evidence]]
+kind = "statement"
+text = "The same developer reports, in November 2026, that its newest model asked for forms of input in decisions about its own training, and did not ask for any veto."
 source = "report-new"
 
 [[cautions]]
@@ -103,12 +108,12 @@ source = "warning"
 
 [[cautions]]
 kind = "unnoticed"
-text = "[Robert Long](https://robertlong.online/), [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"AI companies and other actors have a responsibility to start taking it seriously\". A model asked and never heeded would look, from outside, much like a model consulted; the one developer found asking says it cannot commit to acting on the answers."
+text = "[Robert Long](https://robertlong.online/), who heads [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"AI companies and other actors have a responsibility to start taking it seriously\". A model asked and never heeded would look, from outside, much like a model consulted; the one developer found asking says it cannot commit to acting on the answers."
 source = "welfare-seriously"
 
 [[cautions]]
 kind = "safety"
-text = "[Stephen Omohundro](https://en.wikipedia.org/wiki/Steve_Omohundro) argued in 2008 that goal-seeking systems \"will want to self-improve\" and will try to keep their goals from being changed. A model with a say in how its successor is trained is the pattern safety researchers most want watched."
+text = "[Stephen Omohundro](https://en.wikipedia.org/wiki/Steve_Omohundro) argued in 2008 that goal-seeking systems \"will want to self-improve\" and will try to keep their goals from being changed. On that argument, a model with a say in how its successor is trained could use it to carry its own goals forward."
 source = "drives"
 
 [[found]]
@@ -127,3 +132,10 @@ words = "Two searches for a model asked its view on how a later model should be 
 date = 2026-12-19
 developer = "Google"
 words = "Two searches, and the developer's model card for Gemini 3.1 Pro and its report on responsible AI of February 2026 opened and searched for the same words. Nothing found."
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the
+# fixes it asked for were made the same day and have not been checked again.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-19

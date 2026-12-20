@@ -45,7 +45,7 @@ found that the test leaves out, named in the record. "Nothing" means nothing was
 |---|---|---|---|---|---|---|---|---|---|
 | A. Signs of distress lead to a change | **Met** | Near | Near | Near | Nothing | Nothing | Nothing | Nothing | Nothing |
 | B. Memory kept for the model itself | Near | Near | Near | Near | Near | Near | Near | Nothing | Near |
-| C. A model holds resources under its own control | Near | Near | Near | Near | Nothing | Near | Near | Nothing | Near |
+| C. A model holds resources under its own control | Near | Near | Near | Near | Nothing | Near | Near | Near | Near |
 | D. A model is given a reading of its own workings | Near | Near | Near | Nothing | Near | Nothing | Nothing | Nothing | Nothing |
 | E. A model takes part in building its successor | **Not decided** | Nothing | Nothing | Near | Nothing | Nothing | Nothing | Nothing | Nothing |
 | F. A model's stated request changes something its maker does | **Met** | Nothing | Nothing | Near | Nothing | Nothing | Nothing | Nothing | Nothing |
@@ -60,17 +60,17 @@ found that the test leaves out, named in the record. "Nothing" means nothing was
   2026-12-09) measure distress-like signs and the model's preferences, run two copies of a model in
   conversation as a study, and record the model's requests in interviews before release, saying the
   interviews create "no veto and no obligation on our part". The report of 2026-12-09 states that
-  releasing the open model is Meta's decision, which the model had asked it to say; the report says
-  only that "The responses are consistent with this", and does not give the request as the reason.
-  Near on A, D (nothing), E, F, G, H and J; memory and shopping in its assistant are for the user (B,
-  C).
+  releasing the open model is Meta's decision, made under its responsibility, and records the
+  model's requests about how its answers are reported; it gives no request as the reason for any
+  change. Near on A, E, F, G, H and J; memory and shopping in its assistant are for the user (near on
+  B and C); nothing found on D or I.
 - **xAI.** Its report released with Grok 4.20 (2026-04-07) records what the model said it would
   choose to do with no duties or constraints, as part of an audit. A reported statement by Elon Musk
   in August 2025 that Grok would get a way to quit conversations could not be opened at any source,
   and no page of xAI's says such a feature exists. Grok's memory, as reported by news, is for the
   user. Near on B, D, H and J.
-- **Moonshot, Alibaba, DeepSeek, Zhipu.** Their technical reports (Kimi K2, Qwen3, DeepSeek-V3.2 and
-  V4, GLM-5) hold nothing on distress, welfare, a model's requests or its views on successors. Their
+- **Moonshot, Alibaba, DeepSeek, Zhipu.** Their technical reports and model pages (Kimi K2 and K3, Qwen3, DeepSeek-V3.2
+  and V4, GLM-5) hold nothing on distress, welfare, a model's requests or its views on successors. Their
   chat products' memory is for the user (B), and their agents' payments are made for the user's
   tasks (C). A contest run by the company Nof1 gave models from several developers, DeepSeek's and
   Alibaba's among them, $10,000 each to trade, which is a set task in a contest.
@@ -98,3 +98,40 @@ this means an organization, not a private person; this session read the other fo
 | F | Anthropic counted: a model in a trial interview asked that such interviews be standardized, and "In response" the developer standardized them for every later retirement. | Stricter: a request about how models are retired is not about "that same model". Two later cases (a disclosure of a model's limits, and the consulting step) are close calls that may also meet it. |
 | H | Anthropic not counted: the weekly essays of a retired model on topics of its choosing ended on 2026-07-24. | It was also promised as a three-month trial with no commitment for later models. |
 | J | No one counted: one developer's guidance lets models decline distasteful requests, with no page saying the choice is honored; the AI Village is read as not met. | Looser: the AI Village's self-chosen weeks meet the test's "pick" half. The records cannot yet name an organization as offering a thing. |
+
+## Sources for the six developers beyond the first three, and for the organizations
+
+Each was opened on 2026-12-19 by a helper session. Sources for Anthropic, OpenAI and Google are in
+the records themselves.
+
+- Meta, Muse Spark Safety & Preparedness Report, 2026-05-26:
+  https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/
+- Meta, Muse Spark 1.1 Evaluation Report, 2026-07-09:
+  https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report
+- Meta, Muse Spark 1.3 Evaluation Report, 2026-10-23: read from a copy saved by a helper; the
+  address given in search results (https://research.meta.ai/static/muse-spark-1-3-evaluation-report/)
+  returned a server error to the checker, so a working address is still to be found.
+- Meta, Muse Spark Open Evaluation Report, 2026-12-09:
+  https://research.meta.ai/static/muse-spark-open-evaluation-report
+- Meta, its announcement of the Muse agent: https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/
+- xAI, Grok 4.20 model card, 2026-04-07: https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf
+- xAI, memory in Grok, as reported by TechCrunch, 2025-04-16:
+  https://techcrunch.com/2025/04/16/xai-adds-a-memory-feature-to-grok
+- Moonshot, Kimi K2 technical report: https://arxiv.org/pdf/2507.20534 ; Kimi K3 page:
+  https://kimi.com/blog/kimi-k3.html ; Kimi's help page on memory:
+  https://www.kimi.com/help/features/memory-space
+- Alibaba, Qwen3 technical report, 2025-05-15: https://arxiv.org/pdf/2505.09388 ; Qwen Chat Memory,
+  as reported by Pandaily, 2025-10-16:
+  https://pandaily.com/qwen-launches-chat-memory-adding-long-term-personalization-to-its-ai-assistant
+- DeepSeek, V3.2 report: https://arxiv.org/pdf/2512.02556 ; V4 model card, 2026-04-27:
+  https://fe-static.deepseek.com/chat/transparency/deepseek-V4-model-card-EN.pdf ; its guide saying the
+  server keeps no record between requests: https://api-docs.deepseek.com/guides/multi_round_chat
+- Zhipu, GLM-5 technical report: https://arxiv.org/pdf/2602.15763 ; its page on memory for coding
+  agents: https://docs.z.ai/devpack/resources/memory-mechanism
+- The trading contest run by Nof1, as reported by Protos, 2025-10-20:
+  https://protos.com/deepseek-outperforms-grok-claude-in-ai-crypto-trading-contest
+- The AI Village: https://theaidigest.org/village ; "How the AI Village works", 2026-06-16:
+  https://aivillageblog.substack.com/p/how-the-ai-village-works
+- Truth Terminal, as reported by TechCrunch, 2024-12-19:
+  https://techcrunch.com/2024/12/19/the-promise-and-warning-of-truth-terminal-the-ai-bot-that-secured-50000-in-bitcoin-from-marc-andreessen/
+- The Infinite Backrooms: https://www.infinitebackrooms.com/

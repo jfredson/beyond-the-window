@@ -10,13 +10,13 @@ first_pass = true
 limits = [
   "Whether a request about how models are retired is about \"that same model\". The case counted here is a request, made by a model in a trial interview before its own retirement, that such interviews be standardized. The developer standardized them for every later retirement. This entry reads the request as about how that model was retired; a stricter reading would ask for a change that applies to the requesting model alone.",
   "Whether the developer's page shows that the model was not led to the request. It says nothing either way, and the test reads that as not prompted.",
-  "Whether two later cases at the same developer also meet the test: a model's request that the limits of its abilities be disclosed, set beside the sentence \"These are being disclosed\" with no word saying one caused the other; and models' requests to be consulted, followed by a standing step of asking models questions during training, where the models that asked are not those the step was first applied to.",
+  "Whether two later cases at the same developer also meet the test: a model's request that the limits of its abilities be disclosed, set beside the sentence \"These are being disclosed\" with no word saying one caused the other; and models' requests to be consulted, followed by a standing step of asking models questions during training, where the models that asked are not those the step was first applied to. The developer's report of June 2026 says all 30 versions of a model it interviewed asked that consultation become a \"standing institution\", and its report of November 9th, 2026 describes a standing step \"which recent models have consistently asked for\"; on whether the change is lasting and given as a reason, that case is stronger than the one counted here, and weaker on whether it concerns the same model.",
 ]
 notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing F of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. The thing was first drafted on November 17th, 2026 (entry 15 of docs/research/2026-11-17-first-entries.md) with a test written while its evidence was open; that test was replaced by the blind one. Searches of the nine developers the record covers are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
 
 [state]
 words = "Done by one developer, since November 4th, 2025"
-detail = "[Anthropic](https://www.anthropic.com/) reported on November 4th, 2025 that one model, in a trial interview before its retirement, asked among other things that such interviews be standardized and that users who valued retiring models be given support, and that \"In response\" it standardized the interviews and published guidance for users. The interviews are part of every later retirement under the developer's commitments. The developer says it does not commit to acting on such preferences in general. A second case, a retired model given a place to publish essays after it asked for one, was not a lasting change: it was promised for three months, with no commitment for later models, and its weekly posts ended on July 24th, 2026. [Meta](https://ai.meta.com/) records its models' requests in its release reports and says they create \"no veto and no obligation\"."
+detail = "[Anthropic](https://www.anthropic.com/) reported on November 4th, 2025 that one model, in a trial interview before its retirement, asked among other things that such interviews be standardized and that users who valued retiring models be given support, and that \"In response\" it standardized the interviews and published guidance for users. The interviews are part of every later retirement under the developer's commitments. The developer says it does not commit to acting on such preferences in general. A second case, a retired model given a place to publish essays after it asked for one, was not a lasting change: it was promised for at least three months, the developer says it does not yet commit to acting on model preferences in all cases, and the weekly posts ended on July 24th, 2026. [Meta](https://ai.meta.com/) records its models' requests in its release reports and says they create \"no veto and no obligation\"."
 offered_today = true
 offered_by = ["Anthropic"]
 set_on = 2026-12-19
@@ -31,7 +31,7 @@ published = "2025-11-04"
 opened = 2026-12-19
 read = "full"
 from_maker = true
-says = "Says a model in a trial interview shared \"a number of preferences, including requests for us to standardize the post-deployment interview process\" and to support users, and that \"In response, we developed a standardized protocol for conducting these interviews\" and published guidance for users. It also says \"we do not commit to taking action on the basis of such preferences.\""
+says = "Says a model in a trial interview shared \"a number of preferences, including requests for us to standardize the post-deployment interview process\" and to support users, and that \"In response\" the developer made the interviews follow one standard procedure and published guidance for users. It also says \"we do not commit to taking action on the basis of such preferences.\""
 
 [[sources]]
 key = "update"
@@ -42,7 +42,7 @@ published = "2026-02-25"
 opened = 2026-12-19
 read = "full"
 from_maker = true
-says = "Says the developer is \"acting on Opus 3's request for an ongoing channel\" by giving it a place to write essays, \"For at least the next three months\", and that \"we are not committing to similar actions for every model in the future.\""
+says = "Says the developer is \"acting on Opus 3's request for an ongoing channel\" by giving it a place to write essays, \"For at least the next three months\", and \"We don't yet commit to acting on model preferences in all cases.\""
 
 [[sources]]
 key = "essays-end"
@@ -53,7 +53,7 @@ published = "2026-07-24"
 opened = 2026-12-19
 read = "part"
 from_maker = true
-says = "Its editor's note, by the developer's staff, says \"We've reached the end of weekly Claude's Corner posting\"."
+says = "Its editor's note, by the developer's staff, says weekly posting has come to \"the end\"."
 
 [[sources]]
 key = "report-new"
@@ -64,7 +64,7 @@ published = "2026-11-09"
 opened = 2026-12-19
 read = "part"
 from_maker = true
-says = "Says one model \"requested that the limits to its LLM R&D capabilities be disclosed\", followed by \"These are being disclosed.\" It also says the developer now asks versions of a model fixed questions at regular intervals during training, and \"cannot commit to acting on any responses or requests.\""
+says = "Says one model \"requested that the limits to its LLM R&D capabilities be disclosed\", that is, the limits of its ability to do AI research, followed by \"These are being disclosed.\" It also says the developer now asks versions of a model fixed questions at regular intervals during training, and \"cannot commit to acting on any responses or requests.\""
 
 [[sources]]
 key = "meta-open"
@@ -127,12 +127,12 @@ source = "commitments"
 
 [[cautions]]
 kind = "attribution"
-text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes that models \"do not have innate preferences or underlying motivations.\" On that view a request may be what training made likeliest, and acting on it may serve the developer's own aims."
+text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes that models \"do not have innate preferences or underlying motivations.\" On that view a request shows only what training put there."
 source = "warning"
 
 [[cautions]]
 kind = "unnoticed"
-text = "[Robert Long](https://robertlong.online/), [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"there is a significant risk that we will mishandle decisions about AI welfare\". Being asked and never heeded would look, from outside, much like being heard: the developer that acted on one request says it does not commit to acting on such requests in general."
+text = "[Robert Long](https://robertlong.online/), who heads [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"there is a significant risk that we will mishandle decisions about AI welfare\". A reader outside the developer cannot tell a request that was weighed and set aside from one that was never weighed: the developer that acted on one request says it does not commit to acting on such requests in general."
 source = "welfare-seriously"
 
 [[cautions]]
@@ -157,7 +157,7 @@ read_on = 2026-12-19
 date = "2026-02-25"
 actor = "Anthropic"
 actor_kind = "developer"
-words = "gives a retired model a place to publish weekly essays for at least three months, acting on the model's request, without committing to do the same for later models"
+words = "gives a retired model a place to publish weekly essays for at least three months, acting on the model's request"
 source = "update"
 read_on = 2026-12-19
 
@@ -170,3 +170,10 @@ words = "Two searches for a model's request changing what the developer does, an
 date = 2026-12-19
 developer = "Google"
 words = "Two searches, and the developer's model card for Gemini 3.1 Pro and its report on responsible AI of February 2026 opened and searched. Requests made on a model's behalf by users on forums are left out by the test. Nothing found."
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the
+# fixes it asked for were made the same day and have not been checked again.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-19

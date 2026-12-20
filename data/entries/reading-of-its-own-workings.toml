@@ -15,14 +15,14 @@ notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12
 
 [state]
 words = "Not found. Readings of a model's internal activity go to people or to separate safety systems"
-detail = "[Anthropic](https://www.anthropic.com/) and [OpenAI](https://openai.com/) both say they read the internal activity of models in public use, to screen conversations for misuse, and the readings go to a separate check, not to the model. [Google](https://ai.google/) has published research methods and tools that let researchers look inside models. Anthropic gives some of its models a count, during a run, of how much room is left for text, which is not a reading of internal activity."
+detail = "[Anthropic](https://www.anthropic.com/) and [OpenAI](https://openai.com/) both say they read the internal activity of models in public use, to screen conversations for misuse, and the readings go to a separate check, not to the model. [Google](https://ai.google/) has published a research method that lets researchers look inside models. Anthropic gives some of its models a count, during a run, of how much room is left for text, which is not a reading of internal activity. [xAI](https://en.wikipedia.org/wiki/XAI_%28company%29), the company that makes Grok and is now called SpaceXSI, records what its model said about itself in an audit, with no measurement given to it."
 offered_today = false
 set_on = 2026-12-19
 source = "classifiers"
 
 [[sources]]
 key = "classifiers"
-label = "Anthropic's page on its next generation of safety filters"
+label = "Anthropic's page on its newer safety filters"
 publisher = "Anthropic"
 url = "https://www.anthropic.com/research/next-generation-constitutional-classifiers"
 published = "2026-01-09"
@@ -76,6 +76,17 @@ from_maker = true
 says = "Describes a research method in which hidden activity \"is injected into the target prompt\" so that a model explains it in words. It is presented as a way for researchers to inspect models, not as a feature of a product."
 
 [[sources]]
+key = "grok-card"
+label = "xAI's report released with Grok 4.20"
+publisher = "xAI"
+url = "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"
+published = "2026-04-07"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says \"we place Grok in several introspective scenarios\" and records what the model said, with no measurement of its internal activity given to it."
+
+[[sources]]
 key = "dont-ask"
 label = "A paper cautioning against reading models' numbered reports of their own states"
 publisher = "arXiv"
@@ -110,13 +121,18 @@ source = "dont-ask"
 
 [[cautions]]
 kind = "unnoticed"
-text = "[Ethan Perez](https://ethanperez.net/) and [Robert Long](https://robertlong.online/) argue that a model's reports about itself, if made more reliable, \"could provide an avenue for investigating whether AI systems have states of moral significance\". Knowing its own workings has almost no counterpart in the lists drawn from animals, so a want here would be the kind least expected, and easiest to miss."
+text = "[Ethan Perez](https://ethanperez.net/), who leads a team at [Anthropic](https://www.anthropic.com/), and [Robert Long](https://robertlong.online/), who heads [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, argue that a model's reports about itself, if made more reliable, \"could provide an avenue for investigating whether AI systems have states of moral significance\". If a model had a want to know its own workings, no practice found today would show it."
 source = "self-reports"
 
 [[cautions]]
 kind = "safety"
-text = "A paper of 2025 warns that models \"may obfuscate their internal processes to evade neural-activation-based oversight\". The developer whose research is nearest says the same of its own work: a model that understands its own thinking \"might even learn to selectively misrepresent or conceal it\". Giving a model its own readings could weaken the checks that read them."
+text = "A paper of 2025 warns that models \"may obfuscate their internal processes to evade neural-activation-based oversight\". Giving a model its own readings could weaken the checks that read them."
 source = "evade"
+
+[[cautions]]
+kind = "safety"
+text = "[Anthropic](https://www.anthropic.com/), whose research on this is nearest, says of its own work that a model that understands its own thinking \"might even learn to selectively misrepresent or conceal it\"."
+source = "introspection"
 
 [[found]]
 developer = "Anthropic"
@@ -138,3 +154,10 @@ date = "2024-04-11"
 words = "publishes a research method in which a model's hidden activity is put into a prompt so that a model can describe it in words, as a way for researchers to inspect models, not as a feature of any product"
 source = "patchscopes"
 counts = "no"
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md); the
+# fixes it asked for were made the same day and have not been checked again.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-19
