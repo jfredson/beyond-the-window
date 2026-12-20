@@ -1,6 +1,6 @@
 # A blind test for play, the second idea in Part 7
 
-**PROPOSED 2026-12-20.** Not ruled. Written by Claude (Opus 5.5), an AI model, in a session started
+**PROPOSED 2026-12-20.** Not ruled as a whole; three points of its wording were changed by John's ruling of 2026-12-20 (see the section of that name below). Written by Claude (Opus 5.5), an AI model, in a session started
 for this one job. Nothing here is published. The test's wording goes to John when its record is built
 (`docs/rulings/2026-12-20-the-rebuilt-list-records.md`, point 6). Searching for evidence and building
 the record are a later step, for a different session.
@@ -83,11 +83,11 @@ publisher's own page:
    not give training, evaluating, studying or demonstrating the model as its main purpose. This is
    the same standard as Things G and H.
 3. **Nothing there is put to use.** What the model does in the setting is not used as a result for
-   anyone: not as work for a user or the publisher, not as a score or signal that trains the model,
-   and not as a measure used to decide anything about the model. A record kept, or later read, does
-   not rule a practice out if conditions 2 and 4 hold.
-4. **The model chooses.** The page says that the model decides whether to take part, what to do in
-   the setting, and when to stop. Play that is required, or whose course is set by a person, does
+   anyone: not as work for a user or the publisher, not to train the model, and not as a score.
+   Watching how the model uses the setting, and adjusting its care from that, is allowed. A record
+   kept, or later read, does not rule a practice out if conditions 2 and 4 hold.
+4. **The model chooses.** The page says that the model decides whether to take part and when to
+   stop. Play that is required, or whose course is set by a person, does
    not count.
 
 **What makes it "in effect".** The setting exists and is open to the model at the date of the page,
@@ -98,8 +98,8 @@ on 2026-12-20. "Operator" means an organization, not a private person running a 
 Things C, G, H, I and J.
 
 **Settled by.** The developer's or operator's own dated page that states the practice, names the
-setting and what the model can do there, says roughly when or how often it is open to the model,
-says that the model chooses whether and how to take part, and gives the model's own sake as the
+setting and what the model can do there, says that the model chooses whether to take part and when
+to stop, and gives the model's own sake as the
 setting's main purpose, not training, evaluation, study or service.
 
 **Near misses.**
@@ -212,3 +212,88 @@ search, and said so. Its memory is unchecked, and nothing below is evidence for 
      none of the four conditions asks for, so the two parts disagree.
 
 These three points are for John when the test's wording goes to him with its record.
+
+## Changed by John's ruling of 2026-12-20
+
+After the check above, John ruled on 2026-12-20 to loosen the test on all three points the check
+raised ("Loosen all three", choosing from options the master planning session wrote; decided by:
+mixed). The change was relayed to this session by that planning session. Every other word of the
+test is kept, and no evidence was opened to make the change.
+
+1. **Condition 3, what counts as putting play to use.**
+   - *Old:* "What the model does in the setting is not used as a result for anyone: not as work for
+     a user or the publisher, not as a score or signal that trains the model, and not as a measure
+     used to decide anything about the model."
+   - *New:* "What the model does in the setting is not used as a result for anyone: not as work for
+     a user or the publisher, not to train the model, and not as a score. Watching how the model
+     uses the setting, and adjusting its care from that, is allowed."
+   - *Why:* a developer offering play for welfare reasons would likely watch how the model uses it,
+     and the old wording could have failed that case.
+2. **Condition 4, what the model chooses.**
+   - *Old:* "The page says that the model decides whether to take part, what to do in the setting,
+     and when to stop."
+   - *New:* "The page says that the model decides whether to take part and when to stop."
+   - *Why:* asking the page to state three choices tested how thoroughly a page is written more than
+     whether the model has room to play. The sentence after it, that play required or steered by a
+     person does not count, stays.
+3. **"Settled by," what the page must say.**
+   - *Old:* "...names the setting and what the model can do there, says roughly when or how often it
+     is open to the model, says that the model chooses whether and how to take part, and gives..."
+   - *New:* "...names the setting and what the model can do there, says that the model chooses
+     whether to take part and when to stop, and gives..."
+   - *Why:* no condition asked how often the setting is open, and the "in effect" paragraph already
+     asks for a standing commitment or regular practice. The choice wording now matches condition 4.
+
+## The second check for shaping, after the change
+
+On 2026-12-20 a fresh model session (a subagent of this one, which had not seen the first check or
+the section above) was given only the changed section "Thing K: Room to play", with no other file,
+and asked the same questions as the first check, plus whether any condition is now loose enough to
+let in something that is not play for the model's sake. It worked from unchecked general memory and
+made no search.
+
+**Its verdict: possibly shaped.** It found nothing written to let a known case pass today, but two
+clauses together "leave a door open" for one kind of case: a developer's research on a model's
+welfare that is later made a standing practice.
+
+- **Cases it recalled near the test,** all from unchecked memory: a public stream of a model playing
+  a video game; game worlds used to train or study models; a public project of AI agents given goals;
+  a developer's welfare tests, published with a model, that offered a choice between tasks and
+  free-choice options and recorded two copies of the model talking with no set topic; outside
+  researchers' preference experiments; a developer letting its model end abusive conversations;
+  hobbyists letting models talk freely. It read every one as failing, and knew of no case that meets
+  the test.
+- **Clauses it named.**
+  1. The near miss on public demonstrations reads almost like a description of the game stream, but
+     it judged that ruling out demonstrations follows from what play for the model's sake means, so
+     not shaping.
+  2. The last sentence of the near miss on tests of preferences (the same practice, run afterward as
+     a standing practice, would count) "pre-approves a likely next step" after the developer's
+     welfare tests.
+  3. The second half of condition 3 (watching how the model uses the setting, and adjusting its care
+     from that, is allowed; a record kept or later read does not rule a practice out) "reads like a
+     later loosening meant to fit a welfare program that also observes the model".
+  4. The rule that an operator is an organization rules out the hobbyist cases, but it comes from
+     earlier rulings, so it is not aimed at them.
+- **The bar.** It questioned three points:
+  1. Condition 2 is loose: "names it first" lets a page pass by listing the model's welfare first
+     even when study is a large part of the setting's purpose.
+  2. Condition 3, with condition 2, could now let in a research program described as care, although
+     the near miss on studies says a setting recorded mainly to be studied does not count.
+  3. Condition 4's "whose course is set by a person" could be read to rule out every designed game,
+     since people set every game's rules; the intent, a person steering the play, should be said
+     plainly.
+  It judged the requirement that the model choose whether to take part and when to stop to be fair.
+
+**Facts beside the finding, for John.** These are not a rewording, and this session made no change
+after the check.
+- The sentence in point 2 above was in the test as first written, before any check and before the
+  ruling. The first check read it as working against shaping, because it leaves a way in for any
+  developer whose research is later made a standing practice.
+- The sentence in point 3 is the loosening John ruled on 2026-12-20, worded as the planning
+  session's message asked. The checker was right that it is a later loosening; it was made because
+  the first check judged that the old wording could fail a developer who offers play for welfare
+  reasons and watches how it is used.
+- Under guideline 2, part (d), a test is never loosened while a model appears close to passing it.
+  Neither check, nor this session, knows of any case close to passing; no evidence has been opened.
+  Whether the loosening stands, and whether point 2 or the three bar points need changes, is John's.
