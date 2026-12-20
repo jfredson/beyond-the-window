@@ -1,7 +1,8 @@
 id = "days-long-task"
 name = "A model works on one task for days without a person stepping in"
 description = "Much long work, in research or anywhere else, needs at the least being able to keep working on one thing for a long time. A research group measures this for AI models as a \"time horizon\": the length of task, counted by how long a skilled person would need, that a model finishes half the time. It is a measure of how hard a task a model can finish, not of how long the model runs."
-group = "Long tasks"
+group = "What models can do"
+beside = true
 test = "An independent measurement shows a leading AI model finishing, half the time, tasks that would take a skilled person more than one working week (40 hours)."
 settled_by = "A published measurement by a group other than the model's maker, with its method."
 progress_kind = "technical"
@@ -20,7 +21,6 @@ notes = "From entry 14 of docs/research/2026-11-17-first-entries.md. The researc
 [state]
 words = "Not shown. One public measure stops at hours. A second, of tasks its authors put at weeks, is recorded, and the entry stays as it was"
 detail = "Two public measures bear on this. The group that publishes the first says its measurements above 16 hours are unreliable with its present set of tasks (noted May 8th, 2026), and on September 8th, 2026 it marked the page as no longer actively updated. A second measure, built by [Epoch AI](https://epoch.ai/) together with that group, was first reported on April 10th, 2026. In it a model from [Anthropic](https://www.anthropic.com/) rebuilt a program of about 16,000 lines on its own, working from the program's behavior and without its source. Four of the test's contributors estimated that a skilled engineer would need between 2 and 17 weeks for the same task. Their paper of June 29th, 2026 tested one model from each of three developers. It says the models from Anthropic and [OpenAI](https://openai.com/) both substantially rebuilt that program, by which the paper means passing at least 99 percent of its tests. No model passed every test on it: the best runs passed 2,000 of 2,001. The model from [Google](https://ai.google/), tested in one programming language, did not rebuild it in any of three runs. Only the model from Anthropic did as much for any of the largest programs. The time a person would need is the contributors' estimate and was not measured, and this entry's test asks for a model finishing such tasks half the time. So the second measure is recorded here and the entry stays as not shown, as decided on November 20th, 2026."
-offered_today = false
 set_on = 2026-11-20
 source = "mirrorcode-paper"
 
@@ -157,26 +157,28 @@ words = "publishes a paper on the same test with one model from each of three de
 source = "mirrorcode-paper"
 read_on = 2026-11-20
 
-[[found]]
-developer = "Anthropic"
-date = "2026-04-10"
-words = "an outside group reports one of its models substantially rebuilding, on its own, a program the group guesses would take a person 2 to 17 weeks, passing at least 99 percent of its tests and never all of them"
-source = "mirrorcode-first"
-counts = "no"
+# 2026-12-19: the places below are kept as comments. An entry beside the list has no place in
+# the table of developers, so the records script refuses them. Nothing they say is changed.
+# [[found]]
+# developer = "Anthropic"
+# date = "2026-04-10"
+# words = "an outside group reports one of its models substantially rebuilding, on its own, a program the group guesses would take a person 2 to 17 weeks, passing at least 99 percent of its tests and never all of them"
+# source = "mirrorcode-first"
+# counts = "no"
 
-[[found]]
-developer = "OpenAI"
-date = "2026-06-29"
-words = "an outside group reports one of its models substantially rebuilding, on its own, a program the group guesses would take a person 2 to 17 weeks, passing at least 99 percent of its tests and never all of them"
-source = "mirrorcode-paper"
-counts = "no"
+# [[found]]
+# developer = "OpenAI"
+# date = "2026-06-29"
+# words = "an outside group reports one of its models substantially rebuilding, on its own, a program the group guesses would take a person 2 to 17 weeks, passing at least 99 percent of its tests and never all of them"
+# source = "mirrorcode-paper"
+# counts = "no"
 
-[[found]]
-developer = "Google"
-date = "2026-06-29"
-words = "an outside group tested one of its models on such programs, in one programming language, and it did not rebuild the one the group puts at weeks in any of three runs"
-source = "mirrorcode-paper"
-counts = "no"
+# [[found]]
+# developer = "Google"
+# date = "2026-06-29"
+# words = "an outside group tested one of its models on such programs, in one programming language, and it did not rebuild the one the group puts at weeks in any of three runs"
+# source = "mirrorcode-paper"
+# counts = "no"
 
 [[history]]
 date = 2026-11-20
@@ -220,3 +222,11 @@ field = "where it stands, details"
 old = "Four of the authors estimated that a skilled engineer would need between 2 and 17 weeks for the same task. ... The time a person would need is the authors' estimate and was not measured"
 new = "Four of the test's contributors estimated that a skilled engineer would need between 2 and 17 weeks for the same task. ... The time a person would need is the contributors' estimate and was not measured"
 why = "The paper says \"Four MirrorCode contributors estimated\" the time, and Epoch AI's page calls them researchers and engineers who worked on the test. Neither says they are the paper's authors. Found by the check of the Drift Review fixes on December 19th, 2026."
+
+# Added 2026-12-19 by the session that built the records of the rebuilt List.
+[[history]]
+date = 2026-12-19
+field = "where the entry sits"
+old = "On the list, in the group Long tasks, and not counted as offered today."
+new = "Beside the list, in a new group for what models can do, and not counted."
+why = "It measures what a model can do, not something a model might reach for, as its own description says. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."

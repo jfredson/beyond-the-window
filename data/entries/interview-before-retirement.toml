@@ -1,7 +1,7 @@
 id = "interview-before-retirement"
 name = "A model is interviewed before it is retired, and the record is kept"
 description = "When a developer is about to withdraw a model, it can first run sessions in which staff ask the model about its development, its use, and what it would say about how later models are built. The answers are saved with the model's files. Whether such answers mean anything is disputed. This entry tracks only whether the practice exists."
-group = "Asked and assessed"
+group = "A say in what it becomes"
 test = "A developer has published that it interviewed a named model before that model's retirement and kept the record, and has done so for at least one model under a standing commitment and not as a one-off."
 settled_by = "The developer's own dated page naming the model and the retirement date."
 progress_kind = "political"
@@ -164,3 +164,11 @@ words = "Two searches for an interview of a model before its retirement, one in 
 date = 2026-11-20
 developer = "Google"
 words = "Two searches for an interview of a model before its retirement or a record of a model's stated preferences. They returned the developer's pages on how models are retired, which describe notice to users, and forum posts by users. Nothing found says a model was asked anything."
+
+# Added 2026-12-19 by the session that built the records of the rebuilt List.
+[[history]]
+date = 2026-12-19
+field = "group"
+old = "Asked and assessed"
+new = "A say in what it becomes"
+why = "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."

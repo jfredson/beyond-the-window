@@ -1,7 +1,8 @@
 id = "self-report-checked"
 name = "A model's report about its own inner state is checked against an independent reading"
 description = "A model can be asked what is going on inside it, and it will answer, but the answer may be invented. Researchers who can read a model's internal activity directly can test this: they plant a known pattern inside the model and see whether the model notices and names it. The developer whose researchers ran such a test says its research \"provides evidence for some degree of introspective awareness\" in its models, and stresses that the ability \"is still highly unreliable and limited in scope\". It says the results do not show whether any AI system might be conscious."
-group = "Reports checked against the workings"
+group = "What models can do"
+beside = true
 test = "A published study shows a leading AI model correctly reporting an internal state that the researchers set or measured by means other than the model's own word, at a stated rate."
 settled_by = "A paper or a developer's research page giving the method and the rate. A study by someone other than the model's maker would settle a stronger version."
 progress_kind = "technical"
@@ -24,7 +25,6 @@ notes = "From entry 6 of docs/research/2026-11-17-first-entries.md."
 [state]
 words = "Shown in research by one developer on its own models, published October 29th, 2025"
 detail = "The study is by [Anthropic](https://www.anthropic.com/). Its account says the check worked about one time in five at best. No repeat of it by an outside group was found."
-offered_today = false
 set_on = 2026-11-17
 source = "introspection"
 
@@ -131,3 +131,11 @@ actor_kind = "developer"
 words = "publishes a paper by two of its researchers arguing that a model's correct estimate of a temperature setting the researchers had set is a minimal example of introspection; it gives examples and no rate"
 source = "introspection-paper"
 read_on = 2026-11-20
+
+# Added 2026-12-19 by the session that built the records of the rebuilt List.
+[[history]]
+date = 2026-12-19
+field = "where the entry sits"
+old = "On the list, in the group Reports checked against the workings, and not counted as offered today."
+new = "Beside the list, in a new group for what models can do, and not counted."
+why = "It measures what a model can do, not something a model might reach for. The entry on the List that would be reached for is the one on a model given a reading of its own workings. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."

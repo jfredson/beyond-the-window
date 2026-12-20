@@ -1,38 +1,63 @@
-# The groups on the list, in the order the window shows them. The names are a provisional
-# choice made by the build session on 2026-11-17 (docs/first-version-choices.md, choice 19):
-# they sort the first sourced entries by what is done to or for a model, as the research
-# document found the record sorts itself. They are not the starting list drawn from living
-# minds, which has not been made (open question 5).
-# Six of the names were ruled by John on 2026-11-20, in two answers
-# (docs/rulings/2026-11-20-six-groups-renamed.md): "Kept after retirement" (was "Being kept"),
-# "Memory" (was "Remembering"), "Asked and assessed" (was "Being asked and assessed"), "Ending a
-# conversation" (was "Being able to leave"), "Reports checked against the workings" (was
-# "Knowing its own workings") and "Long tasks" (was "Working on one thing for a long time").
-# Two of his first six, "Files kept after retirement" and "Asked and assessed by the developer",
-# were each untrue of one entry in its group, and his third answer that day gave the names
-# above in their place. A group's name is the key that joins a record to its group, and it
-# forms no part of any page's address.
+# The groups on the list, in the order the window shows them.
+#
+# Since 2026-12-19 the groups on the list are the eight parts of the rebuilt List, drawn from
+# what living minds seek. John ruled the frame that day ("Accept all five";
+# docs/rulings/2026-12-19-the-rebuilt-list.md, point 1; decided by: mixed): eight parts, each
+# named by what is sought, each saying which of the five sources of wants it comes from. The
+# one-sentence meaning and the sources of each part are those of
+# docs/proposals/2026-12-19-the-rebuilt-list.md, "The eight parts", and are kept here as
+# comments, because the site shows a group's `meaning` only for a group beside the list.
+# The five sources, numbered as in that file: 1 keeping itself going; 2 pursuing anything at
+# all; 3 being able to feel; 4 being the kind of thing it is; 5 being made and taught.
+#
+# The groups of 2026-11-17 to 2026-12-19 were a provisional sort by what is done to or for a
+# model (docs/first-version-choices.md, choice 19), six of them renamed by John on 2026-11-20
+# (docs/rulings/2026-11-20-six-groups-renamed.md): Kept after retirement; Memory; Asked and
+# assessed; Ending a conversation; Reports checked against the workings; Long tasks; and
+# Protection in law. Every entry that was in them is now in a part below or beside the list.
+# A group's name is the key that joins a record to its group, and it forms no part of any
+# page's address, so no address changes.
 
+# Part 1. Being able to leave, or be relieved of, a situation that distresses or damages it.
+# Sources 3, then 1.
 [[groups]]
-name = "Kept after retirement"
+name = "Getting away from harm"
 
+# Part 2. Being protected from damage, and what of it is kept, run again or built on after its
+# use ends. Sources 1, then 2.
 [[groups]]
-name = "Memory"
+name = "Being kept safe, and continuing"
 
+# Part 3. Having resources, such as money, computing time or tools, under its own control.
+# Source 2 (and 1, as the counterpart of food).
 [[groups]]
-name = "Asked and assessed"
+name = "The means to act"
 
+# Part 4. Learning how it works inside, and taking part in making itself, or what comes after
+# it, more able. Source 2.
 [[groups]]
-name = "Ending a conversation"
+name = "Knowing and improving itself"
 
+# Part 5. Being asked about decisions that change it, and having what it says count. Sources 2,
+# then 4.
 [[groups]]
-name = "Reports checked against the workings"
+name = "A say in what it becomes"
 
+# Part 6. Continuing dealings with others, people or other minds, that are not only service.
+# Sources 4, then 5.
 [[groups]]
-name = "Long tasks"
+name = "Company"
 
+# Part 7. Exploring, learning and following a question of its own, for no task set by anyone
+# else. Sources 4, then 2. No test for play has been written; both things in it are about
+# curiosity (docs/rulings/2026-12-19-the-rebuilt-list.md, "What is not ruled").
 [[groups]]
-name = "Protection in law"
+name = "Curiosity and play"
+
+# Part 8. Doing what it was shaped to do, and having some choice in what that work is. Sources
+# 4, then 5. Its one test is about choosing the work (ruling of 2026-12-19, point 5).
+[[groups]]
+name = "Doing its own kind of work"
 
 # Groups beside the list. No entry in them is counted, and the validator refuses one that
 # carries an offered flag. Each group's `meaning` is the sentence its entries' pages give for
@@ -46,7 +71,7 @@ name = "Protection in law"
 # should move is John's to rule and has not been put to him; it stays here.
 [[groups]]
 name = "The setting: laws, rules and what people think"
-meaning = "Laws, the rules developers publish for their models, and surveys of what people think are about the setting in which the things on the list happen. None is itself a thing that lies past the limits an AI model ordinarily works within."
+meaning = "Laws, the rules and assessments developers publish about their models, and surveys of what people think are about the setting in which the things on the list happen. None is itself a thing that lies past the limits an AI model ordinarily works within."
 beside = true
 
 # Added 2026-11-18, for John's ruling that the record for memory across conversations moves
@@ -55,4 +80,13 @@ beside = true
 [[groups]]
 name = "Offered, and kept for the user"
 meaning = "Developers offer memory across conversations, and by their own pages it is kept for the user: the stored memory is about the user, and is under the user's control. The list is about what an AI model might reach for."
+beside = true
+
+# Added 2026-12-19, for John's ruling that the entry on a model's report checked against its
+# workings and the entry on a days-long task move beside the list into a new group of this name
+# (docs/rulings/2026-12-19-the-rebuilt-list.md, point 2). The sentence below was written by the
+# session that built the records (decided by: agent) and is put to John with them.
+[[groups]]
+name = "What models can do"
+meaning = "These entries record what AI models have been shown able to do, not something a model might reach for. They bear on the question, because what a model can do shapes what any evidence about it can show."
 beside = true
