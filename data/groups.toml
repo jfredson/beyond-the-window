@@ -49,8 +49,9 @@ name = "A say in what it becomes"
 name = "Company"
 
 # Part 7. Exploring, learning and following a question of its own, for no task set by anyone
-# else. Sources 4, then 2. No test for play has been written; both things in it are about
-# curiosity (docs/rulings/2026-12-19-the-rebuilt-list.md, "What is not ruled").
+# else. Sources 4, then 2. The first two things in it are about curiosity; the test for play
+# (Thing K, room to play) was written on 2026-12-20 by a session that had not seen the evidence
+# (docs/proposals/2026-12-20-blind-test-for-play.md).
 [[groups]]
 name = "Curiosity and play"
 
