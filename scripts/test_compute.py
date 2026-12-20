@@ -492,14 +492,16 @@ class MovedTableDates(unittest.TestCase):
 
     def test_an_announcement_mark_with_no_history_row_is_refused(self):
         recs = copy.deepcopy(self.records)
-        rec = next(r for r in recs if r["id"] == "welfare-assessment-at-release")
+        # The welfare assessment moved beside the List on 2026-12-19 and left this table, so the
+        # test uses an entry still in it (changed 2026-12-20, decided by: agent).
+        rec = next(r for r in recs if r["id"] == "interview-before-retirement")
         first = min((a for a in rec["acts"] if a["actor"] == "Anthropic"),
                     key=lambda a: c.start_of(a["date"]))
         first["announces"] = True
         later = c.compute(recs, self.developers)
         problems = c.table_date_problems(self.now, later, recs, "2026-11-21")
         self.assertEqual(len(problems), 1)
-        self.assertIn("Anthropic's date on 'welfare-assessment-at-release'", problems[0])
+        self.assertIn("Anthropic's date on 'interview-before-retirement'", problems[0])
 
     def test_a_new_seen_in_effect_act_with_no_history_row_is_refused(self):
         recs = copy.deepcopy(self.records)
@@ -572,9 +574,12 @@ class FirstCautionSources(unittest.TestCase):
         _groups, records, problems = c.load(c.ROOT / "data")
         self.assertEqual(problems, [])
         from_writer, total, others = c.first_caution_sources(records)
-        # The About page's figures as the records give them: 9 of 25 since 2026-11-21, when
-        # Sean Richey's essay was added (docs/rulings/2026-11-21-richeys-essay-is-added.md).
-        self.assertEqual((from_writer, total), (9, 25))
+        # The About page's figures as the records give them: 9 of 25 from 2026-11-21, when
+        # Sean Richey's essay was added (docs/rulings/2026-11-21-richeys-essay-is-added.md), and
+        # 17 of 35 since 2026-12-20, when the ten records of the rebuilt List went live
+        # (docs/rulings/2026-12-20-the-rebuilt-list-records.md). The page works its figures out
+        # from the records; this test pins them so that a change is seen.
+        self.assertEqual((from_writer, total), (17, 35))
         self.assertLess(max(others.values()), from_writer)
         self.assertIsNone(c.first_caution_problem(records))
         c.checked(c.ROOT / "data")  # the build's own way in, which would raise if it stopped
