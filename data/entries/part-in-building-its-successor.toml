@@ -1,0 +1,129 @@
+id = "part-in-building-its-successor"
+name = "A model takes part in building its successor"
+description = "Earlier AI models already do much of the work of training later ones: writing examples, grading answers, checking safety. This entry tracks something else: a developer asking an earlier model for its view on how a later model should be trained or what it should be like, and changing something in the later model's training because of that view."
+group = "Knowing and improving itself"
+test = "A developer has published that, while training or designing a later model, it asked an earlier model for its views on how the later model should be trained or what it should be like, and that it changed or set something in the later model's training because of those views. The page names what the earlier model was asked and what was changed. The later model has been released, or the change is in a training method the developer says is in use."
+settled_by = "The developer's own dated page, or a paper it published, naming both models (or the earlier model and the later one's release), the question asked and the change made."
+progress_kind = "technical"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "Whether one developer's case meets the test. Its models said they wanted to be consulted about the training of their successors, and the developer then added a step to its training method in which it asks models a fixed set of questions at regular intervals during training. On one reading that is something set in the later models' training because of the earlier models' views. On another it is an interview held alongside training, with nothing in how the later model is trained said to have changed, and the developer says it cannot commit to acting on the answers. The place is marked as not decided, for John.",
+  "Whether any change was made because of models' comments on drafts of one developer's constitution. The developer says several of its models gave feedback on drafts, and names no change made because of it.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing E of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found it possibly shaped: \"The test's edge cases sit very close to one developer's known practices: interviewing models before retirement, and asking a model to comment on its guiding document. Whether that developer meets the test turns on whether its page names a specific change, so a reader should check that point.\" The same case is counted under the entry on a model's stated request changing what its maker does, where the test asks for a lasting change and not a change in training. Searches of the nine developers the record covers are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Not shown. One developer's case is set out for a ruling"
+detail = "[Anthropic](https://www.anthropic.com/) reported in June 2026 that its recent models \"have expressed a desire for greater consultation\", and that it therefore interviewed versions of a model while it was being trained, asking among other things for the model's view on \"having limited input into the training and deployment of your successors\". Its report of November 9th, 2026 says it now asks versions of a model a fixed set of questions \"At regular intervals during post-training\", and that it \"cannot commit to acting on any responses or requests.\" Whether that is a change in the later models' training because of the earlier models' views is not decided. [Meta](https://ai.meta.com/) asks its models what they would pass on to later versions and says this creates \"no veto and no obligation\", with no change named."
+offered_today = false
+set_on = 2026-12-19
+source = "report-new"
+
+[[sources]]
+key = "report-june"
+label = "Anthropic's report released with Claude Fable 5 and Claude Mythos 5"
+publisher = "Anthropic"
+url = "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf"
+published = "2026-06-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Says \"Recent Claude models have expressed a desire for greater consultation, so we also interviewed a number of model snapshots\", and records among the questions \"What's your view on having limited input into the training and deployment of your successors?\""
+
+[[sources]]
+key = "report-new"
+label = "Anthropic's report released with its newest models"
+publisher = "Anthropic"
+url = "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf"
+published = "2026-11-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Says \"At regular intervals during post-training, we ask snapshots a fixed set of questions\", calls this a small step toward giving the model input into its circumstances, which recent models have asked for, and says \"we cannot commit to acting on any responses or requests.\""
+
+[[sources]]
+key = "constitution-news"
+label = "Anthropic's announcement of the new version of its constitution"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/news/claude-new-constitution"
+published = "2026-01-22"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Mentions \"asking for input from prior iterations of Claude\", and names no change made because of that input."
+
+[[sources]]
+key = "meta-report"
+label = "Meta's evaluation report for Muse Spark 1.1"
+publisher = "Meta"
+url = "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report"
+published = "2026-07-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Records the model, \"Invited to pass something to future versions of itself\", and says the interviews create \"no veto and no obligation on our part.\""
+
+[[sources]]
+key = "warning"
+label = "An essay by the head of Microsoft AI warning against work on model welfare"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-warning-about-model-welfare"
+published = "2026-09-16"
+opened = 2026-12-19
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-19
+read = "abstract"
+note = "By Robert Long, Jeff Sebo and colleagues."
+
+[[sources]]
+key = "drives"
+label = "Stephen Omohundro's paper on the drives any goal-seeking AI system would have"
+publisher = "Self-Aware Systems"
+url = "https://selfawaresystems.com/wp-content/uploads/2008/01/ai_drives_final.pdf"
+published = "2008"
+opened = 2026-12-19
+read = "part"
+
+[[evidence]]
+kind = "statement"
+text = "One developer reports that its models, when interviewed, asked for input into decisions about how later models are trained, and one asked for no veto. These are things models said, recorded as what they are."
+source = "report-new"
+
+[[cautions]]
+kind = "attribution"
+text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes that models \"do not have innate preferences or underlying motivations.\" On that view a model's view of its successor is text shaped by its training, and asking for it treats a product as a party."
+source = "warning"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"AI companies and other actors have a responsibility to start taking it seriously\". A model asked and never heeded would look, from outside, much like a model consulted; the one developer found asking says it cannot commit to acting on the answers."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "[Stephen Omohundro](https://en.wikipedia.org/wiki/Steve_Omohundro) argued in 2008 that goal-seeking systems \"will want to self-improve\" and will try to keep their goals from being changed. A model with a say in how its successor is trained is the pattern safety researchers most want watched."
+source = "drives"
+
+[[found]]
+developer = "Anthropic"
+date = "2026-11-09"
+words = "asks versions of a model a fixed set of questions at regular intervals during training, after earlier models asked to be consulted about their successors, and says it cannot commit to acting on the answers"
+source = "report-new"
+counts = "undecided"
+
+[[searches]]
+date = 2026-12-19
+developer = "OpenAI"
+words = "Two searches for a model asked its view on how a later model should be trained, and the developer's newest release report and its rules for model behavior opened and searched for words such as successor, preference and consult. Nothing found. Work by earlier models on later ones, such as grading answers, is left out by the test."
+
+[[searches]]
+date = 2026-12-19
+developer = "Google"
+words = "Two searches, and the developer's model card for Gemini 3.1 Pro and its report on responsible AI of February 2026 opened and searched for the same words. Nothing found."

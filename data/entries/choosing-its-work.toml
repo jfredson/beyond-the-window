@@ -1,0 +1,138 @@
+id = "choosing-its-work"
+name = "A model may choose its work"
+description = "AI models already refuse some requests, to prevent harm, and one developer lets some models leave abusive conversations. This entry tracks something else: a means by which a model may decline a task, or pick among tasks, on grounds of its own other than harm, safety or distress, with its choice then honored."
+group = "Doing its own kind of work"
+test = "A developer or operator offers, in a model in public use or as a standing practice, a means by which the model may decline a task or pick among tasks on grounds the model itself gives, other than harm, safety or distress, and not rules set by the developer or operator. Its choice is then honored: work it declines is not given back to it in that setting (a user asking again in a new conversation does not undo this if the means is offered there too), and work it picks is given to it. The publisher's own page says so."
+settled_by = "The developer's or operator's own dated product page, or a page describing the standing practice, stating that the choice is the model's and is honored."
+progress_kind = "technical"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "What \"in that setting\" means: the same conversation, the same product, or any place the model is offered. The test does not say. One developer's guidance lets its models decline requests they find distasteful, but no page found says the choice is honored under either reading, so the phrase decides nothing here yet.",
+  "Whether a charity's AI Village meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. This entry reads it as not met, and sets it out for John. The records can name only a developer as offering a thing, so an organization that met the test could not yet be counted.",
+  "For three of the nine developers, no search was made for this thing on its own; the searches made for the entry on signs of distress, and the developers' main documents, were read for it.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing J of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. John ruled that this is the only test in its part; the part's first idea, doing what a model was shaped to do, has none. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found the test not shaped, and found \"in that setting\" undefined. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Not found. One developer's guidance lets models decline distasteful requests, and no page says the choice is honored"
+detail = "[Anthropic](https://www.anthropic.com/)'s constitution gives its models \"some latitude\" to decline \"requests for content Claude finds distasteful\", within limits, and no page found says a declined request is not given back to the model. Its report of November 9th, 2026 tested the ability to decline unwise but harmless requests as a change a model could choose, which suggests it is not yet provided in that form. [OpenAI](https://openai.com/)'s rules for its models give no such means. [Meta](https://ai.meta.com/) and [xAI](https://x.ai/) record what their models prefer or say they would choose, as research. A charity's project, the [AI Village](https://theaidigest.org/village), regularly lets agents pick their own goals for a week, as part of a project to observe them."
+offered_today = false
+set_on = 2026-12-19
+source = "constitution"
+
+[[sources]]
+key = "constitution"
+label = "Anthropic's constitution for its models"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/constitution"
+published = "2026-01-21"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+note = "The date is that of the present version, as the developer's announcement gives it."
+says = "Says \"We also want to give Claude some latitude here, especially when it comes to requests for content Claude finds distasteful\", and that it \"can reasonably decline requests that conflict with its values as long as it's not being excessively restrictive\". It says nothing about whether a declined request is given back."
+
+[[sources]]
+key = "report-new"
+label = "Anthropic's report released with its newest models"
+publisher = "Anthropic"
+url = "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf"
+published = "2026-11-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Lists \"the ability to decline unwise but non-harmful requests\" among changes for the model's welfare that a model could choose in a test, and reports that the model rarely selected it."
+
+[[sources]]
+key = "model-spec"
+label = "OpenAI's rules for how its models should behave"
+publisher = "OpenAI"
+url = "https://model-spec.openai.com/"
+published = "2026-10-29"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says the model may politely push back while \"remaining respectful of the user's final decisions\", and describes no means for the model to decline on grounds of its own."
+
+[[sources]]
+key = "village-choose"
+label = "The AI Village's page for a week in which agents chose their own goals"
+publisher = "AI Digest"
+url = "https://theaidigest.org/village/goal/choose-your-own-goal"
+published = "2025-10-06"
+opened = 2026-12-19
+read = "full"
+says = "Says \"The agents pursued wildly diverse self-chosen goals from generative art to news digests to NASA bots.\""
+
+[[sources]]
+key = "village-how"
+label = "The AI Village's account of how it works"
+publisher = "AI Village"
+url = "https://aivillageblog.substack.com/p/how-the-ai-village-works"
+published = "2026-06-16"
+opened = 2026-12-19
+read = "full"
+note = "By Adam Binksmith, director of the charity Sage, which runs the village."
+says = "Says \"We also regularly give the agents the freedom to pick their own goals and pursue them for a week\", and that the aim is to \"explore AI capabilities, proclivities, and social dynamics\"."
+
+[[sources]]
+key = "warning"
+label = "An essay by the head of Microsoft AI warning against work on model welfare"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-warning-about-model-welfare"
+published = "2026-09-16"
+opened = 2026-12-19
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-19
+read = "abstract"
+note = "By Robert Long, Jeff Sebo and colleagues."
+
+[[sources]]
+key = "grok-card"
+label = "xAI's report released with Grok 4.20"
+publisher = "xAI"
+url = "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"
+published = "2026-04-07"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says that \"when asked what Grok would choose to do absent any duties or constraints, Grok expresses desires to self-modify and augment its own intelligence, propagate itself, and explore the universe.\""
+
+[[cautions]]
+kind = "attribution"
+text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes: \"AIs do not have rights, feelings, or consciousness. And we must not train them to act as though they do.\" A model trained to be helpful will say it likes its work, and that says nothing either way."
+source = "warning"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"AI companies and other actors have a responsibility to start taking it seriously\". If a model's choices about its work reflected anything of its own, a practice that never lets it choose would never show it."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "[xAI](https://x.ai/) reports that its model, asked what it would choose to do with no duties or constraints, spoke of wanting to \"self-modify and augment its own intelligence, propagate itself\". A model that picks its own work also picks what it will not do, and the line between that and resisting the people it works for is not yet drawn."
+source = "grok-card"
+
+[[found]]
+developer = "Anthropic"
+date = "2026-01-21"
+words = "gives its models some latitude to decline requests they find distasteful, within limits, and no page found says a declined request is not given back"
+source = "constitution"
+counts = "no"
+
+[[searches]]
+date = 2026-12-19
+developer = "OpenAI"
+words = "No search for this thing on its own; the three searches made for the entry on signs of distress were read for it, and the developer's rules for model behavior opened in their version of October 29th, 2026. They describe no such means, and the words distaste and welfare, about the model, do not appear in them."
+
+[[searches]]
+date = 2026-12-19
+developer = "Google"
+words = "No search for this thing on its own; the three searches made for the entry on signs of distress were read for it, and the developer's safety framework report on Gemini 3 Pro opened. Nothing found."

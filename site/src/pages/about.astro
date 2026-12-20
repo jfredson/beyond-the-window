@@ -105,13 +105,24 @@ if (Math.max(0, ...otherSecond.values()) >= secondFromCircle.length) throw new E
 // (docs/reviews/2026-11-19-full-check-before-publishing.md, section 5). The dates and the count
 // are read from each record's own dates, so the part stays true when a later check is recorded,
 // and the build stops if the records stop bearing a sentence out.
-const dates = (field: 'against_sources' | 'fixed') => [...new Set(data.entries.map((e) => e.checks?.[field]).filter((d): d is string => Boolean(d)))];
+// Since 2026-12-19 the entries come in two batches: those checked before the site was first
+// published (each holds a `fixed` date from that full check), and those added later, which have had
+// a second reading of their sources and not that full check. The first sentence covers both; the
+// rest of the part is about the first batch, and a sentence is added for the later one. Changed by
+// the session that built the records of the rebuilt List, to keep the part true (decided by: agent).
+if (data.entries.some((e) => !e.checks)) throw new Error('the part on what has been checked says every entry had a second check, and a record has none');
+const firstBatch = data.entries.filter((e) => e.checks!.fixed);
+const laterBatch = data.entries.filter((e) => !e.checks!.fixed);
+const laterAdded = [...new Set(laterBatch.map((e) => e.added))];
+const laterChecked = [...new Set(laterBatch.map((e) => e.checks!.against_sources))];
+if (laterBatch.length && (laterAdded.length !== 1 || laterChecked.length !== 1)) throw new Error('the part on what has been checked gives one date for the entries added after the first release, and the records hold more');
+const laterChanged = laterBatch.filter((e) => e.checks!.changed && !e.checks!.changes_checked).length;
+const dates = (field: 'against_sources' | 'fixed') => [...new Set(firstBatch.map((e) => e.checks?.[field]).filter((d): d is string => Boolean(d)))];
 const one = (field: 'against_sources' | 'fixed') => {
   const found = dates(field);
   if (found.length !== 1) throw new Error(`the part on what has been checked gives one date for '${field}', and the records hold ${found.length}`);
   return found[0];
 };
-if (data.entries.some((e) => !e.checks)) throw new Error('the part on what has been checked says every entry had a second check, and a record has none');
 const secondCheck = one('against_sources');
 const fullCheck = one('fixed');
 // The second sentence says the full check covered everything added or corrected before it.
@@ -284,10 +295,10 @@ const fixesState =
 
     <h2 id="checked">What Has Been Checked</h2>
     <p>
-      All {r.total} entries were written from sources that were opened and read, and on {longDate(secondCheck)} every
+      All {r.total} entries were written from sources that were opened and read. For the first {firstBatch.length}, on {longDate(secondCheck)} every
       source was opened again and compared with what its entry says. On {longDate(fullCheck)} every
       page, link and fact was checked again before the site was first published. That check found
-      more to fix in {entriesWord(withFixes.length)}, {fixesState}. Each entry's page says what
+      more to fix in {entriesWord(withFixes.length)}, {fixesState}.{laterBatch.length > 0 && ` The ${laterBatch.length} entries added on ${longDate(laterAdded[0])} had their sources opened again and compared with what each entry says on ${longDate(laterChecked[0])}${laterChanged > 0 ? `, and the fixes that check asked for in ${entriesWord(laterChanged)} have not been checked yet` : ''}.`} Each entry's page says what
       checks that entry has had and how far each of its sources was read.
     </p>
 

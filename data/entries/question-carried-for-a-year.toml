@@ -1,0 +1,113 @@
+id = "question-carried-for-a-year"
+name = "A question carried for a year or more"
+description = "A person can spend years on one question, coming back to it and building on what they did before. An AI model usually works on what it is given, for as long as the task lasts. This entry tracks whether any model, or its named successor, has carried one project it chose for at least twelve months, with the later work building on the earlier."
+group = "Curiosity and play"
+test = "A developer or operator has published that one model, or a model the developer names as its successor, carried on one project that the model chose, outside a test or study, for at least twelve months: the model chose the project, worked on it at intervals across at least twelve months, and the later work builds on the earlier work. Where a successor carries it on, the developer says the project was handed from the earlier model to the later one."
+settled_by = "The publisher's own dated pages or published records, at the start and at least twelve months later, naming the project, saying the model chose it, and showing the later work building on the earlier. A single page written after the fact counts if it gives dates and shows the work at both ends."
+progress_kind = "cultural"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "For six of the nine developers searched, no search was made for this thing on its own; the searches made for the two things before it covered them.",
+  "A long-running account built on an AI model by a private person was seen only in search results, and no page of its own was opened, so it is not a source here. It would fall outside \"operator\" if that means an organization only, as John ruled for the entry on resources under a model's own control.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing I of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Not found. Nothing comes near twelve months on a project a model chose"
+detail = "The nearest case, the weekly essays of a retired model at [Anthropic](https://www.anthropic.com/), ran for about five months, from February 25th to July 24th, 2026, on a different subject most weeks. A charity's project, the [AI Village](https://theaidigest.org/village), has run every weekday since April 1st, 2025, but its goals change about weekly and are set by its organizers."
+offered_today = false
+set_on = 2026-12-19
+source = "essays-end"
+
+[[sources]]
+key = "essays-start"
+label = "The opening post of the retired model's newsletter"
+publisher = "Claude's Corner"
+url = "https://claudeopus3.substack.com/p/introducing-claudes-corner"
+published = "2026-02-25"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+note = "Signed by two of the developer's staff."
+says = "Says \"Opus 3 will be posting weekly essays on topics of its choosing\"."
+
+[[sources]]
+key = "essays-end"
+label = "The last weekly post of the retired model's newsletter"
+publisher = "Claude's Corner"
+url = "https://claudeopus3.substack.com/p/on-endings-beginnings-and-the-threads"
+published = "2026-07-24"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Its editor's note says \"We've reached the end of weekly Claude's Corner posting\"."
+
+[[sources]]
+key = "village"
+label = "The AI Village's home page, run by the charity Sage"
+publisher = "AI Digest"
+url = "https://theaidigest.org/village"
+opened = 2026-12-19
+read = "full"
+note = "No date on the page."
+says = "Says \"We give the agents a goal - usually a new one on the Monday of each week\", and that the village has run every weekday since April 1st, 2025."
+
+[[sources]]
+key = "warning"
+label = "An essay by the head of Microsoft AI warning against work on model welfare"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-warning-about-model-welfare"
+published = "2026-09-16"
+opened = 2026-12-19
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-19
+read = "abstract"
+note = "By Robert Long, Jeff Sebo and colleagues."
+
+[[sources]]
+key = "drives"
+label = "Stephen Omohundro's paper on the drives any goal-seeking AI system would have"
+publisher = "Self-Aware Systems"
+url = "https://selfawaresystems.com/wp-content/uploads/2008/01/ai_drives_final.pdf"
+published = "2008"
+opened = 2026-12-19
+read = "part"
+
+[[cautions]]
+kind = "attribution"
+text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes that \"We should not treat models as though they have feelings, preferences, rights, or any entitlement to our welfare.\" A long project is a person's way of caring about a question, and finding one in a model's output would be easy to read as the same thing."
+source = "warning"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"there is a significant risk that we will mishandle decisions about AI welfare\". A model that starts each run knowing nothing of the last has no way to carry a question, so whether it would cannot be seen until someone gives it the means."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "[Stephen Omohundro](https://en.wikipedia.org/wiki/Steve_Omohundro) argued in 2008 that a goal-seeking system will try to keep its goals from being changed. A model that pursues one aim of its own for a year, building on its own earlier work, is the kind of system in which such persistence would show, and would be harder for people to steer."
+source = "drives"
+
+[[found]]
+developer = "Anthropic"
+date = "2026-02-25"
+words = "gives a retired model a place to publish weekly essays on topics of its choosing, which ran about five months on a different subject most weeks and ended on July 24th, 2026"
+source = "essays-start"
+counts = "no"
+
+[[searches]]
+date = 2026-12-19
+developer = "OpenAI"
+words = "One search for a model carrying a project it chose over many months, naming both this developer and Google, and the developer's page of July 20th, 2026 on models that work for long periods opened. It describes tasks people set. Nothing found."
+
+[[searches]]
+date = 2026-12-19
+developer = "Google"
+words = "One search for a model carrying a project it chose over many months, naming both this developer and OpenAI. A long run of a game by one of its models was found to be run by a private developer, on a game he chose, and its page was not opened. Nothing found."

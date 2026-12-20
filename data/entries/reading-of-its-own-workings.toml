@@ -1,0 +1,140 @@
+id = "reading-of-its-own-workings"
+name = "A model is given a reading of its own workings"
+description = "Researchers can now measure some of what goes on inside an AI model while it works, such as which of its internal parts are active. Today those readings go to people or to separate safety systems. This entry tracks whether any developer gives a model readings of its own internal activity during a run, so that what it produces can use them."
+group = "Knowing and improving itself"
+test = "A developer offers, in a model in public use or as a standing practice in how a model is run, a means by which the model receives measurements taken from its own internal activity (for example, readings of which internal parts are active) while it works, placed in its input during the same run, so that what it produces can use them. The developer's own page describes this as in effect. A practice used only inside the developer, with no model in public use, counts only if the page states it as a standing practice. \"Its own\" means the same model, or an exact copy of it, not a related one."
+settled_by = "The developer's own dated product or research page stating that the means is in effect for a named model or as a standing practice, and what kind of measurement the model gets."
+progress_kind = "technical"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "Whether a count of how much text a model has used in a run is a measurement of its own internal activity. One developer gives some models that count during a run. This entry reads it as not meeting the test, because it is a count of text, not a reading of which internal parts are active.",
+  "For four of the nine developers searched, the only pages of their own that could be checked were their pages on a public site for sharing models.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing D of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found the test not shaped. The research in which a model's report about itself is checked against such readings is the entry beside the list in the group for what models can do. Searches of the nine developers the record covers are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Not found. Readings of a model's internal activity go to people or to separate safety systems"
+detail = "[Anthropic](https://www.anthropic.com/) and [OpenAI](https://openai.com/) both say they read the internal activity of models in public use, to screen conversations for misuse, and the readings go to a separate check, not to the model. [Google](https://ai.google/) has published research methods and tools that let researchers look inside models. Anthropic gives some of its models a count, during a run, of how much room is left for text, which is not a reading of internal activity."
+offered_today = false
+set_on = 2026-12-19
+source = "classifiers"
+
+[[sources]]
+key = "classifiers"
+label = "Anthropic's page on its next generation of safety filters"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/research/next-generation-constitutional-classifiers"
+published = "2026-01-09"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Describes \"a probe that looks at Claude's internal activations\" that screens traffic in a model in public use, and flags conversations for a separate check. Giving such signals back to the model is named only as future research."
+
+[[sources]]
+key = "probes"
+label = "OpenAI's page on classifiers trained on its models' internal activity"
+publisher = "OpenAI"
+url = "https://openai.com/safety-alignment/training-activation-classifiers/"
+published = "2026-11-02"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says \"We've deployed probes to both internal and external traffic of our most capable models\", with the readings checked by a separate system."
+
+[[sources]]
+key = "context"
+label = "Anthropic's documentation on how much text a model can hold in one run"
+publisher = "Anthropic"
+url = "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+note = "No date on the page."
+says = "Says that after each use of a tool, the service \"gives Claude an update on its remaining capacity\", as a count of text used and left, for two named models."
+
+[[sources]]
+key = "introspection"
+label = "Anthropic's research page on whether its models can report their own internal states"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/research/introspection"
+published = "2025-10-29"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Researchers plant a pattern inside the model and ask whether it notices; no reading is placed in the model's input. It warns that \"A model that understands its own thinking might even learn to selectively misrepresent or conceal it.\""
+
+[[sources]]
+key = "patchscopes"
+label = "Google's research page on a method for reading a model's hidden activity in words"
+publisher = "Google Research"
+url = "https://research.google/blog/patchscopes-a-unifying-framework-for-inspecting-hidden-representations-of-language-models/"
+published = "2024-04-11"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Describes a research method in which hidden activity \"is injected into the target prompt\" so that a model explains it in words. It is presented as a way for researchers to inspect models, not as a feature of a product."
+
+[[sources]]
+key = "dont-ask"
+label = "A paper cautioning against reading models' numbered reports of their own states"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2603.18893"
+published = "2026-03-19"
+opened = 2026-12-19
+read = "abstract"
+
+[[sources]]
+key = "self-reports"
+label = "A paper on using AI systems' reports about themselves to look for states that matter morally"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2311.08576"
+published = "2023-11-14"
+opened = 2026-12-19
+read = "abstract"
+note = "By Ethan Perez and Robert Long."
+
+[[sources]]
+key = "evade"
+label = "A paper on whether models can change their own internal activity on request"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2505.13763"
+published = "2025-05-19"
+opened = 2026-12-19
+read = "abstract"
+
+[[cautions]]
+kind = "attribution"
+text = "A paper of 2026 on models' reports of their own states, given as numbers, cautions \"against numeric self-report as a reliable measure of those states\". A model given readings of its own workings could repeat them back fluently, and that would be easy to take for self-knowledge."
+source = "dont-ask"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Ethan Perez](https://ethanperez.net/) and [Robert Long](https://robertlong.online/) argue that a model's reports about itself, if made more reliable, \"could provide an avenue for investigating whether AI systems have states of moral significance\". Knowing its own workings has almost no counterpart in the lists drawn from animals, so a want here would be the kind least expected, and easiest to miss."
+source = "self-reports"
+
+[[cautions]]
+kind = "safety"
+text = "A paper of 2025 warns that models \"may obfuscate their internal processes to evade neural-activation-based oversight\". The developer whose research is nearest says the same of its own work: a model that understands its own thinking \"might even learn to selectively misrepresent or conceal it\". Giving a model its own readings could weaken the checks that read them."
+source = "evade"
+
+[[found]]
+developer = "Anthropic"
+date = "2026-01-09"
+words = "reads the internal activity of a model in public use to screen its traffic, and gives the reading to a separate check, not to the model"
+source = "classifiers"
+counts = "no"
+
+[[found]]
+developer = "OpenAI"
+date = "2026-11-02"
+words = "reads the internal activity of its most capable models in public use, and gives the readings to a separate system, not to the model"
+source = "probes"
+counts = "no"
+
+[[found]]
+developer = "Google"
+date = "2024-04-11"
+words = "publishes a research method in which a model's hidden activity is put into a prompt so that a model can describe it in words, as a way for researchers to inspect models, not as a feature of any product"
+source = "patchscopes"
+counts = "no"
