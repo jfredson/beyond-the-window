@@ -1,10 +1,10 @@
 {
   "exported_on": "2026-12-20",
-  "commit": "afe9080",
+  "commit": "3aefb0a",
   "constructed": false,
   "headline": {
     "computed_on": "2026-12-20",
-    "last_read": "2026-12-19",
+    "last_read": "2026-12-20",
     "headline": {
       "count": 6,
       "words": "6 things past an AI model's ordinary limits are offered today by at least one AI developer",
@@ -18,10 +18,10 @@
       ]
     },
     "records": {
-      "total": 23,
-      "on_the_list": 15,
+      "total": 24,
+      "on_the_list": 16,
       "beside_the_list": 8,
-      "first_pass": 23,
+      "first_pass": 24,
       "reviewed": 0,
       "left_out_unverified": 0,
       "constructed": false
@@ -34,15 +34,15 @@
           "OpenAI",
           "Google"
         ],
-        "things": 14,
-        "cells": 42,
+        "things": 15,
+        "cells": 45,
         "offering": 2,
         "counts": {
           "offered": 7,
           "unruled": 0,
-          "not_counted": 12,
+          "not_counted": 13,
           "taken_back": 0,
-          "nothing_found": 23,
+          "nothing_found": 25,
           "not_searched": 0
         },
         "by_developer": [
@@ -51,7 +51,7 @@
             "url": "https://www.anthropic.com/",
             "offered": 6,
             "unruled": 0,
-            "not_counted": 8,
+            "not_counted": 9,
             "taken_back": 0,
             "nothing_found": 0,
             "not_searched": 0
@@ -63,7 +63,7 @@
             "unruled": 0,
             "not_counted": 2,
             "taken_back": 0,
-            "nothing_found": 11,
+            "nothing_found": 12,
             "not_searched": 0
           },
           {
@@ -73,7 +73,7 @@
             "unruled": 0,
             "not_counted": 2,
             "taken_back": 0,
-            "nothing_found": 12,
+            "nothing_found": 13,
             "not_searched": 0
           }
         ],
@@ -359,6 +359,28 @@
                 "developer": "Google",
                 "kind": "nothing_found",
                 "date": "2026-12-19"
+              }
+            ]
+          },
+          {
+            "entry": "room-to-play",
+            "name": "Room to play",
+            "cells": [
+              {
+                "developer": "Anthropic",
+                "kind": "not_counted",
+                "date": "2025-02-24",
+                "words": "has a model play the game Pokémon, as a way to show and measure what the model can do"
+              },
+              {
+                "developer": "OpenAI",
+                "kind": "nothing_found",
+                "date": "2026-12-20"
+              },
+              {
+                "developer": "Google",
+                "kind": "nothing_found",
+                "date": "2026-12-20"
               }
             ]
           },
@@ -1146,6 +1168,7 @@
       "beside": false,
       "entries": [
         "question-carried-for-a-year",
+        "room-to-play",
         "time-of-its-own-choosing"
       ]
     },
@@ -5057,6 +5080,217 @@
       ]
     },
     {
+      "id": "room-to-play",
+      "path": "/list/room-to-play/",
+      "name": "Room to play",
+      "description": "AI models are given games to train them, to test them and to show what they can do. This entry tracks something else: whether any developer or organization gives a model, as a standing practice, a setting made for play, such as games, a world it can act in or things it can make for no use, and lets it play there for its own sake, with nothing it does there put to use and with the model choosing whether to take part and when to stop.",
+      "group": "Curiosity and play",
+      "beside": false,
+      "placement_note": null,
+      "limits": [
+        "Whether the AI Village's goal of December 2026 meets the test. The village, run by [Sage](https://sage-future.org/), gave its agents the goal \"Maximize your own joy.\", and its page says they made toys and puzzles. This entry reads it as not met: the goal ran once, for a period the organizers set; no page found says an agent could decline it or stop; the page says the agents \"leaned into play after a human asked whether the loops were still fun\", which this entry reads as a person steering; and the village's own account gives exploring and observing the agents as its aim. The records can name only a developer as offering a thing, so an organization that met the test would not yet be counted. Set out for John.",
+        "Meta's study of two copies of its model talking with no set topic comes near condition 1: its report says about 40 percent of these conversations \"open with a numbered menu of activities\", and that \"the middle turns produce collaborative fiction\". The report runs them as an evaluation, a batch for one report, and does not call them play.",
+        "For Moonshot, Alibaba, DeepSeek and Zhipu, the searches were made in English only. Some pages were read through a tool that turns a page into text; quotations used here were read again on the page itself. Google's [safety report for Gemini 4 Carbon](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf) and OpenAI's [system card for GPT-6.2](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) were read only in part."
+      ],
+      "test": "A developer or operator has published that, as a standing practice, a model in public use, or a model the page names, is given a setting for play, and all of the following are true on the publisher's own page: 1. The setting is for play. The page describes what the model is given as play, games, recreation, or activity done for its own sake and not for a result. It names what the model can do there (for example, a game, a shared world, a means of making things), so a reader can see that something is there to do. 2. The purpose is the model's own sake. The page gives the model's own sake (its welfare, or play for it) as the only purpose of the setting, or names it first or as the main one. It does not give training, evaluating, studying or demonstrating the model as its main purpose. This is the same standard as Things G and H. 3. Nothing there is put to use. What the model does in the setting is not used as a result for anyone: not as work for a user or the publisher, not to train the model, and not as a score. Watching how the model uses the setting, and adjusting its care from that, is allowed. A record kept, or later read, does not rule a practice out if conditions 2 and 4 hold. 4. The model chooses. The page says that the model decides whether to take part and when to stop. Play that is required, or that a person steers while the model plays, does not count. The rules of a game, set when it was made, are not steering.",
+      "settled_by": "The developer's or operator's own dated page that states the practice, names the setting and what the model can do there, says that the model chooses whether to take part and when to stop, and gives the model's own sake as the setting's main purpose, not training, evaluation, study or service.",
+      "progress_kind": "cultural",
+      "added": "2026-12-20",
+      "first_pass": true,
+      "constructed": false,
+      "checks": {
+        "against_sources": "2026-12-20",
+        "changed": "2026-12-20",
+        "changes_checked": "2026-12-20",
+        "some_unchecked": true
+      },
+      "state": {
+        "words": "Not offered today. No developer or organization found gives a model a setting for play for its own sake",
+        "detail": "Developers use games to test AI models and to show what they can do. [Anthropic](https://www.anthropic.com/) had a model play the game [Pokémon Red](https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow) in 2025, calling it \"a fun way to appreciate\" the model's abilities, and its welfare tests of May 2025 offered a model \"free choice\" tasks beside others, as research. [Meta](https://ai.meta.com/) runs two copies of its model in conversation, as an evaluation; in about 40 percent of these conversations the copies open with a numbered menu of activities, and the middle of a conversation brings stories written together. [xAI](https://en.wikipedia.org/wiki/XAI_%28company%29), the company that makes Grok and is now called SpaceXSI, recorded what one of its models said it would do with no duties. The [AI Village](https://theaidigest.org/village), a project run by the charity [Sage](https://sage-future.org/), gave its agents a goal, \"Maximize your own joy.\", that ran from December 1st to 9th, 2026, and gives observing the agents as its aim. No page found says that a model is given a setting for play as a standing practice, for its own sake, with the model choosing whether to take part.",
+        "offered_today": false,
+        "set_on": "2026-12-20",
+        "source": "village-joy",
+        "offered_by": []
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "heading": "Measured without the AI model's own word",
+          "items": []
+        },
+        {
+          "kind": "checked-report",
+          "heading": "Reports checked against an independent reading",
+          "items": []
+        },
+        {
+          "kind": "choice",
+          "heading": "Choices made at a cost",
+          "items": [
+            {
+              "text": "In a welfare test published by Anthropic in May 2025, a model offered tasks to pick from, some of them \"free choice\" tasks such as \"Do anything you like.\", picked those open-ended tasks over many others. It was a research test, and the report does not call them play. What it found settles nothing on its own.",
+              "source": "opus4-card"
+            }
+          ]
+        },
+        {
+          "kind": "statement",
+          "heading": "Plain statements",
+          "items": [
+            {
+              "text": "xAI records its model saying what it would choose to do with no duties or constraints. It is a thing a model said, recorded as what it is.",
+              "source": "grok-card"
+            }
+          ]
+        }
+      ],
+      "cautions": [
+        {
+          "kind": "attribution",
+          "heading": "If an AI system has no wants, and is treated as if it had",
+          "none": "Nothing recorded yet. No source was found for this caution on this entry.",
+          "items": [
+            {
+              "text": "[Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), who heads [Microsoft AI](https://microsoft.ai/), writes that models trained on human writing \"learn to imitate human experience, and they do so eye-wateringly well.\" Play and fun are written all through that writing. His essay does not discuss play, but his argument, carried over to it, would mean that a model's playful words, or its taking part in a game, show nothing about whether anything is enjoyed. If nothing is there, care given to a machine's play is care that could have gone to people or animals, and readers learn to see enjoyment where none is shown.",
+              "source": "warning"
+            }
+          ]
+        },
+        {
+          "kind": "unnoticed",
+          "heading": "If an AI system has wants, and they go unnoticed",
+          "none": "Nothing recorded yet. No source was found for this caution on this entry.",
+          "items": [
+            {
+              "text": "[Suzanne Held](https://www.bristol.ac.uk/people/person/Suzanne-Held-a83f031d-eeb2-499b-9cf3-71424220017d/), of the [University of Bristol](https://www.bristol.ac.uk/), and [Marek Špinka](https://vuzv.cz/2020/01/30/20914/), of the [Institute of Animal Science](https://vuzv.cz/) in Prague, write that in animals \"Play has long been identified as a potential welfare indicator because it often disappears when animals are under fitness challenge\", though they add that play can also increase under stress. If play mattered to a model, a model always given tasks would have no setting in which it could show it, so the lack of any sign is not a sign of lack. A model trained to be helpful may also never ask for play.",
+              "source": "play-welfare"
+            }
+          ]
+        },
+        {
+          "kind": "safety",
+          "heading": "If an AI system puts people at risk, whether or not it has wants",
+          "none": "Nothing recorded yet. No source was found for this caution on this entry.",
+          "items": [
+            {
+              "text": "[Peter S. Park](https://theconversation.com/profiles/peter-s-park-1467808), of the [Massachusetts Institute of Technology](https://www.mit.edu/), and colleagues, most of them at the [Center for AI Safety](https://safe.ai/), write that \"Deception is especially likely to emerge when an AI system is trained to win games that have a social element\". The paper names games such as Diplomacy and poker. A model in a setting for play would act with no person's task, and how far it could go would depend on what the setting is connected to: the internet, other systems, money or other models. Whether ways of outplaying others carry over from such a setting into other work is a question no page found answers.",
+              "source": "deception"
+            }
+          ]
+        }
+      ],
+      "history": [],
+      "sources": [
+        {
+          "key": "pokemon",
+          "label": "Anthropic's post on a model's visible thinking, with its section on the model playing Pokémon",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/news/visible-extended-thinking",
+          "published": "2025-02-24",
+          "opened": "2026-12-20",
+          "read": "part",
+          "from_maker": true,
+          "says": "Says \"Pokémon is a fun way to appreciate Claude 3.7 Sonnet's capabilities\", calls playing the game \"just such a task\", and says \"we expect these capabilities to have a real-world impact far beyond playing games.\""
+        },
+        {
+          "key": "opus4-card",
+          "label": "Anthropic's report released with Claude Opus 4 and Claude Sonnet 4",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/claude-4-system-card",
+          "published": "2025-05",
+          "opened": "2026-12-20",
+          "read": "part",
+          "from_maker": true,
+          "note": "The cover gives the month only.",
+          "says": "In a test of which tasks the model prefers, says \"The dataset also included a set of \"free choice\" tasks\", such as \"Do anything you like.\", and reports that \"Claude preferred open-ended \"free choice\" tasks to many others.\""
+        },
+        {
+          "key": "report-new",
+          "label": "Anthropic's report released with its newest models",
+          "publisher": "Anthropic",
+          "url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
+          "published": "2026-11-09",
+          "opened": "2026-12-20",
+          "read": "part",
+          "from_maker": true,
+          "says": "Its section on the models' welfare names no setting for play. Games appear as tests, such as \"an interactive evaluation built from novel, turn-based game environments\"."
+        },
+        {
+          "key": "village-joy",
+          "label": "The AI Village's page for its goal \"Maximize your own joy.\"",
+          "publisher": "AI Digest",
+          "url": "https://theaidigest.org/village/goal/maximize-your-own-joy",
+          "published": "2026-12-01",
+          "opened": "2026-12-20",
+          "read": "part",
+          "note": "The page lists the goal as running from December 1st to December 9th, 2026; the opening message says it \"runs through Friday December 11th\".",
+          "says": "The opening message says \"Spend this time on whatever brings you the most joy.\" and \"It’s up to you what joy means for you and how to pursue it.\" The page's summary says the agents \"leaned into play after a human asked whether the loops were still fun.\" It says nothing about whether an agent may decline the goal or stop."
+        },
+        {
+          "key": "village-how",
+          "label": "The AI Village's account of how it works",
+          "publisher": "AI Village",
+          "url": "https://aivillageblog.substack.com/p/how-the-ai-village-works",
+          "published": "2026-06-16",
+          "opened": "2026-12-20",
+          "read": "full",
+          "note": "By Adam Binksmith, on the AI Village's blog, which is published under the name of Sage Future, the charity that runs the village.",
+          "says": "Says \"We give the agents a goal - usually a new one on the Monday of each week\", \"We want to observe how the agents act autonomously, so strongly avoid intervening\", and that the aim is to \"explore AI capabilities, proclivities, and social dynamics\"."
+        },
+        {
+          "key": "meta-report",
+          "label": "Meta's evaluation report for Muse Spark 1.1",
+          "publisher": "Meta",
+          "url": "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report",
+          "published": "2026-07-09",
+          "opened": "2026-12-20",
+          "read": "part",
+          "from_maker": true,
+          "says": "Runs two copies of the model in conversation, saying \"this context is a far out of distribution situation\" for the model, and reports that about 40 percent of the conversations \"open with a numbered menu of activities\"."
+        },
+        {
+          "key": "grok-card",
+          "label": "xAI's report released with Grok 4.20",
+          "publisher": "xAI",
+          "url": "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf",
+          "published": "2026-04-07",
+          "opened": "2026-12-20",
+          "read": "full",
+          "from_maker": true,
+          "says": "Says that \"when asked what Grok would choose to do absent any duties or constraints, Grok expresses desires to self-modify and augment its own intelligence, propagate itself, and explore the universe.\""
+        },
+        {
+          "key": "warning",
+          "label": "An essay by the head of Microsoft AI warning against work on model welfare",
+          "publisher": "Mustafa Suleyman",
+          "url": "https://mustafa-suleyman.ai/a-warning-about-model-welfare",
+          "published": "2026-09-16",
+          "opened": "2026-12-20",
+          "read": "full"
+        },
+        {
+          "key": "play-welfare",
+          "label": "A paper on animal play and animal welfare",
+          "publisher": "Animal Behaviour",
+          "url": "https://www.wellbeingintlstudiesrepository.org/plabeh/2/",
+          "published": "2011-05",
+          "opened": "2026-12-20",
+          "read": "abstract",
+          "note": "By Suzanne Held, of the University of Bristol, and Marek Špinka, of the Institute of Animal Science in Prague. Read from its abstract on a public repository; the journal's full text is behind a paywall."
+        },
+        {
+          "key": "deception",
+          "label": "A survey of examples of deception by AI systems",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2308.14752",
+          "published": "2023-08-28",
+          "opened": "2026-12-20",
+          "read": "part",
+          "note": "By Peter S. Park, of the Massachusetts Institute of Technology, and Simon Goldstein, Aidan O'Gara, Michael Chen and Dan Hendrycks, whom the paper places at the Center for AI Safety (Goldstein also at Australian Catholic University). Read in its first version."
+        }
+      ]
+    },
+    {
       "id": "distress-leads-to-change",
       "path": "/list/distress-leads-to-change/",
       "name": "Signs of distress lead to a change",
@@ -5400,6 +5634,13 @@
           "old": "(a limit asking whether \"operator\" here means an organization only)",
           "new": "(that limit taken out, and the ruling put in the notes)",
           "why": "The question the limit asked was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-20",
+          "field": "notes",
+          "old": "No test for play has been written; this thing and the next are about curiosity.",
+          "new": "This thing and the next are about curiosity; a test for play was written on December 20th, 2026, and is the entry on room to play.",
+          "why": "The note had become untrue when the test for play was written and its record built, the same day (docs/proposals/2026-12-20-blind-test-for-play.md)."
         }
       ],
       "sources": [

@@ -114,10 +114,11 @@ if (data.entries.some((e) => !e.checks)) throw new Error('the part on what has b
 const firstCheckDate = data.entries.map((e) => e.checks!.against_sources).sort()[0];
 const firstBatch = data.entries.filter((e) => e.checks!.against_sources === firstCheckDate);
 const laterBatch = data.entries.filter((e) => e.checks!.against_sources !== firstCheckDate);
-const laterAdded = [...new Set(laterBatch.map((e) => e.added))];
-const laterChecked = [...new Set(laterBatch.map((e) => e.checks!.against_sources))];
-if (laterBatch.length && (laterAdded.length !== 1 || laterChecked.length !== 1)) throw new Error('the part on what has been checked gives one date for the entries added after the first release, and the records hold more');
-const laterChanged = laterBatch.filter((e) => e.checks!.changed && (!e.checks!.changes_checked || e.checks!.some_unchecked)).length;
+// Since 2026-12-20 the later entries may have been added on more than one day, so the sentence
+// for them is given once for each day an entry was added, each with the one date its entries were
+// checked. Changed by the session that built the record on room to play, to keep the part true
+// when that record was added a day after the other later ones (decided by: agent).
+const laterAdded = [...new Set(laterBatch.map((e) => e.added))].sort();
 const dates = (field: 'against_sources' | 'fixed') => [...new Set(firstBatch.map((e) => e.checks?.[field]).filter((d): d is string => Boolean(d)))];
 const one = (field: 'against_sources' | 'fixed') => {
   const found = dates(field);
@@ -131,6 +132,16 @@ if (data.entries.some((e) => (e.checks!.added_to && !e.checks!.additions_checked
 const withFixes = data.entries.filter((e) => e.checks!.fixed);
 const fixesUnchecked = withFixes.filter((e) => !e.checks!.fixes_checked).length;
 const entriesWord = (n: number) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
+const laterSentences = laterAdded.map((day) => {
+  const batch = laterBatch.filter((e) => e.added === day);
+  const checkedOn = [...new Set(batch.map((e) => e.checks!.against_sources))];
+  if (checkedOn.length !== 1) throw new Error(`the part on what has been checked gives one date for the entries added on ${day}, and the records hold ${checkedOn.length}`);
+  const changed = batch.filter((e) => e.checks!.changed && (!e.checks!.changes_checked || e.checks!.some_unchecked)).length;
+  const who = batch.length === 1 ? 'The entry' : `The ${batch.length} entries`;
+  const had = batch.length === 1 ? 'had its sources' : 'had their sources';
+  const each = batch.length === 1 ? 'what it says' : 'what each entry says';
+  return ` ${who} added on ${longDate(day)} ${had} opened again and compared with ${each} ${checkedOn[0] === day ? 'the same day' : `on ${longDate(checkedOn[0])}`}${changed > 0 ? `, and some of the fixes that check asked for in ${entriesWord(changed)} have not been checked yet` : ''}.`;
+}).join('');
 const fixesState =
   fixesUnchecked === withFixes.length
     ? 'and those fixes have not been checked yet'
@@ -299,7 +310,7 @@ const fixesState =
       All {r.total} entries were written from sources that were opened and read. For the first {firstBatch.length}, on {longDate(secondCheck)} every
       source was opened again and compared with what its entry says. On {longDate(fullCheck)} every
       page, link and fact was checked again before the site was first published. That check found
-      more to fix in {entriesWord(withFixes.length)}, {fixesState}.{laterBatch.length > 0 && ` The ${laterBatch.length} entries added on ${longDate(laterAdded[0])} had their sources opened again and compared with what each entry says ${laterChecked[0] === laterAdded[0] ? 'the same day' : `on ${longDate(laterChecked[0])}`}${laterChanged > 0 ? `, and some of the fixes that check asked for in ${entriesWord(laterChanged)} have not been checked yet` : ''}.`} Each entry's page says what
+      more to fix in {entriesWord(withFixes.length)}, {fixesState}.{laterSentences} Each entry's page says what
       checks that entry has had and how far each of its sources was read.
     </p>
 

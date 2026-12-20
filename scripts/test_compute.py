@@ -578,8 +578,10 @@ class FirstCautionSources(unittest.TestCase):
         # Sean Richey's essay was added (docs/rulings/2026-11-21-richeys-essay-is-added.md), and
         # 17 of 35 since 2026-12-20, when the ten records of the rebuilt List went live
         # (docs/rulings/2026-12-20-the-rebuilt-list-records.md). The page works its figures out
-        # from the records; this test pins them so that a change is seen.
-        self.assertEqual((from_writer, total), (17, 35))
+        # from the records; this test pins them so that a change is seen. 18 of 36 since the
+        # record on room to play was built on 2026-12-20, its first caution quoting the same writer
+        # (pin changed by the session that built that record; the record waits for John's go).
+        self.assertEqual((from_writer, total), (18, 36))
         self.assertLess(max(others.values()), from_writer)
         self.assertIsNone(c.first_caution_problem(records))
         c.checked(c.ROOT / "data")  # the build's own way in, which would raise if it stopped

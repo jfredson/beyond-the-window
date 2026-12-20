@@ -1,6 +1,6 @@
 {
   "computed_on": "2026-12-20",
-  "last_read": "2026-12-19",
+  "last_read": "2026-12-20",
   "method": {
     "document": "docs/first-version-choices.md",
     "status": "ruled by John Andrew Fredrickson on 2026-11-18: a thing on the list is counted when its record shows that at least one developer of AI models does it, provides it, or has publicly committed to it, and a dated public record that is still published says so; a plan, a research result, or a promise that has not yet taken effect is not counted; an entry beside the list is never counted (docs/rulings/2026-11-18-what-offered-today-means.md). Also ruled that day: the count stands with no total beside it (docs/rulings/2026-11-18-home-page-count.md). Ruled on 2026-11-19: the exact sentence beside the count (docs/rulings/2026-11-19-home-page-sentence.md). Provisional and not ruled: no ladder, no probability and no year (docs/first-version-choices.md)"
@@ -18,10 +18,10 @@
     ]
   },
   "records": {
-    "total": 23,
-    "on_the_list": 15,
+    "total": 24,
+    "on_the_list": 16,
     "beside_the_list": 8,
-    "first_pass": 23,
+    "first_pass": 24,
     "reviewed": 0,
     "left_out_unverified": 0,
     "constructed": false
@@ -34,15 +34,15 @@
         "OpenAI",
         "Google"
       ],
-      "things": 14,
-      "cells": 42,
+      "things": 15,
+      "cells": 45,
       "offering": 2,
       "counts": {
         "offered": 7,
         "unruled": 0,
-        "not_counted": 12,
+        "not_counted": 13,
         "taken_back": 0,
-        "nothing_found": 23,
+        "nothing_found": 25,
         "not_searched": 0
       },
       "by_developer": [
@@ -51,7 +51,7 @@
           "url": "https://www.anthropic.com/",
           "offered": 6,
           "unruled": 0,
-          "not_counted": 8,
+          "not_counted": 9,
           "taken_back": 0,
           "nothing_found": 0,
           "not_searched": 0
@@ -63,7 +63,7 @@
           "unruled": 0,
           "not_counted": 2,
           "taken_back": 0,
-          "nothing_found": 11,
+          "nothing_found": 12,
           "not_searched": 0
         },
         {
@@ -73,7 +73,7 @@
           "unruled": 0,
           "not_counted": 2,
           "taken_back": 0,
-          "nothing_found": 12,
+          "nothing_found": 13,
           "not_searched": 0
         }
       ],
@@ -359,6 +359,28 @@
               "developer": "Google",
               "kind": "nothing_found",
               "date": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "entry": "room-to-play",
+          "name": "Room to play",
+          "cells": [
+            {
+              "developer": "Anthropic",
+              "kind": "not_counted",
+              "date": "2025-02-24",
+              "words": "has a model play the game Pokémon, as a way to show and measure what the model can do"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-20"
+            },
+            {
+              "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-20"
             }
           ]
         },
@@ -1171,6 +1193,23 @@
         "words"
       ],
       "why": "The List was rebuilt in eight parts drawn from what living minds seek (John's ruling of 2026-12-19, docs/rulings/2026-12-19-the-rebuilt-list.md). The welfare assessment moved beside the list, which takes one counted thing off; ten new things were added and searched, and two are found offered by one developer (signs of distress lead to a change; a model's stated request changes something its maker does). Not to be published without John's go."
+    },
+    {
+      "computed_on": "2026-12-20",
+      "count": 6,
+      "on_the_list": 16,
+      "offered_ids": [
+        "distress-leads-to-change",
+        "ending-a-conversation",
+        "interview-before-retirement",
+        "kept-files-of-retired-models",
+        "retired-model-stays-open",
+        "stated-request-changes-practice"
+      ],
+      "words": "6 things past an AI model's ordinary limits are offered today by at least one AI developer",
+      "changed": [
+        "on_the_list"
+      ]
     }
   ]
 }
