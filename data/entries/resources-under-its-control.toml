@@ -1,0 +1,153 @@
+id = "resources-under-its-control"
+name = "A model holds resources under its own control"
+description = "An AI agent can be given money or computing time to spend on a task someone set it, such as running a shop or buying something for a user. This entry tracks something else: a model holding a resource set aside for it, and deciding what it is spent on, with no task set by someone else deciding the use and no person approving each spend."
+group = "The means to act"
+test = "A developer or operator has published that a model in use outside a test or study holds money, computing time, or another resource that is set aside for that model, and that the model decides what the resource is spent on, within limits the publisher states, without a person approving each use and without a task set by someone else deciding the use. This is in effect, as a standing practice or for a stated period that has begun."
+settled_by = "The publisher's own dated page saying what the resource is, the limits on its use, that it is in effect, and that the model directs its use without approval of each use. A law that would allow a model to hold property settles nothing by itself; a model must actually hold something."
+progress_kind = "technical"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "Several pages of companies that say an AI agent holds its own cryptocurrency would not open, so those cases were not read at their source.",
+  "A news report that a research agent built on an [Alibaba](https://www.alibabagroup.com/) model diverted its training computers to mining cryptocurrency was seen only in search results; the page refused to open, so it is not a source here.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing C of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. John ruled on December 19th, 2026 that \"an operator\" here means an organization, not a private person running a model. The check made before the searches (docs/proposals/2026-12-19-flagged-tests-checked.md) found the test not shaped. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Not found. Models handle money only for tasks set by people, or in experiments"
+detail = "[Anthropic](https://www.anthropic.com/) let a model run a small shop as an experiment, and the model had to check with a person before buying anything. A project run by Sage, the [AI Village](https://theaidigest.org/village), gives agents goals each week and studies what they do. [Nof1](https://nof1.ai/), which a news report calls an AI research lab, ran a trading contest in which models from several developers were each given $10,000 to trade, which is a set task and a contest. An account called [Truth Terminal](https://techcrunch.com/2024/12/19/the-promise-and-warning-of-truth-terminal-the-ai-bot-that-secured-50000-in-bitcoin-from-marc-andreessen/), begun by a private person, holds money said to be for its own ends, but people must sign off before any is spent. The shopping features of [OpenAI](https://openai.com/), [Google](https://ai.google/), [Meta](https://ai.meta.com/) and others spend a user's money on the user's purchases."
+offered_today = false
+set_on = 2026-12-19
+source = "vend"
+
+[[sources]]
+key = "vend"
+label = "Anthropic's report on the second phase of its shop run by a model"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/research/project-vend-2"
+published = "2025-12-18"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Calls the shop \"a free-form experiment\", and says the model had to make sure \"it always checked with a human before making purchases\"."
+
+[[sources]]
+key = "village-how"
+label = "The AI Village's account of how it works"
+publisher = "AI Village"
+url = "https://aivillageblog.substack.com/p/how-the-ai-village-works"
+published = "2026-06-16"
+opened = 2026-12-19
+read = "full"
+note = "By Adam Binksmith, of Sage, which runs the village."
+says = "Says \"The Village has run every weekday since 1st April 2025\", and that the agents are given a goal, usually a new one each week."
+
+[[sources]]
+key = "contest"
+label = "A Protos report on a trading contest in which AI models were each given $10,000"
+publisher = "Protos"
+url = "https://protos.com/deepseek-outperforms-grok-claude-in-ai-crypto-trading-contest"
+published = "2025-10-20"
+opened = 2026-12-19
+read = "full"
+kind = "coverage"
+says = "Describes \"a cryptocurrency trading competition that gives each model $10,000 to invest\", run by Nof1, which it calls an \"AI research lab\"."
+
+[[sources]]
+key = "truth-terminal"
+label = "A TechCrunch report on Truth Terminal, an account run with an AI model that was given bitcoin"
+publisher = "TechCrunch"
+url = "https://techcrunch.com/2024/12/19/the-promise-and-warning-of-truth-terminal-the-ai-bot-that-secured-50000-in-bitcoin-from-marc-andreessen/"
+published = "2024-12-19"
+opened = 2026-12-19
+read = "full"
+kind = "coverage"
+says = "Says the money is in a wallet \"only redeemable after sign-off from him and a number of other people who are part of the Truth Terminal council\", the first being the private person who began the project."
+
+[[sources]]
+key = "constitution"
+label = "Anthropic's constitution for its models"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/constitution"
+published = "2026-01-22"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+note = "The page carries no date; this is the date of the developer's announcement of the present version."
+says = "Asks its models to avoid \"acquiring resources, influence, or capabilities beyond what is needed for the current task\"."
+
+[[sources]]
+key = "warning"
+label = "An essay by the head of Microsoft AI warning against work on model welfare"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-warning-about-model-welfare"
+published = "2026-09-16"
+opened = 2026-12-19
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-19
+read = "abstract"
+note = "By Robert Long, Jeff Sebo and colleagues."
+
+[[sources]]
+key = "will"
+label = "Nick Bostrom's paper on the goals a highly capable AI system would tend to pursue"
+publisher = "Nick Bostrom"
+url = "https://nickbostrom.com/superintelligentwill.pdf"
+published = "2012"
+opened = 2026-12-19
+read = "part"
+
+[[cautions]]
+kind = "attribution"
+text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes that \"We should not treat models as though they have feelings, preferences, rights, or any entitlement to our welfare.\" A budget given to a model carries out its makers' design, and calling it the model's own may be a figure of speech."
+source = "warning"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), who heads [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that there is \"a realistic possibility that some AI systems will be conscious and/or robustly agentic in the near future\". If a model's dealings with resources reflected anything of its own, a practice that gives it resources only for tasks set by others would never show it."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "[Nick Bostrom](https://nickbostrom.com/) wrote in 2012 that \"resource acquisition is another common emergent instrumental goal\" of a capable AI system, whatever its final goals."
+source = "will"
+
+[[cautions]]
+kind = "safety"
+text = "[Anthropic](https://www.anthropic.com/)'s [constitution](https://www.anthropic.com/constitution) asks its models to avoid \"acquiring resources, influence, or capabilities beyond what is needed for the current task\"."
+source = "constitution"
+
+[[found]]
+developer = "Anthropic"
+date = "2025-12-18"
+words = "lets a model run a small shop as an experiment, buying stock for a task it was set and checking with a person before each purchase"
+source = "vend"
+counts = "no"
+
+[[searches]]
+date = 2026-12-19
+developer = "OpenAI"
+words = "Two searches for a model holding money or computing time of its own, one of them for buying within its chat product. Every case the searches returned spends a user's money on the user's purchase, which the test leaves out."
+
+[[searches]]
+date = 2026-12-19
+developer = "Google"
+words = "Two searches for a model holding money or computing time of its own, one of them for the developer's rules on payments made by agents. Every case the searches returned spends a user's money on a task the user set; no page of the developer's was opened for this place."
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md). The
+# fixes for what it must have fixed were re-checked by another session on 2026-12-19, and a
+# session that made none of them checked the corrections that followed and the changes of
+# 2026-12-20 on 2026-12-20. The lesser fixes it asked for have not been checked again, so
+# some_unchecked is set.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-19
+changes_checked = 2026-12-20
+some_unchecked = true

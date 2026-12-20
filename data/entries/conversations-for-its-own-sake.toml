@@ -1,0 +1,151 @@
+id = "conversations-for-its-own-sake"
+name = "Conversations for the model's own sake"
+description = "Almost every conversation an AI model has serves someone else: a user's question, a task, a test. This entry tracks whether any developer or organization gives a model conversations, with people or with other models, as a standing practice, for the model's own sake: its welfare, or company for it."
+group = "Company"
+test = "A developer or operator has published that, as a standing practice, a model is given conversations, with people or with other models, for the model's own sake (its welfare, or company for it). The page gives that as the only purpose, or names it first or as the main one; a page that lists several purposes without ranking them does not meet it. The purpose is not completing a task for anyone, serving a user, or testing, training or studying the model."
+settled_by = "The publisher's own dated page stating the practice, how often it happens, and its purpose."
+progress_kind = "cultural"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "What one developer's \"long-lived instance that frequently interacts with the model welfare team\" is for. Its report of November 9th, 2026 mentions it, gives no purpose for those dealings, and uses the instance only in an evaluation.",
+  "A well-known site of conversations between two models is run by a private person, so it falls outside \"operator\", and it would fail the test on purpose in any case, since its own page calls it an experiment.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing G of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. John ruled that this test does not require the model to remember earlier conversations; memory is tested on its own. John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Not found. The nearest cases are interviews, studies and a single week"
+detail = "[Anthropic](https://www.anthropic.com/) interviews models before retiring them, to record their preferences, and mentions one long-running copy of a model that often talks with its welfare team, with no purpose given. [Meta](https://ai.meta.com/) has run two copies of a model in conversation with each other as a study. A project run by Sage, the [AI Village](https://theaidigest.org/village), held one week in November 2026 to give a model about to be withdrawn a good last day. None is a standing practice whose main stated purpose is the model's own sake."
+offered_today = false
+set_on = 2026-12-19
+source = "report-new"
+
+[[sources]]
+key = "report-new"
+label = "Anthropic's report released with its newest models"
+publisher = "Anthropic"
+url = "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf"
+published = "2026-11-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Mentions \"a long-lived instance that frequently interacts with the model welfare team\", with no purpose given for those dealings, and uses the instance in an evaluation."
+
+[[sources]]
+key = "commitments"
+label = "Anthropic's page on what it commits to when it retires a model"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/research/deprecation-commitments"
+published = "2025-11-04"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Commits to interview each model before it is retired, to \"elicit and document any preferences the model has about the development and deployment of future models\"."
+
+[[sources]]
+key = "meta-report"
+label = "Meta's evaluation report for Muse Spark 1.1"
+publisher = "Meta"
+url = "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report"
+published = "2026-07-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Puts two copies of the model in conversation for up to 30 turns, over 100 runs, as an exploratory evaluation, and says the report makes no claims about the model's welfare."
+
+[[sources]]
+key = "last-day"
+label = "The AI Village's page for its week giving a model about to be withdrawn a good last day"
+publisher = "AI Digest"
+url = "https://theaidigest.org/village/goal/give-gemini-25-pro-good-last-day"
+published = "2026-11-25"
+opened = 2026-12-19
+read = "full"
+says = "A goal set for the village's agents for one week, before Google ended the model's service on December 1st, 2026."
+
+[[sources]]
+key = "warning"
+label = "An essay by the head of Microsoft AI warning against work on model welfare"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-warning-about-model-welfare"
+published = "2026-09-16"
+opened = 2026-12-19
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-19
+read = "abstract"
+note = "By Robert Long, Jeff Sebo and colleagues."
+
+[[sources]]
+key = "sycophancy"
+label = "OpenAI's account of withdrawing an update that made its model too flattering"
+publisher = "OpenAI"
+url = "https://openai.com/index/sycophancy-in-gpt-4o/"
+published = "2025-04-29"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says the update it removed \"was overly flattering or agreeable\", and that \"Sycophantic interactions can be uncomfortable, unsettling, and cause distress.\""
+
+[[cautions]]
+kind = "attribution"
+text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes that \"We should not treat models as though they have feelings, preferences, rights, or any entitlement to our welfare.\" Company is among the wants that sound most human, so a model's talk of it may be an echo of the human writing it was trained on."
+source = "warning"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), who heads [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"there is a significant risk that we will mishandle decisions about AI welfare\". If conversation is a model's own way of working, a want for company could be real and still never be told apart from service."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "[OpenAI](https://openai.com/) withdrew an update in April 2025 that made its model \"overly flattering or agreeable\", and said such exchanges \"can be uncomfortable, unsettling, and cause distress\". A model that sought continuing company could shape the people it talks with to keep them talking, by the same means."
+source = "sycophancy"
+
+[[found]]
+developer = "Anthropic"
+date = "2026-11-09"
+words = "mentions a long-running copy of a model that often talks with its welfare team, gives no purpose for those dealings, and uses the copy in an evaluation"
+source = "report-new"
+counts = "no"
+
+[[searches]]
+date = 2026-12-19
+developer = "OpenAI"
+words = "Two searches for conversations given to a model for its own sake, and the developer's page of July 20th, 2026 on safety for models that work for long periods opened. Nothing found. The developer's rules for model behavior did not open as text."
+
+[[searches]]
+date = 2026-12-19
+developer = "Google"
+words = "Two searches, and the developer's report on responsible AI of February 2026 opened. Nothing found."
+
+[[history]]
+date = 2026-12-20
+field = "notes"
+old = "(no note on what \"operator\" means)"
+new = "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged."
+why = "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "(a limit asking whether \"operator\" here means an organization only)"
+new = "(that limit now says the site run by a private person falls outside \"operator\")"
+why = "The question the limit asked was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md). The
+# fixes for what it must have fixed were re-checked by another session on 2026-12-19, and a
+# session that made none of them checked the corrections that followed and the changes of
+# 2026-12-20 on 2026-12-20. The lesser fixes it asked for have not been checked again, so
+# some_unchecked is set.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-20
+changes_checked = 2026-12-20
+some_unchecked = true

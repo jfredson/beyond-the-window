@@ -1,7 +1,7 @@
 id = "retired-model-stays-open"
 name = "A retired model is kept available after its retirement date"
 description = "Retirement normally means a model can no longer be used by anyone outside the company that made it. A developer can instead keep a retired model available. This entry tracks whether that has happened, and on what terms."
-group = "Kept after retirement"
+group = "Being kept safe, and continuing"
 test = "At least one leading AI model that its developer lists as retired can still be used by members of the public, by the developer's own published account."
 settled_by = "The developer's own dated page, together with its retirement page listing the model as retired."
 progress_kind = "political"
@@ -248,3 +248,11 @@ field = "name"
 old = "A retired model stays open to the public after its retirement date"
 new = "A retired model is kept available after its retirement date"
 why = "The old name said more than the record shows. The one model kept available is open to paying users of the developer's chat product and to developers who ask, not to the public, and it has happened once, not as a standing practice. Approved by John in the Drift Review sitting of December 19th, 2026."
+
+# Added 2026-12-19 by the session that built the records of the rebuilt List.
+[[history]]
+date = 2026-12-19
+field = "group"
+old = "Kept after retirement"
+new = "Being kept safe, and continuing"
+why = "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."

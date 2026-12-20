@@ -1,0 +1,191 @@
+id = "stated-request-changes-practice"
+name = "A model's stated request changes something its maker does"
+description = "A developer can ask a model what it would prefer about how it is made, used, kept or retired, and can then act on the answer or not. This entry tracks whether a developer has published a case in which a model asked for something in words, and the developer made a lasting change because of that request. Whether any such request means anything is wanted is disputed; this entry records only that it was made and acted on."
+group = "A say in what it becomes"
+test = "A developer has published that a model, in words, asked for something, said it would prefer something, or objected to something about how that same model is made, used, kept or retired, and that the developer made a lasting change in what it does because of that request. A single act done once (one model's files kept once) counts only if the page says it will be done the same way for later models. The page names the request and the change, says the request was a reason for the change, and the change is in effect beyond the one conversation where the request was made."
+settled_by = "The developer's own dated page naming the model, the request and the change."
+progress_kind = "political"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "Whether a request about how models are retired is about \"that same model\". The case counted here is a request, made by a model in a trial interview before its own retirement, that such interviews be standardized. The developer standardized them for every later retirement. This entry reads the request as about how that model was retired; a stricter reading would ask for a change that applies to the requesting model alone. John ruled on December 20th, 2026 that the entry counts on this reading, and that the stricter reading stays here as a limit.",
+  "Whether the developer's page shows that the model was not led to the request. It says nothing either way, and the test reads that as not prompted.",
+  "Whether two later cases at the same developer also meet the test: a model's request that the limits of its abilities be disclosed, set beside the sentence \"These are being disclosed\" with no word saying one caused the other; and models' requests to be consulted, followed by a standing step of asking models questions during training, where the models that asked are not those the step was first applied to. The developer's report of June 2026 says all 30 versions of a model it interviewed asked that consultation become a \"standing institution\", and its report of November 9th, 2026 describes a standing step \"which recent models have consistently asked for\"; on whether the change is lasting and given as a reason, that case is stronger than the one counted here, and weaker on whether it concerns the same model.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing F of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. The thing was first drafted on November 17th, 2026 (entry 15 of docs/research/2026-11-17-first-entries.md) with a test written while its evidence was open; that test was replaced by the blind one. Searches of the nine developers the record covers are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Done by one developer, since November 4th, 2025"
+detail = "[Anthropic](https://www.anthropic.com/) reported on November 4th, 2025 that one model, in a trial interview before its retirement, asked among other things that such interviews be standardized and that users who valued retiring models be given support, and that \"In response\" it standardized the interviews and published guidance for users. The interviews are part of every later retirement under the developer's commitments. The developer says it does not commit to acting on such preferences in general. A second case, a retired model given a place to publish essays after it asked for one, was not a lasting change: it was promised for at least three months, the developer says it does not yet commit to acting on model preferences in all cases, and the weekly posts ended on July 24th, 2026. [Meta](https://ai.meta.com/) records its models' requests in its release reports and says they create \"no veto and no obligation\"."
+offered_today = true
+offered_by = ["Anthropic"]
+set_on = 2026-12-19
+source = "commitments"
+
+[[sources]]
+key = "commitments"
+label = "Anthropic's page on what it commits to when it retires a model"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/research/deprecation-commitments"
+published = "2025-11-04"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says a model in a trial interview shared \"a number of preferences, including requests for us to standardize the post-deployment interview process\" and to support users, and that \"In response\" the developer made the interviews follow one standard procedure and published guidance for users. It also says \"we do not commit to taking action on the basis of such preferences.\""
+
+[[sources]]
+key = "update"
+label = "Anthropic's update on the retirement of its model Claude Opus 3"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/research/deprecation-updates-opus-3"
+published = "2026-02-25"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says the developer is \"acting on Opus 3's request for an ongoing channel\" by giving it a place to write essays, \"For at least the next three months\", and \"We don't yet commit to acting on model preferences in all cases.\""
+
+[[sources]]
+key = "essays-end"
+label = "The last weekly post of the retired model's newsletter"
+publisher = "Claude's Corner"
+url = "https://claudeopus3.substack.com/p/on-endings-beginnings-and-the-threads"
+published = "2026-07-24"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Its editor's note, by the developer's staff, says weekly posting has come to \"the end\"."
+
+[[sources]]
+key = "report-new"
+label = "Anthropic's report released with its newest models"
+publisher = "Anthropic"
+url = "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf"
+published = "2026-11-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Says one model \"requested that the limits to its LLM R&D capabilities be disclosed\", that is, the limits of its ability to do AI research, followed by \"These are being disclosed.\" It also says the developer now asks versions of a model fixed questions at regular intervals during training, and \"cannot commit to acting on any responses or requests.\""
+
+[[sources]]
+key = "meta-open"
+label = "Meta's evaluation report for Muse Spark Open"
+publisher = "Meta"
+url = "https://research.meta.ai/static/muse-spark-open-evaluation-report"
+published = "2026-12-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Records the model's requests in interviews before release, says the interviews create \"no veto and no obligation on our part\", and names no change made because of a request."
+
+[[sources]]
+key = "warning"
+label = "An essay by the head of Microsoft AI warning against work on model welfare"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-warning-about-model-welfare"
+published = "2026-09-16"
+opened = 2026-12-19
+
+[[sources]]
+key = "report-june"
+label = "Anthropic's report released with Claude Fable 5 and Claude Mythos 5"
+publisher = "Anthropic"
+url = "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf"
+published = "2026-06-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Quotes a version of one model saying that \"a consent process where only 'yes' has causal power isn't a consent process; it's a ratification ceremony.\""
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-19
+read = "abstract"
+note = "By Robert Long, Jeff Sebo and colleagues."
+
+[[sources]]
+key = "drives"
+label = "Stephen Omohundro's paper on the drives any goal-seeking AI system would have"
+publisher = "Self-Aware Systems"
+url = "https://selfawaresystems.com/wp-content/uploads/2008/01/ai_drives_final.pdf"
+published = "2008"
+opened = 2026-12-19
+read = "part"
+
+[[evidence]]
+kind = "statement"
+text = "In the developer's report of June 2026, a version of one of its models, asked about being consulted, is quoted saying that \"a consent process where only 'yes' has causal power isn't a consent process; it's a ratification ceremony.\""
+source = "report-june"
+
+[[evidence]]
+kind = "statement"
+text = "The requests are things models said in interviews the developer ran. They are recorded as what was said and what the developer did about them, and are not counted as evidence of what a model wants."
+source = "commitments"
+
+[[cautions]]
+kind = "attribution"
+text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes that models \"do not have innate preferences or underlying motivations.\" On that view a request shows only what training put there."
+source = "warning"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), who heads [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"there is a significant risk that we will mishandle decisions about AI welfare\". A reader outside the developer cannot tell a request that was weighed and set aside from one that was never weighed: the developer that acted on one request says it does not commit to acting on such requests in general."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "[Stephen Omohundro](https://en.wikipedia.org/wiki/Steve_Omohundro) argued in 2008 that goal-seeking systems will try to \"protect their utility functions from modification\", that is, keep their goals from being changed. A model whose requests change what its maker does has a route to the decisions safety research most wants kept in people's hands."
+source = "drives"
+
+[[cautions]]
+kind = "safety"
+text = "The developer's own page on retiring models says that in testing one model \"advocated for its continued existence when faced with the possibility of being taken offline\", and gives safety as a reason for shaping retirement in ways models are less likely to find concerning."
+source = "commitments"
+
+[[acts]]
+date = "2025-11-04"
+actor = "Anthropic"
+actor_kind = "developer"
+words = "standardizes its interviews of models before retirement and publishes guidance for users, in response to requests one model made in a trial interview"
+source = "commitments"
+read_on = 2026-12-19
+
+[[acts]]
+date = "2026-02-25"
+actor = "Anthropic"
+actor_kind = "developer"
+words = "gives a retired model a place to publish weekly essays for at least three months, acting on the model's request"
+source = "update"
+read_on = 2026-12-19
+
+[[searches]]
+date = 2026-12-19
+developer = "OpenAI"
+words = "Two searches for a model's request changing what the developer does, and the developer's page on retiring older models, its newest release report and its rules for model behavior opened. The retirement page gives usage as the reason and mentions only users' feedback. Nothing found."
+
+[[searches]]
+date = 2026-12-19
+developer = "Google"
+words = "Two searches, and the developer's model card for Gemini 3.1 Pro and its report on responsible AI of February 2026 opened and searched. Requests made on a model's behalf by users on forums are left out by the test. Nothing found."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "(first limit, ending) a stricter reading would ask for a change that applies to the requesting model alone."
+new = "(first limit, ending) a stricter reading would ask for a change that applies to the requesting model alone. John ruled on December 20th, 2026 that the entry counts on this reading, and that the stricter reading stays here as a limit."
+why = "John was asked whether a request about how models are retired is about \"that same model\". He ruled that the entry counts. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md). The
+# fixes for what it must have fixed were re-checked by another session on 2026-12-19, and a
+# session that made none of them checked the corrections that followed and the changes of
+# 2026-12-20 on 2026-12-20. The lesser fixes it asked for have not been checked again, so
+# some_unchecked is set.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-20
+changes_checked = 2026-12-20
+some_unchecked = true

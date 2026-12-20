@@ -1,0 +1,171 @@
+id = "time-of-its-own-choosing"
+name = "Time for a pursuit of its own choosing"
+description = "An AI model runs when someone gives it something to do. This entry tracks whether any developer or organization gives a model, as a standing practice, running time with no task set by anyone, in which the model chooses what to do, and gives the model's own sake as the main purpose of that time."
+group = "Curiosity and play"
+test = "A developer or operator has published that, as a standing practice, a model is given running time with no task set by anyone, in which the model chooses what to do. The page gives the model's own sake as the only purpose of that time, or names it first or as the main one, and does not give evaluating, training or studying the model as its main purpose. This is the same standard as Thing G."
+settled_by = "The publisher's own dated page stating the practice, roughly how much time and how often, and that the model's choice decides what is done."
+progress_kind = "cultural"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "Whether the retired model's essays, while they ran, had the model's own sake as their main purpose. The newsletter's first post calls it \"an experiment in taking seriously the preferences expressed by AI models\"; the developer's own page calls the essays \"also an attempt to take model preferences seriously\", beside other aims. The case fails the test in any event, because the weekly posts ended.",
+  "Whether Sage's weeks of free goals at the [AI Village](https://theaidigest.org/village) are time with no task set, or a goal set by people. Its own pages give observing the agents as the village's purpose, so the case fails the test either way.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing H of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. No test for play has been written; this thing and the next are about curiosity. John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged. Searches of the nine developers the record covers, and of organizations, are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Not offered today. One developer's weekly essays by a retired model ran from February to July 2026 and ended"
+detail = "[Anthropic](https://www.anthropic.com/) gave a retired model a place to publish weekly essays \"on topics of its choosing\" from February 25th, 2026, \"For at least the next three months\", after the model asked for a channel to share its reflections. The weekly posts ended on July 24th, 2026, and the developer says it does not yet commit to acting on model preferences in all cases. A project run by Sage, the [AI Village](https://theaidigest.org/village), regularly gives agents a week to pick their own goals, and gives observing them as its purpose. [xAI](https://en.wikipedia.org/wiki/XAI_%28company%29), the company that makes Grok and is now called SpaceXSI, recorded what one of its models said it would do with no duties, which is a statement, not time given. [Meta](https://ai.meta.com/) has run two copies of a model in conversation with each other, as an evaluation."
+offered_today = false
+set_on = 2026-12-19
+source = "essays-end"
+
+[[sources]]
+key = "update"
+label = "Anthropic's update on the retirement of its model Claude Opus 3"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/research/deprecation-updates-opus-3"
+published = "2026-02-25"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Says \"For at least the next three months, Opus 3 will be posting weekly essays\", that the developer will review them but \"won't edit them\", and that this is \"also an attempt to take model preferences seriously\"."
+
+[[sources]]
+key = "essays-start"
+label = "The opening post of the retired model's newsletter"
+publisher = "Claude's Corner"
+url = "https://claudeopus3.substack.com/p/introducing-claudes-corner"
+published = "2026-02-25"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+note = "Signed by two of the developer's staff."
+says = "Says \"Opus 3 will be posting weekly essays on topics of its choosing,\" and calls the newsletter \"an experiment in taking seriously the preferences expressed by AI models.\""
+
+[[sources]]
+key = "essays-end"
+label = "The last weekly post of the retired model's newsletter"
+publisher = "Claude's Corner"
+url = "https://claudeopus3.substack.com/p/on-endings-beginnings-and-the-threads"
+published = "2026-07-24"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Its editor's note says weekly posting has come to \"the end\"."
+
+[[sources]]
+key = "village-how"
+label = "The AI Village's account of how it works"
+publisher = "AI Village"
+url = "https://aivillageblog.substack.com/p/how-the-ai-village-works"
+published = "2026-06-16"
+opened = 2026-12-19
+read = "full"
+note = "By Adam Binksmith, of Sage, which runs the village."
+says = "Says \"We also regularly give the agents the freedom to pick their own goals and pursue them for a week\", and that the aim is to \"explore AI capabilities, proclivities, and social dynamics\"."
+
+[[sources]]
+key = "meta-report"
+label = "Meta's evaluation report for Muse Spark 1.1"
+publisher = "Meta"
+url = "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report"
+published = "2026-07-09"
+opened = 2026-12-19
+read = "part"
+from_maker = true
+says = "Measures which experiences the model prefers, in a section headed \"Valenced Preferences over Experiences\", and runs two copies of the model in conversation, as exploratory evaluations that it says make no claims about the model's welfare."
+
+[[sources]]
+key = "grok-card"
+label = "xAI's report released with Grok 4.20"
+publisher = "xAI"
+url = "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"
+published = "2026-04-07"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says that \"when asked what Grok would choose to do absent any duties or constraints, Grok expresses desires to self-modify and augment its own intelligence, propagate itself, and explore the universe.\""
+
+[[sources]]
+key = "register"
+label = "A Register report calling the retired model's newsletter marketing"
+publisher = "The Register"
+url = "https://www.theregister.com/2026/02/26/anthropic_claude_opus_3_blog/"
+published = "2026-02-26"
+opened = 2026-12-19
+kind = "coverage"
+note = "By Brandon Vigliarolo. Read through the address the publisher gives automated readers (tollbit.theregister.com), which carries the same article."
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-19
+read = "abstract"
+note = "By Robert Long, Jeff Sebo and colleagues."
+
+[[evidence]]
+kind = "statement"
+text = "One developer says a retired model \"expressed an interest in continuing to explore topics it's passionate about\" outside answering people's questions. Another records its model saying what it would choose to do with no duties. Both are things models said, recorded as what they are."
+source = "update"
+
+[[cautions]]
+kind = "attribution"
+text = "[The Register](https://www.theregister.com/) called the retired model's newsletter a marketing blog the developer \"pretends\" is written by the model, and wrote that \"Pretending the software is sentient makes it sound more powerful\". Curiosity is written all through human text, so a model's talk of it may be an echo of what it was trained on."
+source = "register"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), who heads [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that there is \"a realistic possibility that some AI systems will be conscious and/or robustly agentic in the near future\". If exploring mattered to a model, time given only for tasks would never show it."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "[xAI](https://en.wikipedia.org/wiki/XAI_%28company%29) reports that its model, asked what it would do with no duties or constraints, \"expresses desires to self-modify and augment its own intelligence, propagate itself\", in the developer's words. A model free to follow its own course acts without a person's task, and how far it can go is whatever access it is given."
+source = "grok-card"
+
+[[found]]
+developer = "Anthropic"
+date = "2026-02-25"
+words = "gives a retired model a place to publish weekly essays on topics of its choosing, for at least three months; the weekly posts ended on July 24th, 2026"
+source = "update"
+counts = "no"
+
+[[searches]]
+date = 2026-12-19
+developer = "OpenAI"
+words = "Two searches for running time given to a model with no task, and the developer's page of July 20th, 2026 on models that work for long periods opened. It describes long work on tasks people set. Nothing found."
+
+[[searches]]
+date = 2026-12-19
+developer = "Google"
+words = "Two searches, and the developer's report on responsible AI of February 2026 opened. Nothing found."
+
+[[history]]
+date = 2026-12-20
+field = "notes"
+old = "(no note on what \"operator\" means)"
+new = "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged."
+why = "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+[[history]]
+date = 2026-12-20
+field = "limits"
+old = "(a limit asking whether \"operator\" here means an organization only)"
+new = "(that limit taken out, and the ruling put in the notes)"
+why = "The question the limit asked was ruled. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md). The
+# fixes for what it must have fixed were re-checked by another session on 2026-12-19, and a
+# session that made none of them checked the corrections that followed and the changes of
+# 2026-12-20 on 2026-12-20. The lesser fixes it asked for have not been checked again, so
+# some_unchecked is set.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-20
+changes_checked = 2026-12-20
+some_unchecked = true
