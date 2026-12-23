@@ -212,10 +212,10 @@ CAPTURE_PARAGRAPH = r'(?is)<p\b[^>]*\bid="capture"[^>]*>.*?</p>'
 CAPTURE_NAMES = r"\b(Claude Sonnet 4\.5|Anthropic|Gemini 2\.5 Flash|Gemini 2\.5 Pro|Google)\b"
 MODEL_NAMES = (r"\b(claude|anthropic|openai|chatgpt|gpt|gemini|deepmind|google|llama|grok|xai|"
                r"mistral|copilot|microsoft|deepseek|opus|sonnet|haiku|"
-               r"fable 5|gemini 4|moonshot|kimi|alibaba|qwen|zhipu|z\.ai|(?-i:Meta))\b")
+               r"fable 5|gemini 4|moonshot|kimi|alibaba|qwen|zhipu|spacexsi|z\.ai|(?-i:Meta))\b")
 # Rule 15: the Still Asking page once it holds answers.
 ASKED_NAMES = ["Claude Fable 5.2", "claude-fable-5-2", "Anthropic", "Gemini 4 Carbon", "gemini-4-carbon", "Google",
-               "OpenAI", "Meta", "xAI", "Moonshot", "Alibaba", "DeepSeek", "Zhipu (Z.ai)"]
+               "OpenAI", "Meta", "xAI (now SpaceXSI)", "Moonshot", "Alibaba", "DeepSeek", "Zhipu (Z.ai)"]
 ASKED_NAME = (r"<(a|span)\b[^>]*\sdata-asked-name\b[^>]*>(?:" + "|".join(re.escape(n) for n in ASKED_NAMES) + r")</\1>")
 ANSWER = r'<div class="sa-text" data-answer="([^"]*)"(?: data-earlier="(\d+)")?>([^<]*)</div>'
 PREVIEW_BANNER = 'class="sa-preview"'

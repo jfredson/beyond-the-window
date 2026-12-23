@@ -9,6 +9,10 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-23
 
+- **The Still Asking page can now receive answers, and holds none** (`scripts/still_asking.py`). It shows
+  answers only once `data/still-asking/` holds them with a full set of ruled marks. Until then it keeps its
+  text, with one paragraph brought up to date: the first round's questions, models and terms are now
+  settled. The same reason was brought up to date on the entries' pages. No number moved.
 - **Still Asking is out of the top bar, and the home page's button to it is gone**
   (`docs/rulings/2026-12-23-still-asking-out-of-the-top-bar.md`). No model has been asked its
   questions yet, so both led to a page with no answers on it. The page keeps its address and its

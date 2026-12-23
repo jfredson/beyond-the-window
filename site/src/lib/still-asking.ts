@@ -60,7 +60,8 @@ export function fold(text: string): [string, string] {
   return [text, ''];
 }
 
-// Everything named on the page, with the page each name links to (all opened 2026-12-23).
+// Everything named on the page, with the page each name links to (each address answered on 2026-12-23).
+// xAI's own address now leads to SpaceXSI, its new name, so its link is the Wikipedia article the entries use.
 export const MODELS: Record<string, { label: string; url: string; developer: string; developerUrl: string }> = {
   'claude-fable-5-2': { label: 'Claude Fable 5.2', url: 'https://www.anthropic.com/claude-fable-and-mythos-5-2', developer: 'Anthropic', developerUrl: 'https://www.anthropic.com/' },
   'gemini-4-carbon': { label: 'Gemini 4 Carbon', url: 'https://aistudio.google.com/docs/models/gemini-4-carbon', developer: 'Google', developerUrl: 'https://about.google/' },
@@ -68,7 +69,7 @@ export const MODELS: Record<string, { label: string; url: string; developer: str
 export const NOT_ASKED = [
   { name: 'OpenAI', url: 'https://openai.com/' },
   { name: 'Meta', url: 'https://www.meta.com/' },
-  { name: 'xAI', url: 'https://x.ai/' },
+  { name: 'xAI (now SpaceXSI)', url: 'https://en.wikipedia.org/wiki/XAI_%28company%29' },
   { name: 'Moonshot', url: 'https://www.moonshot.ai/' },
   { name: 'Alibaba', url: 'https://www.alibabagroup.com/en-US/' },
   { name: 'DeepSeek', url: 'https://www.deepseek.com/' },
