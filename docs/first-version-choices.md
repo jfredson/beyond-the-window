@@ -570,6 +570,9 @@ The site's name, then The List, Still Asking and About, then Family and the them
 *Confidence:* moderate. *Standard in form* (row L2); the pages are what exists. Cautions and
 News, which the design proposal puts in the bar, have no pages yet.
 
+*Changed 2026-12-23:* Still Asking is out of the top bar until it has answers to show
+(`docs/rulings/2026-12-23-still-asking-out-of-the-top-bar.md`). The page keeps its address.
+
 ### 15. No licence words in the footer, and no licence files
 
 *Changed 2026-11-19:* the repository now carries `LICENSE` (MIT, for the code) and

@@ -7,6 +7,13 @@ changed after it was public, and both are in the lines for 2026-11-19 below, wit
 before and after in the ruling they name. The paragraph on that page about questions asked
 outside the record was replaced on 2026-11-20, and that is in the line for that day.
 
+## 2026-12-23
+
+- **Still Asking is out of the top bar, and the home page's button to it is gone**
+  (`docs/rulings/2026-12-23-still-asking-out-of-the-top-bar.md`). No model has been asked its
+  questions yet, so both led to a page with no answers on it. The page keeps its address and its
+  text, and About, the entries' pages and the footer still link to it. No number moved.
+
 ## 2026-12-11
 
 - **Two sentences on the seven later retirements were added to the entry about a retired model
