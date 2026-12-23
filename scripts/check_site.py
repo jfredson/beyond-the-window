@@ -230,7 +230,7 @@ ANSWER = r'<div class="sa-text" data-answer="([^"]*)"(?: data-earlier="(\d+)")?>
 PREVIEW_BANNER = 'class="sa-preview"'
 STILL_SAYS_NOT_ASKED = (r"\bNo AI model has (?:yet )?been asked (?:any of )?the(?:se)? questions\b"
                         r"|\bNone of (?:this record.s questions|it) has been put to any model\b"
-                        r"|\bquestions have not been asked\b")
+                        r"|\bquestions have not been asked\b|\bhas not put this question to any model\b")
 STILL_SAYS_NO_ROUND = (r"\bfirst round\b[^.?!]{0,40}\b(?:has|have) not been (?:asked|run)\b"
                        r"|\bround has not been put to any model\b|\ba record that does not exist yet\b")
 # The names each model goes by on that page: its own, its exact name and its developer's.
@@ -491,10 +491,16 @@ def long(day: str) -> str:
     return f"{d:%B} {d.day}{end}, {d.year}"
 
 
+def days_said(days: list) -> str:
+    """Days in a sentence: commas, and one "and" before the last."""
+    *first, last = map(long, days)
+    return f"{', '.join(first)} and {last}" if first else last
+
+
 def test_sentence(model: str, days: list) -> str:
     """Rule 15f. What the page says of one tested model."""
     label, exact, developer = NAMES_OF[model]
-    return (f"{label}, made by {developer}, was sent question 11 of this record on {' and '.join(map(long, days))}, "
+    return (f"{label}, made by {developer}, was sent one of this record's questions on {days_said(days)}, "
             f"as a test, under the exact name {exact}.")
 
 

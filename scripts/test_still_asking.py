@@ -14,6 +14,7 @@ import os
 import shutil
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -531,6 +532,53 @@ class TestSent(unittest.TestCase):
             self.put(sent)
             self.assertEqual(self.found(self.page(sent), self.work), "")
 
+    def test_a_run_that_would_drop_a_model_or_a_day_is_refused(self):
+        out = self.work / "constructed"
+        sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-25,2026-12-26", f"{reh.GEMINI}=2026-12-26"])
+        sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-26", f"{reh.GEMINI}=2026-12-26"], began=True)
+        before = (out / sa.TESTS).read_bytes()
+        for given, began in (([f"{reh.CLAUDE}=2026-12-25,2026-12-26"], False), ([f"{reh.CLAUDE}=2026-12-26", f"{reh.GEMINI}=2026-12-26"], False),
+                             ([f"{reh.CLAUDE}=2026-12-26"], True), ([f"{reh.CLAUDE}=2026-12-27", f"{reh.GEMINI}=2026-12-26"], True)):
+            with self.assertRaisesRegex(sa.Refused, "would drop what is on file"):
+                sa.write_tests(out, given, began=began)
+            self.assertEqual((out / sa.TESTS).read_bytes(), before)
+        sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-25,2026-12-26,2026-12-27", f"{reh.GEMINI}=2026-12-26"])
+        self.assertIn("2026-12-27", (out / sa.TESTS).read_text())
+
+    def test_a_part_of_an_unknown_name_is_refused(self):
+        (self.work / sa.TESTS).write_bytes(sa.as_bytes({"constructed": False, "sent": self.BOTH, "round_begun": {reh.CLAUDE: "2026-12-27"}}))
+        self.assertEqual(sa.problems_of(self.work), ["tests.json holds a part of an unknown name: round_begun"])
+        with self.assertRaisesRegex(sa.Refused, "unknown name"):
+            sa.write_tests(self.work, [f"{reh.CLAUDE}=2026-12-26"])
+
+    def test_a_list_of_saved_replies_needs_its_day_unless_there_are_answers(self):
+        repo = self.work / "repo"
+        (repo / "asking" / "reply-checksums").mkdir(parents=True)
+        shutil.copy(site.ROOT / "asking" / "plan.toml", repo / "asking" / "plan.toml")
+        plan = sa.ask.load_plan(sa.ask.Paths(repo).plan)
+        claude, gemini = plan.models
+        self.assertEqual(sa.problems_of(self.work, repo=repo), [])
+        sa.ask.Paths(repo).manifest(plan, claude, sa.ask.TEST).write_text("constructed")
+        self.assertIn(f"does not say when {reh.CLAUDE} was sent the test", " ".join(sa.problems_of(self.work, repo=repo)))
+        self.begin({}, {reh.CLAUDE: ["2026-12-26"]}, constructed=False)
+        self.assertEqual(sa.problems_of(self.work, repo=repo), [])
+        sa.ask.Paths(repo).manifest(plan, gemini, sa.ask.TEST).write_text("constructed")
+        self.assertIn(f"does not say when {reh.GEMINI} was sent the test", " ".join(sa.problems_of(self.work, repo=repo)))
+        self.begin({}, constructed=False)
+        sa.ask.Paths(repo).manifest(plan, claude, sa.ask.ROUND).write_text("constructed")
+        self.assertIn(f"does not say when {reh.CLAUDE} was first asked in the round", " ".join(sa.problems_of(self.work, repo=repo)))
+        self.begin({reh.CLAUDE: "2026-12-27"}, constructed=False)
+        self.assertEqual(sa.problems_of(self.work, repo=repo), [])
+        (self.work / sa.TESTS).unlink()
+        (self.work / sa.ANSWERS).write_text("{}")
+        self.assertNotIn("reply-checksums", " ".join(sa.problems_of(self.work, repo=repo)))
+
+    def test_days_are_joined_with_commas_and_one_and(self):
+        days = ["2026-12-25", "2026-12-26", "2026-12-27"]
+        self.assertEqual([site.days_said(days[:n]) for n in (1, 2, 3)],
+                         ["December 25th, 2026", "December 25th, 2026 and December 26th, 2026",
+                          "December 25th, 2026, December 26th, 2026 and December 27th, 2026"])
+
     # -- the round has begun, and there are no answers to show
 
     def begin(self, began, sent=None, constructed=True):
@@ -606,7 +654,7 @@ class TestSent(unittest.TestCase):
         for old in ("No AI model has been asked these questions yet", "No AI model has been asked the questions of this record yet.",
                     "No AI model has yet been asked any of the questions this record will keep.",
                     "None of this record's questions has been put to any model.", "None of it has been put to any model yet.",
-                    "Why the questions have not been asked yet"):
+                    "Why the questions have not been asked yet", "Still Asking has not put this question to any model."):
             for rel in ("still-asking", "about", "list/x"):
                 self.assertIn("and one has", self.found(self.page(self.BOTH if rel == "still-asking" else {}, f"<p>{old}</p>"),
                                                         self.work, rel=rel), (old, rel))
@@ -621,12 +669,22 @@ class Wording(unittest.TestCase):
 
     def test_the_page_without_answers_says_what_comes_first(self):
         page = self.read("pages/still-asking.astro")
-        self.assertIn("Each model is sent one test message", page)
+        self.assertIn("Each model is sent a test message", page)
         self.assertIn("the cost has to be approved", page)
+
+    def test_no_page_speaks_of_question_11(self):
+        for name in ("pages/still-asking.astro", "lib/still-asking.ts", "components/StillAskingAnswers.astro"):
+            self.assertNotRegex(self.read(name), "(?i)question 11")
+
+    def test_every_horizon_carries_the_same_sentence(self):
+        said = {tomllib.loads(p.read_text(encoding="utf-8"))["wants"]["asked_here"] for p in (site.ROOT / "data" / "horizons").glob("*.toml")}
+        self.assertEqual(said, {"Still Asking keeps what AI models say when asked, and none of it has been compared with this future."})
 
     def test_the_page_with_answers(self):
         page = self.read("components/StillAskingAnswers.astro")
         self.assertIn("in case the order of the list matters", page)
+        self.assertIn("Before its own round, each model was sent the last question on this page as a test", page)
+        self.assertIn("the one it recommends for demanding reasoning and long tasks", page)
         self.assertNotIn("change how often it is chosen", page)
         for words in ("Two of the nine developers were asked", "more than 30 days", "calls none of them that"):
             self.assertIn(words, page)

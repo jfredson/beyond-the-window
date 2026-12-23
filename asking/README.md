@@ -101,6 +101,21 @@ Every command is run from the top folder of the repository. Nothing before step 
    and the cost), and no word of the answer. The answer is kept in its own folder, marked "TEST, NOT
    COUNTED", and never joins the round.
 
+   **Straight after the first call, run `tests`, build, check, commit and publish.** The test message is one of
+   the record's own questions, so from that moment the site may not say that no model has been asked.
+   From the repository's root, with the day in Pacific time, and every model and day so far:
+
+   ```bash
+   python3 -I scripts/still_asking.py tests claude-fable-5-2=YYYY-MM-DD gemini-4-carbon=YYYY-MM-DD
+   (cd site && npm run build) && git checkout site/src/data/window.json
+   python3 -I asking/check_no_leak.py
+   ```
+
+   What changes at that moment is `data/still-asking/tests.json`, the list this step wrote in
+   `asking/reply-checksums/`, and a dated line in `CHANGELOG.md`. The build works out the wording of the Still
+   Asking page, About and the entries' pages from the first. The repository's README does not change. If the
+   list is there and `tests.json` does not name the model, the build refuses.
+
 8. **Ask the round.** This needs the go for the round, and an ordinary answer to that model's test on
    file. The two models can run at the same time, in two windows. `--stop-after 1` makes one call and
    stops.
@@ -117,6 +132,14 @@ Every command is run from the top folder of the repository. Nothing before step 
    The `test` command is different, because one go covers one test. If the window was closed or the
    connection lost after part of an answer had come, that was the test, and another needs a new go. If
    nothing of an answer had come, the same command may be given again under the same go.
+
+   **Straight after the first call of the round, run `began`, build, check, commit and publish.** From that moment
+   the site may not say that the first round has not been asked. The steps and the files are those of step 7,
+   with this command in place of `tests`, naming every model whose round has begun:
+
+   ```bash
+   python3 -I scripts/still_asking.py began claude-fable-5-2=YYYY-MM-DD gemini-4-carbon=YYYY-MM-DD
+   ```
 
 9. **Look at what is on file:** `labels`, `faults` (empty, very short or cut-off answers, by name and
    count), `check-manifest` (whether any saved file has changed). Each run writes a public list of

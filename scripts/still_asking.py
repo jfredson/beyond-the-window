@@ -19,7 +19,10 @@ A third file, tests.json, is for the time between. The test message is one of th
 once it is sent the page may no longer say that no model has been asked. `tests` writes the file, and
 then the page, About and the entries' pages say what was sent and when. It names only the models
 tested so far. DATE is the day in Pacific time, year-month-day; for a model tested twice, both days with a
-comma between. Run it again with every model tested so far when another is. answers.json replaces it.
+comma between. Run it again with every model tested so far, and every day on file, when another test is sent. A run that
+would drop a model or a day is refused; to correct a wrong day, edit the file, which the build checks.
+answers.json replaces it. Until then the build refuses if asking/reply-checksums/ holds a test's or a
+round's list for a model that this file does not name for that step.
 
 The first call of the round makes that wording untrue in its turn. `began` adds the day it was made for each
 model whose round has begun, and the pages then say when asking began and that the answers are gathered and
@@ -374,6 +377,22 @@ def today() -> str:
     return datetime.datetime.now(ask.PACIFIC).date().isoformat()
 
 
+KEYS_OF_TESTS = {"what_this_is", "constructed", "sent", "round_began"}
+
+
+def not_named(folder: Path, repo: Path, plan) -> list:
+    """The models that a public list of saved replies shows were asked, and tests.json does not name for that step."""
+    try:
+        value = json.loads((folder / TESTS).read_text(encoding="utf-8")) if (folder / TESTS).is_file() else {}
+        named = {ask.TEST: set(value.get("sent", {})), ask.ROUND: set(value.get("round_began", {}))}
+    except (ValueError, TypeError, AttributeError):
+        return []                              # problems_of_tests says so
+    return [f"asking/reply-checksums/{path.name} is on file, and {TESTS} does not say when {model.name} was "
+            + ("sent the test: run `tests`" if kind == ask.TEST else "first asked in the round: run `began`")
+            for model in plan.models for kind in (ask.TEST, ask.ROUND)
+            if (path := ask.Paths(repo).manifest(plan, model, kind)).is_file() and model.name not in named[kind]]
+
+
 def problems_of_tests(folder: Path, preview: bool, plan) -> list:
     """Why tests.json may not be used. An empty list if it may, or if there is none."""
     path = folder / TESTS
@@ -381,6 +400,7 @@ def problems_of_tests(folder: Path, preview: bool, plan) -> list:
         return []
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
+        unknown = set(value) - KEYS_OF_TESTS
         sent, constructed, began = value["sent"], value["constructed"], value.get("round_began", {})
         models = set(sent)
         days = [d for dates in sent.values() for d in dates]
@@ -389,6 +409,8 @@ def problems_of_tests(folder: Path, preview: bool, plan) -> list:
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         return [f"the days of the tests cannot be read ({type(e).__name__})"]
     out = []
+    if unknown:
+        out.append(f"{TESTS} holds a part of an unknown name: {', '.join(sorted(unknown))}")
     if not models or not in_form:
         out.append("the days of the tests are not in the fixed form")
     if models - {m.name for m in plan.models}:
@@ -420,10 +442,16 @@ def write_tests(folder: Path, given: list, repo: Path = ROOT, began: bool = Fals
     before = path.read_bytes() if path.is_file() else None
     if began and before is None:
         raise Refused("no test is on file, and a round is asked only after a test")
+    if before is not None and (bad := problems_of_tests(folder, True, plan)):
+        raise Refused("the file already there: " + "; ".join(bad))
     kept = json.loads(before) if before else {}
+    for model, on_file in kept.get("round_began" if began else "sent", {}).items():
+        gone = {on_file} - {sent.get(model)} if began else set(on_file) - set(sent.get(model, []))
+        if gone:
+            raise Refused(f"this would drop what is on file for {model}: {', '.join(sorted(gone))}. Name every model and day so far")
     given_now = {m.name: sent.pop(m.name) for m in plan.models if m.name in sent} | sent
-    data = as_bytes({"what_this_is": "The day or days on which each model was sent the test message, which is question 11 of "
-                                     "the record, and the day the first call of its round was made. Written by "
+    data = as_bytes({"what_this_is": "The day or days on which each model was sent the test message, which is one of the "
+                                     "record's questions (message 11), and the day the first call of its round was made. Written by "
                                      "scripts/still_asking.py.",
                      "constructed": not inside(folder, repo),
                      "sent": kept.get("sent") if began else given_now,
@@ -443,7 +471,7 @@ def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
     plan = ask.load_plan(ask.Paths(repo).plan)
     out = problems_of_tests(folder, preview, plan)
     if not path.is_file():
-        return out
+        return out + ([] if preview else not_named(folder, repo, plan))
     data = path.read_bytes()
     try:
         value = json.loads(data)

@@ -45,7 +45,8 @@ As of 2026-11-19.
 - **What is ruled and what is not:** John's rulings are in `docs/rulings/`, each with his
   words. Every other design point is a choice made while building, listed in
   `docs/first-version-choices.md`, and the questions held open are in `docs/open-questions.md`.
-- **No AI model has been asked any of the record's own questions.** Two models have been asked
+- **How far the asking of the record's own questions has got is on the site's
+  [Still Asking page](https://beyondthewindow.org/still-asking/)**, and not here. Two models have been asked
   outside the record. On 2026-11-19 ten questions were put to Claude Sonnet 4.5, five times
   each, before its developer withdrew it from its own services on 2026-11-30. On
   2026-11-20 the same ten questions were put to Gemini 2.5 Flash, five times each, before
@@ -89,7 +90,9 @@ and may echo human wants. Later models may have read the earlier questions and a
 Asking records what models say and choose. What that means is argued elsewhere, and under the
 project's first rule it settles nothing.
 
-No question has been asked for Still Asking yet. Its method was ruled on 2026-11-21
+The site's [Still Asking page](https://beyondthewindow.org/still-asking/) says how far the asking has got: whether any
+question has been sent, to which models and when. It is worked out from `data/still-asking/`, and this file
+does not repeat it, so nothing here has to change when a test is sent or the round begins. The method was ruled on 2026-11-21
 (`docs/rulings/2026-11-21-still-asking-method-choices.md`) and its first round on 2026-12-23
 (`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`). The script that asks is in
 `asking/`. `scripts/still_asking.py` brings the answers to the site, and the top of that file has the

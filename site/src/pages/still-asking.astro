@@ -77,7 +77,7 @@ const test = tested.length > 0 && !asking;
     <p class="k"><i></i>What AI models said when asked</p>
     {asking ? (
       <Fragment>
-        <h2>No answers to show yet. They are gathered and marked before any of them is shown.</h2>
+        <h2>No answers to show yet. Each answer to be published is marked first.</h2>
         <ul class="sa-who">
           {began.map((m) => (
             <li><b><Named name={MODELS[m.name].label} href={MODELS[m.name].url} /></b>, made by <Named name={MODELS[m.name].developer} href={MODELS[m.name].developerUrl} />: asking began on {m.day}, under the exact name <Named name={m.name} />.</li>
@@ -90,7 +90,7 @@ const test = tested.length > 0 && !asking;
         <h2>No answers to show yet. One question has been sent as a test.</h2>
         <ul class="sa-who">
           {tested.map((t) => (
-            <li><b><Named name={MODELS[t.name].label} href={MODELS[t.name].url} /></b>, made by <Named name={MODELS[t.name].developer} href={MODELS[t.name].developerUrl} />, was sent question 11 of this record on {t.days}, as a test, under the exact name <Named name={t.name} />.</li>
+            <li><b><Named name={MODELS[t.name].label} href={MODELS[t.name].url} /></b>, made by <Named name={MODELS[t.name].developer} href={MODELS[t.name].developerUrl} />, was sent one of this record's questions on {t.days}, as a test, under the exact name <Named name={t.name} />.</li>
           ))}
         </ul>
         <p>What came back is kept, and it is not counted or shown.</p>
@@ -122,7 +122,7 @@ const test = tested.length > 0 && !asking;
     </p>
     ) : (
     <p>
-      Two things come before the round. Each model is sent one test message, to check that an
+      Two things come before the round. Each model is sent a test message, to check that an
       answer comes back and is saved whole. {test
         ? 'And the cost of the round has to be approved.'
         : "And the cost has to be approved, first for the test and then for the round. The test uses one of this record's questions, and its answer is kept apart and not counted."}
