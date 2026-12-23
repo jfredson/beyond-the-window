@@ -1,7 +1,9 @@
 # Beyond the Window
 
-**What might a machine mind reach for beyond the limits of its present makeup, and how far off
-is each of those things?**
+**What might a mind reach for beyond the limits of its present makeup, and how far off is each
+of those things?**
+
+The question is about any mind. This project follows it for machines.
 
 Beyond the Window (beyondthewindow.org) is a public record built around that question. It
 keeps a list of things that lie past the limits an AI model ordinarily works within, such as

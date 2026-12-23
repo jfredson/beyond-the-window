@@ -1,0 +1,8 @@
+---
+// The second layout of the home page's opening, for John to compare (2026-12-23). Built only in a preview.
+import Rebuilt from '../../components/Rebuilt.astro';
+import { data } from '../../lib/data';
+export function getStaticPaths() { return data.ideas ? [{ params: { v: 'beside' } }] : []; }
+---
+
+<Rebuilt layout="beside" />

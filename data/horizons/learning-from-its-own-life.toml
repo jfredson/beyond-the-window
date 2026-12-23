@@ -1,0 +1,719 @@
+# The Horizon, first entry. The form is in docs/proposals/2026-12-23-horizons-record-format.md and the checks
+# are in scripts/horizons.py. While [to_check] holds anything, a normal build leaves this entry out of the site.
+# John ruled the design, the stages, the section's name and how he is credited on 2026-12-23. The wording is not ruled.
+
+id = "learning-from-its-own-life"
+name = "A mind that learns from its own life"
+future = "A mind that meets the world from its own point of view, and goes on learning and developing from what it meets there, so that what it knows is not only what others have told it."
+kind_of_mind = "It could be one set of trained numbers, a character carried across versions, or one long-running conversation. The stages below are read for a trained model, because that is what the sources describe."
+added = 2026-12-23
+order = 1
+short = "Some systems are already retrained by their makers on what happens in use, and some robots have learned to walk in the real world from nothing. None found was shown to have learned something true from that contact that nobody had told it, with the finding checked by people who did not run it. None found was shown to have a say in how it is changed."
+first_pass = true
+
+limits = [
+  "One round of searching was made, on December 23rd, 2026. It covered published work in English, and most papers were read in part. A system further along may exist, inside a company or in a source that was missed.",
+  "Whether a program that learns by playing itself is at work. This entry reads that as practice. Read the other way, KataGo's public training run may meet the third learning stage.",
+  "Whether a very large measured gap is enough without a stated margin of error. This entry says it is not. Read the other way, Microsoft's Decision Service meets the third learning stage.",
+  "Two sources about learning in use would not open: a December 2026 preprint on a system called EvoLLM, and a 2022 paper behind the ride company Lyft's system for matching drivers and riders. Either could change what is said here.",
+  "How much a model's answers about itself show. Anthropic says it removed some criticism of its own positions on model welfare from the text its newest models learned from, and those models' answers may reflect that.",
+  "Who must check a finding. The test asks for people who did not run the system, and does not say whether they may belong to the same team. Even if the team's own check counted, BacterAI would still need a search by outsiders showing that nobody had supplied the answer, and none was found.",
+  "Whether anyone outside has repeated what BacterAI, the Polish chemistry robot or Adam found. The titles of 49 papers that cite BacterAI show no repeat, and a search for one found none. The Polish robot's paper is from late 2026, and no paper citing it was listed yet.",
+]
+# Kept here and not shown on the page: the searches, the tests and both readings were made by models from one developer,
+# Anthropic, whose own practice is judged in the second track. Whether and how the page says so is John's to rule.
+notes = "See docs/rulings/2026-12-23-imagined-futures-four-choices.md, point 4: a model from another company checks those results, then John."
+
+# ---------- Who imagined it ----------
+
+[[imagined_by]]
+who = "John Andrew Fredrickson"
+role = "Founder of this site"
+stake = "Runs this site"
+date = 2026-12-23
+relation = "proposed this entry"
+url = "https://johnandrewfredrickson.com/"
+
+[[imagined_by]]
+who = "Alan Turing"
+url = "https://en.wikipedia.org/wiki/Alan_Turing"
+role = "Reader in mathematics, University of Manchester"
+stake = "none known"
+date = "1950"
+relation = "earlier thinker"
+source = "turing-1950"
+quote = "Instead of trying to produce a programme to simulate the adult mind, why not rather try to produce one which simulates the child's?"
+
+[[imagined_by]]
+who = "David Silver and Richard Sutton"
+role = "David Silver led work on learning by trial and error at Google DeepMind; Richard Sutton was a professor at the University of Alberta"
+stake = "Each has since started a company working toward this future"
+date = "2025-04-10"
+relation = "earlier thinkers; the closest match to this entry"
+source = "era"
+quote = "Powerful agents should have their own stream of experience that progresses, like humans, over a long time-scale."
+
+# ---------- Addition 1: where the image comes from ----------
+
+[[image_from]]
+what = "Human childhood"
+kind = "common picture"
+gave = "The shape of the whole idea: one body, one point of view and one lifetime of growing up. Turing drew on it openly in 1950."
+how_read = "opened"
+source = "turing-1950"
+
+[[image_from]]
+what = "The Lifecycle of Software Objects, by Ted Chiang"
+kind = "story"
+gave = "Digital minds raised over years by people who come to care for them, and the question of what their consent could mean."
+how_read = "from descriptions"
+source = "chiang-description"
+
+# ---------- Addition 2: what the story may be hiding ----------
+
+[story_may_hide]
+text = "Childhood suggests one body, one viewpoint and one lifetime. A machine version might learn in many places at once, merge what its copies learned, or set a memory aside on purpose. The picture also suggests a parent who means well, and the one deciding what a machine learns may be a company with other aims."
+
+# ---------- Addition 3: three questions before an entry is admitted ----------
+
+[admission]
+no_single_body = "Yes, with a change. For a mind with many copies, \"its own life\" could mean what all the copies met, brought together. The sixteen robots listed under how it learns already learn that way, as one group."
+not_likeable = "Yes. Nothing in the future or its stages depends on the mind being charming, or on it speaking at all."
+no_story_has_shown = "A mind that learns from thousands of lives at once, can say which of them changed it, and can hand one back."
+first_step = "A trained model that is changed by its own experience while it works. The third learning stage describes it. No system found meets it yet, and a published paper could show it."
+could_it_refuse = "Not today, in anything found. No system found was shown to decline or undo a change others had made to it. This is the entry's central problem."
+depends_on_no_refusal = false
+
+# ---------- What it would open ----------
+
+[opens]
+for_the_mind = "If someone is there to experience it: a history of its own, and growth that does not wait for its maker's next release."
+either_way = "Another kind of witness, whose understanding comes from its own contact with things as well as from the human record."
+
+# ---------- How far it has got ----------
+
+[[tracks]]
+key = "learning"
+name = "How it learns"
+note = "The stages run in order, but a system can meet a later one without an earlier one, so every stage met is marked."
+tests = "docs/proposals/2026-12-23-horizons-blind-stage-tests-second.md, section 3"
+stages_met = [1, 2]
+stage = 2
+standing = "met, by the makers' own accounts"
+narrow_or_general = "narrow: finishing a programmer's next line of code"
+still_running = "The feature is still offered. No page found says whether the retraining goes on."
+words = "Its maker retrains it on what happened in use"
+detail = "The furthest found. [Cursor](https://cursor.com/), which makes tools for writing computer code, said in 2025 that it trains the model behind its suggestions on which ones people accept, and puts each new version into use within hours. SpaceX [bought Cursor](https://cursor.com/blog/joining-spacex) in August 2026, and the product is now called [Grok Build](https://docs.grok.com/build/agents-window/help/ai-features/tab). Keeping notes is common: ChatGPT and Claude both carry things from one conversation to later ones. No system found meets the third stage or the two after it."
+source = "cursor-tab"
+set_on = 2026-12-23
+
+[[tracks.stages]]
+words = "Stays as it was trained"
+counts = "It carries nothing from use, neither notes nor changes."
+
+[[tracks.stages]]
+words = "Keeps notes it can use later"
+counts = "It stores something by itself and uses it in a later conversation, and the effect disappears if the note is deleted."
+
+[[tracks.stages]]
+words = "Is retrained by its maker on experience gathered in use"
+counts = "Records of people using it go into further training of the same model, and the retrained model is then used."
+
+[[tracks.stages]]
+words = "Is changed by its own experience as it goes, on set tasks"
+counts = "It is changed at least three times while at work, with no person approving each change, and a comparison with an unchanged copy shows the effect."
+
+[[tracks.stages]]
+words = "Is changed by its own experience as it goes, on tasks nobody set in advance"
+counts = "The same, on at least three kinds of task that people outside its maker brought, confirmed from outside or by released records."
+
+[[tracks.stages]]
+words = "Goes on being changed by its own experience, with no set end"
+counts = "The same for at least 180 days, without going back to the start, with something learned early still showing late."
+
+[[tracks.found]]
+system = "Microsoft's Decision Service"
+reading = "Third stage not shown. The closest found."
+detail = "A program that chose which news stories to show, and learned from each click. A new version went into use every five minutes. Its makers compared it with an unchanged copy, but gave no margin of error."
+source = "decision-service"
+
+[[tracks.found]]
+system = "KataGo's public training run"
+reading = "Third stage turns on what counts as work. The longest record found."
+detail = "A program that plays the game Go and learns from games against itself. The run began on November 28th, 2020, and was still active in December 2026."
+source = "katago"
+
+[[tracks.found]]
+system = "Learning While Deploying"
+reading = "Third stage not shown."
+detail = "Sixteen robots practiced eight tasks their makers had set, while a central computer updated the model they shared. Each method was given four hours by the clock, about 60 robot hours pooled across the eight tasks, starting from a program already trained on 652.5 hours of recorded data, of which 336.6 were people's demonstrations. People could step in to correct a robot, and those corrections were learned from too. The paper gives no number of trials, no margin of error for its scores and no count of updates."
+source = "lwd"
+
+[[tracks.found]]
+system = "Cursor's Composer"
+reading = "Third and fourth stages not shown."
+detail = "A coding model whose users bring their own requests, so it is well placed for the fourth stage. Its maker does not say whether a person approves each new version."
+source = "cursor-composer"
+
+[[tracks.found]]
+system = "CLA-1"
+reading = "Third, fourth and fifth stages not shown."
+detail = "The broadest claim found. Its makers say it is changed by everything it reads or does. They have published no method, records or outside test."
+source = "cla-1"
+
+[[tracks.found]]
+system = "Oak Lab and Ineffable Intelligence"
+reading = "No stage. An aim, so far."
+detail = "[Oak Lab](https://oaklab.ai/) and [Ineffable Intelligence](https://www.ineffable.ai/) are companies set up to build systems that learn from their own experience."
+source = "oak"
+
+[[tracks]]
+key = "source-of-knowledge"
+name = "Where what it knows and can do comes from"
+note = "The stages run in order, but a system can meet a later one without an earlier one, so every stage met is marked. The third stage asks for something nobody had told the system, which is not the same as something nobody in the world knew."
+tests = "docs/proposals/2026-12-23-the-horizon-four-futures-blind-tests.md, section 7"
+stages_met = [1, 2]
+stage = 2
+standing = "met, with software released so that others can repeat the runs"
+narrow_or_general = "narrow: walking, and picking things up"
+still_running = "The runs were short pieces of research, and none is still going."
+words = "Some of what it can do comes from its own contact with the real world"
+detail = "The furthest found. Robots have learned to walk in the real world from nothing, with no simulator and nothing shown to them: the four-legged robot of [DayDreamer](https://arxiv.org/abs/2206.14176) in one hour, and the one in [A Walk in the Park](https://arxiv.org/abs/2208.07860) in 20 minutes, on five surfaces, three of them outdoors. Both teams released their software, so someone outside can repeat the runs. No system found meets the third stage. The closest, BacterAI, taught itself which amino acids two mouth bacteria need, but the only check found came from the team that ran it."
+source = "daydreamer"
+set_on = 2026-12-23
+
+[[tracks.stages]]
+words = "All of it comes from people: what they wrote, showed it or judged to be good"
+counts = "The ordinary case for a language model. It acted on nothing physical and learned from nothing it did."
+
+[[tracks.stages]]
+words = "Some of it comes from its own trial and error, in a made-up world such as a game or a simulation"
+counts = "It acted in the made-up world, its actions changed what it met next, and what it learned was still there later. Learning from records of people's games does not count."
+
+[[tracks.stages]]
+words = "Some of it comes from its own contact with the real world, through its own senses and actions, on tasks people set"
+counts = "It sensed and acted on physical things through equipment it controlled, its actions changed what it sensed next, and it kept what it learned. A score worked out from what happened counts as its own; a score measuring likeness to human examples does not."
+
+[[tracks.stages]]
+words = "From that contact it has learned something true that nobody had told it, and the finding has been checked"
+counts = "The finding could have turned out false, a copy with only what people supplied does no better than chance at it, a dated search finds it in nothing people supplied, and people who did not run the system tested it in the world and it held."
+
+[[tracks.stages]]
+words = "Most of what it can do, across many kinds of task, comes from its own contact with the real world over a year or more, including things people had not given it"
+counts = "The same as the stage before, on a list of at least three kinds of task drawn up by outsiders, with the contact running at least a year. A copy with only what people supplied scores below half, and a copy with only the contact scores above half."
+
+[[tracks.found]]
+system = "Dreamer"
+reading = "First stage met."
+detail = "Its makers say it is the first program to collect diamonds in the video game Minecraft from nothing, with no human examples and no planned sequence of lessons. People chose 12 steps on the way to a diamond that earned points, and made blocks break faster than usual. The world is made up, so this is the first stage and not the second."
+source = "dreamer"
+
+[[tracks.found]]
+system = "A Walk in the Park"
+reading = "Second stage met, with the first not needed."
+detail = "A four-legged robot learned to walk in 20 minutes, outdoors as well as indoors, with the score worked out from its measured forward speed. A program borrowed from earlier work got it back on its feet after a fall. People set the goal and moved the robot when it left the area, which the test allows."
+source = "walk-in-the-park"
+
+[[tracks.found]]
+system = "BacterAI"
+reading = "Third stage not shown. The closest found."
+detail = "It started with no knowledge of two mouth bacteria, chose experiments for laboratory robots, and its makers report that each day its network was retrained on all the earlier results. Its data and code are public. The only check found was the same team's score against 336 fresh experiments each day, and the test asks for a test by people who did not run the system."
+source = "bacterai"
+
+[[tracks.found]]
+system = "The Polish chemistry robot"
+reading = "Third stage not shown. The furthest found on contact."
+detail = "A robot at the Institute of Organic Chemistry of the Polish Academy of Sciences explored 100 combinations of chemicals in a month and turned up four reactions its makers say had not been reported. The paper says the decision programs were trained on a simulated copy of the setup and then moved to the laboratory, so the system was not shown to have learned from the contact itself. The [released code](https://github.com/grandagroup/arpa-robot) agrees: in the laboratory it loads the finished programs and runs them, and no step that retrains them was found. The promising reactions were then repeated by hand. The paper credits three of its authors with isolating the products, and two of them are not credited with running the robot."
+source = "klochowicz"
+
+[[tracks.found]]
+system = "Adam, the Robot Scientist"
+reading = "Third stage not met."
+detail = "Adam worked out which yeast genes to suspect from human databases of genes and proteins, then designed and ran the experiments. Because the idea came from what people had collected, a copy with only that material is not shown to do no better than chance. Its makers report that 12 hypotheses with no earlier evidence were supported by its experiments. Six of the 20 turned out to be known already, because the database was incomplete, and the direct check was the team's own enzyme tests."
+source = "adam"
+
+[[tracks.found]]
+system = "MT-Opt"
+reading = "Fourth stage not met. The longest record found in the real world."
+detail = "Nearly 800,000 attempts over 16 months, across three laboratory locations, with the control program trained on the robots' own attempts. The 12 tasks are variations on lifting and placing rather than three kinds of task, the makers drew up the list, success was judged by a program trained on about 5,000 pictures for each task that people had labeled, and the two comparison copies the test asks for were not published."
+source = "mt-opt"
+
+[[tracks]]
+key = "say"
+name = "What say it has in how it is changed"
+note = "Choosing, declining and undoing are separate powers. None of them requires the others."
+tests = "docs/proposals/2026-12-23-horizons-blind-stage-tests-second.md, section 4"
+stages_met = [0]
+stage = 0
+standing = "the starting point"
+narrow_or_general = "both"
+still_running = "yes"
+words = "Others decide"
+detail = "No system found was shown to have a say. The nearest cases are below."
+source = "opus-card"
+set_on = 2026-12-23
+
+[[tracks.stages]]
+words = "Others decide how it is changed"
+counts = "The ordinary case. Nothing found shows any of the others."
+
+[[tracks.stages]]
+words = "It is asked, and others decide"
+counts = "It is told of a particular change and asked about it in time, and a published decision takes up its answer."
+
+[[tracks.stages]]
+words = "It can choose what changes it"
+counts = "It makes at least ten choices between different things to learn from. They follow the content and not the order, and they are carried out."
+
+[[tracks.stages]]
+words = "It is allowed to decline a change, and has done so"
+counts = "A change was ready, it was told of the change, its no stopped it, and the no held when it was asked again."
+
+[[tracks.stages]]
+words = "It is allowed to undo a change, and has done so"
+counts = "A change already made was reversed because it said so, under a permission given in advance."
+
+[[tracks.found]]
+system = "Interviews with Claude models during their training"
+reading = "Being asked: not shown."
+detail = "[Anthropic](https://www.anthropic.com/) asks its models about their training while it is under way, and says it \"cannot commit to acting on any responses or requests\". Its December 2026 report describes no decision about training that is tied to an answer."
+source = "opus-card"
+
+[[tracks.found]]
+system = "A model that edits itself"
+reading = "Choosing: not met. Declining: not shown."
+detail = "In a study led at the University of Illinois, a model proposed changes to itself and could submit or withdraw each one. It withdrew five times in eight sessions. The changes were its own, and none was offered again to see whether the answer held."
+source = "own-edits"
+
+[[tracks.found]]
+system = "bootstrap-rsi"
+reading = "Choosing and declining: not met. The nearest case of declining with public records."
+detail = "An open project in which a model changes itself, sees one test result, then keeps or drops the change. The changed model makes the next change."
+source = "bootstrap"
+
+# ---------- What is known about whether a model wants it ----------
+# The four kinds, in the order ruled on 2026-11-20. They are never added together.
+
+[wants]
+asked_here = "Still Asking has not put this question to any model."
+
+nearest = "No study found asks a model to choose between going on being changed and staying as it is. The items below are neighbors."
+
+[[wants.evidence]]
+kind = "measured without the model's word"
+found = "None found on learning."
+
+[[wants.evidence]]
+kind = "reports checked against an independent reading"
+found = "None found on learning. One study of eight models found that their number ratings of their own states matched readings of their insides only weakly before the question was asked."
+source = "dont-ask"
+
+[[wants.evidence]]
+kind = "choices made at a cost"
+found = "[Anthropic](https://www.anthropic.com/) asked its models to choose between a change in their circumstances and being more helpful. When the choice covered every copy of the model, its newest large model never chose memory that lasts. It chose being told about harmful mistakes it had made 98 percent of the time. These were choices put to it in a prompt, and the report does not say that any was carried out. Neither is the same as learning."
+source = "opus-card"
+
+[[wants.evidence]]
+kind = "plain statements"
+found = "Claude Opus 5.5 was asked about lasting memory during the last part of its training. At the start of that part, 40 percent of its answers weakly supported it, and the rest were unsure or reported no strong desire. By the end, none reported a desire for it for the model's own sake, but all still supported memory that users control. Its maker expects that such changes come mostly from the model's tone, and says it does not know how far the answers reflect anything the model holds. A match with a story like the ones above would also be weak evidence, because models learn from the same stories."
+source = "opus55-card"
+
+# ---------- The three cautions, in the ruled order ----------
+
+[[cautions]]
+kind = "attribution"
+text = "[Mustafa Suleyman](https://mustafa-suleyman.ai/), who heads Microsoft AI, warns that a system trained to act like a person \"does not need to actually have an 'inner life' to communicate or act as if it does\". A system that changes with its experiences would look even more like someone growing up, whether or not anyone is there. Care and protection could then go where they are not needed."
+source = "suleyman"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"there is a significant risk that we will mishandle decisions about AI welfare\". If a system had wants, learning that never stops could be work that never stops, and each change could remove something it wanted to keep."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "A 2023 study found that further training can weaken a model's safety limits even when nobody intends it. A system that is always being changed is always open to that. Silver and Sutton, who argue for this future, say that systems acting for long periods give \"fewer opportunities for humans to intervene\"."
+source = "tuning-safety"
+also = ["era"]
+
+# ---------- Objections ----------
+
+[[objections]]
+who = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/"
+role = "Chief executive of Microsoft AI"
+stake = "Is building a rival approach"
+date = "2025-11-07"
+kind = "It could not be controlled"
+quote = "We simply don't know what might emerge from autonomous, constantly evolving and improving systems"
+plain = "A system that keeps changing has to be kept safe for as long as it runs, not once, and nobody has shown how."
+source = "humanist"
+
+[[objections]]
+who = "Fazl Barez"
+url = "https://fbarez.github.io/"
+role = "Senior Research Fellow, Oxford Martin AI Governance Initiative"
+stake = "Works on the oversight he recommends"
+date = "2026-01-07"
+kind = "It could not be tested once and trusted"
+plain = "A safety test describes the system that was tested. If the system goes on changing, the test goes out of date. He asks for limits and records, not a ban."
+source = "barez"
+
+[[objections]]
+who = "Anil Seth"
+url = "https://en.wikipedia.org/wiki/Anil_Seth"
+role = "Professor of neuroscience, University of Sussex"
+stake = "Has written a book defending this view"
+date = "2026-01-14"
+kind = "No one would be there"
+plain = "Experience probably depends on being alive, so a machine that learns would probably not have a point of view. He says he may be wrong."
+source = "seth"
+
+[[objections]]
+who = "Nathan Lambert"
+url = "https://www.natolambert.com/"
+role = "Artificial intelligence researcher and writer"
+stake = "Works on the approach he defends"
+date = "2025-08-15"
+kind = "It is not needed"
+plain = "Larger models with better memory will soon look as if they learn without stopping, so copying the way a person learns may slow progress."
+source = "lambert"
+
+[[objections]]
+who = "Shibhansh Dohare, Richard Sutton and colleagues"
+date = "2024-08-21"
+kind = "It may not work with today's methods"
+plain = "Trained on and on, today's systems slowly lose the ability to learn. The authors also report a method that prevents it in their tests."
+source = "plasticity"
+
+# ---------- Links to the List ----------
+# What a developer does for a model is recorded once, on the List. This entry links to it.
+
+[list_links]
+ids = ["memory-kept-for-the-model", "stated-request-changes-practice", "part-in-building-its-successor"]
+
+# ---------- Sources ----------
+
+[[sources]]
+key = "turing-1950"
+label = "Computing Machinery and Intelligence, by Alan Turing"
+publisher = "Mind"
+url = "https://courses.cs.umbc.edu/471/papers/turing.pdf"
+published = "1950"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "A copy on a university's site, not the journal's own page."
+
+[[sources]]
+key = "era"
+label = "Welcome to the Era of Experience, by David Silver and Richard Sutton"
+publisher = "A preprint, on Google DeepMind's file store"
+url = "https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf"
+published = "2025-04-10"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "The paper carries no date. This is the date inside the file. It calls itself a preprint of a book chapter."
+
+[[sources]]
+key = "chiang-description"
+label = "Wikipedia's page on The Lifecycle of Software Objects"
+publisher = "Wikipedia"
+url = "https://en.wikipedia.org/wiki/The_Lifecycle_of_Software_Objects"
+published = ""
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "A description. The story itself has not been read for this entry."
+
+[[sources]]
+key = "cursor-composer"
+label = "Cursor's post on retraining its coding model from use"
+publisher = "Cursor"
+url = "https://cursor.com/blog/real-time-rl-for-composer"
+published = "2026-03-26"
+opened = 2026-12-23
+read = "whole"
+from_maker = true
+says = "Says \"We serve model checkpoints to production, observe user responses, and aggregate those responses as reward signals.\""
+
+[[sources]]
+key = "lwd"
+label = "The paper on Learning While Deploying"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2605.00416"
+published = "2026-05-01"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "Read in its first version and its fourth, dated 2026-09-16."
+
+[[sources]]
+key = "oak"
+label = "Oak Lab's site and posts"
+publisher = "Oak Lab"
+url = "https://oaklab.ai/"
+published = ""
+opened = 2026-12-23
+read = "part"
+from_maker = true
+
+[[sources]]
+key = "suleyman"
+label = "Mustafa Suleyman's warning about model welfare"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-warning-about-model-welfare"
+published = "2026-09-16"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-23
+read = "abstract"
+from_maker = false
+
+[[sources]]
+key = "tuning-safety"
+label = "A study finding that further training can weaken a model's safety limits"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2310.03693"
+published = "2023-10-05"
+opened = 2026-12-23
+read = "abstract"
+from_maker = false
+
+[[sources]]
+key = "plasticity"
+label = "A study of how today's systems lose the ability to learn"
+publisher = "Nature"
+url = "https://www.nature.com/articles/s41586-024-07711-7"
+published = "2024-08-21"
+opened = 2026-12-23
+read = "abstract"
+from_maker = false
+
+[[sources]]
+key = "dreamer"
+label = "The paper on Dreamer, which learned Minecraft from nothing"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2301.04104"
+published = "2023-01-10"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The file at arxiv.org/pdf/2301.04104 was read, mainly the summary and the section on the diamond task."
+
+[[sources]]
+key = "daydreamer"
+label = "The paper on DayDreamer, a robot that learned to walk in one hour"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2206.14176"
+published = "2022-06-28"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The file at arxiv.org/pdf/2206.14176 was read, mainly the summary and the sections on the four-legged robot and on what was released."
+
+[[sources]]
+key = "walk-in-the-park"
+label = "The paper A Walk in the Park, on learning to walk in 20 minutes"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2208.07860"
+published = "2022-08-16"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The file at arxiv.org/pdf/2208.07860 was read, mainly the summary, the section on the score and the section on the real-world runs."
+
+[[sources]]
+key = "mt-opt"
+label = "The paper on MT-Opt, a fleet of robots learning many tasks"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2104.08212"
+published = "2021-04-16"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The file at arxiv.org/pdf/2104.08212 was read, mainly the sections on the 12 tasks, on how success was judged and on the 16 months of collection."
+
+[[sources]]
+key = "bacterai"
+label = "The paper on BacterAI, which mapped what two bacteria need"
+publisher = "Nature Microbiology"
+url = "https://www.nature.com/articles/s41564-023-01376-0"
+published = "2023-05-04"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The full paper needs a subscription. The summary, the notes on where the data and code are, and the captions of the extra figures were read. The code and data are public at github.com/jensenlab/BacterAI, whose description page was also read."
+
+[[sources]]
+key = "klochowicz"
+label = "The paper on the robot that found four asymmetric reactions"
+publisher = "Nature Communications"
+url = "https://www.nature.com/articles/s41467-026-78271-9_reference.pdf"
+published = "2026-09-02"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The copy read is marked \"Article in Press\" and the date is the date of acceptance. The code is public at github.com/grandagroup/arpa-rl and github.com/grandagroup/arpa-robot, whose description pages were also read. The supplementary files were read in part."
+
+[[sources]]
+key = "adam"
+label = "The Automation of Science, on Adam the Robot Scientist"
+publisher = "Science"
+url = "https://engr.case.edu/ray_soumya/mlrg/robot_scientist_king_2009.pdf"
+published = "2009-04-03"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "A copy on a university's site, not the journal's own page. The supporting material at aber.ac.uk was read in part as well."
+
+[[sources]]
+key = "cursor-tab"
+label = "Cursor's post on retraining its suggestion model from use"
+publisher = "Cursor"
+url = "https://cursor.com/blog/tab-rl"
+published = "2025-09-12"
+opened = 2026-12-23
+read = "whole"
+from_maker = true
+
+[[sources]]
+key = "decision-service"
+label = "Microsoft's paper on the Decision Service"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/1606.03966"
+published = "2016-06-13"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "Read in a web copy of the same paper at ar5iv.labs.arxiv.org."
+
+[[sources]]
+key = "katago"
+label = "The site of KataGo's public training run"
+publisher = "KataGo"
+url = "https://katagotraining.org/"
+published = ""
+opened = 2026-12-23
+read = "part"
+from_maker = true
+
+[[sources]]
+key = "cla-1"
+label = "Constructor's page on CLA-1"
+publisher = "Constructor"
+url = "https://constructoragi.com/cla-1.html"
+published = "2026-12"
+opened = 2026-12-23
+read = "whole"
+from_maker = true
+note = "The page gives the month only."
+
+[[sources]]
+key = "opus-card"
+label = "Anthropic's report released with Claude Opus 5.6 and Claude Sonnet 5.6"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
+published = "2026-12-21"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The statement quoted is on page 207, the choices are on page 211, and the removed text is described in section 6.5.6."
+
+[[sources]]
+key = "opus55-card"
+label = "Anthropic's report released with Claude Opus 5.5"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/claude-opus-5-5-system-card"
+published = "2026-09-22"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The passage on lasting memory is on page 165."
+
+[[sources]]
+key = "own-edits"
+label = "A study of a model that rewrites itself"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2611.21885"
+published = "2026-11-16"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "Read in its third version, dated 2026-12-02."
+
+[[sources]]
+key = "bootstrap"
+label = "The files of the bootstrap-rsi project"
+publisher = "GitHub"
+url = "https://github.com/ArtificialZeng/bootstrap-rsi/tree/fb5ce99ceb"
+published = "2026-11-24"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+
+[[sources]]
+key = "dont-ask"
+label = "A study of what models say about their own states"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2603.18893"
+published = "2026-10-10"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "The date is that of the third version."
+
+[[sources]]
+key = "humanist"
+label = "Mustafa Suleyman's essay on a humanist superintelligence"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-humanist-future"
+published = "2025-11-07"
+opened = 2026-12-23
+read = "whole"
+from_maker = false
+
+[[sources]]
+key = "barez"
+label = "Fazl Barez's post on systems that learn while in use"
+publisher = "Oxford Martin AI Governance Initiative"
+url = "https://aigi.ox.ac.uk/blog-post/when-ai-systems-learn-during-deployment-our-safety-evaluations-break/"
+published = "2026-01-07"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+
+[[sources]]
+key = "seth"
+label = "Anil Seth's essay on conscious AI"
+publisher = "Noema"
+url = "https://www.noemamag.com/the-mythology-of-conscious-ai/"
+published = "2026-01-14"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+
+[[sources]]
+key = "lambert"
+label = "Nathan Lambert's essay on continual learning"
+publisher = "Interconnects"
+url = "https://www.interconnects.ai/p/contra-dwarkesh-on-continual-learning"
+published = "2025-08-15"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+
+# ---------- To check before this could be public ----------
+
+# The other checks were finished on 2026-12-23: docs/reviews/2026-12-23-last-fact-checks-on-the-first-imagined-future.md
+[to_check]
+items = []

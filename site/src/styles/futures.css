@@ -1,0 +1,164 @@
+/* The Horizon (2026-12-23). Built from the site's own tokens and entry-page parts. */
+.preview-note { font: 600 12px/1.5 var(--sans); border: 1px dashed var(--accent-3); color: var(--accent-3); padding: 8px 12px; margin: 20px 0 0; max-width: 780px; }
+.track { margin: 26px 0 0; padding: 18px 0 0; border-top: 3px solid var(--text); }
+.track .now { font: 600 21px/1.3 var(--serif); margin: 4px 0 6px; color: var(--text); }
+.track .k { font: 600 11px/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-3); margin: 0; }
+.track p { font-size: 15.5px; line-height: 1.62; color: var(--text-soft); margin: 0 0 10px; }
+.track p.k { color: var(--accent-3); font-size: 11px; }
+.track p.now { color: var(--text); font-size: 21px; line-height: 1.3; }
+.track p.src { font: 12px/1.5 var(--sans); color: var(--muted); }
+.track p.note { font: 13px/1.55 var(--sans); color: var(--muted); }
+.steps { list-style: none; margin: 14px 0 18px; padding: 0; }
+.steps li { position: relative; padding: 0 0 14px 30px; }
+.steps li::before { content: ''; position: absolute; left: 0; top: 4px; width: 13px; height: 13px; box-sizing: border-box; border: 1.6px solid var(--muted); background: var(--bg); z-index: 1; }
+.steps li.met::before { background: var(--accent-3); border-color: var(--accent-3); }
+.steps li:not(:last-child)::after { content: ''; position: absolute; left: 6px; top: 17px; bottom: -4px; width: 1px; background: var(--line-strong); }
+.steps b { font: 600 15px/1.4 var(--sans); color: var(--text); }
+.steps em { font: 600 12px/1.4 var(--sans); color: var(--accent-3); margin-left: 8px; }
+.steps.apart li::after { display: none; }
+.steps span { display: block; font: 13px/1.55 var(--sans); color: var(--text-soft); margin-top: 2px; }
+.cases { margin: 8px 0 0; padding: 0; list-style: none; }
+.cases > li { border-top: 1px solid var(--line); padding: 12px 0; }
+.cases h4 { font: 600 14.5px/1.4 var(--sans); margin: 0 0 2px; color: var(--text); }
+.cases .reading { font: 600 12.5px/1.5 var(--sans); color: var(--muted); margin: 0 0 4px; }
+.cases p { font-size: 15px; line-height: 1.6; color: var(--text-soft); margin: 0 0 4px; }
+.sub { font: 600 14px/1.4 var(--sans); margin: 18px 0 4px; color: var(--text); }
+.future-card { border-top: 3px solid var(--text); margin: 26px 0 0; padding: 18px 0 0; max-width: 780px; }
+.future-card h2 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; }
+.future-card p { font-size: 15.5px; line-height: 1.62; color: var(--text-soft); margin: 0 0 8px; }
+.future-card dl { font: 14px/1.55 var(--sans); margin: 12px 0 14px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 4px 18px; }
+.future-card dt { color: var(--muted); }
+.future-card dd { margin: 0; color: var(--text); font-weight: 600; }
+.shead + .cases > li:first-child { border-top: 0; }
+
+/* The Horizon in the home page's opening (2026-12-23, proposed; see Rebuilt.astro). */
+.rb-first { grid-template-rows: auto 1fr; }
+.rb-first > .hl-rest { grid-column: 1; }
+.rb-first:not(.with-hz) > .rb-side { grid-column: 2; grid-row: 1 / span 2; }
+.rb-first .hl-rest .lede { border-top: 1px solid var(--line); padding-top: 14px; }
+.hz-head { font: 15px/1.5 var(--sans); color: var(--text-soft); margin: 0 0 14px; }
+.hz-head a { font: 600 12px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-3); text-decoration: none; margin-right: 10px; }
+.hz ul { list-style: none; margin: 0; padding: 0; }
+.hz li p { font: 14.5px/1.5 var(--sans); color: var(--muted); margin: 4px 0 0; }
+.hz li a { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; color: var(--text); text-decoration: none; text-wrap: balance; }
+.hz li a:hover, .hz li a:focus-visible { color: var(--link-hover); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.hl-six { list-style: none; margin: 0 0 16px; padding: 0; font: 14.5px/1.45 var(--sans); }
+.hl-six li { padding: 4px 0; }
+
+.with-hz.beside { gap: 0 60px; }
+.with-hz.beside .hz { padding: 0 0 0 0; }
+.with-hz.beside .hz li { padding: 0 0 19px; }
+.with-hz.beside .hz li a { font-size: clamp(24px, 2.35vw, 31px); line-height: 1.16; }
+.with-hz > .hl-rest, .with-hz > .rb-side { margin-top: 46px; }
+
+.with-hz.above { gap: 0 60px; }
+.with-hz.above > .hz { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: var(--names) minmax(0, 1fr); --names: 480px; gap: 0 28px; align-items: baseline; padding: 6px 0 0; }
+.with-hz.above > .hz .hz-head { grid-column: 2; grid-row: 1; margin: 0; }
+.hz-stem { grid-column: 1; grid-row: 1; margin: 0; font: 600 21px/1.4 var(--serif); color: var(--muted); }
+.with-hz.above > .hz ul { grid-column: 1 / -1; position: relative; padding: 6px 0 0; }
+.with-hz.above .hz li { display: grid; grid-template-columns: var(--names) minmax(0, 1fr); gap: 0 28px; height: 51px; align-items: center; }
+.with-hz.above .hz li a { font-size: 28px; line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 6px; justify-self: start; }
+.with-hz.above .hz li a:hover, .with-hz.above .hz li a:focus-visible { text-decoration-color: currentColor; text-underline-offset: 6px; }
+.with-hz.above > .hz .hz-head span { font-size: 13.5px; }
+.hz-way { position: relative; z-index: 1; padding-top: 13px; margin-right: calc(-1 * var(--bow)); }
+.with-hz.above .hz-way p { font-size: 12.5px; line-height: 1.3; margin: 8px 0 0; color: var(--text-soft); }
+/* Today is the left end and the horizon the right. The lit part is as far as anything has got. */
+.hz-line { position: relative; height: 1px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 9px); }
+.hz-line::before { content: ''; position: absolute; left: 0; top: -1px; height: 3px; width: calc(100% * var(--lit)); background: var(--accent-3); }
+.hz-line i { position: absolute; left: calc(100% * var(--at)); top: -3px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; box-sizing: border-box; background: var(--bg); border: 1.5px solid var(--muted); }
+.hz-line i.on { background: var(--accent-3); border-color: var(--accent-3); }
+.hz-line i:first-child { margin-left: 0; }
+.hz-line i:last-child { border-color: var(--accent-3); }
+.with-hz.above > .hz ul::after { content: ''; position: absolute; left: 100%; top: calc(50% - 617px); width: 1240px; height: 1240px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--accent-3); background: radial-gradient(420px 300px at 0 50%, var(--dawn), transparent); -webkit-mask-image: linear-gradient(transparent 26%, #000 42%, #000 58%, transparent 74%); mask-image: linear-gradient(transparent 26%, #000 42%, #000 58%, transparent 74%); pointer-events: none; }
+.with-hz.above { --dawn: rgba(233, 184, 98, 0.42); }
+:root[data-theme='light'] .with-hz.above { --dawn: rgba(201, 146, 40, 0.38); }
+.with-hz.above > .hl-count { grid-column: 1 / -1; grid-row: 2; margin-top: 22px; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 28px; }
+.with-hz.above > .hl-count > * { grid-column: 2; }
+.with-hz.above > .hl-count > .hz-head { margin-bottom: 4px; }
+.with-hz.above > .hl-count > .big-number { grid-column: 1; grid-row: 1 / span 4; font-size: 136px; line-height: 0.8; margin: 4px 0 0 -0.06em; }
+.with-hz.above > .hl-count > .big-claim { font-size: clamp(20px, 1.9vw, 25px); max-width: 780px; }
+.with-hz.above > .hl-count > .hl-six { columns: 2; column-gap: 34px; }
+.with-hz.above > .hl-count > .hl-six li { break-inside: avoid; }
+.with-hz.above > .hl-rest, .with-hz.above > .rb-side { grid-row: 3; }
+body:has(.with-hz.above) { overflow-x: clip; }
+@media (max-width: 1100px) {
+  .with-hz.above > .hz { --names: 380px; }
+  .with-hz.above .hz li a { font-size: 22px; }
+}
+@media (max-width: 900px) {
+  .rb-first { grid-template-columns: minmax(0, 1fr); }
+  .rb-first > *, .rb-first:not(.with-hz) > .rb-side, .with-hz.above > * { grid-column: 1; grid-row: auto; }
+  .with-hz > .hz { padding-top: 26px; }
+  .with-hz.above > .hz { order: -1; padding-top: 0; grid-template-columns: minmax(0, 1fr); grid-column: 1; grid-row: auto; }
+  .with-hz.above > .hz .hz-head, .hz-stem { grid-column: 1; grid-row: auto; }
+  .with-hz.above > .hz ul { padding-right: 8px; }
+  .with-hz.above .hz li { display: block; height: auto; padding: 10px 0 12px; }
+  .with-hz.above .hz li a { font-size: clamp(21px, 6.1vw, 28px); white-space: normal; }
+  .hz-stem { margin-top: 8px; }
+  .hz-way { margin-right: 0; padding-top: 12px; }
+  .with-hz.above > .hz ul::after { display: none; }
+  .with-hz.above > .hl-count { grid-column: 1; grid-row: auto; grid-template-columns: 84px minmax(0, 1fr); gap: 0 14px; }
+  .with-hz.above > .hl-count > .big-number { font-size: 104px; }
+  .with-hz.above > .hl-count > .hl-six, .with-hz.above > .hl-count > .stage-row { grid-column: 1 / -1; columns: 1; }
+  .with-hz.above > .hl-count > .big-number { grid-row: 1 / span 2; }
+  .with-hz.above > .hl-count > .hl-six { margin-top: 12px; }
+  .with-hz.above > .hl-rest, .with-hz.above > .rb-side { grid-column: 1; grid-row: auto; }
+  .with-hz > .rb-side { margin-top: 20px; }
+}
+
+/* The section's front page across the full width (asked for by John 2026-12-23). Each future's line runs from
+   where things start to the horizon at the right edge, with every stage named under its dot. */
+.hz-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 60px; padding: 56px 0 30px; }
+.hz-hero h1 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+.hz-hero .lede { font-size: 19px; line-height: 1.5; margin: 0; }
+.hz-intro { padding-top: 24px; }
+.hz-intro p { font-size: 15.5px; line-height: 1.6; color: var(--text-soft); margin: 0 0 12px; }
+.hz-list { position: relative; --dawn: rgba(233, 184, 98, 0.34); padding-bottom: 10px; }
+:root[data-theme='light'] .hz-list { --dawn: rgba(201, 146, 40, 0.32); }
+.hz-list::after { content: ''; position: absolute; z-index: 2; top: 0; bottom: 0; left: calc(100% + 6px); width: 50vw; border-left: 2px solid var(--accent-3); border-radius: 90px 0 0 90px / 50% 0 0 50%; background: linear-gradient(90deg, var(--dawn), transparent 300px), var(--bg); -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); pointer-events: none; }
+body:has(.hz-list) { overflow-x: clip; }
+.hz-key { font: 13px/1.5 var(--sans); color: var(--muted); margin: 0; }
+.hz-key b, .hz-key i { display: inline-block; vertical-align: middle; width: 26px; height: 3px; background: var(--accent-3); margin-right: 5px; }
+.hz-key i { height: 1px; margin-left: 16px; background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 9px); }
+.hz-row { border-top: 1px solid var(--line-strong); margin: 18px 0 0; padding: 26px 0 16px; }
+.hz-say { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 60px; }
+.hz-say h2 { font-size: clamp(25px, 2.5vw, 32px); line-height: 1.16; letter-spacing: -0.015em; margin: 0 0 8px; text-wrap: balance; }
+.hz-say p { font-size: 15px; line-height: 1.58; color: var(--text-soft); margin: 4px 0 0; }
+.hz-say .hz-what { font-size: 17px; line-height: 1.5; color: var(--text); }
+.hz-track { font: 600 11px/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-3); margin: 24px 0 14px; }
+.hz-stages { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 20px; }
+.hz-stages::before { content: ''; position: absolute; top: 4px; left: 0; width: calc(100% + 100px); height: 1px; background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 9px); opacity: 0.6; }
+.hz-stages::after { content: ''; position: absolute; top: 3px; left: 0; height: 3px; width: calc((100% + 20px) / var(--n) * var(--met)); background: var(--accent-3); }
+.hz-stages li { position: relative; padding: 20px 0 0; font: 13px/1.42 var(--sans); color: var(--muted); }
+.hz-stages li::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--bg); }
+.hz-stages li.on { color: var(--text); }
+.hz-stages li.on::before { background: var(--accent-3); border-color: var(--accent-3); }
+.hz-voice { font: 13.5px/1.5 var(--sans); color: var(--muted); margin: 18px 0 0; }
+.hz-voice b { color: var(--text); font-weight: 600; }
+
+/* An entry's page: headings at the left, the text across the rest. */
+@media (min-width: 901px) {
+  .hz-entry .entry-head { max-width: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 60px; }
+  .hz-entry .entry-head .eyebrow { grid-column: 1 / -1; }
+  .hz-entry .entry-head h1 { grid-row: 2 / span 2; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; text-wrap: balance; }
+  .hz-entry .entry-head .lede { grid-column: 2; }
+  .hz-entry .part, .hz-entry .part.wide { max-width: none; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 44px; border-top: 1px solid var(--line-strong); margin-top: 34px; padding-top: 22px; }
+  .hz-entry .part > * { grid-column: 2; }
+  .hz-entry .part > .shead { grid-column: 1; grid-row: 1 / span 40; display: block; border: 0; position: sticky; top: 90px; align-self: start; }
+  .hz-entry .part > .shead h2 { font-size: 19px; line-height: 1.25; }
+  .hz-entry .part > .shead span { display: block; margin-top: 4px; font-size: 12px; }
+  .hz-entry .cautions, .hz-entry .firstpass { max-width: none; }
+}
+@media (max-width: 900px) {
+  .hz-hero, .hz-say { grid-template-columns: minmax(0, 1fr); }
+  .hz-hero { padding: 30px 0 14px; }
+  .hz-intro { padding-top: 14px; }
+  .hz-list::after { display: none; }
+  .hz-stages { grid-template-columns: minmax(0, 1fr); }
+  .hz-stages::after { display: none; }
+  .hz-stages::before { top: 6px; bottom: 24px; left: 4px; width: 1px; height: auto; background: var(--muted); }
+  .hz-stages li { padding: 0 0 12px 24px; font-size: 14.5px; }
+  .hz-stages li::before { top: 5px; }
+}
+
+.hz-entry > .preview-note { max-width: none; }

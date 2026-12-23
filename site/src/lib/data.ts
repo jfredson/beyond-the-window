@@ -6,7 +6,7 @@ import windowJson from '../data/window.json';
 export const SITE_NAME = 'Beyond the Window';
 // The question as John ruled it on 2026-11-17 (docs/rulings/2026-11-17-kickoff-decisions.md).
 export const QUESTION =
-  'What might a machine mind reach for beyond the limits of its present makeup, and how far off is each of those things?';
+  'What might a mind reach for beyond the limits of its present makeup, and how far off is each of those things?';
 
 export type Source = {
   key: string;
@@ -17,7 +17,7 @@ export type Source = {
   published?: string;
   from_maker?: boolean;
   kind?: 'primary' | 'coverage';
-  read?: 'full' | 'abstract' | 'part';
+  read?: 'full' | 'whole' | 'abstract' | 'part';
   says?: string;
   note?: string;
 };
@@ -95,6 +95,29 @@ export type Readings = {
   latest: Act | null;
   acts: Act[];
 };
+// An entry of The Horizon (scripts/horizons.py, 2026-12-23). Kept apart from the list and
+// never counted. An entry with something left to check is exported for a preview only (`draft`).
+export type Stage = { words: string; counts: string };
+export type Track = {
+  key: string; name: string; note: string; stages: Stage[]; stages_met: number[]; stage: number;
+  standing: string; narrow_or_general?: string; still_running?: string; words: string; detail: string;
+  source: string; set_on: string; found?: { system: string; reading: string; detail: string; source: string }[];
+};
+export type Future = {
+  id: string; path: string; draft: boolean; name: string; future: string; meaning?: string; short: string; kind_of_mind: string;
+  added: string; first_pass: boolean; limits: string[];
+  imagined_by: { who: string; url?: string; role?: string; stake?: string; date: string; relation: string; source?: string; quote?: string }[];
+  image_from: { what: string; kind: string; gave: string; how_read: string; source: string }[];
+  story_may_hide: { text: string };
+  admission: { no_single_body: string; not_likeable: string; no_story_has_shown: string; first_step: string; could_it_refuse: string };
+  opens: { for_the_mind: string; either_way: string };
+  tracks: Track[];
+  wants: { asked_here: string; nearest: string; evidence: { heading: string; found: string; source?: string }[] };
+  cautions: { heading: string; text: string; source: string; also?: string[] }[];
+  objections: { who: string; url?: string; role?: string; stake?: string; date: string; kind: string; quote?: string; plain: string; source: string }[];
+  list_links: { ids: string[] };
+  sources: Source[];
+};
 export type Group = { name: string; meaning: string; beside: boolean; entries: string[] };
 export type Window = {
   exported_on: string;
@@ -112,6 +135,9 @@ export type Window = {
   };
   groups: Group[];
   entries: Entry[];
+  futures: Future[];
+  // Placeholders for futures not yet researched: exported for a preview only.
+  ideas?: { id: string; name: string; future: string; meaning: string; for_the_mind: string; either_way: string; tracks: { name: string; stages: string[] }[] }[];
 };
 
 export const data = windowJson as Window;
@@ -152,7 +178,7 @@ export function startOf(text: string): string {
   return `${y}-${m}-${d}`;
 }
 
-export function sourceOf(entry: Entry, key: string): Source {
+export function sourceOf(entry: { id: string; sources: Source[] }, key: string): Source {
   const s = entry.sources.find((x) => x.key === key);
   if (!s) throw new Error(`${entry.id}: no source '${key}'`);
   return s;
@@ -172,12 +198,12 @@ const esc = (t: string) =>
 // linked at its first mention. Everything else is escaped. Use with set:html.
 export function prose(text: string): string {
   return esc(text).replace(
-    /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[a-z0-9\/-]*)\)/g,
+    /\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+|\/[a-z0-9\/-]*)\)/g,
     (_m, label, url) => (url.startsWith('/') ? `<a href="${url}">${label}</a>` : `<a href="${url}" rel="noopener">${label}</a>`),
   );
 }
 
 // The same text with the links taken out, for a page's description and for hover titles.
 export function plain(text: string): string {
-  return text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[a-z0-9\/-]*)\)/g, '$1');
+  return text.replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+|\/[a-z0-9\/-]*)\)/g, '$1');
 }

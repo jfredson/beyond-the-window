@@ -5,8 +5,11 @@
 // (its main branch) on 2026-11-17. Which pages sit here is a provisional choice
 // (docs/first-version-choices.md, choice 14). Still Asking left the bar on 2026-12-23,
 // until it has answers; what brings it back is not ruled (docs/rulings/2026-12-23-still-asking-out-of-the-top-bar.md).
+import { data } from '../lib/data';
 const path = Astro.url.pathname;
 const primary = [
+  // Shown once the section holds an entry (2026-12-23).
+  ...(data.futures.length ? [{ href: '/the-horizon/', label: 'The Horizon' }] : []),
   { href: '/list/', label: 'The List' },
   { href: '/about/', label: 'About' },
 ];

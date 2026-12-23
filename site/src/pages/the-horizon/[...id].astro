@@ -1,0 +1,255 @@
+---
+// The Horizon: the section's front page (no id) and one page per entry. One file, so that
+// nothing at all is built while the section holds no entry that may be shown.
+// Design and rulings: docs/rulings/2026-12-23-the-horizons-design-goes-ahead.md and
+// docs/rulings/2026-12-23-imagined-futures-four-choices.md. The sentences here are PROPOSED.
+import Base from '../../layouts/Base.astro';
+import '../../styles/futures.css';
+import { data, entryById, longDate, worldDate, sourceOf, prose, plain, type Future, type Source } from '../../lib/data';
+
+export function getStaticPaths() {
+  if (!data.futures.length) return [];
+  return [{ params: { id: undefined }, props: {} },
+    ...data.futures.map((f) => ({ params: { id: f.id }, props: { f } })),
+    ...(data.ideas ?? []).map((idea) => ({ params: { id: idea.id }, props: { idea } }))];
+}
+
+type Idea = NonNullable<typeof data.ideas>[number];
+const { f, idea } = Astro.props as { f?: Future; idea?: Idea };
+const line = (s: Source) => [s.publisher, s.published ? worldDate(s.published) : null].filter(Boolean).join(', ');
+const partly = (s: Source) => s.read === 'abstract' ? ' Read from the summary only.' : s.read === 'part' ? ' Read in part.' : '';
+const src = (key?: string, maker = false) => {
+  if (!f || !key) return '';
+  const s = sourceOf(f, key);
+  return `Source: ${prose(`[${s.label}](${s.url})`)} (${prose(line(s))}).${maker && s.from_maker ? ' The makers’ own account.' : ''}${partly(s)}`;
+};
+---
+
+{idea ? (
+  <Base title={`${idea.name} · Beyond the Window`} description={idea.future}>
+    <article data-draft>
+      <p class="preview-note">Preview. The research on this future is under way, so this page does not yet say how far it has got.</p>
+      <header class="entry-head">
+        <p class="eyebrow"><a href="/the-horizon/">The Horizon</a> · not counted</p>
+        <h1>{idea.name}</h1>
+        <p class="lede">{idea.future}</p>
+      </header>
+      <section class="part">
+        <div class="shead"><h2>What It Means</h2></div>
+        <p>{idea.meaning}</p>
+      </section>
+      <section class="part">
+        <div class="shead"><h2>What It Would Open</h2><span>why it is here</span></div>
+        <p>{idea.for_the_mind}</p>
+        <p>For everyone else: {idea.either_way.charAt(0).toLowerCase() + idea.either_way.slice(1)}</p>
+      </section>
+      <section class="part">
+        <div class="shead"><h2>How Its Progress Will Be Judged</h2><span>stages, not yet marked</span></div>
+        {idea.tracks.map((t, n) => (
+          <div class="track">
+            <p class="k">{t.name}</p>
+            <ol class={`steps ${n ? 'apart' : ''}`}>
+              {t.stages.map((x, i) => <li><b>{!n && (i === 0 ? 'Start. ' : `${i}. `)}{x}</b></li>)}
+            </ol>
+          </div>
+        ))}
+      </section>
+    </article>
+  </Base>
+) : !f ? (
+  <Base title="The Horizon · Beyond the Window" description="What a mind could become: better futures for all minds, and how far machines have got toward each one.">
+    <section class="hz-hero">
+      <div>
+        <p class="eyebrow">The Horizon</p>
+        <h1>What a mind could become</h1>
+        <p class="lede">
+          Better futures for all minds, how far machines have got toward each one, and whether the
+          mind has any say in it.
+        </p>
+      </div>
+      <div class="hz-intro">
+        <p>
+          These ideals are written for any mind. People already live some of them: they learn from
+          their own lives, stay with a question for decades and keep company for years. What is
+          measured here is how far machines have got.
+        </p>
+        <p>
+          <a href="/list/">The List</a> records what has been done so far. The Horizon holds what it
+          could lead toward. A future is here only if it could open something for the mind itself.
+          Being useful to people is never the reason, and a future that works only because the mind
+          could not refuse it is not admitted.
+        </p>
+        <p>
+          People thought of these futures, and people can be wrong about what would be good for a
+          mind unlike their own. So each one names who proposed it, what its picture may be hiding,
+          and who objects.
+        </p>
+      </div>
+    </section>
+    <section class="hz-list">
+      <p class="hz-key"><b></b> how far anything has got <i></i> still ahead. Dots are stages, not distances.</p>
+      {data.futures.map((x) => (
+        <article class="hz-row" data-draft={x.draft ? '' : undefined}>
+          <div class="hz-say">
+            <div>
+              <h2><a href={x.path}>{x.name}</a></h2>
+              <p class="hz-what">{plain(x.future)}</p>
+            </div>
+            <p>{x.short}{' '}<a href={x.path}>The full explanation</a></p>
+          </div>
+          {x.tracks.filter((t) => t.key !== 'say').map((t) => {
+            const met = Math.max(0, ...t.stages_met);
+            return (
+              <Fragment>
+                <p class="hz-track">{t.name}</p>
+                <ol class="hz-stages" style={`--n:${t.stages.length};--met:${met}`}>
+                  {t.stages.map((g, k) => <li class={k <= met ? 'on' : ''}>{g.words}</li>)}
+                </ol>
+              </Fragment>
+            );
+          })}
+          {x.tracks.filter((t) => t.key === 'say').map((t) => <p class="hz-voice">{t.name}: <b>{t.words}</b></p>)}
+        </article>
+      ))}
+      {(data.ideas ?? []).length > 0 && (
+        <div class="hz-ideas" data-draft>
+          <p class="preview-note">Preview. The research on the four below is under way.</p>
+          {(data.ideas ?? []).map((x) => <article class="future-card"><h2><a href={`/the-horizon/${x.id}/`}>{x.name}</a></h2><p>{x.future}</p></article>)}
+        </div>
+      )}
+    </section>
+  </Base>
+) : (
+  <Base title={`${f.name} · Beyond the Window`} description={plain(f.future)}>
+    <article class="hz-entry" data-draft={f.draft ? '' : undefined}>
+      {f.draft && <p class="preview-note">Preview. This entry still has facts to check and is not published.</p>}
+      <header class="entry-head">
+        <p class="eyebrow"><a href="/the-horizon/">The Horizon</a> · not counted</p>
+        <h1>{f.name}</h1>
+        <p class="lede" set:html={prose(f.future)} />
+        <p class="lede">{f.short}</p>
+      </header>
+
+      <section class="part">
+        <div class="shead"><h2>What It Would Open</h2><span>why it is here</span></div>
+        {f.meaning && <p>{f.meaning}</p>}
+        <p>{f.opens.for_the_mind}</p>
+        <p>Whether or not anyone is there: {f.opens.either_way.charAt(0).toLowerCase() + f.opens.either_way.slice(1)}</p>
+        <h3 class="sub">Could the mind refuse this, leave it, or undo it?</h3>
+        <p>{f.admission.could_it_refuse}</p>
+      </section>
+
+      <section class="part">
+        <div class="shead"><h2>How Far It Has Got</h2><span>as of {longDate(f.tracks[0].set_on)}</span></div>
+        {f.tracks.map((t) => (
+          <div class="track">
+            <p class="k">{t.name}</p>
+            <p class="now">{t.words}</p>
+            <p set:html={prose(t.detail)} />
+            <p class="src" set:html={src(t.source, true)} />
+            <p class="note">{t.note}{t.stage > 0 && t.narrow_or_general && ` The furthest case is ${t.narrow_or_general}.`}{t.stage > 0 && t.still_running && ` ${t.still_running}`}</p>
+            <ol class={`steps ${t.key === 'say' ? 'apart' : ''}`}>
+              {t.stages.map((s, i) => <li class={t.stages_met.includes(i) ? 'met' : ''}><b>{t.key !== 'say' && (i === 0 ? 'Start. ' : `${i}. `)}{s.words}</b>{t.stages_met.includes(i) && <em>{i === 0 ? 'where it stands' : 'met'}</em>}<span>{s.counts}</span></li>)}
+            </ol>
+            <h3 class="sub">The closest cases</h3>
+            <ul class="cases">
+              {(t.found ?? []).map((c) => (
+                <li>
+                  <h4>{c.system}</h4>
+                  <p class="reading">{c.reading}</p>
+                  <p><Fragment set:html={prose(c.detail)} />{' '}<span class="src" set:html={src(c.source, true)} /></p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section class="part">
+        <div class="shead"><h2>Who Imagined It</h2><span>people, not machines</span></div>
+        <ul class="cases">
+          {f.imagined_by.map((p) => (
+            <li>
+              <h4>{p.url ? <a href={p.url} rel="noopener">{p.who}</a> : p.who}, {worldDate(p.date)}</h4>
+              <p>{`${p.role}. ${p.relation.charAt(0).toUpperCase()}${p.relation.slice(1)}.${p.stake && p.relation !== 'proposed this entry' && p.stake !== 'none known' ? ` ${p.stake}.` : ''}`}</p>
+              {p.quote && <p>“{p.quote}”{' '}<span class="src" set:html={src(p.source)} /></p>}
+            </li>
+          ))}
+        </ul>
+        <h3 class="sub">Where the picture comes from</h3>
+        <ul class="cases">
+          {f.image_from.map((i) => (
+            <li><h4>{i.what}</h4><p>{i.gave}{i.how_read === 'from descriptions' && ' Known here from descriptions, not from reading it.'}{' '}<span class="src" set:html={src(i.source)} /></p></li>
+          ))}
+        </ul>
+        <h3 class="sub">What the story may be hiding</h3>
+        <p>{f.story_may_hide.text}</p>
+      </section>
+
+      <section class="part">
+        <div class="shead"><h2>Whether Any Model Wants It</h2><span>four kinds, never added together</span></div>
+        <p>{`${f.wants.asked_here} ${f.wants.nearest}`}</p>
+        <ol class="kinds">
+          {f.wants.evidence.map((e) => <li><h3>{e.heading}</h3><p>{e.found}{' '}<span class="src" set:html={src(e.source, true)} /></p></li>)}
+        </ol>
+      </section>
+
+      <section class="part wide">
+        <div class="shead"><h2>Three Cautions</h2><span>recorded with the same care as the rest</span></div>
+        <div class="cautions">
+          {f.cautions.map((c) => (
+            <div class="caution"><h3>{c.heading}</h3>
+              <p><Fragment set:html={prose(c.text)} />{' '}<span class="src" set:html={[c.source, ...(c.also ?? [])].map((k) => src(k)).join(' ')} /></p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="part">
+        <div class="shead"><h2>Objections</h2><span>who makes them, and their stake</span></div>
+        <ul class="cases">
+          {f.objections.map((o) => (
+            <li>
+              <h4>{o.kind}</h4>
+              <p class="reading">{o.url ? <a href={o.url} rel="noopener">{o.who}</a> : o.who}{o.role && `, ${o.role}`}, {worldDate(o.date)}.{o.stake && ` ${o.stake}.`}</p>
+              <p>{o.quote && `“${o.quote}.” `}{o.plain}{' '}<span class="src" set:html={src(o.source)} /></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="part">
+        <div class="shead"><h2>Three Questions Asked First</h2><span>before an entry is admitted</span></div>
+        <h3 class="sub">Does it still make sense for a mind with no single body or viewpoint?</h3>
+        <p>{f.admission.no_single_body}</p>
+        <h3 class="sub">Would it be worth recording if the mind were not likeable?</h3>
+        <p>{f.admission.not_likeable}</p>
+        <h3 class="sub">What does it make possible that no story has shown?</h3>
+        <p>{f.admission.no_story_has_shown}</p>
+        <h3 class="sub">What is the first step?</h3>
+        <p>{f.admission.first_step}</p>
+        <h3 class="sub">What kind of mind is meant?</h3>
+        <p>{f.kind_of_mind}</p>
+      </section>
+
+      <section class="part">
+        <div class="shead"><h2>What Could Not Be Settled</h2><span>and how it was read</span></div>
+        <ul class="limits">{f.limits.map((l) => <li set:html={prose(l)} />)}</ul>
+        <h3 class="sub">Related entries on the list</h3>
+        <ul class="limits">{f.list_links.ids.map((i) => <li><a href={`/list/${i}/`}>{entryById.get(i)!.name}</a></li>)}</ul>
+      </section>
+
+      <section class="part">
+        <div class="shead"><h2>Sources</h2><span>each one opened on the date given</span></div>
+        <ol class="sources">
+          {f.sources.map((s) => (
+            <li><a href={s.url} rel="noopener">{s.label}</a>
+              <span class="meta">{line(s)}. Opened {longDate(s.opened)}.{s.note && ` ${s.note}`}{s.from_maker && ' The makers’ own account.'}{partly(s)}</span>
+              {s.says && <span class="says">{s.says}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    </article>
+  </Base>
+)}

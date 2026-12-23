@@ -116,14 +116,19 @@ What it refuses (docs/first-version-choices.md, choice 18):
     2026-11-20 this note said flatly that no model is named on either page, which the labels
     made untrue; the note was changed and the labels were not, because they are sources that
     stood before the rebuild and each entry's page already shows them.
+    Since 2026-12-23 an entry's page also means a page under /the-horizon/, where the systems
+    found are the subject. The section's front page names none, like the list's.
 13. The phrase "from memory" on any page. A fact written without opening its source does not
     reach a public page, so the phrase on a page means a check was skipped.
+14. Since 2026-12-23: an entry of The Horizon that still has something to check (the page is
+    marked data-draft), unless BTW_DRAFTS=1 is set for a preview on this computer.
 """
 from __future__ import annotations
 
 import argparse
 import html
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -167,7 +172,7 @@ BUILT_WITH_AI = [
     (r"\b(by|of) a session\b|\ba session(’|')s\b|\bsessions? (that|in which this)\b", "a working session"),
     (r"\bunder my direction\b", "under my direction"),
     (r"\bwho wrote this\b", "who wrote this"),
-    (r"\bcheckers?\b", "checkers"),
+    (r"(?<!solved )(?<!game of )\bcheckers?\b(?! is solved)", "checkers"),  # the board game is allowed
     (r"\b(AI|language) models? (prepared|produced|generated|built|made)\b",
      "a model prepared, produced, generated, built or made"),
     (r"\bwith the (help|aid|assistance) of (an? )?(AI\b|artificial intelligence|language model)",
@@ -417,6 +422,8 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
     problems: list[str] = []
     outside: dict[str, set[str]] = {}
     pages = sorted(dist.rglob("*.html"))
+    if os.environ.get("BTW_DRAFTS") == "1":  # a second layout of the home page, drawn only for a preview
+        pages = [p for p in pages if "home-drafts" not in p.relative_to(dist).parts]
     if not pages:
         return [f"no built pages in {dist}"], outside
     # The readings of the served file, for rules 7 and 12. None when it holds none.
@@ -427,7 +434,7 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
     for page in pages:
         rel = "/" + str(page.relative_to(dist)).replace("index.html", "")
         raw = page.read_text(encoding="utf-8")
-        is_entry = re.match(r"^/list/[a-z-]+/$", rel) is not None
+        is_entry = re.match(r"^/(list|the-horizon)/[a-z-]+/$", rel) is not None
         is_draft = rel.startswith(DRAFT_PREFIX)
         text = visible_text(raw, keep_cites=False)
         everything = visible_text(raw, keep_cites=True)
@@ -481,6 +488,8 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
             problems.append(f"{rel}: a draft is built; no page under {DRAFT_PREFIX} is published")
         elif DRAFT_PREFIX in raw:
             problems.append(f"{rel}: mentions the address {DRAFT_PREFIX}, where nothing is published")
+        if "data-draft" in raw and os.environ.get("BTW_DRAFTS") != "1":  # rule 14
+            problems.append(f"{rel}: shows an imagined future that still has something to check")
         flag(r"\bfrom memory\b", "the phrase 'from memory'", everything)  # rule 13
         own = SITE_ADDRESS + rel
         if rel != NOT_FOUND_PAGE and f'<link rel="canonical" href="{own}"' not in raw:
