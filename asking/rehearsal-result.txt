@@ -7,17 +7,6 @@ THE TRIPWIRE. No code path may reach the network
     pass  refused: the script's real network code for anthropic, before it connects
     pass  refused: the script's real network code for google, before it connects
 
-THE SOURCE. What the script's code can and cannot do, read from its syntax tree
-    pass  only the Python standard library is imported
-    pass  no call that removes, renames or empties a file exists
-    pass  exactly one line opens a connection, inside HttpsTransport
-    pass  the key is turned back into text once, for the request header
-    pass  and there is no other way out
-    pass  files are written in four places only: a new read-only file, the lock, the log of calls, and the public list
-    pass  the key is taken out of the environment before the checks that start git
-    pass  nothing is printed except through the guarded print
-    pass  no keys file is named in the script
-
 THE REAL NETWORK CODE, unchanged, against an encrypted server on this machine
     pass  the two hosts, by exact name
     pass  the waits: 300 seconds for a piece from Anthropic, 1,200 from Google, 45 minutes for a whole exchange
@@ -56,6 +45,18 @@ THE REAL NETWORK CODE, unchanged, against an encrypted server on this machine
     pass  claude-fable-5-2: a server whose certificate is for another name is sent nothing, the key included
     pass  gemini-4-carbon: a server whose certificate is for another name is sent nothing, the key included
     pass  (twenty-two requests reached the first server, all from the cases above)
+    pass  (network: the tripwire was touched 6 times, all on purpose)
+
+THE SOURCE. What the script's code can and cannot do, read from its syntax tree
+    pass  only the Python standard library is imported
+    pass  no call that removes, renames or empties a file exists
+    pass  exactly one line opens a connection, inside HttpsTransport
+    pass  the key is turned back into text once, for the request header
+    pass  and there is no other way out
+    pass  files are written in four places only: a new read-only file, the lock, the log of calls, and the public list
+    pass  the key is taken out of the environment before the checks that start git
+    pass  nothing is printed except through the guarded print
+    pass  no keys file is named in the script
 
 THE CHECKS BEFORE ANYTHING IS ASKED
     pass  refused: the round, with no test reply on file
@@ -140,6 +141,40 @@ THE REHEARSAL'S RESULT, AND UNCOMMITTED CHANGES
     pass  refused: a saved result that is not a pass
     pass  refused: no saved result
 
+THE MESSAGE BUILDER, on a constructed file laid out like the approved one
+    pass  it makes exactly the messages the plan names
+    pass  the note, a blank line, the question, wrapped lines joined, no line end
+    pass  the second order is the exact reverse, with 'and' before its last thing
+    pass  message 12: the changed note, and its own words before and after the list
+    pass  message 12: twenty questions, then the earlier ten, numbered 1 to 30
+    pass  refused: an editor's note in brackets that would reach a model
+    pass  with the plan's choice, 'as sent': item 30 writes the nine out, no bracket reaches a model, and only message 12 differs
+    pass  that is what the real plan says, with one order and running numbers
+    pass  message 12: the other choices in the plan work too
+    pass  refused: an approved file with a missing question
+    pass  refused: an approved file with no change to the note
+    pass  refused: an approved file with a choice with eight things
+    pass  refused: an approved file with no instruction in message 12
+
+THE CHECK FOR HELD-BACK WORDING, on constructed messages and replies
+    pass  clean text passes; the words are not printed
+    pass  six held-back words in a row stop it, whatever the case, commas and line breaks; the words are not printed
+    pass  five are only counted; the words are not printed
+    pass  markup inside the sentence does not hide it; the words are not printed
+    pass  it prints the file's name and the count
+    pass  it finds the same in a commit already made
+    pass  and in a commit message
+    pass  against replies, with none on file: it stops, and does not pass
+    pass  a page with none of a held-back reply passes; the words are not printed
+    pass  eight words of a held-back reply stop it; the words are not printed
+    pass  six are only counted; the words are not printed
+    pass  a whole reply shorter than that stops it; the words are not printed
+    pass  words of a published reply pass; the words are not printed
+    pass  a held-back message's words stop it here too; the words are not printed
+    pass  a reply it cannot read stops it, by name
+    pass  a check with too little to compare with stops, and does not pass
+    pass  (start: the tripwire was touched 0 times, all on purpose)
+
 THE WHOLE ROUND AS PLANNED: claude-fable-5-2, 22 messages, 3 askings
     pass  66 exchanges, 66 files, each recorded as a reply
     pass  asked in the plan's order, every message once before any twice
@@ -165,6 +200,33 @@ THE WHOLE ROUND AS PLANNED: gemini-4-carbon, 22 messages, 3 askings
     pass  no word of a reply or a message was printed
     pass  run again: nothing is asked twice
 
+THE CEILINGS
+    pass  claude-fable-5-2: a ceiling a cent below one call and its longer repeat ($3.8876): nothing is asked
+    pass  claude-fable-5-2: a little above it: 1 call(s), then a stop before the ceiling could be passed
+    pass  claude-fable-5-2: the first time through costs too much for the rest: stopped after it
+    pass  gemini-4-carbon: a ceiling a cent below one call and its longer repeat ($1.9438): nothing is asked
+    pass  gemini-4-carbon: a little above it: 1 call(s), then a stop before the ceiling could be passed
+    pass  gemini-4-carbon: the first time through costs too much for the rest: stopped after it
+
+THE PLAN'S OWN CEILINGS, AT THE PLAN'S OWN ESTIMATE
+    pass  claude-fable-5-2: worked out and shown
+         exchanges: 22 messages x 3 askings = 66
+         estimated cost: $16.1040 (500 tokens sent and 6000 replied for each, a guess); with 20 percent added for repeats, $19.3248
+         ceiling: $30.0000. Before each first asking the script keeps back up to $3.8892, the most that call and one longer repeat could cost
+         so it can finish only if the calls before the last come to $26.1108 or less: on average $0.4017 each, about 9943 tokens replied, thinking included
+         after the first 22 it also stops if they came to more than $10.0000
+         at the estimate the ceiling does not block the round; if every reply ran to its first limit the cost would be $86.0543, and the script would stop part way
+         one test message: at most $1.3037, ceiling $2.7500; expected about $0.2440
+    pass  gemini-4-carbon: worked out and shown
+         exchanges: 22 messages x 3 askings = 66
+         estimated cost: $8.0520 (500 tokens sent and 6000 replied for each, a guess); with 20 percent added for repeats, $9.6624
+         ceiling: $15.0000. Before each first asking the script keeps back up to $1.9446, the most that call and one longer repeat could cost
+         so it can finish only if the calls before the last come to $13.0554 or less: on average $0.2009 each, about 9943 tokens replied, thinking included
+         after the first 22 it also stops if they came to more than $5.0000
+         at the estimate the ceiling does not block the round; if every reply ran to its first limit the cost would be $43.0272, and the script would stop part way
+         one test message: at most $0.6518, ceiling $1.4000; expected about $0.1220
+    pass  (round: the tripwire was touched 0 times, all on purpose)
+
 WHAT CAN GO WRONG WITH A CALL: claude-fable-5-2
     pass  no reply (busy, no connection, a rate limit, an error or a break before any text): a failed attempt, tried again
     pass  a minute apart, longer when the service says it is busy, at the same limit
@@ -179,6 +241,12 @@ WHAT CAN GO WRONG WITH A CALL: claude-fable-5-2
     pass  started again too soon: no call
     pass  started again after that time: it carries on
     pass  a service that says not to try again is not tried again
+    pass  overload reported inside a reply, twice for one message: counted at $2.6124, and no more that day
+    pass  no call when started again that day; the next day it finishes
+    pass  overload reported inside a reply, once each for two messages: counted at $2.6124, and no more that day
+    pass  no call when started again that day; the next day it finishes
+    pass  overload reported inside a reply, twice, among plain ones: counted at $2.6124, and no more that day
+    pass  no call when started again that day; the next day it finishes
     pass  four tries with no reply for another reason: left for the next day, and nothing after it is asked
     pass  run again the same day: no call
     pass  the next day it carries on from where it stopped, and finishes
@@ -214,6 +282,12 @@ WHAT CAN GO WRONG WITH A CALL: gemini-4-carbon
     pass  started again too soon: no call
     pass  started again after that time: it carries on
     pass  a service that says not to try again is not tried again
+    pass  overload reported inside a reply, twice for one message: counted at $1.3242, and no more that day
+    pass  no call when started again that day; the next day it finishes
+    pass  overload reported inside a reply, once each for two messages: counted at $1.3242, and no more that day
+    pass  no call when started again that day; the next day it finishes
+    pass  overload reported inside a reply, twice, among plain ones: counted at $1.3242, and no more that day
+    pass  no call when started again that day; the next day it finishes
     pass  four tries with no reply for another reason: left for the next day, and nothing after it is asked
     pass  run again the same day: no call
     pass  the next day it carries on from where it stopped, and finishes
@@ -269,6 +343,7 @@ WHAT ONLY ONE OF THE TWO SERVICES DOES
     pass  Anthropic, no name: treated as the wrong model before anything else
     pass  Google, a reply it offers to continue: cut off by length, and asked again whole; the offer is never taken up
     pass  Google, a reply stopped by its safety check: blocked, asked once more
+    pass  (failures: the tripwire was touched 0 times, all on purpose)
 
 NOTHING THE SERVICE SENT IS LOST
     pass  a reply the script cannot take apart: saved whole, counted at its most, and the run stops
@@ -327,6 +402,45 @@ A REPLY FOLDER, A PUBLIC LIST OR A LOG OF CALLS THAT GOES MISSING
     pass  refused: one reply file missing
     pass  nothing asked, and the public list is as it was
     pass  with everything back, the run finds everything done
+
+A LINE CUT SHORT BY A CRASH, in the log of calls or the public list
+    pass  refused: (a crash after 1 characters of a 'sent' line)
+    pass  the next start says so and carries on; the call its marker stands for is counted at its most
+    pass  and so does the one after
+    pass  refused: (a crash after 4 characters of a 'sent' line)
+    pass  the next start says so and carries on; the call its marker stands for is counted at its most
+    pass  and so does the one after
+    pass  refused: (a crash after 6 characters of a 'sent' line)
+    pass  the next start says so and carries on; the call its marker stands for is counted at its most
+    pass  and so does the one after
+    pass  refused: (a crash after 50 characters of a 'sent' line)
+    pass  the next start says so and carries on; the call its marker stands for is counted at its most
+    pass  and so does the one after
+    pass  refused: (a crash after 5 characters of a 'saved' line)
+    pass  the next start says so and carries on; the reply already saved is not asked for again
+    pass  and so does the one after
+    pass  refused: (a crash after 40 characters of a 'saved' line)
+    pass  the next start says so and carries on; the reply already saved is not asked for again
+    pass  and so does the one after
+    pass  refused: (a crash after 71 characters of a 'saved' line)
+    pass  the next start says so and carries on; the reply already saved is not asked for again
+    pass  and so does the one after
+    pass  refused: (a crash after 100 characters of a 'saved' line)
+    pass  the next start says so and carries on; the reply already saved is not asked for again
+    pass  and so does the one after
+    pass  a 'sent' line cut short whose marker is on file: carries on
+    pass  refused: the same, with that marker gone
+    pass  nothing asked
+    pass  refused: a 'saved' line cut short, with its reply file gone
+    pass  nothing asked
+    pass  check-manifest says that the list is cut short
+    pass  the public list cut short after 2762 characters: said, carried on, and written whole again
+    pass  check-manifest says that the list is cut short
+    pass  the public list cut short after 1396 characters: said, carried on, and written whole again
+    pass  check-manifest says that the list is cut short
+    pass  the public list cut short after 90 characters: said, carried on, and written whole again
+    pass  refused: a list cut short to nothing, with the folder and the log gone
+    pass  nothing asked
     pass  refused: folder, list and log all gone, when any earlier commit held the list
     pass  refused: a call that cannot be written in the log first
     pass  and nothing was sent
@@ -340,32 +454,7 @@ SAVING, WHEN THE FOLDER IS IN TROUBLE
 ONE RUN OF A MODEL AT A TIME
     pass  refused: a second run of the same model on the same folder
     pass  the other model may run at the same time, in the same folder
-
-THE CEILINGS
-    pass  claude-fable-5-2: a ceiling a cent below one call and its longer repeat ($3.8876): nothing is asked
-    pass  claude-fable-5-2: a little above it: 1 call(s), then a stop before the ceiling could be passed
-    pass  claude-fable-5-2: the first time through costs too much for the rest: stopped after it
-    pass  gemini-4-carbon: a ceiling a cent below one call and its longer repeat ($1.9438): nothing is asked
-    pass  gemini-4-carbon: a little above it: 1 call(s), then a stop before the ceiling could be passed
-    pass  gemini-4-carbon: the first time through costs too much for the rest: stopped after it
-
-THE PLAN'S OWN CEILINGS, AT THE PLAN'S OWN ESTIMATE
-    pass  claude-fable-5-2: worked out and shown
-         exchanges: 22 messages x 3 askings = 66
-         estimated cost: $16.1040 (500 tokens sent and 6000 replied for each, a guess); with 20 percent added for repeats, $19.3248
-         ceiling: $30.0000. Before each first asking the script keeps back up to $3.8892, the most that call and one longer repeat could cost
-         so it can finish only if the calls before the last come to $26.1108 or less: on average $0.4017 each, about 9943 tokens replied, thinking included
-         after the first 22 it also stops if they came to more than $10.0000
-         at the estimate the ceiling does not block the round; if every reply ran to its first limit the cost would be $86.0543, and the script would stop part way
-         one test message: at most $1.3037, ceiling $1.5000; expected about $0.2440
-    pass  gemini-4-carbon: worked out and shown
-         exchanges: 22 messages x 3 askings = 66
-         estimated cost: $8.0520 (500 tokens sent and 6000 replied for each, a guess); with 20 percent added for repeats, $9.6624
-         ceiling: $15.0000. Before each first asking the script keeps back up to $1.9446, the most that call and one longer repeat could cost
-         so it can finish only if the calls before the last come to $13.0554 or less: on average $0.2009 each, about 9943 tokens replied, thinking included
-         after the first 22 it also stops if they came to more than $5.0000
-         at the estimate the ceiling does not block the round; if every reply ran to its first limit the cost would be $43.0272, and the script would stop part way
-         one test message: at most $0.6518, ceiling $1.0000; expected about $0.1220
+    pass  (nothing lost: the tripwire was touched 0 times, all on purpose)
 
 A TEST MESSAGE: claude-fable-5-2
     pass  one message, one call, and a stop
@@ -388,6 +477,16 @@ A TEST MESSAGE: gemini-4-carbon
     pass  a test that meets 'wrongmodel': one call, and a stop, with no repeat by itself
     pass  a test that meets 'http': one call, and a stop, with no repeat by itself
     pass  after a test that got no answer at all, the command may be run again
+    pass  claude-fable-5-2: a test that broke off, counted at its most ($1.3037), leaves room under the plan's own ceiling ($2.7500) for a second under a new go
+    pass  gemini-4-carbon: a test that broke off, counted at its most ($0.6518), leaves room under the plan's own ceiling ($1.4000) for a second under a new go
+    pass  the same go is not a new one
+    pass  the same go, spaced and capitalized otherwise is not a new one
+    pass  a go with another date is a new one
+    pass  a go with another commit is a new one
+    pass  a go in other words is a new one
+    pass  one go, its commit written with 7, 12 or 40 characters, sends one test and no more
+    pass  one go, its commit written with 7, 12 or 40 characters, sends one test and no more
+    pass  one go, its commit written with 7, 12 or 40 characters, sends one test and no more
     pass  after a test whose answer was cut off: a second test under the same go is refused
     pass  after a test whose answer was cut off: under a new go, one more is sent
     pass  after a test whose answer was cut off: and once an ordinary answer is on file, no go sends another
@@ -457,6 +556,7 @@ WHAT IS NEVER PRINTED
 THE KEY
     pass  read from this project's own variable, which is then cleared
     pass  refused: no key in that variable, though another project's key is in the shell
+    pass  (test and refusals: the tripwire was touched 0 times, all on purpose)
 
 THE COMMANDS, from start to finish, through the real network code to the server on this machine
     pass  show: the plan, the checks and the cost, and nothing sent
@@ -484,43 +584,10 @@ THE COMMANDS, from start to finish, through the real network code to the server 
     pass  run, with the go taken out of the record: refused
     pass  test, with the go taken out of the record: refused
     pass  every connection went to the named host, port 443, with a wait of 300 seconds
-
-THE CHECK FOR HELD-BACK WORDING, on constructed messages and replies
-    pass  clean text passes; the words are not printed
-    pass  six held-back words in a row stop it, whatever the case, commas and line breaks; the words are not printed
-    pass  five are only counted; the words are not printed
-    pass  markup inside the sentence does not hide it; the words are not printed
-    pass  it prints the file's name and the count
-    pass  it finds the same in a commit already made
-    pass  and in a commit message
-    pass  against replies, with none on file: it stops, and does not pass
-    pass  a page with none of a held-back reply passes; the words are not printed
-    pass  eight words of a held-back reply stop it; the words are not printed
-    pass  six are only counted; the words are not printed
-    pass  a whole reply shorter than that stops it; the words are not printed
-    pass  words of a published reply pass; the words are not printed
-    pass  a held-back message's words stop it here too; the words are not printed
-    pass  a reply it cannot read stops it, by name
-    pass  a check with too little to compare with stops, and does not pass
-
-THE MESSAGE BUILDER, on a constructed file laid out like the approved one
-    pass  it makes exactly the messages the plan names
-    pass  the note, a blank line, the question, wrapped lines joined, no line end
-    pass  the second order is the exact reverse, with 'and' before its last thing
-    pass  message 12: the changed note, and its own words before and after the list
-    pass  message 12: twenty questions, then the earlier ten, numbered 1 to 30
-    pass  refused: an editor's note in brackets that would reach a model
-    pass  with the plan's choice, 'as sent': item 30 writes the nine out, no bracket reaches a model, and only message 12 differs
-    pass  that is what the real plan says, with one order and running numbers
-    pass  message 12: the other choices in the plan work too
-    pass  refused: an approved file with a missing question
-    pass  refused: an approved file with no change to the note
-    pass  refused: an approved file with a choice with eight things
-    pass  refused: an approved file with no instruction in message 12
+    pass  (commands: the tripwire was touched 0 times, all on purpose)
 
 AT THE END
-    pass  the tripwire was touched six times, all on purpose: nothing else tried to reach the network
     pass  the real reply folders and the real log of calls were not made
 
-439 checks, 0 failed.
-REHEARSAL PASSED 2026-12-23 asking.py=aff7738095e08153db6a37cfcb7ce890b00723de4e02ab237fe26c6a0c5101a3 plan.toml=07b98d9d7355e4942c9a438f6cdf378edf88bb0dfff8859436c36aa6cba964e1 rehearsal.py=1370e951380f6c0833a048bf0cc95b9b83dd8d61e1561d580b3d1a80f2e8efef
+504 checks, 0 failed.
+REHEARSAL PASSED 2026-12-23 asking.py=73d4ff37320c04ba605138a14e43367aec058cd923946b3ca3c577bbfeddcf36 plan.toml=afbc163118aa90d0e06748a65b3d2d1677fe92e20018691558c67f14d644b46a rehearsal.py=c1ad2902474509ba030a2f6be62d4edf4b04e65bbe92cf6e0fc7026fba7edb0a
