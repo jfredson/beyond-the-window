@@ -7,11 +7,18 @@ service, and it never prints a word of a message or a reply: only file names, me
     python3 -I scripts/still_asking.py import [--out FOLDER]   read the round's replies, write answers.json
     python3 -I scripts/still_asking.py sheet FOLDER            write marks.json with one empty place per answer
     python3 -I scripts/still_asking.py checksums FOLDER        print the two lines that John's ruling must hold
+    python3 -I scripts/still_asking.py tests MODEL=DATE ...    write tests.json: the day each model's test was sent
     python3 -I scripts/still_asking.py check [FOLDER]          refuse answers without a full set of marks
                                                                (part of every site build)
 
 FOLDER holds two files, answers.json and marks.json. The real ones live in data/still-asking/. While
 there is no answers.json there, the page says that no model has been asked.
+
+A third file, tests.json, is for the time between. The test message is one of the record's own questions, so
+once it is sent the page may no longer say that no model has been asked. `tests` writes the file, and
+then the page, About and the entries' pages say what was sent and when. It names only the models
+tested so far. DATE is the day in Pacific time, year-month-day; for a model tested twice, both days with a
+comma between. Run it again with every model tested so far when another is. answers.json replaces it.
 
 From finished replies to the page:
 
@@ -56,6 +63,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import datetime
 import hashlib
 import json
 import re
@@ -68,7 +76,8 @@ import asking as ask  # noqa: E402
 import check_no_leak as leak  # noqa: E402
 
 FOLDER = ROOT / "data" / "still-asking"
-ANSWERS, MARKS = "answers.json", "marks.json"
+ANSWERS, MARKS, TESTS = "answers.json", "marks.json", "tests.json"
+QUESTIONS_SETTLED = "2026-12-23"          # no test can have been sent before the questions were ruled
 ALLOWED_MARKS = ("explained by training", "not assessed")
 WHOLE = "whole"
 # What each kind of answer that is not whole is called on the page.
@@ -354,11 +363,67 @@ def checksum_lines(answers: bytes, marks: dict) -> list:
     return [f"SHA-256 of answers.json: {sha(answers)}", f"SHA-256 of the marks: {sha(alone)}"]
 
 
+def today() -> str:
+    return datetime.datetime.now(ask.PACIFIC).date().isoformat()
+
+
+def problems_of_tests(folder: Path, preview: bool, plan) -> list:
+    """Why tests.json may not be used. An empty list if it may, or if there is none."""
+    path = folder / TESTS
+    if not path.is_file():
+        return []
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        sent, constructed = value["sent"], value["constructed"]
+        models = set(sent)
+        days = [d for dates in sent.values() for d in dates]
+        in_form = all(isinstance(dates, list) and dates and dates == sorted(set(dates)) for dates in sent.values()) \
+            and all(datetime.date.fromisoformat(d).isoformat() == d for d in days)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return [f"the days of the tests cannot be read ({type(e).__name__})"]
+    out = []
+    if not models or not in_form:
+        out.append("the days of the tests are not in the fixed form")
+    if models - {m.name for m in plan.models}:
+        out.append("a test is named of a model that is not in the round")
+    if any(d > today() for d in days):
+        out.append("a test is dated in the future")
+    if any(d < QUESTIONS_SETTLED for d in days):
+        out.append("a test is dated before the questions were settled")
+    if constructed is not False and not preview:
+        out.append("the days of the tests are constructed")
+    return out
+
+
+def write_tests(folder: Path, given: list, repo: Path = ROOT) -> str:
+    sent = {}
+    for item in given:
+        model, _, dates = item.partition("=")
+        if model in sent:
+            raise Refused(f"named twice: {model}")
+        sent[model] = dates.split(",")
+    plan, path = ask.load_plan(ask.Paths(repo).plan), folder / TESTS
+    data = as_bytes({"what_this_is": "The day or days on which each model was sent the test message, which is question 11 of "
+                                     "the record. Written by scripts/still_asking.py.",
+                     "constructed": not inside(folder, repo),
+                     "sent": {m.name: sent.pop(m.name) for m in plan.models if m.name in sent} | sent})
+    before = path.read_bytes() if path.is_file() else None
+    folder.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    bad = problems_of_tests(folder, True, plan)
+    if bad:                                    # put back what was there
+        path.write_bytes(before) if before is not None else path.unlink()
+        raise Refused("; ".join(bad))
+    return f"Wrote {path}."
+
+
 def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
     """Why the answers in this folder may not be shown. An empty list if they may, or if there are none."""
     path = folder / ANSWERS
+    plan = ask.load_plan(ask.Paths(repo).plan)
+    out = problems_of_tests(folder, preview, plan)
     if not path.is_file():
-        return []
+        return out
     data = path.read_bytes()
     try:
         value = json.loads(data)
@@ -367,8 +432,6 @@ def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
         published = {m["id"] for m in value["messages"]}
     except (OSError, ValueError, KeyError, TypeError) as e:
         return [f"the answers or the marks cannot be read ({type(e).__name__})"]
-    plan = ask.load_plan(ask.Paths(repo).plan)
-    out = []
     if published != set(plan.messages) - plan.held_back:
         out.append("the answers are not to exactly the messages that are published")
     want = {f"{m.name}/{q}/{a}" for m in plan.models for q in plan.messages if q not in plan.held_back
@@ -416,6 +479,9 @@ def main(argv: list | None = None) -> int:
                      help="made-up replies for a preview: FOLDER holds replies/ and lists/")
     for name in ("sheet", "checksums", "check"):
         sub.add_parser(name).add_argument("folder", type=Path, nargs="?" if name == "check" else None, default=FOLDER)
+    one = sub.add_parser("tests")
+    one.add_argument("sent", nargs="+", metavar="MODEL=DATE")
+    one.add_argument("--folder", type=Path, default=FOLDER)
     args = ap.parse_args(argv)
     try:
         if args.command == "import":
@@ -426,6 +492,8 @@ def main(argv: list | None = None) -> int:
                              args.out, bool(made_up)))
         elif args.command == "sheet":
             print(write_sheet(args.folder))
+        elif args.command == "tests":
+            print(write_tests(args.folder, args.sent))
         elif args.command == "checksums":
             bad = problems_of(args.folder, preview=True)
             if bad:
@@ -437,6 +505,7 @@ def main(argv: list | None = None) -> int:
             if bad:
                 raise Refused("; ".join(bad))
             print("Still Asking: " + ("the answers have a full set of marks." if (args.folder / ANSWERS).is_file()
+                                      else "a test was sent, and the page says so." if (args.folder / TESTS).is_file()
                                       else "no answers yet, and the page says so."))
     except (Refused, ask.Refused) as e:
         print(f"Refused. Nothing was written. {e}", file=sys.stderr)

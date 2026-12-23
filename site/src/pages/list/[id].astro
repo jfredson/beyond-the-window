@@ -15,10 +15,10 @@
 // asking does not exist yet", went out of date when John ruled the method on 2026-11-21, and on 2026-12-11 it
 // became "the questions, the models to ask first, and the terms and cost of asking have not been settled yet" (approved by John on 2026-12-11 with the Still Asking page, "Approve both").
 // On 2026-12-23 that reason went out of date, because the first round was settled, and the sentence got a second form
-// for when the answers are in. Both wordings are PROPOSED.
+// for when the answers are in, and a third for when only a test has been sent. All are PROPOSED.
 // Record prose may carry links for the things it names; everything else in it is escaped
 // (prose() in lib/data.ts).
-import { round } from '../../lib/still-asking';
+import { round, testSentence } from '../../lib/still-asking';
 import Base from '../../layouts/Base.astro';
 import { data, longDate, worldDate, sourceOf, prose, plain, type Entry, type Source } from '../../lib/data';
 
@@ -143,13 +143,13 @@ const sourceLine = (src: Source) =>
       <p>
         {round
           ? 'Two AI models have been asked this record’s own questions. Their answers are on the Still Asking page and not here, because they have not been sorted against the list.'
-          : 'No AI model has yet been asked any of the questions this record will keep. The first round’s questions, models and terms are settled, and it has not been run.'} {anyEvidence
+          : testSentence || 'No AI model has yet been asked any of the questions this record will keep. The first round’s questions, models and terms are settled, and it has not been run.'} {anyEvidence
           ? 'What appears below is what published sources report, described as what each source reports.'
           : 'Nothing is recorded below for this entry.'} The
         four kinds are always listed in the same order, starting with the kind that does not depend
         on what an AI model says about itself. None of them settles whether an AI model wants
         anything, in either direction.
-        <a href="/still-asking/">{round ? 'What the two models said when asked' : 'Why the questions have not been asked yet'}</a>.
+        <a href="/still-asking/">{round ? 'What the two models said when asked' : testSentence ? 'Why the first round has not been asked yet' : 'Why the questions have not been asked yet'}</a>.
       </p>
       <ol class="kinds">
         {entry.evidence.map((k) => (

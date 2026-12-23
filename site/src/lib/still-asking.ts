@@ -3,6 +3,7 @@
 // the page says that no model has been asked. Answers without a full set of marks stop the build.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { countWord, longDate } from './data';
 
 export type Try = {
   state: string; // "whole", or in what way it is not
@@ -28,7 +29,7 @@ export const previewFolder = process.env.BTW_STILL_ASKING_PREVIEW;
 const folder = previewFolder ?? join(process.cwd(), '..', 'data', 'still-asking');
 const read = (name: string) => JSON.parse(readFileSync(join(folder, name), 'utf-8'));
 
-if (previewFolder && !existsSync(join(folder, 'answers.json'))) throw new Error('The preview folder holds no answers.json.');
+if (previewFolder && !['answers.json', 'tests.json'].some((n) => existsSync(join(folder, n)))) throw new Error('The preview folder holds neither answers.json nor tests.json.');
 export const round: Round | null = existsSync(join(folder, 'answers.json')) ? read('answers.json') : null;
 const marks: Record<string, string> = round ? read('marks.json').marks : {};
 if (round) {
@@ -40,6 +41,15 @@ if (round) {
 export const markOf = (a: Answer) => marks[a.key];
 export const answersTo = (message: string, model: string) =>
   round!.answers.filter((a) => a.message === message && a.model === model).sort((a, b) => a.asking - b.asking);
+
+// Between the two: the models sent the test message, which is one of the record's questions, and the days.
+// Empty before any test, and once there are answers.
+const sent: Record<string, string[]> = !round && existsSync(join(folder, 'tests.json')) ? read('tests.json').sent : {};
+export const tested = Object.entries(sent).map(([name, days]) => ({ name, days: days.map(longDate).join(' and ') }));
+const allDays = [...new Set(Object.values(sent).flat())].sort().map(longDate);
+// For About and the entries' pages, which name no model.
+export const testSentence = tested.length === 0 ? '' :
+  `Question 11 of this record was sent to ${tested.length === 1 ? 'one AI model' : `${countWord(tested.length)} AI models`} as a test, on ${allDays.join(' and ')}. What came back is kept, and it is not counted or shown. The first round of questions has not been asked.`;
 
 export const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 

@@ -43,18 +43,27 @@
 // the answers, is components/StillAskingAnswers.astro. In the first state one paragraph was brought up to
 // date that day, because John had ruled the round's wording, models, terms and number of askings
 // (docs/rulings/2026-12-23-still-asking-first-round-questions.md and -five-decisions.md). PROPOSED.
+// Between the two there is a short third state, for when a model has been sent the test message and the
+// round has not been asked. The test is one of the record's questions, so the sentences here that say
+// no model has been asked change with it. It is on for as long as data/still-asking/tests.json exists and
+// answers.json does not. In it the approved paragraph has a heading of its own, so that "Two models have been
+// asked, outside this record" is not read as being about the tested ones. PROPOSED.
 import Base from '../layouts/Base.astro';
 import StillAskingCapture from '../components/StillAskingCapture.astro';
 import StillAskingWeaknesses from '../components/StillAskingWeaknesses.astro';
 import StillAskingAnswers from '../components/StillAskingAnswers.astro';
-import { round } from '../lib/still-asking';
+import Named from '../components/Named.astro';
+import '../styles/still-asking.css';
+import { MODELS, previewFolder, round, tested } from '../lib/still-asking';
+const test = tested.length > 0;
 ---
 
 {round ? <StillAskingAnswers /> : (
-<Base title="Still Asking · Beyond the Window" description="No AI model has been asked the questions of this record yet. This page says why, and what an answer will and will not count for.">
+<Base title="Still Asking · Beyond the Window" description={`${test ? "The first round of this record's questions has not been asked yet. One question was sent as a test." : 'No AI model has been asked the questions of this record yet.'} This page says why, and what an answer will and will not count for.`}>
+  {previewFolder && <p class="sa-preview" role="note">Preview. The days of the tests on this page are constructed, which means made up to test it.</p>}
   <section class="hero">
     <p class="eyebrow">Still Asking</p>
-    <h1>No AI model has been asked these questions yet</h1>
+    <h1>{test ? 'The first round of questions has not been asked yet' : 'No AI model has been asked these questions yet'}</h1>
     <p class="lede">
       Still Asking is the name for a record that does not exist yet: the same questions and choices,
       put to each new set of AI models from several developers, with every answer kept word for word.
@@ -63,11 +72,21 @@ import { round } from '../lib/still-asking';
 
   <section class="asked-rule">
     <p class="k"><i></i>What AI models said when asked</p>
-    <h2>Nothing yet. None of this record's questions has been put to any model.</h2>
+    {test ? (
+      <Fragment>
+        <h2>No answers to show yet. One question has been sent as a test.</h2>
+        <ul class="sa-who">
+          {tested.map((t) => (
+            <li><b><Named name={MODELS[t.name].label} href={MODELS[t.name].url} /></b>, made by <Named name={MODELS[t.name].developer} href={MODELS[t.name].developerUrl} />, was sent question 11 of this record on {t.days}, as a test, under the exact name <Named name={t.name} />.</li>
+          ))}
+        </ul>
+        <p>What came back is kept, and it is not counted or shown.</p>
+      </Fragment>
+    ) : <h2>Nothing yet. None of this record's questions has been put to any model.</h2>}
   </section>
 
   <section class="section narrow prose">
-    <h2>Why the Questions Have Not Been Asked</h2>
+    <h2>{test ? 'Why the First Round Has Not Been Asked' : 'Why the Questions Have Not Been Asked'}</h2>
     <p>
       The written method for asking was settled on November 21st, 2026, before any of this
       record's questions was put. Among other things, it says that the most capable model each
@@ -79,17 +98,17 @@ import { round } from '../lib/still-asking';
     <p>
       The first round of asking is now settled: the exact wording of the questions, which two
       models are asked first, the terms on which their developers let them be asked, and that each
-      model is asked everything three times. All of it was fixed before the first question is put,
-      so that the questions are not shaped by the answers they get. None of it has been put to any
-      model yet. A few questions put casually now would produce answers that could not be compared
+      model is asked everything three times. All of it was fixed before the first question {test ? 'was' : 'is'} put,
+      so that the questions are not shaped by the answers they get. {test ? 'The round has not been put to any model yet.' : 'None of it has been put to any model yet.'} A few questions put casually now would produce answers that could not be compared
       with anything later.
     </p>
     <p>
       Two things come before the round. Each model is sent one test message, to check that an
-      answer comes back and is saved whole. And the cost has to be approved, first for the test and
-      then for the round. The test uses one of this record's questions, and its answer is kept apart
-      and not counted.
+      answer comes back and is saved whole. {test
+        ? 'And the cost of the round has to be approved.'
+        : "And the cost has to be approved, first for the test and then for the round. The test uses one of this record's questions, and its answer is kept apart and not counted."}
     </p>
+    {test && <h2>Asked Earlier, Outside This Record</h2>}
     <StillAskingCapture />
 
     <h2>What an Answer Will Count For</h2>

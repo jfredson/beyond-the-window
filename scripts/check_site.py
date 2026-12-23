@@ -139,7 +139,9 @@ What it refuses (docs/first-version-choices.md, choice 18):
        not ruled. It must carry its banner and lie outside the repository. Without that setting,
        a page with the banner is refused.
     e. The dates beside each model's name are those of all its tries, earlier ones included.
-    f. Once there are answers, no page may still say that no model has been asked this record's questions.
+    f. Between the two, when only tests.json is there: the page gives each tested model its one sentence, with
+       the days of its test, and the names of tested models are allowed as in b. No other model's are.
+    g. Once a test is sent or there are answers, no page may still say that no model has been asked this record's questions.
 """
 from __future__ import annotations
 
@@ -218,10 +220,18 @@ MODEL_NAMES = (r"\b(claude|anthropic|openai|chatgpt|gpt|gemini|deepmind|google|l
 # Rule 15: the Still Asking page once it holds answers.
 ASKED_NAMES = ["Claude Fable 5.2", "claude-fable-5-2", "Anthropic", "Gemini 4 Carbon", "gemini-4-carbon", "Google",
                "OpenAI", "Meta", "xAI (now SpaceXSI)", "Moonshot", "Alibaba", "DeepSeek", "Zhipu (Z.ai)"]
-ASKED_NAME = (r"<(a|span)\b[^>]*\sdata-asked-name\b[^>]*>(?:" + "|".join(re.escape(n) for n in ASKED_NAMES) + r")</\1>")
+def asked_name(names: list) -> str:
+    return r"<(a|span)\b[^>]*\sdata-asked-name\b[^>]*>(?:" + "|".join(re.escape(n) for n in names) + r")</\1>"
+
+
 ANSWER = r'<div class="sa-text" data-answer="([^"]*)"(?: data-earlier="(\d+)")?>([^<]*)</div>'
 PREVIEW_BANNER = 'class="sa-preview"'
-STILL_SAYS_NOT_ASKED = r"\bNo AI model has (?:yet )?been asked (?:any of )?the(?:se)? questions\b"
+STILL_SAYS_NOT_ASKED = (r"\bNo AI model has (?:yet )?been asked (?:any of )?the(?:se)? questions\b"
+                        r"|\bNone of (?:this record.s questions|it) has been put to any model\b"
+                        r"|\bquestions have not been asked\b")
+# The names each model goes by on that page: its own, its exact name and its developer's.
+NAMES_OF = {"claude-fable-5-2": ["Claude Fable 5.2", "claude-fable-5-2", "Anthropic"],
+            "gemini-4-carbon": ["Gemini 4 Carbon", "gemini-4-carbon", "Google"]}
 
 
 # The rebuilt home page and the page of acts (rules 7, 11 and 12).
@@ -471,14 +481,22 @@ def set_answers_aside(raw: str, answers: list) -> tuple[str, list[str]]:
     return re.sub(ANSWER, " ", raw), []
 
 
+def long(day: str) -> str:
+    d = datetime.date.fromisoformat(day)
+    end = "th" if 11 <= d.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(d.day % 10, "th")
+    return f"{d:%B} {d.day}{end}, {d.year}"
+
+
+def test_sentence(model: str, days: list) -> str:
+    """Rule 15f. What the page says of one tested model."""
+    label, exact, developer = NAMES_OF[model]
+    return (f"{label}, made by {developer}, was sent question 11 of this record on {' and '.join(map(long, days))}, "
+            f"as a test, under the exact name {exact}.")
+
+
 def when_asked(answers: list, model: str) -> str:
     """Rule 15e. The page's words for the days a model was asked, over every try."""
     days = sorted(t["asked_on"] for a in answers if a["model"] == model for t in [a, *a["earlier"]])
-
-    def long(day: str) -> str:
-        d = datetime.date.fromisoformat(day)
-        end = "th" if 11 <= d.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(d.day % 10, "th")
-        return f"{d:%B} {d.day}{end}, {d.year}"
     return f"on {long(days[0])}" if days[0] == days[-1] else f"from {long(days[0])} to {long(days[-1])}"
 
 
@@ -507,6 +525,10 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
     problems += [f"Still Asking: {p}" for p in sa.problems_of(asked, preview=bool(preview))]
     answers_file = asked / sa.ANSWERS
     round_ = json.loads(answers_file.read_bytes()) if answers_file.is_file() and not problems else None
+    tests_file = asked / sa.TESTS
+    tested = json.loads(tests_file.read_bytes())["sent"] if tests_file.is_file() and not answers_file.is_file() \
+        and not problems else {}
+    allowed_names = ASKED_NAMES if round_ else [n for m in tested for n in NAMES_OF[m]]
     if preview and sa.inside(dist, ROOT):
         problems.append("a preview of Still Asking is built inside the repository")
     outside: dict[str, set[str]] = {}
@@ -532,13 +554,17 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
                              if f"asked {when_asked(round_['answers'], m['name'])} under the exact name {m['name']}" not in said]
                 raw, wrong = set_answers_aside(raw, round_["answers"])
                 problems += wrong
+            elif tested and "data-answer=" not in raw:
+                said = re.sub(r" ([,.])", r"\1", " ".join(visible_text(raw, True).split()))
+                problems += [f"{rel}: does not say when {m} was sent the test" for m, days in tested.items()
+                             if test_sentence(m, days) not in said]
             elif "data-answer=" in raw or "data-asked-name" in raw:
                 problems.append(f"{rel}: shows answers, and there are none that may be shown")
             if not preview and re.search(r"(?i)\bconstructed\b", visible_text(raw, keep_cites=True)):
                 problems.append(f"{rel}: holds the word that marks a made-up answer")
         problems += label_problems(rel, raw, held_back)
-        if answers_file.is_file() and re.search(STILL_SAYS_NOT_ASKED, " ".join(visible_text(raw, True).split()), re.I):
-            problems.append(f"{rel}: says that no model has been asked, and there are answers")
+        if (answers_file.is_file() or tests_file.is_file()) and re.search(STILL_SAYS_NOT_ASKED, " ".join(visible_text(raw, True).split()), re.I):
+            problems.append(f"{rel}: says that no model has been asked, and one has")
         is_entry = re.match(r"^/(list|the-horizon)/[a-z-]+/$", rel) is not None
         is_draft = rel.startswith(DRAFT_PREFIX)
         text = visible_text(raw, keep_cites=False)
@@ -563,8 +589,8 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
             elif rel == CAPTURE_PAGE:
                 without = re.sub(CAPTURE_PARAGRAPH,
                                  lambda m: re.sub(CAPTURE_NAMES, " ", m.group(0)), raw, count=1)
-                if round_:  # rule 15b
-                    without = re.sub(ASKED_NAME, " ", without)
+                if allowed_names:  # rules 15b and 15f
+                    without = re.sub(asked_name(allowed_names), " ", without)
                 names_text = visible_text(without, keep_cites=False)
             elif rel == HOME_PAGE and covered:  # rule 12: the developers' reading only
                 without = re.sub(DEVELOPERS_READING,

@@ -437,7 +437,7 @@ class BuiltPage(Asked):
                             ("<span data-asked-name>Grok</span>", "named off an entry"),
                             ("<p>message 01b</p>", "held back"), ('<p id="message 12">x</p>', "held back"),
                             ("<p>CONSTRUCTED__x</p>", "mark of a constructed"), ("<p>TEST-NOT-COUNTED</p>", "label of a test"),
-                            ("<p>No AI model has yet been asked any of the questions this record will keep</p>", "there are answers")):
+                            ("<p>No AI model has yet been asked any of the questions this record will keep</p>", "says that no model has been asked, and one has")):
             self.assertIn(words, self.found(self.page(value, body), out), body)
 
     def test_the_new_names_are_allowed_on_no_other_page_and_not_without_answers(self):
@@ -473,6 +473,84 @@ class BuiltPage(Asked):
 
     def test_the_labels_are_looked_for_on_every_page_and_file(self):
         self.assertIn("held back", self.found("<html><body>03b</body></html>", self.work / "none", preview=False, rel="about"))
+
+
+class TestSent(unittest.TestCase):
+    """The state between: a model was sent the test message, and the round has not been asked. Constructed days."""
+
+    BOTH = {reh.CLAUDE: ["2026-12-26"], reh.GEMINI: ["2026-12-26", "2026-12-27"]}
+
+    def setUp(self):
+        self.work = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.work, True)
+        clock = mock.patch.object(sa, "today", lambda: "2026-12-27")
+        clock.start()
+        self.addCleanup(clock.stop)
+
+    def put(self, sent, constructed=True):
+        (self.work / sa.TESTS).write_bytes(sa.as_bytes({"constructed": constructed, "sent": sent}))
+
+    def page(self, sent, body=""):
+        said = "".join("<li>" + site.test_sentence(m, days).replace(site.NAMES_OF[m][2], f"<a data-asked-name href='#'>{site.NAMES_OF[m][2]}</a>")
+                       .replace(site.NAMES_OF[m][0], f"<b><a data-asked-name href='#'>{site.NAMES_OF[m][0]}</a></b>")
+                       .replace(m, f"<span data-asked-name>{m}</span>") + "</li>" for m, days in sent.items())
+        return f'<html><body><p class="sa-preview">Preview.</p>{said}{body}</body></html>'
+
+    found = BuiltPage.found
+
+    def test_the_command_writes_the_days_and_names_only_the_models_given(self):
+        out = self.work / "constructed"
+        sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-26"])
+        value = json.loads((out / sa.TESTS).read_bytes())
+        self.assertEqual((value["sent"], value["constructed"]), ({reh.CLAUDE: ["2026-12-26"]}, True))
+        self.assertEqual(sa.problems_of(out, preview=True), [])
+        self.assertEqual(sa.problems_of(out, preview=False), ["the days of the tests are constructed"])
+
+    def test_a_day_in_the_future_is_refused_and_nothing_is_left_behind(self):
+        out = self.work / "constructed"
+        with self.assertRaisesRegex(sa.Refused, "in the future"):
+            sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-28"])
+        self.assertFalse((out / sa.TESTS).exists())
+        sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-26"])
+        with self.assertRaisesRegex(sa.Refused, "in the future"):
+            sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-26,2026-12-28"])
+        self.assertIn("2026-12-26", (out / sa.TESTS).read_text())
+        self.put({reh.CLAUDE: ["2026-12-28"]}, constructed=False)
+        self.assertEqual(sa.problems_of(self.work), ["a test is dated in the future"])
+        self.assertIn("in the future", self.found("<html><body></body></html>", self.work, preview=False))
+
+    def test_other_bad_days_and_names_are_refused(self):
+        for sent, words in (({}, "fixed form"), ({reh.CLAUDE: []}, "fixed form"), ({reh.CLAUDE: "2026-12-26"}, "fixed form"),
+                            ({reh.CLAUDE: ["26 December"]}, "cannot be read"), ({reh.CLAUDE: ["2026-12-22"]}, "before the questions"),
+                            ({"another-model": ["2026-12-26"]}, "not in the round")):
+            self.put(sent, constructed=False)
+            self.assertIn(words, " ".join(sa.problems_of(self.work)), sent)
+
+    def test_the_page_passes_with_both_models_and_with_one(self):
+        for sent in (self.BOTH, {reh.CLAUDE: ["2026-12-26"]}, {reh.GEMINI: ["2026-12-27"]}):
+            self.put(sent)
+            self.assertEqual(self.found(self.page(sent), self.work), "")
+
+    def test_a_model_that_was_not_tested_may_not_be_named(self):
+        one = {reh.CLAUDE: ["2026-12-26"]}
+        self.put(one)
+        self.assertIn("named off an entry", self.found(self.page(self.BOTH), self.work))
+        for body in ("<p>Claude Fable 5.2</p>", "<span data-asked-name>OpenAI</span>", "<span data-asked-name>Google</span>"):
+            self.assertIn("named off an entry", self.found(self.page(one, body), self.work), body)
+        self.assertIn("named off an entry", self.found(self.page(one), self.work, rel="about"))
+
+    def test_a_missing_model_a_wrong_day_and_an_old_sentence_are_refused(self):
+        self.put(self.BOTH)
+        self.assertIn("when gemini-4-carbon was sent", self.found(self.page({reh.CLAUDE: ["2026-12-26"]}), self.work))
+        self.assertIn("when claude-fable-5-2 was sent", self.found(self.page({**self.BOTH, reh.CLAUDE: ["2026-12-25"]}), self.work))
+        for old in ("No AI model has been asked these questions yet", "No AI model has been asked the questions of this record yet.",
+                    "No AI model has yet been asked any of the questions this record will keep.",
+                    "None of this record's questions has been put to any model.", "None of it has been put to any model yet.",
+                    "Why the questions have not been asked yet"):
+            for rel in ("still-asking", "about", "list/x"):
+                self.assertIn("and one has", self.found(self.page(self.BOTH if rel == "still-asking" else {}, f"<p>{old}</p>"),
+                                                        self.work, rel=rel), (old, rel))
+        self.assertIn("none that may be shown", self.found(self.page(self.BOTH, '<div data-answer="x">hello</div>'), self.work))
 
 
 class Wording(unittest.TestCase):
