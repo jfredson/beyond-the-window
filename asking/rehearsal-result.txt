@@ -425,12 +425,19 @@ A LINE CUT SHORT BY A CRASH, in the log of calls or the public list
     pass  refused: (a crash after 71 characters of a 'saved' line)
     pass  the next start says so and carries on; the reply already saved is not asked for again
     pass  and so does the one after
+    pass  refused: (a crash after 72 characters of a 'saved' line)
+    pass  the next start says so and carries on; the reply already saved is not asked for again
+    pass  and so does the one after
+    pass  refused: (a crash after 73 characters of a 'saved' line)
+    pass  the next start says so and carries on; the reply already saved is not asked for again
+    pass  and so does the one after
     pass  refused: (a crash after 100 characters of a 'saved' line)
     pass  the next start says so and carries on; the reply already saved is not asked for again
     pass  and so does the one after
     pass  a 'sent' line cut short whose marker is on file: carries on
     pass  refused: the same, with that marker gone
     pass  nothing asked
+    pass  a 'saved' line cut short, and a reply file that cannot be opened: said plainly, as a reason to refuse
     pass  refused: a 'saved' line cut short, with its reply file gone
     pass  nothing asked
     pass  check-manifest says that the list is cut short
@@ -440,6 +447,8 @@ A LINE CUT SHORT BY A CRASH, in the log of calls or the public list
     pass  check-manifest says that the list is cut short
     pass  the public list cut short after 90 characters: said, carried on, and written whole again
     pass  refused: a list cut short to nothing, with the folder and the log gone
+    pass  nothing asked
+    pass  refused: the same, with a log of nothing but zero bytes
     pass  nothing asked
     pass  refused: folder, list and log all gone, when any earlier commit held the list
     pass  refused: a call that cannot be written in the log first
@@ -588,6 +597,7 @@ THE COMMANDS, from start to finish, through the real network code to the server 
 
 AT THE END
     pass  the real reply folders and the real log of calls were not made
+    pass  the script, the plan and this rehearsal did not change while it ran
 
-504 checks, 0 failed.
-REHEARSAL PASSED 2026-12-23 asking.py=73d4ff37320c04ba605138a14e43367aec058cd923946b3ca3c577bbfeddcf36 plan.toml=afbc163118aa90d0e06748a65b3d2d1677fe92e20018691558c67f14d644b46a rehearsal.py=c1ad2902474509ba030a2f6be62d4edf4b04e65bbe92cf6e0fc7026fba7edb0a
+514 checks, 0 failed.
+REHEARSAL PASSED 2026-12-23 asking.py=b57a81040ce2fb8a515ab5c7373f6cd18c51a24ec3b1b12cf379fbea5cc95782 plan.toml=afbc163118aa90d0e06748a65b3d2d1677fe92e20018691558c67f14d644b46a rehearsal.py=5013cddc293e47fffb419f5bf1fa293d19c950e2ed132eb5cb11a37c6a73b011
