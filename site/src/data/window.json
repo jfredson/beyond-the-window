@@ -1,6 +1,6 @@
 {
   "exported_on": "2026-12-23",
-  "commit": "8939143",
+  "commit": "0a2469c",
   "constructed": false,
   "headline": {
     "computed_on": "2026-12-23",
@@ -3433,7 +3433,7 @@
       "state": {
         "words": "Shown in research by one developer on its own models, published October 29th, 2025",
         "detail": "The study is by [Anthropic](https://www.anthropic.com/). Its account says the check worked about one time in five at best. [Outside groups](https://arxiv.org/abs/2603.05414) have since found the same basic effect in open models made by other companies. Those models often could not name what had been planted, and [researchers dispute](https://arxiv.org/abs/2605.26242) what the effect shows. No repeat of the test on Anthropic's own models by an outside group was found.",
-        "set_on": "2026-11-17",
+        "set_on": "2026-12-23",
         "source": "introspection",
         "offered_today": null,
         "offered_by": []
