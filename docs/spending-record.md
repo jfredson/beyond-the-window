@@ -140,3 +140,12 @@ two keys made for this capture once he is content (the one in the new project, w
 would not serve, and the one in the older project).
 
 This go is used up. It covers nothing further.
+
+## 2026-12-23: outside check of the first Imagined Futures entry
+
+John's go: "Run it" (2026-12-23), after an estimate of 2 US dollars and a ceiling of 5. Vendor: Google, out of John's
+pocket, through the key in `~/.config/sentient-horizons/gemini-credentials.env`. Three calls to `gemini-4-carbon`:
+0.6231, 0.6266 and 0.6136 dollars. **Counted cost: $1.86 of the $5.00 ceiling**, worked out from the token counts Google
+returned and its listed price. The third call was not in the estimate's plan of two readings; it checked sentences
+rewritten after the first two. This go is used up. What was found is in
+`docs/reviews/2026-12-23-outside-check-of-the-anthropic-results.md`.

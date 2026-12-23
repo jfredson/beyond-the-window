@@ -45,7 +45,7 @@ jobs:
       - name: Check the records and the headline file
         run: python3 scripts/compute.py --check
       - name: Run the tests of the record check and the export
-        run: python3 scripts/test_compute.py
+        run: python3 scripts/test_compute.py && python3 scripts/test_horizons.py
       # The build runs the record check and the export again before it starts, and the check of
       # the built site after it ends (the "prebuild" and "postbuild" lines in site/package.json).
       - name: Install and build

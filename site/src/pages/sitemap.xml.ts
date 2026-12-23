@@ -10,7 +10,8 @@ import { data } from '../lib/data';
 const FIXED = ['/', '/list/', '/acts/', '/still-asking/', '/about/'];
 
 export const GET: APIRoute = async ({ site }) => {
-  const urls = [...FIXED, ...data.entries.map((e) => e.path)];
+  const urls = [...FIXED, ...data.entries.map((e) => e.path),
+    ...(data.futures.length ? ['/the-horizon/', ...data.futures.map((f) => f.path), ...(data.ideas ?? []).map((x) => `/the-horizon/${x.id}/`)] : [])];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${new URL(u, site).href}</loc></url>`).join('\n')}

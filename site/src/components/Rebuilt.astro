@@ -20,7 +20,8 @@ import WindowGrid from './WindowGrid.astro';
 import ThingList from './ThingList.astro';
 import ActList from './ActList.astro';
 import '../styles/rebuild.css';
-import { data, headline, readings, entryById, longDate, worldDate, countWord, QUESTION } from '../lib/data';
+import '../styles/futures.css';
+import { data, headline, readings, entryById, longDate, worldDate, countWord, plain, QUESTION } from '../lib/data';
 
 
 if (!readings) throw new Error('the headline file holds no readings; run scripts/compute.py');
@@ -48,6 +49,19 @@ if (res.measures.length !== 2) throw new Error('the researchers\' reading is wri
 // (ruled 2026-11-18). Under it: the sentence of version B, a line naming three of the things
 // counted, and the count broken down by developer.
 const h = headline;
+// "A mind that" is said once, beside the list, so each name gives only its ending there.
+const ending = (n: string) => n.replace(/^A mind that /, '').replace(/^A mind with /, 'has ');
+const { layout = 'above' } = Astro.props as { layout?: 'beside' | 'above' };
+const hz = data.futures.length > 0 && [
+  ...data.futures.map((f) => ({ name: f.name, path: f.path, future: plain(f.future),
+    // How far it has got, read from the entry's first track. stages[0] is the starting point.
+    steps: f.tracks[0].stages.length - 1, met: Math.max(0, ...f.tracks[0].stages_met), words: f.tracks[0].words })),
+  ...(data.ideas ?? []).map((x) => ({ name: x.name, path: `/the-horizon/${x.id}/`, future: x.future,
+    steps: x.tracks[0].stages.length - 1, met: 0, words: 'Not yet researched' }))];
+// The horizon on the home page is an arc of this radius, in px, and the rows stand this far apart
+// (futures.css uses the same two numbers). Each row's line is made to end on the arc.
+const ARC = 620, PITCH = 51;
+const bow = (i: number, n: number) => (((i - (n - 1) / 2) * PITCH) ** 2 / (2 * ARC)).toFixed(1);
 // The line under the sentence names three of the things counted. Each must be counted, or the
 // build stops.
 const NAMED = ['kept-files-of-retired-models', 'interview-before-retirement', 'ending-a-conversation'];
@@ -81,11 +95,19 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
     <p class="eyebrow">A dated record of how the world is treating AI models</p>
     <h1 class="question">{QUESTION}</h1>
   </div>
-  <div class="rb-first">
-  <div class="rb-top hl-top">
+  {/* The Horizon in the opening. PROPOSED 2026-12-23, asked for by John that day ("a part of the main headline
+      section"), then drawn again when he said the page had lost its impact. Two layouts share these parts:
+      "beside" sets the futures level with the count, "above" answers the question directly: each future is a line
+      running from today to a drawn horizon, lit as far as anything has got, with the count beneath. No figure stands among the futures, so the count is still the first figure on the page. With
+      no future ready to show, the page is as it was. */}
+  <div class={`rb-first ${hz ? `with-hz ${layout}` : ''}`}>
+  <div class="rb-top hl-top hl-count">
+    {hz && <p class="hz-head"><a href="/list/">The List</a> <span>What has been done so far</span></p>}
     <p class="big-number"><span data-figure="headline.count">{h.count}</span></p>
     <p class="big-claim">things a developer can do in how it treats the AI models it builds are done, or publicly committed to, by at least one developer today.</p>
-    <p class="hl-among">Among them: <a href="/list/kept-files-of-retired-models/">keeping a retired model's files</a>, <a href="/list/interview-before-retirement/">interviewing a model before retiring it</a>, and <a href="/list/ending-a-conversation/">letting a model end a conversation</a>.</p>
+    {hz
+      ? <ul class="hl-six">{h.offered_ids.map((id) => <li><a href={`/list/${id}/`}>{entryById.get(id)!.name}</a></li>)}</ul>
+      : <p class="hl-among">Among them: <a href="/list/kept-files-of-retired-models/">keeping a retired model's files</a>, <a href="/list/interview-before-retirement/">interviewing a model before retiring it</a>, and <a href="/list/ending-a-conversation/">letting a model end a conversation</a>.</p>}
     <div class="stage-row" aria-label={`How many of the ${h.count} each developer this record covers does`}>
       {byCount.map((d, i) => (
         <div>
@@ -98,6 +120,28 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
         </div>
       ))}
     </div>
+  </div>
+
+  {hz && (
+    <section class="hz" id="the-horizon" data-draft={data.futures.some((f) => f.draft) || data.ideas ? '' : undefined}>
+      <p class="hz-head"><a href="/the-horizon/">The Horizon</a> <span>{layout === 'above' ? 'How far off is each? Dots are stages, not distances.' : 'What a mind could become'}</span></p>
+      {layout === 'above' && <p class="hz-stem" aria-hidden="true">A mind that</p>}
+      <ul>{hz.map((x, i) => (
+        <li style={`--bow:${bow(i, hz.length)}px`}>
+          <a href={x.path} aria-label={x.name}>{layout === 'above' ? ending(x.name) : x.name}</a>
+          {layout === 'above'
+            ? <div class="hz-way">
+                <div class="hz-line" aria-hidden="true" style={`--lit:${x.met / x.steps}`}>
+                  {Array.from({ length: x.steps + 1 }, (_, k) => <i class={k <= x.met ? 'on' : ''} style={`--at:${k / x.steps}`}></i>)}
+                </div>
+                <p>{x.words}</p>
+              </div>
+            : <p>{x.future}</p>}
+        </li>))}</ul>
+    </section>
+  )}
+
+  <div class="rb-top hl-top hl-rest">
     <p class="lede">This record holds what has been done about AI models, by whom and when, each with a source a reader can open.</p>
     <ul class="checked">
       {lastRead && <li class="world">The world's record was last read on {longDate(lastRead)}. All {r.total} entries are a first pass. A second check against their sources was made on November 17th, 2026, and its corrections were made on November 18th, 2026.</li>}
