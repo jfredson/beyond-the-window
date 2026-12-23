@@ -84,6 +84,12 @@ import { round } from '../lib/still-asking';
       model yet. A few questions put casually now would produce answers that could not be compared
       with anything later.
     </p>
+    <p>
+      Two things come before the round. Each model is sent one test message, to check that an
+      answer comes back and is saved whole. And the cost has to be approved, first for the test and
+      then for the round. The test uses one of this record's questions, and its answer is kept apart
+      and not counted.
+    </p>
     <StillAskingCapture />
 
     <h2>What an Answer Will Count For</h2>

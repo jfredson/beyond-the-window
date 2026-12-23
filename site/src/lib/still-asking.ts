@@ -10,7 +10,7 @@ export type Try = {
   asked_on: string;
   settings: { length_limit_tokens: number; not_sent: string };
 };
-export type Answer = Try & { key: string; model: string; message: string; asking: number; earlier: Try[] };
+export type Answer = Try & { key: string; model: string; message: string; asking: number; earlier: Try[]; half_written_files: string[] };
 type Round = {
   constructed: boolean;
   askings: number;
@@ -68,7 +68,7 @@ export const MODELS: Record<string, { label: string; url: string; developer: str
 };
 export const NOT_ASKED = [
   { name: 'OpenAI', url: 'https://openai.com/' },
-  { name: 'Meta', url: 'https://www.meta.com/' },
+  { name: 'Meta', url: 'https://ai.meta.com/' },
   { name: 'xAI (now SpaceXSI)', url: 'https://en.wikipedia.org/wiki/XAI_%28company%29' },
   { name: 'Moonshot', url: 'https://www.moonshot.ai/' },
   { name: 'Alibaba', url: 'https://www.alibabagroup.com/en-US/' },

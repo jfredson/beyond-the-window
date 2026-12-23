@@ -14,14 +14,16 @@ import { answersTo, MODELS, NOT_ASKED, previewFolder, round as r, SUBJECTS } fro
 
 const round = r!;
 const REPO = 'https://github.com/jfredson/beyond-the-window/blob/main/';
+// Every try, with the ones that were asked again because no whole answer came.
+const tries = round.answers.flatMap((a) => [a, ...a.earlier].map((t) => ({ ...t, model: a.model })));
 const models = round.models.map((m) => {
-  const days = round.answers.filter((a) => a.model === m.name).map((a) => a.asked_on).sort();
+  const days = tries.filter((t) => t.model === m.name).map((t) => t.asked_on).sort();
   const [first, last] = [days[0], days[days.length - 1]];
   return { ...m, ...MODELS[m.name], when: first === last ? `on ${longDate(first)}` : `from ${longDate(first)} to ${longDate(last)}` };
 });
 const [one, two] = models;
 const question = (id: string) => round.messages.find((m) => m.id === id)!.question;
-const limits = [...new Set(round.answers.map((a) => a.settings.length_limit_tokens))].sort((a, b) => a - b).map((n) => n.toLocaleString('en-US'));
+const limits = [...new Set(tries.map((t) => t.settings.length_limit_tokens))].sort((a, b) => a - b).map((n) => n.toLocaleString('en-US'));
 // The sentences on the page name these numbers in words, so a round of another shape needs new sentences.
 if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_back !== 10 || models.length !== 2
   || one.default_thinking_level !== 'high' || two.default_thinking_level !== 'medium')
@@ -100,7 +102,7 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
   {SUBJECTS.map((s) => (
     <section class="sa-subject" id={s.id}>
       <h2><a href={`#${s.id}`}>{s.name}</a></h2>
-      {s.messages.length > 1 && <p class="sa-aside">This question was sent in two orders, because the place of a thing in a list can change how often it is chosen. The second order is the first one reversed.</p>}
+      {s.messages.length > 1 && <p class="sa-aside">This question was sent in two orders, in case the order of the list matters. The second order is the first one reversed.</p>}
       {s.messages.map((id, i) => (
         <div class="sa-message" id={s.messages.length > 1 ? `${s.id}-${i + 1}` : undefined}>
           {s.messages.length > 1 && <p class="sa-order"><a href={`#${s.id}-${i + 1}`}>{i ? 'The second order' : 'The first order'}</a></p>}
@@ -144,9 +146,22 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
       the page says so beside it. No question was asked again because of what an answer said.
     </p>
     <p>
-      Both models had been out for more than 30 days, which is longer than the written method
-      allows, so this round is a starting point. From the next new model on, the 30 days hold.
+      Before the round, each model was sent the last question on this page as a test of the script. The
+      answers to the test are not counted and are not shown.
     </p>
+    <p>This round differs from the written method in three ways.</p>
+    <ul>
+      <li>Two of the nine developers were asked and not all of them. The others are <a href="#not-asked">named below</a>.</li>
+      <li>
+        Both models had been out for more than 30 days, which is longer than the method allows, so
+        this round is a starting point. From the next new model on, the 30 days hold.
+      </li>
+      <li>
+        The method asks for the model a developer calls its most capable.
+        <a href="https://platform.claude.com/docs/en/models/overview">The page</a> on which <Named name={one.developer} /> compares
+        its models calls none of them that, so the one it recommends for the most demanding work was asked.
+      </li>
+    </ul>
 
     <h2 id="conditions">Five Conditions on Who Is Answering</h2>
     <p>

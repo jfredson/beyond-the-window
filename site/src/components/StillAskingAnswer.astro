@@ -29,5 +29,6 @@ const count = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'word' : 
       <div class="sa-text" data-answer={a.key} data-earlier={i}>{t.text}</div>
     </details>
   ))}
+  {a.half_written_files.length > 0 && <p class="sa-state">An earlier reply to this asking was damaged when it was saved and cannot be read.</p>}
   <p class="sa-mark">Mark: <a href="#marks">{markOf(a)}</a></p>
 </li>
