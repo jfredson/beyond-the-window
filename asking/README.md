@@ -154,17 +154,17 @@ A call is counted at the most it could cost if the service did not report full c
 ## What the ceilings allow
 
 Worked out from the plan by the `show` command. Before each first asking the script keeps back the
-most that call and one longer repeat could cost: up to $3.89 for Claude Fable 5.2 and $1.94 for
+most that call and one longer repeat could cost: up to $4.00 for Claude Fable 5.2 and $2.00 for
 Gemini 4 Carbon.
 
 | | Claude Fable 5.2 | Gemini 4 Carbon |
 |---|---|---|
 | Ceiling (PROPOSED) | $30 | $15 |
 | Estimate, and with one fifth added | $16.10, $19.32 | $8.05, $9.66 |
-| The calls before the last must come to no more than | $26.11 | $13.05 |
+| The calls before the last must come to no more than | $26.00 | $13.00 |
 | That is, for each call on average | $0.40, about 9,900 tokens | $0.20, about 9,900 tokens |
 | It also stops if the first 22 cost more than | $10 | $5 |
-| If every answer ran to 32,000 tokens | $86.05 | $43.03 |
+| If every answer ran to 32,000 tokens | $86.33 | $43.17 |
 
 So the ceilings do not stop the round at the estimate of 6,000 tokens an answer, thinking included.
 They would stop it part way if answers averaged more than about 9,900 tokens. At the estimate, three
