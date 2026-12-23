@@ -75,6 +75,9 @@ WAITS_WHEN_BUSY = (60, 120, 300, 600, 1200, 1800)
 # If the service itself says how long to wait, that is obeyed. A wait longer than this ends the run
 # instead, and the next start still waits out what is left of it.
 LONGEST_WAIT_SECONDS = 3600
+# An overload reported inside a reply that has begun brings no counts, so it is counted at the most the
+# call could cost. A model gets two of those a day, over all its messages, and then waits for the next.
+COSTLY_BUSY_TRIES_A_DAY = 2
 
 # The day this script was written. No go and no rehearsal can be older than that.
 WRITTEN_ON = datetime.date(2026, 12, 23)
@@ -566,7 +569,7 @@ def check_go(paths: Paths, plan: Plan, model: Model, kind: str, today: datetime.
     under it with nothing but blank lines between, one block in this form, written by the
     session that records his go:
 
-        > Go for the test messages at commit abc1234. Anthropic, one test, up to $1.50.
+        > Go for the test messages at commit abc1234. Anthropic, one test, up to $2.75.
 
         ```still-asking-go
         kind = "test"
@@ -574,8 +577,8 @@ def check_go(paths: Paths, plan: Plan, model: Model, kind: str, today: datetime.
         model = "claude-fable-5-2"
         date = "2026-12-26"
         commit = "abc1234"
-        ceiling_usd = "1.50"
-        johns_words = "Anthropic, one test, up to $1.50"
+        ceiling_usd = "2.75"
+        johns_words = "Anthropic, one test, up to $2.75"
         ```
 
     `johns_words` must appear word for word in that quotation, name the developer, and carry
@@ -641,7 +644,15 @@ def check_go(paths: Paths, plan: Plan, model: Model, kind: str, today: datetime.
     for path in (paths.plan, paths.checksums):
         if file_in_commit(paths.repo, commit, f"asking/{path.name}") != path.read_bytes():
             raise Refused(f"asking/{path.name} is not the same now as in the commit John's go for {label} names")
-    return {"kind": kind, "ceiling_usd": str(figure), "johns_words": words, "date": date, "commit": commit}
+    # The commit is kept at its full length, so that one go written two ways is still one go.
+    whole = git(paths.repo, "rev-parse", "--verify", commit + "^{commit}").strip()
+    return {"kind": kind, "ceiling_usd": str(figure), "johns_words": words, "date": date, "commit": whole}
+
+
+def same_go(one: dict | None, other: dict | None) -> bool:
+    """Two goes are one and the same if the commit, the date and John's words all are."""
+    parts = lambda go: tuple(" ".join(str((go or {}).get(k)).lower().split()) for k in ("commit", "date", "johns_words"))    # noqa: E731
+    return parts(one) == parts(other)
 
 
 def check_rehearsal_passed(paths: Paths, today: datetime.date) -> str:
@@ -1601,7 +1612,7 @@ class Engine:
     def next_step(self, question: str, asking: int) -> tuple:
         """What to do next for this slot.
 
-        Returns ("done",), ("left for the next day",) or ("ask", length limit, how many seconds to
+        Returns ("done",), ("left for the next day",), ("too costly to go on asking",) or ("ask", length limit, how many seconds to
         wait first, whether a second asking could still follow).
 
         At most one further asking is ever made for a slot, whatever the second one brings,
@@ -1623,6 +1634,8 @@ class Engine:
         busy = bool(tries_today) and tries_today[-1].busy
         if len(tries_today) >= 1 + (len(WAITS_WHEN_BUSY) if busy else RETRIES_AFTER_A_FAILED_ATTEMPT):
             return ("left for the next day",)
+        if sum(e.busy and e.counted_usd > 0 and e.asked_on == self.today() for e in self.mine()) >= COSTLY_BUSY_TRIES_A_DAY:
+            return ("too costly to go on asking",)
         # Only a reply cut off by length is asked again at the higher limit. A broken stream, an
         # empty reply or a blocked one is not a sign that the limit was too low.
         cut_off = bool(answered) and answered[-1].outcome == CUT_OFF_LENGTH
@@ -1644,6 +1657,10 @@ class Engine:
                 return True
             if step[0] == "left for the next day":
                 return False
+            if step[0] == "too costly to go on asking":
+                raise RunStopped(f"the service reported an overload inside a reply that had begun, {COSTLY_BUSY_TRIES_A_DAY} times "
+                                 f"in one day. Each is counted at the most it could cost, so {self.model.name} is left for "
+                                 "the next day.")
             if self.stop_after is not None and self.calls_made >= self.stop_after:
                 raise RunStopped(f"stopped after {self.calls_made} call(s), as asked with --stop-after. "
                                  "Run the same command again to carry on.")
@@ -2065,7 +2082,7 @@ class Engine:
         answered = [e for e in self.mine() if e.outcome not in NOT_AN_ANSWER]
         if any(e.outcome == REPLY for e in answered):
             raise RunStopped(f"an ordinary test answer from {self.model.name} is already on file. No second one is needed.")
-        if any(e.go == self.go for e in answered):
+        if any(same_go(e.go, self.go) for e in answered):
             raise RunStopped(f"a test answer from {self.model.name} is already on file under this go, and it was not an "
                              "ordinary one. One go covers one test. A second test needs a new go from John.")
         question = self.plan.test_message
@@ -2085,7 +2102,8 @@ class Engine:
         clean = True
         with self.only_one_run(), StopLikeCtrlC():
             # Read again, now that no other run of this model can be writing.
-            check_nothing_vanished(self.folder, self.manifest_path, self.call_log)
+            for notice in check_nothing_vanished(self.folder, self.manifest_path, self.call_log):
+                say(f"NOTICE: {notice}")
             self.read_what_is_on_file()
             for notice in self.notices:
                 say(f"NOTICE: {notice}")
@@ -2229,9 +2247,71 @@ def write_manifest(folder: pathlib.Path, manifest_path: pathlib.Path, constructe
     return len(rows)
 
 
+def is_a_file_of_ours(name: str) -> bool:
+    """True for the whole name of a reply file or a marker, with or without its folder."""
+    return NAME.fullmatch(re.sub(rf"^(?:{APART}|{MARKERS})/", "", name)) is not None
+
+
 def listed_files(text: str) -> dict:
-    """{file name: checksum} from the text of a public list."""
-    return {m.group(2): m.group(1) for m in re.finditer(r"^([0-9a-f]{64})  (\S+)$", text, flags=re.M)}
+    """{file name: checksum} from the text of a public list. A name cut short is not a name."""
+    return {m.group(2): m.group(1) for m in re.finditer(r"^([0-9a-f]{64})  (\S+)$", text, flags=re.M)
+            if is_a_file_of_ours(m.group(2))}
+
+
+def is_cut_short(text: str) -> bool:
+    """True if a public list does not reach its last line, as after a crash while it was written."""
+    return text.rstrip("\n").split("\n")[-1] != "```" or text.count("```") != 2
+
+
+def read_call_log(path: pathlib.Path) -> tuple:
+    """(names sent, {names saved: checksum}, lines that are not whole) from the private log of calls."""
+    sent, saved, broken = [], {}, []
+    for line in (path.read_text(encoding="utf-8", errors="replace").splitlines() if path.exists() else []):
+        m = re.fullmatch(r"sent  (\S+)|saved  ([0-9a-f]{64})  (\S+)", line)
+        if m and is_a_file_of_ours(m.group(1) or m.group(3)):
+            if m.group(1):
+                sent.append(m.group(1))
+            else:
+                saved[m.group(3)] = m.group(2)
+        elif line.strip():
+            broken.append(line)
+    return sent, saved, broken
+
+
+def account_for_broken_lines(folder: pathlib.Path, model_part: str, sent: list, broken: list) -> tuple:
+    """What each line cut short in the log stood for. Returns (notices, problems).
+
+    The order things are written in makes this possible. A call's marker is written, and safe on the
+    disk, before its "sent" line is begun, and the call is made only after that line is whole. A reply's
+    file is safe before its "saved" line is begun. So the marker or the file a broken line was about
+    must be in the folder. If it is, the line has lost nothing: `read_folder` counts a marker with no
+    reply file at the most its call could cost. If it is not, something has gone missing, and that
+    is a problem like any other missing file.
+    """
+    def names(sub, prefix=""):
+        return [prefix + p.name for p in sorted(sub.iterdir()) if NAME.fullmatch(p.name) and model_part in p.name] \
+            if sub.is_dir() else []
+    unnamed = [n for n in names(folder / MARKERS) if n not in sent]      # markers that no whole line names
+    files = names(folder) + names(folder / APART, APART + "/")
+    notices, problems = [], []
+    for line in sorted(broken, key=len, reverse=True):
+        kind, _, rest = line.partition("  ")
+        if kind == "sent":
+            match = next((n for n in unnamed if n.startswith(rest)), None)
+            unnamed = [n for n in unnamed if n != match]
+            what = f"the marker {match} is on file, and that call is counted" if match else None
+        elif kind == "saved" and rest:
+            checksum, _, name = rest.partition("  ")
+            match = next((n for n in files if n.startswith(name)
+                          and sha256_hex((folder / n).read_bytes()).startswith(checksum)), None)
+            what = f"the reply file {match} is on file" if match else None
+        else:
+            what = "too short to say what it was for; every marker on file is counted whether or not a line names it"
+        if what:
+            notices.append(f"a line in the private log of calls was cut short, as by a crash: {what}")
+        else:
+            problems.append("a line cut short in the private log of calls is about a file that is not in the folder")
+    return notices, problems
 
 
 def compare_with_folder(folder: pathlib.Path, listed: dict) -> list:
@@ -2251,7 +2331,9 @@ def compare_with_folder(folder: pathlib.Path, listed: dict) -> list:
 
 def check_manifest(folder: pathlib.Path, manifest_path: pathlib.Path) -> list:
     """Compare the reply folder with the public list on disk."""
-    return compare_with_folder(folder, listed_files(manifest_path.read_text(encoding="utf-8")))
+    text = manifest_path.read_text(encoding="utf-8")
+    return (["the public list itself is cut short; the manifest command writes it again"] if is_cut_short(text) else []) \
+        + compare_with_folder(folder, listed_files(text))
 
 
 def add_to_call_log(path: pathlib.Path, line: str) -> None:
@@ -2284,7 +2366,7 @@ def every_committed_list(path: pathlib.Path) -> dict:
 
 
 def check_nothing_vanished(folder: pathlib.Path, manifest_path: pathlib.Path, call_log: pathlib.Path,
-                           making_the_list: bool = False) -> None:
+                           making_the_list: bool = False) -> list:
     """Refuse if anything already asked and paid for is not on file as it was.
 
     The running total comes from the reply folder, so a folder that was moved would look like a
@@ -2292,23 +2374,25 @@ def check_nothing_vanished(folder: pathlib.Path, manifest_path: pathlib.Path, ca
     folder: the public list as it is on disk; every version of it ever committed; and the private
     log of calls, which gains a line before each call and after each save. No one of them, and no
     two, can go missing without the third showing it.
+
+    A line cut short by a crash does not count as a missing file. Returns a notice for each, to print.
     """
-    sent, saved = {}, {}
-    if call_log.exists():
-        for line in call_log.read_text(encoding="utf-8", errors="replace").splitlines():
-            m = re.fullmatch(r"sent  (\S+)|saved  ([0-9a-f]{64})  (\S+)", line)
-            if m and m.group(1):
-                sent[f"{MARKERS}/{m.group(1)}"] = ""             # its marker must be there
-            elif m:
-                saved[m.group(3)] = m.group(2)
+    names, saved, broken = read_call_log(call_log)
+    sent = {f"{MARKERS}/{name}": "" for name in names}                    # its marker must be there
     committed = every_committed_list(manifest_path)
-    on_disk = listed_files(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    text = manifest_path.read_text(encoding="utf-8", errors="replace") if manifest_path.exists() else None
+    on_disk, cut = listed_files(text or ""), text is not None and is_cut_short(text)
     problems = compare_with_folder(folder, {**sent, **on_disk, **committed, **saved})
+    notices, more = account_for_broken_lines(folder, manifest_model(manifest_path), names, broken)
+    problems += more
+    if cut:
+        notices.append("the public list was cut short, as by a crash. The log of calls names every call, so nothing is lost "
+                       "by it, and the list is written again when this run ends")
     if problems:
         raise Refused(f"{len(problems)} file(s) already on record are not in the reply folder as they were. Nothing is asked, "
                       "because the same messages could be asked and paid for twice. Put the folder back first: "
                       + "; ".join(problems[:3]) + (" ..." if len(problems) > 3 else ""))
-    begun = sent or saved or committed or any(NAME.fullmatch(p.name) for sub in (folder, folder / APART, folder / MARKERS)
+    begun = sent or saved or broken or cut or committed or any(NAME.fullmatch(p.name) for sub in (folder, folder / APART, folder / MARKERS)
                                               if sub.is_dir() for p in sub.iterdir()
                                               if manifest_model(manifest_path) in p.name)
     if begun and not manifest_path.exists() and not making_the_list:
@@ -2317,6 +2401,7 @@ def check_nothing_vanished(folder: pathlib.Path, manifest_path: pathlib.Path, ca
     if begun and not call_log.exists() and not making_the_list:
         raise Refused("calls have been made and the private log of them is missing. Nothing is asked. Put it back, or run "
                       "the manifest command, which writes it again from the reply folder once every listed file is there")
+    return notices
 
 
 def manifest_model(manifest_path: pathlib.Path) -> str:
@@ -2458,7 +2543,8 @@ def look(paths: Paths, plan: Plan, command: str, kind: str, folder: pathlib.Path
         path = paths.manifest(plan, model, kind)
         if command == "manifest":
             log = paths.call_log(plan, model, kind)
-            check_nothing_vanished(folder, path, log, making_the_list=True)
+            for notice in check_nothing_vanished(folder, path, log, making_the_list=True):
+                say(f"NOTICE: {notice}")
             say(f"{write_manifest(folder, path, False, kind, model)} file(s) listed in {path}")
             if not log.exists():
                 for name, checksum in listed_files(path.read_text(encoding="utf-8")).items():

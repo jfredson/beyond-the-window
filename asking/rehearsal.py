@@ -63,6 +63,7 @@ socket.socket.connect_ex = _tripwire
 ssl.SSLSocket.connect = _tripwire
 
 import ast                    # noqa: E402
+import concurrent.futures     # noqa: E402
 import copy                   # noqa: E402
 import dataclasses            # noqa: E402
 import datetime               # noqa: E402
@@ -760,6 +761,16 @@ def part_failures(bench):
         clean, _, standin, clock, folder, _ = bench.run(name, {"01b": [{**busy, "headers": [("x-should-retry", "false")]}]})
         check(not clean and len(standin.calls) == 2 and not clock.sleeps, "a service that says not to try again is not tried again")
 
+        inside = {"kind": "error_before_text"}
+        for faults, calls, what in (({"01b": [inside] * 7}, 3, "twice for one message"), ({"01a": [inside], "01b": [inside]}, 3, "once each for two messages"),
+                                    ({"01b": [busy, inside, busy, inside]}, 5, "twice, among plain ones")):
+            clean, eng, standin, _, folder, said = bench.run(name, faults)
+            most = eng.most_a_call_could_cost(eng.model, bench.messages["01b"], FIRST_LIMIT)
+            check(not clean and len(standin.calls) == calls and 2 * most <= eng.spent() < 2 * most + D("0.05") and any("left for the next day" in s for s in said),
+                  f"overload reported inside a reply, {what}: counted at {asking.money(eng.spent())}, and no more that day")
+            clean, _, standin, _, _, _ = bench.run(name, folder=folder)
+            check(not clean and not standin.calls and bench.run(name, folder=folder, clock=Clock(day=28))[0], "no call when started again that day; the next day it finishes")
+
         clean, _, standin, clock, folder, said = bench.run(name, {"01b": [broken] * 4})
         check(not clean and len(standin.calls) == 5 and clock.sleeps == [60] * 3 and any("left for the next day" in s for s in said),
               "four tries with no reply for another reason: left for the next day, and nothing after it is asked")
@@ -974,6 +985,63 @@ def part_nothing_lost(bench):
     stopped("one reply file missing", "missing from the folder")
     one.write_bytes(kept)
     check(bench.run(folder=folder)[0], "with everything back, the run finds everything done")
+
+    case("A LINE CUT SHORT BY A CRASH, in the log of calls or the public list")
+    whole_line = asking.add_to_call_log
+    for kind, keep, call_made in (("sent", 1, False), ("sent", 4, False), ("sent", 6, False), ("sent", 50, False), ("saved", 5, True), ("saved", 40, True), ("saved", 71, True), ("saved", 100, True)):
+        lines = []
+
+        def crash(log_file, line):
+            lines.append(line)
+            if line.startswith(kind) and len(lines) > 2:
+                with open(log_file, "a") as f:
+                    f.write("\n" + line[:keep])
+                raise KeyboardInterrupt              # the program ends here, as in a crash
+            whole_line(log_file, line)
+        eng, standin, _, folder = bench.engine()
+        asking.add_to_call_log = crash
+        refuses(eng.run_all, f"(a crash after {keep} characters of a '{kind}' line)", "", KeyboardInterrupt)
+        asking.add_to_call_log = whole_line
+        made = len(standin.calls)
+        clean, eng, standin, _, _, said = bench.run(folder=folder)
+        lost = [e for e in eng.entries if e.outcome == asking.LOST]
+        check(clean and made + len(standin.calls) == 8 and any("was cut short" in s for s in said) and len(lost) == (0 if call_made else 1)
+              and all(e.counted_usd > 1 for e in lost), "the next start says so and carries on; " + (
+              "the reply already saved is not asked for again" if call_made else "the call its marker stands for is counted at its most"))
+        check(bench.run(folder=folder)[0], "and so does the one after")
+    marker = folder / asking.MARKERS / f"CONSTRUCTED__anthropic__{CLAUDE}__m11__asking1__attempt01.json"
+    log, text = bench.log_of(folder), bench.log_of(folder).read_text()
+    log.write_text(text.replace(f"sent  {marker.name}", f"sent  {marker.name[:-9]}"))
+    listed, before = bench.list_of(folder), bench.list_of(folder).read_text()
+    check(bench.run(folder=folder)[0], "a 'sent' line cut short whose marker is on file: carries on")
+    marker.rename(folder.parent / "constructed-marker")
+    listed.write_text("\n".join(line for line in before.split("\n") if marker.name not in line or asking.MARKERS not in line))
+    eng, standin, _, _ = bench.engine(folder=folder)
+    refuses(eng.run_all, "the same, with that marker gone", "a file that is not in the folder")
+    check(not standin.calls, "nothing asked")
+    (folder.parent / "constructed-marker").rename(marker)
+    reply = folder / marker.name
+    log.write_text(re.sub(rf"(saved  \S+  {re.escape(marker.name[:-9])})\S+", r"\1", text))
+    listed.write_text("\n".join(line for line in before.split("\n") if not line.endswith("  " + marker.name)))
+    reply.rename(folder.parent / "constructed-reply")
+    eng, standin, _, _ = bench.engine(folder=folder)
+    refuses(eng.run_all, "a 'saved' line cut short, with its reply file gone", "a file that is not in the folder")
+    check(not standin.calls, "nothing asked")
+    (folder.parent / "constructed-reply").rename(reply)
+    log.write_text(text)
+    for keep in (len(before) - 30, len(before) // 2, 90):
+        listed.write_text(before[:keep])
+        check(any("cut short" in p for p in asking.check_manifest(folder, listed)), "check-manifest says that the list is cut short")
+        clean, _, standin, _, _, said = bench.run(folder=folder)
+        check(clean and not standin.calls and any("public list was cut short" in s for s in said) and listed.read_text() == before,
+              f"the public list cut short after {keep} characters: said, carried on, and written whole again")
+    listed.write_text(before[:90])
+    log.rename(folder.parent / "constructed-log-gone")
+    folder.rename(folder.parent / "constructed-folder-gone")
+    eng, standin, _, _ = bench.engine(folder=folder)
+    refuses(eng.run_all, "a list cut short to nothing, with the folder and the log gone", "is missing")
+    check(not standin.calls, "nothing asked")
+
     repo = bench.root / "constructed-list-repository"
     (repo / "asking" / "reply-checksums").mkdir(parents=True)
     copy_of_list = repo / "asking" / "reply-checksums" / f"constructed-{CLAUDE}.md"
@@ -1074,14 +1142,41 @@ def part_test_mode(bench):
             check(not clean and len(standin.calls) == calls and not clock.sleeps, f"a test that meets '{spec['kind']}': one call, and a stop, with no repeat by itself")
         clean, _, standin, _, _, _ = bench.run(model.name, kind="test", folder=folder)
         check(clean and len(standin.calls) == 1, "after a test that got no answer at all, the command may be run again")
+    for model in plan.models:
+        eng, _, _, folder = bench.engine(model.name, kind="test", faults={plan.test_message: [{"kind": "nosignal", "broke": "connection"}]})
+        eng.go = {"commit": "CONSTRUCTED-first"}
+        eng.run_all()
+        most = eng.spent()
+        eng, standin, _, _ = bench.engine(model.name, kind="test", folder=folder)
+        eng.go = {"commit": "CONSTRUCTED-second"}
+        check(eng.run_all() and len(standin.calls) == 1 and most == eng.most_a_call_could_cost(model, bench.messages[plan.test_message], FIRST_LIMIT),
+              f"{model.name}: a test that broke off, counted at its most ({asking.money(most)}), leaves room under the plan's own ceiling "
+              f"({asking.money(model.test_ceiling_usd)}) for a second under a new go")
+    go = {"commit": bench.commit, "date": "2026-12-26", "johns_words": "Anthropic, one test, up to $2.75"}
+    for change, new, what in (({}, False, "the same go"), ({"johns_words": "Anthropic,  one TEST, up to $2.75"}, False, "the same go, spaced and capitalized otherwise"),
+                              ({"date": "2026-12-27"}, True, "a go with another date"), ({"commit": "0" * 40}, True, "a go with another commit"),
+                              ({"johns_words": "Anthropic, a second test, up to $2.75"}, True, "a go in other words")):
+        check(asking.same_go(go, {**go, **change}) is not new, f"{what} is {'a new one' if new else 'not a new one'}")
+    found = []
+    for i, length in enumerate((7, 12, 40)):
+        v = bench.variant(f"go-length-{i}", lambda r: (r / "docs" / "spending-record.md").write_text(
+            go_block(bench.raw, bench.raw["model"][0], "test", bench.commit[:length])))
+        found.append(asking.check_go(v, plan, plan.models[0], "test", datetime.date(2026, 12, 27)))
+    eng, _, _, folder = bench.engine(kind="test", faults={plan.test_message: [{"kind": "blocked"}]})
+    eng.go = found[0]
+    eng.run_all()
+    for again in found:
+        eng, standin, _, _ = bench.engine(kind="test", folder=folder)
+        eng.go = again
+        eng.run_all()
+        check(not standin.calls and again["commit"] == bench.commit, "one go, its commit written with 7, 12 or 40 characters, sends one test and no more")
     for spec in ("length", "blocked"):
         eng, _, _, folder = bench.engine(kind="test", faults={plan.test_message: [{"kind": spec}]})
         eng.go = {"commit": "CONSTRUCTED-first"}
         eng.run_all()
         for go, calls, what in (("CONSTRUCTED-first", 0, "a second test under the same go is refused"), ("CONSTRUCTED-second", 1, "under a new go, one more is sent"),
                                 ("CONSTRUCTED-third", 0, "and once an ordinary answer is on file, no go sends another")):
-            eng, standin, _, _ = bench.engine(kind="test", folder=folder, plan=dataclasses.replace(plan, models=tuple(
-                dataclasses.replace(m, test_ceiling_usd=D(9)) for m in plan.models)))
+            eng, standin, _, _ = bench.engine(kind="test", folder=folder)
             eng.go = {"commit": go}
             eng.run_all()
             check(len(standin.calls) == calls, f"after a test whose answer was {'cut off' if spec == 'length' else 'blocked'}: {what}")
@@ -1144,7 +1239,7 @@ def part_refusals(bench, root):
                                  ("a real run in another folder", {"folder": root / "constructed-y"}, "only in the plan's folder"),
                                  ("a real run with no go", {"go": None}, "needs John's go"),
                                  ("a real round with no test reply on file", {"test_reply": None}, "ordinary test reply"),
-                                 ("a real run with the go for a test", {"go": {"kind": "test", "ceiling_usd": "1.50"}}, "needs John's go"),
+                                 ("a real run with the go for a test", {"go": {"kind": "test", "ceiling_usd": "2.75"}}, "needs John's go"),
                                  ("a real run with another ceiling", {"go": {"kind": "round", "ceiling_usd": "1"}}, "needs John's go"),
                                  ("a run with a message missing", {"messages": {"11": b"x"}}, "not the plan's messages"),
                                  ("a rehearsal in the plan's folder", {"mode": "rehearsal", "transport": StandIn()}, "never writes in a real")):
@@ -1412,38 +1507,74 @@ def part_builder():
         refuses(lambda: builder.build(text, published, choices), f"an approved file with {what}", "", builder.Stopped)
 
 
+# The parts, in the groups they run in. Each group is a program of its own with its own constructed
+# repository, so that none can touch another's. The first holds the cases that depend on waits of
+# less than a second, and runs alone; the others run at the same time.
+GROUPS = {
+    "network": lambda root, small_bench: (part_tripwire(small_bench()), part_network(small_bench(), root)),
+    "start": lambda root, small_bench: (part_source(), part_start(small_bench()), part_builder(), part_leak(small_bench())),
+    "round": lambda root, small_bench: part_whole_and_money(root, small_bench()),
+    "failures": lambda root, small_bench: part_failures(small_bench()),
+    "nothing lost": lambda root, small_bench: part_nothing_lost(small_bench()),
+    "test and refusals": lambda root, small_bench: (part_test_mode(small_bench()), part_refusals(small_bench(), root)),
+    "commands": lambda root, small_bench: part_commands(small_bench()),
+}
+ON_PURPOSE = {"network": 6}        # how often each group touches the tripwire, to show that it works
+
+
+def part_whole_and_money(root, bench):
+    bench.whole = Bench(root, "whole")
+    part_whole_round(bench.whole)
+    part_money(bench)
+
+
+def run_group(name) -> int:
+    """One group, in a program of its own. Its last line is its result."""
+    root, made = pathlib.Path(tempfile.mkdtemp(prefix="constructed-rehearsal-")).resolve(), []
+
+    def small_bench():
+        made.append(1)
+        return Bench(root, f"small-{len(made)}", small)
+    try:
+        GROUPS[name](root, small_bench)
+        check(len(TRIPPED) == ON_PURPOSE.get(name, 0), f"({name}: the tripwire was touched {ON_PURPOSE.get(name, 0)} times, all on purpose)")
+    finally:
+        shutil.rmtree(root)
+    print("GROUP " + json.dumps({"checks": CHECKS, "failures": FAILURES}))
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--group":
+        return run_group(sys.argv[2])
     asked_paths = [pathlib.Path(REAL_PLAN["asking"][k]).expanduser() for k in ("reply_folder", "test_folder", "call_log_folder")]
     before = [p.exists() for p in asked_paths]
     print("REHEARSAL of asking/asking.py. Every message and every reply here is CONSTRUCTED. No service is called.")
     print("Written by asking/rehearsal.py, a script by Claude (Opus 5.6), an AI model, 2026-12-23.")
-    root = pathlib.Path(tempfile.mkdtemp(prefix="constructed-rehearsal-")).resolve()
-    try:
-        bench, whole = Bench(root, "small", small), Bench(root, "whole")
-        bench.whole = whole
-        part_tripwire(bench)
-        tripped = len(TRIPPED)
-        part_source()
-        part_network(bench, root)
-        part_start(bench)
-        part_whole_round(whole)
-        part_failures(bench)
-        part_nothing_lost(bench)
-        part_money(bench)
-        part_test_mode(bench)
-        part_refusals(bench, root)
-        part_commands(Bench(root, "commands", small))
-        part_leak(Bench(root, "leak-check", small))
-        part_builder()
-        case("AT THE END")
-        check(tripped == 4 and len(TRIPPED) == 6, "the tripwire was touched six times, all on purpose: nothing else tried to reach the network")
-        check([p.exists() for p in asked_paths] == before, "the real reply folders and the real log of calls were not made")
-    finally:
-        shutil.rmtree(root)
-    print(f"\n{CHECKS} checks, {len(FAILURES)} failed.")
-    for what in FAILURES:
+
+    def start(name):
+        return subprocess.run([sys.executable, "-I", str(HERE / "rehearsal.py"), "--group", name], capture_output=True, text=True)
+    first, *rest = GROUPS
+    done = [start(first)]
+    with concurrent.futures.ThreadPoolExecutor(len(rest)) as pool:
+        done += pool.map(start, rest)
+    checks, failures = 0, []
+    for name, group in zip(GROUPS, done):
+        text, _, result = group.stdout.rpartition("GROUP ")
+        if group.returncode != 0 or not result:
+            print(group.stdout + group.stderr)
+            failures.append(f"the group '{name}' did not reach its end")
+            continue
+        print(text.rstrip("\n"))
+        checks += json.loads(result)["checks"]
+        failures += json.loads(result)["failures"]
+    case("AT THE END")
+    check([p.exists() for p in asked_paths] == before, "the real reply folders and the real log of calls were not made")
+    checks, failures = checks + CHECKS, failures + FAILURES
+    print(f"\n{checks} checks, {len(failures)} failed.")
+    for what in failures:
         print(f"  FAILED: {what}")
-    if FAILURES:
+    if failures:
         print("REHEARSAL FAILED")
         return 1
     today = datetime.datetime.now(asking.PACIFIC).date()
