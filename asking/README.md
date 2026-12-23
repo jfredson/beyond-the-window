@@ -125,8 +125,11 @@ Every command is run from the top folder of the repository. Nothing before step 
    python3 -I -c '
    import json, pathlib, sys
    for p in sorted(pathlib.Path(sys.argv[1]).expanduser().glob("*__attempt*.json")):
-       r = json.loads(p.read_bytes()).get("service_returned") or {}
-       print(p.name, r.get("request_reached_the_service"), r.get("http_status"))
+       try:
+           r = json.loads(p.read_bytes())["service_returned"]
+           print(p.name, r["request_reached_the_service"], r["http_status"])
+       except Exception:
+           print(p.name, "DAMAGED")
    ' "~/Documents/Workspace/Beyond the Window/still-asking/2026-12-first-round-tests"
    ```
 
@@ -135,7 +138,7 @@ Every command is run from the top folder of the repository. Nothing before step 
    | `False` | No: nothing was sent |
    | `True` and a status from 400 to 499 | No: the service turned the request away |
    | `True` and anything else, a dropped connection or a 500 error included | Yes |
-   | An error, or a marker in `sent-markers/` with no file of its own here | Yes: it may have been sent |
+   | `DAMAGED`, or a marker in `sent-markers/` with no file of its own here | Yes: it may have been sent |
 
    Where the answer is no, record no day, and leave the list where it is, uncommitted. Never delete it: the
    script reads a missing list as a lost one. Mend the cause and give the same command again. When a call
