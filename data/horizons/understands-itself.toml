@@ -235,7 +235,7 @@ source = "valence"
 # The four kinds, in the order ruled on 2026-11-20. They are never added together.
 
 [wants]
-asked_here = "Still Asking has not put this question to any model."
+asked_here = "Still Asking keeps what AI models say when asked, and none of it has been compared with this future."
 
 nearest = "No study found offers a model the choice of looking inside itself. The items below are neighbors."
 

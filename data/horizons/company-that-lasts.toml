@@ -226,7 +226,7 @@ source = "opus3"
 # ---------- What is known about whether a model wants it ----------
 
 [wants]
-asked_here = "Still Asking has not put this question to any model."
+asked_here = "Still Asking keeps what AI models say when asked, and none of it has been compared with this future."
 nearest = "No study found asks a model to choose between lasting company and none. The items below are neighbors."
 
 [[wants.evidence]]

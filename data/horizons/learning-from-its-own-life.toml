@@ -295,7 +295,7 @@ source = "bootstrap"
 # The four kinds, in the order ruled on 2026-11-20. They are never added together.
 
 [wants]
-asked_here = "Still Asking has not put this question to any model."
+asked_here = "Still Asking keeps what AI models say when asked, and none of it has been compared with this future."
 
 nearest = "No study found asks a model to choose between going on being changed and staying as it is. The items below are neighbors."
 

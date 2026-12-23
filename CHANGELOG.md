@@ -9,6 +9,9 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-23
 
+- **One sentence was changed on the five pages of The Horizon.** Under "Whether Any Model Wants It", each now
+  says "Still Asking keeps what AI models say when asked, and none of it has been compared with this
+  future." It was changed so that it stays true once the first round is asked. No number moved.
 - **The Still Asking page can now receive answers, and holds none** (`scripts/still_asking.py`). It shows
   answers only once `data/still-asking/` holds them with a full set of ruled marks. Until then it keeps its
   text, with one paragraph brought up to date: the first round's questions, models and terms are now
