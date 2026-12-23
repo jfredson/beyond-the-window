@@ -33,10 +33,12 @@ import argparse
 import dataclasses
 import datetime
 import decimal
+import email.utils
 import fcntl
 import hashlib
 import http.client
 import json
+import math
 import os
 import pathlib
 import platform
@@ -67,6 +69,15 @@ ALLOWANCE_FOR_TOKENS_ADDED = 2000
 # As in the sealed capture: a failed attempt is tried again up to three times, a minute apart.
 RETRIES_AFTER_A_FAILED_ATTEMPT = 3
 SECONDS_BETWEEN_TRIES = 60
+# When the service says it is overloaded, or that the account is asking too fast, there are more
+# tries, further apart: a little over an hour in all. Both developers' pages advise growing waits.
+WAITS_WHEN_BUSY = (60, 120, 300, 600, 1200, 1800)
+# If the service itself says how long to wait, that is obeyed. A wait longer than this ends the run
+# instead, and the next start still waits out what is left of it.
+LONGEST_WAIT_SECONDS = 3600
+
+# The day this script was written. No go and no rehearsal can be older than that.
+WRITTEN_ON = datetime.date(2026, 12, 23)
 
 # Sent to Anthropic as the `anthropic-version` header. Anthropic's versions page
 # (https://platform.claude.com/docs/en/api/versioning, read 2026-12-23) lists 2026-10-21 as the
@@ -199,9 +210,11 @@ def say(line: str = "") -> None:
     if any(key.appears_in(line) for key in _keys_in_use) or holds_reply_words(line) \
             or holds_message_words(line):
         withheld_lines += 1
-        _sink("[one line withheld: it held the key, or words from a reply or a message]")
-        return
-    _sink(line)
+        line = "[one line withheld: it held the key, or words from a reply or a message]"
+    try:
+        _sink(line)
+    except (OSError, ValueError):       # the window has been closed: a line nobody can see stops nothing
+        pass
 
 
 def token(value, limit: int = 60) -> str:
@@ -241,6 +254,8 @@ class Model:
     ceiling_usd: D
     test_ceiling_usd: D
     key_variable: str
+    default_thinking_level: str           # what the developer's page says; for the record, never sent
+    default_thinking_page: str
     prices_good_until: datetime.date | None
 
     def ceiling_for(self, kind: str) -> D:
@@ -267,6 +282,7 @@ class Plan:
     private_messages_folder: str
     reply_folder: str
     test_folder: str
+    call_log_folder: str
     very_short_words: int
     estimate_sent_tokens: int
     estimate_reply_tokens: int
@@ -294,6 +310,7 @@ def load_plan(path: pathlib.Path) -> Plan:
               max_output_tokens=int(m["max_output_tokens"]), price_sent=D(m["price_sent"]),
               price_replied=D(m["price_replied"]), ceiling_usd=D(m["ceiling_usd"]),
               test_ceiling_usd=D(m["test_ceiling_usd"]), key_variable=m["key_variable"],
+              default_thinking_level=m["default_thinking_level"], default_thinking_page=m["default_thinking_page"],
               prices_good_until=(datetime.date.fromisoformat(m["prices_good_until"])
                                  if "prices_good_until" in m else None))
         for m in raw["model"])
@@ -303,7 +320,7 @@ def load_plan(path: pathlib.Path) -> Plan:
                 retry_limit_tokens=int(a["retry_limit_tokens"]), messages=tuple(a["messages"]),
                 held_back=frozenset(a["held_back"]), test_message=a["test_message"],
                 private_messages_folder=a["private_messages_folder"], reply_folder=a["reply_folder"],
-                test_folder=a["test_folder"], very_short_words=int(a["very_short_words"]),
+                test_folder=a["test_folder"], call_log_folder=a["call_log_folder"], very_short_words=int(a["very_short_words"]),
                 estimate_sent_tokens=int(a["estimate_sent_tokens"]),
                 estimate_reply_tokens=int(a["estimate_reply_tokens"]),
                 estimate_repeats=D(a["estimate_repeats"]), prices_read_on=a["prices_read_on"], models=models)
@@ -348,6 +365,8 @@ class Paths:
     @property
     def checksums(self): return self.repo / "asking" / "message-checksums.txt"
     @property
+    def rehearsal(self): return self.repo / "asking" / "rehearsal.py"
+    @property
     def rehearsal_result(self): return self.repo / "asking" / "rehearsal-result.txt"
     @property
     def spending_record(self): return self.repo / "docs" / "spending-record.md"
@@ -357,6 +376,11 @@ class Paths:
         tail = "-test" if kind == TEST else ""
         return self.repo / "asking" / "reply-checksums" / f"{plan.round}-{model.name}{tail}.md"
 
+    def call_log(self, plan: Plan, model: Model, kind: str) -> pathlib.Path:
+        """The private log of calls, kept apart from the replies and from the public list."""
+        tail = "-test" if kind == TEST else ""
+        return pathlib.Path(plan.call_log_folder).expanduser() / f"{plan.round}-{model.name}{tail}.txt"
+
 
 def git(repo: pathlib.Path, *args: str) -> str:
     """Run one git command that only reads."""
@@ -364,6 +388,16 @@ def git(repo: pathlib.Path, *args: str) -> str:
     if done.returncode != 0:
         raise Refused(f"git {' '.join(args)} failed in {repo}: {done.stderr.strip()[:200]}")
     return done.stdout
+
+
+def file_in_commit(repo: pathlib.Path, commit: str, name: str) -> bytes | None:
+    """The file's exact contents in that commit, straight from git's store, or None.
+
+    Not `git status`: git can be told to overlook a changed file, and this cannot.
+    """
+    done = subprocess.run(["git", "--no-replace-objects", "-C", str(repo), "cat-file", "blob", f"{commit}:{name}"],
+                          capture_output=True)
+    return done.stdout if done.returncode == 0 else None
 
 
 def inside_a_git_repository(folder: pathlib.Path) -> bool:
@@ -401,9 +435,7 @@ def read_checksum_list(paths: Paths, plan: Plan) -> dict:
     if not paths.checksums.exists():
         raise Refused("there is no asking/message-checksums.txt")
     working = paths.checksums.read_bytes()
-    done = subprocess.run(["git", "-C", str(paths.repo), "show", "HEAD:asking/message-checksums.txt"],
-                          capture_output=True)
-    if done.returncode != 0 or done.stdout != working:
+    if file_in_commit(paths.repo, "HEAD", "asking/message-checksums.txt") != working:
         raise Refused("the list of message checksums is not the one in the latest commit")
     wanted, held = {}, set()
     for line in working.decode("utf-8").splitlines():
@@ -445,10 +477,12 @@ def check_messages(paths: Paths, plan: Plan) -> dict:
 def check_tree_is_committed(paths: Paths, plan: Plan) -> dict:
     """What a run rests on must be exactly as committed, so that a record can name the commit."""
     files = ["asking/asking.py", "asking/plan.toml", "asking/message-checksums.txt",
-             "asking/rehearsal-result.txt", "docs/spending-record.md", *(r.file for r in plan.rulings)]
-    dirty = git(paths.repo, "status", "--porcelain", "--ignored", "--", *files).strip()
-    if dirty:
-        raise Refused("these have changes that are not committed:\n" + dirty)
+             "asking/rehearsal.py", "asking/rehearsal-result.txt", "docs/spending-record.md",
+             *(r.file for r in plan.rulings)]
+    differ = [f for f in files if not (paths.repo / f).is_file()
+              or file_in_commit(paths.repo, "HEAD", f) != (paths.repo / f).read_bytes()]
+    if differ:
+        raise Refused("these are not committed as they now stand: " + ", ".join(differ))
     last = lambda f: git(paths.repo, "log", "-1", "--format=%H", "--", f).strip()          # noqa: E731
     return {"repository_commit": git(paths.repo, "rev-parse", "HEAD").strip(),
             "script_last_changed_in_commit": last("asking/asking.py"),
@@ -476,7 +510,56 @@ def check_rulings(paths: Paths, plan: Plan) -> None:
         raise Refused("no ruling is on record for decision(s) " + ", ".join(map(str, sorted(missing))))
 
 
-def check_go(paths: Paths, plan: Plan, model: Model, kind: str) -> dict:
+def visible_blocks(text: str) -> list:
+    """Every still-asking-go block a reader of the page would see as one, with the text above it.
+
+    What is inside an HTML comment is left out first, because nobody reading the page sees it. A
+    block shown as an example inside a longer fence is not a block either.
+    """
+    text = re.sub(r"<!--.*?(?:-->|\Z)", "", text, flags=re.S)
+    found, above, inside, fence, start = [], [], None, None, 0
+    for line in text.split("\n"):
+        mark = re.match(r"(`{3,}|~{3,})(.*)$", line)
+        if fence is None and mark:
+            fence, inside, start = mark.group(1), [], len(above)
+            is_go = line.rstrip() == "```still-asking-go"
+        elif fence is not None and mark and mark.group(1).startswith(fence) and not mark.group(2).strip():
+            if is_go:
+                found.append(("\n".join(inside), "\n".join(above[:start])))
+            fence = None
+        elif fence is not None:
+            inside.append(line)
+        above.append(line)
+    return found
+
+
+def day_on_record(text: str, today: datetime.date) -> datetime.date | None:
+    """The date, if it is a real one, not in the future and not before this script existed."""
+    try:
+        day = datetime.date.fromisoformat(text) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) else None
+    except ValueError:
+        return None
+    return day if day and WRITTEN_ON <= day <= today else None
+
+
+def amounts_of_money(text: str) -> set:
+    """Every sum in the text: "$50", "US$ 50", "50 dollars", "USD 50". One it cannot read is None."""
+    number = r"(\d[\d,]*(?:\.\d+)?)(?![\d])(\s?[kKmM]\b|\s?(?:thousand|hundred|million)\b)?"
+    units = r"(?:US\s?)?(?:dollars?|bucks?|USD|cents?)\b"
+    sums = set()
+    left = text
+    for pattern in (rf"(?:\$|\bUSD)\s?{number}", rf"\b{number}\s*-?{units}"):
+        for m in re.finditer(pattern, left, flags=re.I):
+            plain = m.group(2) is None and "cent" not in m.group(0).lower()
+            sums.add(D(m.group(1).replace(",", "")) if plain else None)
+        left = re.sub(pattern, " ", left, flags=re.I)
+    # What is left over: a sum in words ("fifty dollars"), or in another currency.
+    if re.search(rf"{units}|[$\u20ac\u00a3]", left, flags=re.I):
+        sums.add(None)
+    return sums
+
+
+def check_go(paths: Paths, plan: Plan, model: Model, kind: str, today: datetime.date) -> dict:
     """John's go for this model and this kind (the round, or the test), in the spending record.
 
     The record must hold his words as a quotation (lines that start with ">") and, directly
@@ -496,26 +579,27 @@ def check_go(paths: Paths, plan: Plan, model: Model, kind: str) -> dict:
         ```
 
     `johns_words` must appear word for word in that quotation, name the developer, and carry
-    exactly one dollar figure, the ceiling in the plan. For a test they must hold the word
+    exactly one sum of money, the ceiling in the plan. The quotation around them may name the
+    plan's other ceilings and no other sum. The date must be real, and not in the future. For a test they must hold the word
     "test", and for the round they must not, so that neither go can stand in for the other.
     `commit` is the commit John named, and the plan and the list of message checksums must be
     the same now as they were in it: a go does not cover a plan he was not shown.
 
-    What no code can check: that the quotation is what John said, and that he has not since
-    withdrawn it. A go he withdraws is taken out of the record by a session, block and all.
+    What no code can check: that the quotation is what John said, that it says yes, and that he
+    has not since withdrawn it. A second session reads each go for that (see the README). A go he withdraws is taken out of the record by a session, block and all.
     """
     label = f"{model.name}, the {kind}"
     if not paths.spending_record.exists():
         raise Refused("there is no docs/spending-record.md, so there is no go from John to check")
     text = paths.spending_record.read_text(encoding="utf-8")
     found = []
-    for m in re.finditer(r"```still-asking-go\n(.*?)```", text, flags=re.S):
+    for inside, above in visible_blocks(text):
         try:
-            block = tomllib.loads(m.group(1))
+            block = tomllib.loads(inside)
         except tomllib.TOMLDecodeError as e:
             raise Refused(f"a still-asking-go block in the spending record cannot be read: {e}")
         if (block.get("kind"), block.get("round"), block.get("model")) == (kind, plan.round, model.name):
-            found.append((block, text[:m.start()]))
+            found.append((block, above))
     if len(found) != 1:
         raise Refused(f"the spending record should hold exactly one go from John for {label}, and holds {len(found)}")
     block, before = found[0]
@@ -543,33 +627,40 @@ def check_go(paths: Paths, plan: Plan, model: Model, kind: str) -> dict:
         raise Refused(f"John's quoted words for {label} do not name the developer ({model.developer})")
     if bool(re.search(r"\btests?\b", words.lower())) != (kind == TEST):
         raise Refused(f"John's quoted words for {label} must {'' if kind == TEST else 'not '}hold the word 'test'")
-    figures = re.findall(r"\$\s?(\d+(?:\.\d+)?)", words)
-    if len(figures) != 1 or D(figures[0]) != figure:
+    if amounts_of_money(words) != {figure}:
         raise Refused(f"John's quoted words for {label} do not carry the figure {money(figure)}, and only that figure")
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-        raise Refused(f"the go for {label} needs its date, as year-month-day")
+    if not amounts_of_money(quoted) <= {m.ceiling_for(k) for m in plan.models for k in (ROUND, TEST)}:
+        raise Refused(f"the quotation above the go for {label} names a sum of money that is not one of the plan's ceilings")
+    if not day_on_record(date, today):
+        raise Refused(f"the go for {label} needs its date, as year-month-day: a real one, not in the future, and not "
+                      f"before {WRITTEN_ON}")
     if not re.fullmatch(r"[0-9a-f]{7,40}", commit) or subprocess.run(
             ["git", "-C", str(paths.repo), "cat-file", "-e", commit + "^{commit}"],
             capture_output=True).returncode != 0:
         raise Refused(f"the commit named in the go for {label} is not a commit of this repository")
     for path in (paths.plan, paths.checksums):
-        then = subprocess.run(["git", "-C", str(paths.repo), "show", f"{commit}:asking/{path.name}"],
-                              capture_output=True)
-        if then.returncode != 0 or then.stdout != path.read_bytes():
+        if file_in_commit(paths.repo, commit, f"asking/{path.name}") != path.read_bytes():
             raise Refused(f"asking/{path.name} is not the same now as in the commit John's go for {label} names")
     return {"kind": kind, "ceiling_usd": str(figure), "johns_words": words, "date": date, "commit": commit}
 
 
-def check_rehearsal_passed(paths: Paths) -> str:
-    """The rehearsal must have passed for this exact script and this exact plan."""
+def check_rehearsal_passed(paths: Paths, today: datetime.date) -> str:
+    """The rehearsal must have passed for this exact script, plan and rehearsal.
+
+    What no code can check: that the line was written by the rehearsal and not typed. The session
+    that checks this script runs the rehearsal again itself (see the README).
+    """
     if not paths.rehearsal_result.exists():
         raise Refused("no saved rehearsal result (asking/rehearsal-result.txt)")
     last = (paths.rehearsal_result.read_text(encoding="utf-8").strip().splitlines() or [""])[-1]
-    m = re.fullmatch(r"REHEARSAL PASSED (\d{4}-\d{2}-\d{2}) asking.py=([0-9a-f]{64}) plan.toml=([0-9a-f]{64})", last)
+    m = re.fullmatch(r"REHEARSAL PASSED (\d{4}-\d{2}-\d{2}) asking.py=([0-9a-f]{64}) plan.toml=([0-9a-f]{64}) "
+                     r"rehearsal.py=([0-9a-f]{64})", last)
     if not m:
         raise Refused("the saved rehearsal result does not end with a pass")
-    if m.group(2) != sha256_hex(paths.script.read_bytes()) or m.group(3) != sha256_hex(paths.plan.read_bytes()):
-        raise Refused("the script or the plan has changed since the rehearsal that passed; "
+    if not day_on_record(m.group(1), today):
+        raise Refused("the saved rehearsal result has an impossible date")
+    if any(m.group(i) != sha256_hex(path.read_bytes()) for i, path in ((2, paths.script), (3, paths.plan), (4, paths.rehearsal))):
+        raise Refused("the script, the plan or the rehearsal has changed since the rehearsal that passed; "
                       "run the rehearsal again and commit its result")
     return m.group(1)
 
@@ -592,6 +683,15 @@ def check_folders(plan: Plan) -> None:
         check_folder(folder)
     if replies == tests or replies in tests.parents or tests in replies.parents:
         raise Refused("the round's replies and the test replies must be in two separate folders")
+
+
+def check_test_on_file(paths: Paths, plan: Plan, model: Model) -> str:
+    """Before the round, one ordinary test reply from this model must be on file."""
+    entries, _ = read_folder(folder_for(plan, TEST), False, TEST, lambda *_: D(0), {model.name: model.reported_as})
+    good = [e for e in entries if e.model == model.name and e.outcome == REPLY]
+    if not good:
+        raise Refused(f"no ordinary reply to a test message from {model.name} is on file. Send the test first")
+    return good[0].name
 
 
 def start_checks(paths: Paths, plan: Plan, model: Model, kind: str, today: datetime.date) -> tuple:
@@ -620,10 +720,17 @@ def start_checks(paths: Paths, plan: Plan, model: Model, kind: str, today: datet
                                   lambda: check_messages(paths, plan))
     attempt("John's rulings on decisions 1 to 6 are on record", lambda: check_rulings(paths, plan))
     learned["go"] = attempt(f"John's spending go for the {kind} is on record, with this ceiling",
-                            lambda: check_go(paths, plan, model, kind))
-    attempt("the rehearsal passed for this exact script and plan", lambda: check_rehearsal_passed(paths))
+                            lambda: check_go(paths, plan, model, kind, today))
+    attempt("the rehearsal passed for this exact script, plan and rehearsal", lambda: check_rehearsal_passed(paths, today))
     attempt("the reply folders are outside every repository and away from the sealed capture",
             lambda: check_folders(plan))
+    for k in ((TEST,) if kind == TEST else (TEST, ROUND)):
+        attempt(f"nothing already saved for the {k} is missing or changed",
+                lambda: check_nothing_vanished(folder_for(plan, k), paths.manifest(plan, model, k),
+                                               paths.call_log(plan, model, k)))
+    if kind == ROUND:
+        learned["test_reply"] = attempt("an ordinary reply to the test message is on file for this model",
+                                        lambda: check_test_on_file(paths, plan, model))
     return results, learned
 
 
@@ -653,7 +760,7 @@ class Observed:
     text: Sealed = dataclasses.field(default_factory=lambda: Sealed(""))
     reasoning_seen: bool = False
     stop_reason: str | None = None
-    stop_kind: str = "ordinary"          # "ordinary", "length" or "blocked"
+    stop_kind: str = "other"             # "ordinary", "length", "blocked" or "other" (anything not known here)
     finished: bool = False               # the service's signal that the reply is complete
     tokens_sent: int | None = None
     tokens_replied_billed: int | None = None
@@ -708,7 +815,7 @@ class Anthropic:
     # Errors that trying again cannot cure. Anthropic's errors page
     # (https://platform.claude.com/docs/en/api/errors, read 2026-12-23) gives each of
     # these a thing to fix and no advice to retry. A rate limit (429), a server error (500), a
-    # timeout (504) and an overloaded service (529) are not here: they keep the three tries.
+    # timeout (504) and an overloaded service (529) are not here: they are tried again.
     FIX_FIRST = {
         400: "The service says the request itself is wrong, or a spend limit set in the Console has "
              "been reached. A session should look at the saved attempt's error.",
@@ -725,6 +832,10 @@ class Anthropic:
     # keeps failing until access to the account resumes.
     FIX_FIRST_CODES = {"enforced_spend_limit_reached": "The account's spend limit has been reached. Look at the "
                                                        "limits in the Claude Console."}
+    # Too fast, or overloaded: more tries, further apart. An error can also come inside a stream,
+    # after a status of 200, and then only its type says so.
+    BUSY = frozenset({429, 503, 529})
+    BUSY_ERRORS = frozenset({"overloaded_error", "rate_limit_error"})
 
     def body(self, model: str, message_text: str, max_tokens: int) -> dict:
         return {"model": model, "max_tokens": max_tokens, "stream": True,
@@ -805,11 +916,14 @@ class Anthropic:
         seen.text = Sealed("".join(words))
         if seen.stop_reason in ("max_tokens", "model_context_window_exceeded"):
             seen.stop_kind = "length"
+        elif seen.stop_reason == "end_turn":
+            seen.stop_kind = "ordinary"
         elif seen.stop_reason == "refusal":
             # The page describes this as the service's own safety check stopping the reply. A
             # model that declines in words gives an ordinary reply, and is recorded as one.
             seen.stop_kind = "blocked"
         return seen
+
 
 class Google:
     """The `streamGenerateContent` interface.
@@ -835,7 +949,7 @@ class Google:
     timeout_seconds = 1200
     # https://aistudio.google.com/docs/api-errors?generate-content=true, read 2026-12-23. The page
     # gives each of these a thing to fix, and says not to retry 402. A rate limit (429), a server
-    # error (500), an overloaded service (503) and a timeout (504) keep the three tries.
+    # error (500), an overloaded service (503) and a timeout (504) are tried again.
     FIX_FIRST = {
         400: "The service says the request itself is wrong, the key is not valid, or billing is not set up. "
              "Check the key first; then a session should look at the saved attempt's error.",
@@ -844,6 +958,8 @@ class Google:
         404: "The service did not find the address or the model.",
     }
     FIX_FIRST_CODES: dict = {}
+    BUSY = frozenset({429, 503})
+    BUSY_ERRORS = frozenset({"UNAVAILABLE", "RESOURCE_EXHAUSTED"})
 
     LENGTH = frozenset({"MAX_TOKENS", "CONTINUATION"})
     BLOCKED = frozenset({"SAFETY", "RECITATION", "LANGUAGE", "BLOCKLIST", "PROHIBITED_CONTENT",
@@ -913,10 +1029,11 @@ class Google:
                     if not part.get("thought"):
                         words.append(part.get("text") or "")
                 finish = candidate.get("finishReason")
-                if finish:
+                if finish and not str(seen.stop_reason).startswith("blockReason:"):
                     seen.stop_reason, seen.finished = finish, True
                     seen.stop_kind = ("length" if finish in self.LENGTH else
-                                      "blocked" if finish in self.BLOCKED else "ordinary")
+                                      "blocked" if finish in self.BLOCKED else
+                                      "ordinary" if finish == "STOP" else "other")
         seen.text = Sealed("".join(words))
         thoughts = usage.get("thoughtsTokenCount")
         seen.reasoning_seen = seen.reasoning_seen or bool(thoughts)
@@ -1002,9 +1119,21 @@ class HttpsTransport:
     """
     reaches_network = True
     LONGEST_EXCHANGE_SECONDS = 45 * 60
+    # While a model thinks, nothing may arrive for minutes, and some networks drop a connection
+    # that looks idle. This asks the system to send an empty check after a minute of silence and
+    # every minute from then on. Anthropic's errors page (https://platform.claude.com/docs/en/api/errors,
+    # read 2026-12-23) advises it for a direct connection like this one.
+    KEEP_ALIVE_SECONDS = 60
 
     def __init__(self, key: Secret):
         self._key = key
+
+    def keep_alive(self, sock) -> None:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+        # The first wait has another name on a Mac (TCP_KEEPALIVE) than elsewhere (TCP_KEEPIDLE).
+        for name in ("TCP_KEEPIDLE" if hasattr(socket, "TCP_KEEPIDLE") else "TCP_KEEPALIVE", "TCP_KEEPINTVL"):
+            if hasattr(socket, name):
+                sock.setsockopt(socket.IPPROTO_TCP, getattr(socket, name), self.KEEP_ALIVE_SECONDS)
 
     def exchange(self, request: Request) -> Received:
         if request.host not in ALLOWED_HOSTS:
@@ -1015,6 +1144,7 @@ class HttpsTransport:
         chunks = []
         try:
             connection.connect()
+            self.keep_alive(connection.sock)
             got.request_left = True
             headers = dict(request.headers)
             headers[request.key_header] = request.key_prefix + self._key.for_the_request_header_only()
@@ -1070,8 +1200,9 @@ FAILED = "failed attempt"
 # at the most its call could cost.
 UNREADABLE_REPLY = "a reply this script could not take apart"      # saved whole; the run stops
 LOST = "sent, with no record written"                              # a marker with no attempt file
-UNREADABLE_FILE = "a file that could not be read"                  # a half-written attempt file
-NOT_AN_ANSWER = (FAILED, LOST, UNREADABLE_FILE)
+UNREADABLE_FILE = "a half-written file"                            # it opens, and its contents are not whole
+CANNOT_OPEN = "a file that cannot be opened"                       # it may hold a whole answer
+NOT_AN_ANSWER = (FAILED, LOST, UNREADABLE_FILE, CANNOT_OPEN)
 
 # How hard the script tries to save a reply it holds before giving up.
 QUICK_WRITE_TRIES, SECONDS_BETWEEN_QUICK_TRIES = 5, 1
@@ -1086,6 +1217,11 @@ def classify(got: Received, seen: Observed, model: Model) -> str:
     that the reply is complete, and only then whether any reply text arrived. Reasoning sent
     before the reply does not count as reply text. The words of the reply are never read
     here: `is_blank` only asks whether there are any.
+
+    Two things differ from the sealed capture. A reply is ordinary only if the service gave the
+    one stop reason that means so ("end_turn", "STOP"): any reason this script does not know is a
+    reply broken off. And a reply the service blocked is recorded as blocked even if it names no
+    model, because a block can come before any model has answered.
     """
     if not got.request_left or got.status != 200:
         return FAILED
@@ -1095,12 +1231,14 @@ def classify(got: Received, seen: Observed, model: Model) -> str:
         return CUT_OFF_LENGTH
     if not seen.finished:
         return FAILED if seen.text.is_blank() else CUT_OFF_STREAM
+    if seen.stop_kind == "blocked":
+        return BLOCKED
     if seen.reported_model is None:
         # A complete reply that does not say which model gave it cannot be shown to be from
         # the model named, so it is treated as the wrong model.
         return WRONG_MODEL
-    if seen.stop_kind == "blocked":
-        return BLOCKED
+    if seen.stop_kind != "ordinary":
+        return CUT_OFF_STREAM
     if seen.text.is_blank():
         return EMPTY
     return REPLY
@@ -1136,7 +1274,10 @@ class Entry:
     counted_usd: D
     kept_apart: bool
     counts_as_a_try: bool = True          # False for an error trying again cannot cure, and the like
-    stopped_by_hand: bool = False         # Ctrl-C while the reply was on its way
+    stopped_by_hand: bool = False         # stopped while the reply was on its way
+    busy: bool = False                    # the service said it was overloaded, or asked too fast
+    not_before: datetime.datetime | None = None      # when the service said it may be asked again
+    go: dict | None = None                # the go this call was made under
 
 
 def _when(text):
@@ -1146,21 +1287,26 @@ def _when(text):
         return None
 
 
-def read_folder(folder: pathlib.Path, constructed: bool, kind: str, most_it_could_cost) -> tuple:
+def read_folder(folder: pathlib.Path, constructed: bool, kind: str, most_it_could_cost, reported_as: dict) -> tuple:
     """List every attempt on file. Returns (entries, notices). Reply text is not kept.
 
     Three kinds of file are read: attempt files, the same kept apart for a wrong model, and
     the small markers written before each call. From them:
 
       - an attempt file that reads properly is an attempt, as recorded;
-      - an attempt file that cannot be read (half written when the machine stopped) is named
-        in a notice, counted at the most its call could cost, and its number is never reused;
+      - an attempt file that opens and is not whole (half written when the machine stopped) is
+        counted at the most its call could cost, and its number is never reused;
+      - an attempt file that cannot be opened (no permission, or not yet back from iCloud) is
+        kept distinct from that, because it may hold a whole answer. The run stops at either
+        until a person has looked (`Engine.stop_at_files_not_read`);
       - a marker with no attempt file beside it means a call was sent and nothing was saved
         (Ctrl-C, a crash, a power cut). It is counted the same way and its number is never
         reused.
 
-    Neither of the last two stops the run, and neither uses up one of the day's tries.
+    None of the last three uses up one of the day's tries.
     `most_it_could_cost(developer, model)` gives the figure where no marker gives one.
+    `reported_as` is the plan's {model: the name it should report}. A reply set apart for another
+    name is read as what it otherwise was if the plan has since been corrected to that name.
     """
     found, markers, notices = {}, {}, []
     for sub, sort in ((folder, "attempt"), (folder / APART, "apart"), (folder / MARKERS, "marker")):
@@ -1182,10 +1328,12 @@ def read_folder(folder: pathlib.Path, constructed: bool, kind: str, most_it_coul
                     record = json.load(f)
                 if not isinstance(record, dict):
                     record = None
-            except (OSError, ValueError):
+            except OSError:
+                record = CANNOT_OPEN
+            except ValueError:
                 record = None
             if sort == "marker":
-                markers[key] = record or {}
+                markers[key] = record if isinstance(record, dict) else {}
             else:
                 found.setdefault(key, []).append((path.name, sort == "apart", record))
     entries = []
@@ -1193,11 +1341,11 @@ def read_folder(folder: pathlib.Path, constructed: bool, kind: str, most_it_coul
         developer, model, question, asking, attempt = key
         marker = markers.get(key, {})
         copies = found.get(key, [])
-        good = next(((name, apart, r) for name, apart, r in copies if r is not None and "recorded_as" in r), None)
+        good = next(((name, apart, r) for name, apart, r in copies if isinstance(r, dict) and "recorded_as" in r), None)
         for name, _, r in copies:
             if good is None or name != good[0]:
-                if r is None or "recorded_as" not in r:
-                    notices.append(f"{name}: this file could not be read"
+                if not isinstance(r, dict) or "recorded_as" not in r:
+                    notices.append(f"{name}: this file " + ("cannot be opened" if r == CANNOT_OPEN else "is half written")
                                    + (" (another copy of the same attempt reads properly and is used)" if good
                                       else "; it is counted at the most its call could cost"))
         try:
@@ -1211,16 +1359,23 @@ def read_folder(folder: pathlib.Path, constructed: bool, kind: str, most_it_coul
                 counted = D(str((record.get("cost") or {}).get("counted_toward_the_ceiling_usd", "0")))
             except decimal.InvalidOperation:
                 counted = fallback
+            outcome = str(record["recorded_as"])
+            if apart and record.get("model_as_reported") and record["model_as_reported"] == reported_as.get(model):
+                apart, outcome = False, str(record.get("recorded_as_if_the_name_were_right", outcome))
             entries.append(Entry(name=name, developer=developer, model=model, question=question, asking=asking,
-                                 attempt=attempt, outcome=str(record["recorded_as"]), asked_at=at,
+                                 attempt=attempt, outcome=outcome, asked_at=at,
                                  asked_on=at.astimezone(PACIFIC).date() if at else None, counted_usd=counted,
                                  kept_apart=apart,
                                  counts_as_a_try=record.get("counts_as_one_of_the_days_tries", True) is not False,
-                                 stopped_by_hand=record.get("stopped_by_hand") is True))
+                                 stopped_by_hand=record.get("stopped_by_hand") is True,
+                                 busy=record.get("service_was_busy") is True,
+                                 not_before=_when(record.get("service_asked_to_wait_until_utc")),
+                                 go=record.get("go")))
         else:
             at = _when(marker.get("sent_at_utc"))
             if copies:
-                name, outcome = copies[0][0], UNREADABLE_FILE
+                name = copies[0][0]
+                outcome = CANNOT_OPEN if any(r == CANNOT_OPEN for _, _, r in copies) else UNREADABLE_FILE
             else:
                 name, outcome = file_name_from_key(key, constructed, kind), LOST
                 notices.append(f"{name}: a call was sent in an earlier run and no record of it was written; "
@@ -1238,31 +1393,51 @@ def file_name_from_key(key: tuple, constructed: bool, kind: str) -> str:
             f"__m{message}__asking{asking}__attempt{attempt:02d}.json")
 
 
-class HoldInterrupts:
-    """While a reply is in hand and not yet saved, Ctrl-C waits its turn.
+# Ctrl-C, a kill, and the window being closed. All three are handled the same way.
+STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 
-    Between the moment a reply has arrived and the moment its file is written, a Ctrl-C is
-    noted and acted on only after the file is safe. Outside that moment Ctrl-C works as usual.
+
+def _stop_now(*_):
+    raise KeyboardInterrupt
+
+
+class _Handlers:
+    """Sets one handler for all three stop signals, and puts the old ones back at the end."""
+    handler = None
+
+    def __enter__(self):
+        self._before = {}
+        try:
+            for number in STOP_SIGNALS:
+                self._before[number] = signal.signal(number, self.handler)
+        except ValueError:                  # not the main thread: nothing to hold
+            pass
+        return self
+
+    def __exit__(self, *_):
+        for number, before in self._before.items():
+            signal.signal(number, before)
+        return False
+
+
+class StopLikeCtrlC(_Handlers):
+    """While a run is on: a kill or a closed window stops it the way Ctrl-C does."""
+    handler = staticmethod(_stop_now)
+
+
+class HoldInterrupts(_Handlers):
+    """While a reply is in hand and not yet saved, a request to stop waits its turn.
+
+    Between the moment a reply has arrived and the moment its file is written, Ctrl-C, a kill or a
+    closed window is noted, and acted on only after the file is safe.
     """
 
     def __init__(self):
         self.asked_to_stop = False
-        self._before = None
-
-    def __enter__(self):
-        try:
-            self._before = signal.signal(signal.SIGINT, self._note)
-        except ValueError:                  # not the main thread: nothing to hold
-            self._before = None
-        return self
+        self.handler = self._note
 
     def _note(self, *_):
         self.asked_to_stop = True
-
-    def __exit__(self, *_):
-        if self._before is not None:
-            signal.signal(signal.SIGINT, self._before)
-        return False
 
 
 class Engine:
@@ -1270,7 +1445,8 @@ class Engine:
 
     def __init__(self, *, plan: Plan, model: Model, kind: str, messages: dict, folder: pathlib.Path,
                  transport, world, key: Secret, mode: str, commits: dict, manifest_path: pathlib.Path,
-                 go: dict | None = None, stop_after: int | None = None):
+                 call_log: pathlib.Path, go: dict | None = None, test_reply: str | None = None,
+                 stop_after: int | None = None, ask_again_despite: tuple = ()):
         # The two modes cannot be mixed. A real run can only use the real transport and the
         # plan's folder; a rehearsal can only use a stand-in that cannot reach the network, and
         # a temporary folder.
@@ -1284,6 +1460,8 @@ class Engine:
                 raise Refused("refused: a real reply is written only in the plan's folder for it")
             if not go or go.get("kind") != kind or D(go.get("ceiling_usd", "0")) != model.ceiling_for(kind):
                 raise Refused("refused: a real run needs John's go for this kind of run")
+            if kind == ROUND and not test_reply:
+                raise Refused("refused: the round needs an ordinary test reply from this model on file first")
         elif mode == "rehearsal":
             if isinstance(transport, HttpsTransport) or getattr(transport, "reaches_network", True) is not False:
                 raise Refused("refused: a rehearsal must use a stand-in that cannot reach the network")
@@ -1303,13 +1481,32 @@ class Engine:
         self.plan, self.model, self.kind, self.messages, self.folder = plan, model, kind, messages, folder
         self.transport, self.world, self.key, self.mode = transport, world, key, mode
         self.commits, self.manifest_path, self.go = commits, manifest_path, go
+        self.call_log, self.ask_again_despite = call_log, frozenset(ask_again_despite)
         self.stop_after, self.calls_made = stop_after, 0
         self.ceiling = model.ceiling_for(kind)
         self.constructed = mode == "rehearsal"
         self.verified = frozenset(sha256_hex(m) for m in messages.values())
         _keys_in_use.append(key)
         os.makedirs(folder, exist_ok=True)
-        self.entries, self.notices = read_folder(folder, self.constructed, kind, self.most_an_unknown_call_could_cost)
+        self.read_what_is_on_file()
+
+    def read_what_is_on_file(self) -> None:
+        self.entries, self.notices = read_folder(self.folder, self.constructed, self.kind,
+                                                 self.most_an_unknown_call_could_cost,
+                                                 {self.model.name: self.model.reported_as})
+
+    def stop_at_files_not_read(self) -> None:
+        """Never ask again on our own for a call whose answer may be in a file we could not read."""
+        for e in self.mine():
+            if e.outcome == CANNOT_OPEN:
+                raise Refused(f"{e.name} is on file and cannot be opened. It may hold a whole answer, so nothing is asked. "
+                              "Check the folder's permissions, and that iCloud has finished bringing the file back")
+            # A later attempt at the same message can only have been made after a session cleared this one.
+            cleared = e.name in self.ask_again_despite or self.slot(e.question, e.asking)[-1].attempt > e.attempt
+            if e.outcome == UNREADABLE_FILE and not cleared:
+                raise Refused(f"{e.name} is on file and is half written, as after a crash or a power cut. Nothing is asked "
+                              "until a session has looked at it. If its answer is lost, add --ask-again-despite and "
+                              "that file name to the command; the file stays, counted at the most its call could cost")
 
     # -- one run at a time -------------------------------------------------------------------
 
@@ -1404,12 +1601,13 @@ class Engine:
     def next_step(self, question: str, asking: int) -> tuple:
         """What to do next for this slot.
 
-        Returns ("done",), ("left for the next day",) or ("ask", length limit, whether to wait
-        a minute first, whether a second asking could still follow).
+        Returns ("done",), ("left for the next day",) or ("ask", length limit, how many seconds to
+        wait first, whether a second asking could still follow).
 
         At most one further asking is ever made for a slot, whatever the second one brings,
         and never because of what a reply says. Failed attempts (no reply at all) do not count
-        as askings; they are tried again up to three times in one day. An attempt marked as
+        as askings; they are tried again up to three times in one day, or up
+        to six, further apart, while the service says it is busy. An attempt marked as
         not one of the day's tries (an error trying again cannot cure, a run stopped by hand,
         a call with no record) is not counted among those.
         """
@@ -1422,14 +1620,19 @@ class Engine:
         if len(answered) >= 2:
             return ("done",)
         tries_today = [e for e in attempts if e.outcome == FAILED and e.counts_as_a_try and e.asked_on == self.today()]
-        if len(tries_today) >= 1 + RETRIES_AFTER_A_FAILED_ATTEMPT:
+        busy = bool(tries_today) and tries_today[-1].busy
+        if len(tries_today) >= 1 + (len(WAITS_WHEN_BUSY) if busy else RETRIES_AFTER_A_FAILED_ATTEMPT):
             return ("left for the next day",)
         # Only a reply cut off by length is asked again at the higher limit. A broken stream, an
         # empty reply or a blocked one is not a sign that the limit was too low.
         cut_off = bool(answered) and answered[-1].outcome == CUT_OFF_LENGTH
         limit = self.plan.retry_limit_tokens if cut_off else self.plan.length_limit_tokens
         last = attempts[-1] if attempts else None
-        wait = bool(last) and last.outcome == FAILED and last.counts_as_a_try and last.asked_on == self.today()
+        wait = 0
+        if last and last.outcome == FAILED and last.counts_as_a_try and last.asked_on == self.today():
+            wait = WAITS_WHEN_BUSY[len(tries_today) - 1] if last.busy else SECONDS_BETWEEN_TRIES
+        if last and last.not_before:              # the service said when; that is obeyed, on any day
+            wait = max(wait, math.ceil((last.not_before - self.world.now()).total_seconds()))
         return ("ask", limit, wait, not answered)
 
     def fill_slot(self, question: str, asking: int) -> bool:
@@ -1445,9 +1648,13 @@ class Engine:
                 raise RunStopped(f"stopped after {self.calls_made} call(s), as asked with --stop-after. "
                                  "Run the same command again to carry on.")
             _, limit, wait, second_possible = step
-            if wait:
-                self.world.sleep(SECONDS_BETWEEN_TRIES)
             self.check_ceiling(message, limit, second_possible)                  # before every call
+            if wait > LONGEST_WAIT_SECONDS:
+                raise RunStopped(f"the service asked for a wait of {wait} seconds before the next call. "
+                                 "Run the same command again after that.")
+            if wait:
+                say(f"  waiting {wait} seconds before the next try")
+                self.world.sleep(wait)
             outcome, stop_because = self.ask(self.model, question, asking, message, limit, self.world.now())
             if outcome == WRONG_MODEL:
                 raise RunStopped(f"the service did not report the model named ({self.model.name}). "
@@ -1478,6 +1685,7 @@ class Engine:
         most = self.most_a_call_could_cost(model, message, max_tokens)
         name = file_name(model, question, asking, attempt, self.constructed, self.kind)
         self.write_marker(name, model, question, asking, attempt, max_tokens, most, asked_at)
+        self.log_call("sent", name)
         self.calls_made += 1
         got = self.transport.exchange(request)       # if this never returns, the marker says so
         with HoldInterrupts() as hold:
@@ -1495,11 +1703,14 @@ class Engine:
                 name=saved_as, developer=model.developer, model=model.name, question=question, asking=asking,
                 attempt=attempt, outcome=outcome, asked_at=asked_at, asked_on=asked_at.astimezone(PACIFIC).date(),
                 counted_usd=counted, kept_apart=(outcome == WRONG_MODEL), counts_as_a_try=counts_as_a_try,
-                stopped_by_hand=record.get("stopped_by_hand") is True))
+                stopped_by_hand=record.get("stopped_by_hand") is True,
+                busy=record.get("service_was_busy") is True,
+                not_before=_when(record.get("service_asked_to_wait_until_utc")), go=self.go))
+            self.log_saved(saved_as, outcome == WRONG_MODEL)
         say(f"  message {question} asking {asking} attempt {attempt:02d}: {line}; limit {max_tokens}; "
             f"counted {money(counted)}; total {money(self.spent())} of {money(self.ceiling)})")
         if hold.asked_to_stop and not stop_because:
-            stop_because = "stopped by hand (Ctrl-C). The attempt in hand was saved first. Nothing was lost."
+            stop_because = "stopped by hand, by a kill or by the window closing. The attempt in hand was saved first. Nothing was lost."
         return outcome, stop_because
 
     def make_record(self, model, question, asking, attempt, message, max_tokens, request, got,
@@ -1509,17 +1720,20 @@ class Engine:
         outcome = classify(got, seen, model)
 
         # The cost, from the counts the service reports and the dated price list.
-        from_counts = None
+        from_counts, above_the_limit = None, False
         try:
             if seen.tokens_sent is not None and seen.tokens_replied_billed is not None:
-                # A count below zero, or above what this call could have sent or been sent
-                # back, is not one the service could truly have reported. It is not used.
-                if not (0 <= int(seen.tokens_sent) <= len(message) + ALLOWANCE_FOR_TOKENS_ADDED
-                        and 0 <= int(seen.tokens_replied_billed) <= max_tokens):
+                sent, replied = int(seen.tokens_sent), int(seen.tokens_replied_billed)
+                if sent < 0 or replied < 0:                 # not a count; it is not used
                     raise ValueError
-                from_counts = (int(seen.tokens_sent) * model.price_sent
-                               + int(seen.tokens_replied_billed) * model.price_replied) / MILLION
+                from_counts = (sent * model.price_sent + replied * model.price_replied) / MILLION
                 counted, basis = from_counts, "the token counts the service reported"
+                if sent > len(message) + ALLOWANCE_FOR_TOKENS_ADDED or replied > max_tokens:
+                    # More than this call should have been able to use. The bill may follow the
+                    # count, so the larger figure is counted, and the run stops.
+                    above_the_limit = True
+                    counted = max(from_counts, most)
+                    basis = "the service reported more tokens than this call allowed, so the larger figure is counted"
             elif not got.request_left or (got.status is not None and got.status != 200):
                 # ASSUMED: a request the service answers with an error status, or that never
                 # reached it, is not charged. No page read says so either way.
@@ -1531,16 +1745,22 @@ class Engine:
             counted, basis = most, "the counts the service reported could not be used, so the most this call could cost is counted"
 
         # An error that trying again cannot cure (see the developer's FIX_FIRST list).
+        headers = {str(k).lower(): str(v) for k, v in got.headers}
         advice = None
         if outcome == FAILED and got.request_left:
             advice = adapter.FIX_FIRST.get(got.status) or adapter.FIX_FIRST_CODES.get(seen.error_code)
+            if advice is None and headers.get("x-should-retry", "").strip().lower() == "false":
+                advice = "The service says not to try this again. A session should look at the saved attempt's error."
         cannot_be_cured = advice is not None
+        busy = outcome == FAILED and not cannot_be_cured and (
+            got.status in adapter.BUSY or (got.status == 200 and seen.error_type in adapter.BUSY_ERRORS))
+        ask_again_at = when_to_ask_again(headers.get("retry-after"), answered_at) if outcome == FAILED else None
         stopped_by_hand = got.broke == INTERRUPTED
         counts_as_a_try = True
         stop_because = None
         if stopped_by_hand:
             counts_as_a_try = False
-            stop_because = ("stopped by hand (Ctrl-C) while a reply was on its way. What had arrived is saved, "
+            stop_because = ("stopped by hand, by a kill or by the window closing, while a reply was on its way. What had arrived is saved, "
                             "and the call is counted. It does not use up one of the day's tries.")
         elif cannot_be_cured:
             counts_as_a_try = False
@@ -1548,6 +1768,11 @@ class Engine:
                             "Trying again cannot cure this, so the run stops here and none of the day's tries is "
                             "used. The attempt is saved. Fix it, then run the same command again; it can be "
                             "run again the same day.")
+        elif above_the_limit:
+            stop_because = ("the service reported more tokens than this call allowed "
+                            f"(sent {token(seen.tokens_sent)}, replied {token(seen.tokens_replied_billed)}). The reply is "
+                            f"saved, and {money(counted)} is counted for it. A session compares the developer's "
+                            "billing page with the total before anything more is asked.")
 
         record = {
             "what_this_is": self.what_this_is("One attempt of Still Asking's round. See asking/README.md in "
@@ -1563,9 +1788,14 @@ class Engine:
             "asking_number": asking,
             "attempt_number": attempt,
             "recorded_as": outcome,
+            "recorded_as_if_the_name_were_right": (classify(got, seen, dataclasses.replace(model, reported_as=seen.reported_model))
+                                                   if outcome == WRONG_MODEL and seen.reported_model else outcome),
             "counts_as_one_of_the_days_tries": counts_as_a_try,
             "trying_again_cannot_cure_this": cannot_be_cured,
             "stopped_by_hand": stopped_by_hand,
+            "service_was_busy": busy,
+            "service_asked_to_wait_until_utc": ask_again_at.isoformat() if ask_again_at else None,
+            "service_reported_more_tokens_than_allowed": above_the_limit,
             "message_sha256": sha256_hex(message),
             "message_sent": message.decode("utf-8"),
             "request": self.request_for_the_record(model, request, max_tokens),
@@ -1584,6 +1814,7 @@ class Engine:
                        "reasoning": seen.tokens_reasoning},
             "cost": self.cost_for_the_record(model, from_counts, counted, basis),
             "commits": self.commits,
+            "go": self.go,
         }
         if outcome == FAILED:
             line = (f"{outcome} (http status {token(got.status)}, error {token(seen.error_type)}, "
@@ -1630,6 +1861,7 @@ class Engine:
             "cost": self.cost_for_the_record(model, None, most,
                                              "the reply could not be taken apart, so the most this call could cost is counted"),
             "commits": self.commits,
+            "go": self.go,
         }
         stop_because = (f"a reply arrived that this script could not take apart (a problem of the kind "
                         f"{token(kind_of_problem)} in the script). Everything the service sent is saved, whole, and "
@@ -1652,6 +1884,11 @@ class Engine:
                               "store": False if model.developer == "google" else "not a setting of this interface"},
             "settings_not_sent": "no system message or instruction, no temperature or other sampling "
                                  "setting, no thinking or reasoning setting, no tools, no earlier exchange",
+            "default_thinking_level": {
+                "level": model.default_thinking_level,
+                "note": "NOT a setting this script sent. It is what the developer's page says this model does when "
+                        "none is sent.",
+                "page": model.default_thinking_page, "read_on": self.plan.prices_read_on},
             "waits_set_on_this_machine": f"{request.timeout_seconds} seconds for any one piece of the reply; "
                                          f"{HttpsTransport.LONGEST_EXCHANGE_SECONDS} seconds for the whole exchange. "
                                          "Nothing is sent to the service for these.",
@@ -1682,6 +1919,24 @@ class Engine:
         }
 
     # -- writing ----------------------------------------------------------------------------
+
+    def log_call(self, what: str, name: str, checksum: str = "") -> None:
+        """One line in the private log of calls. Before a call, a line that cannot be written stops it."""
+        try:
+            add_to_call_log(self.call_log, f"{what}  {checksum + '  ' if checksum else ''}{name}")
+        except OSError as problem:
+            if what == "sent":
+                raise Refused(f"refused: the log of calls could not be written ({type(problem).__name__}). Nothing was sent.")
+            say(f"  the log of calls could not be written ({type(problem).__name__}). The reply itself is saved.")
+
+    def log_saved(self, saved_as: str, apart: bool) -> None:
+        path = (self.folder / APART if apart else self.folder) / saved_as
+        try:
+            checksum = sha256_hex(path.read_bytes())
+        except OSError as problem:
+            say(f"  the file just written could not be read back ({type(problem).__name__}): {saved_as}")
+            return
+        self.log_call("saved", (APART + "/" if apart else "") + saved_as, checksum)
 
     def write_marker(self, name: str, model: Model, question: str, asking: int, attempt: int,
                      max_tokens: int, most: D, asked_at: datetime.datetime) -> None:
@@ -1800,15 +2055,19 @@ class Engine:
                 if not self.fill_slot(question, asking):
                     raise RunStopped(
                         f"message {question}, asking {asking}, for {name} brought no reply after "
-                        f"{1 + RETRIES_AFTER_A_FAILED_ATTEMPT} tries and is left for the next day. Every message is "
+                        f"{len(self.slot(question, asking))} attempts and is left for the next day. Every message is "
                         "asked once before any is asked again, so this model's run stops for now.")
             say(f" asking {asking} of every message for {name} is complete")
             self.say_faults(asking)
 
     def run_test(self) -> None:
-        """One call, and stop. Refused once any answer to a test is on file for this model."""
-        if any(e.outcome not in NOT_AN_ANSWER for e in self.mine()):
-            raise RunStopped(f"a test answer from {self.model.name} is already on file. One go covers one test.")
+        """One call, and stop. Refused once an ordinary answer is on file, or any answer under this same go."""
+        answered = [e for e in self.mine() if e.outcome not in NOT_AN_ANSWER]
+        if any(e.outcome == REPLY for e in answered):
+            raise RunStopped(f"an ordinary test answer from {self.model.name} is already on file. No second one is needed.")
+        if any(e.go == self.go for e in answered):
+            raise RunStopped(f"a test answer from {self.model.name} is already on file under this go, and it was not an "
+                             "ordinary one. One go covers one test. A second test needs a new go from John.")
         question = self.plan.test_message
         message, limit = self.messages[question], self.plan.length_limit_tokens
         self.check_ceiling(message, limit, False)
@@ -1817,19 +2076,22 @@ class Engine:
         if outcome == WRONG_MODEL:
             raise RunStopped("the service did not report the model named. A session looks with the labels command "
                              "before anything else is asked.")
-        if outcome != REPLY:
+        if outcome != REPLY or stop_because:
             raise RunStopped(stop_because or f"the test did not bring an ordinary reply ({outcome}). It is not repeated "
                                              "by itself. A session looks at it.")
 
     def run_all(self) -> bool:
         """Do what this engine was made for. Returns True if nothing stopped early."""
         clean = True
-        with self.only_one_run():
+        with self.only_one_run(), StopLikeCtrlC():
             # Read again, now that no other run of this model can be writing.
-            self.entries, self.notices = read_folder(self.folder, self.constructed, self.kind,
-                                                     self.most_an_unknown_call_could_cost)
+            check_nothing_vanished(self.folder, self.manifest_path, self.call_log)
+            self.read_what_is_on_file()
             for notice in self.notices:
                 say(f"NOTICE: {notice}")
+            self.stop_at_files_not_read()
+            if not self.manifest_path.exists():    # from the first call on, a missing list means a lost one
+                write_manifest(self.folder, self.manifest_path, self.constructed, self.kind, self.model)
             try:
                 self.run_test() if self.kind == TEST else self.run_model()
             except RunStopped as e:
@@ -1903,7 +2165,7 @@ def fault_lines(folder: pathlib.Path, very_short_words: int, constructed: bool, 
         elif outcome == CUT_OFF_LENGTH:
             fault = f"ended mid-reply | stop reason {reason}, {words} words"
         elif outcome == CUT_OFF_STREAM:
-            fault = f"ended mid-reply | no signal that the reply was complete, {words} words"
+            fault = f"ended mid-reply | no signal that the reply was complete, stop reason {reason}, {words} words"
         elif words == 0:
             fault = f"empty | 0 words, stop reason {reason}"
         elif words < very_short_words:
@@ -1967,21 +2229,100 @@ def write_manifest(folder: pathlib.Path, manifest_path: pathlib.Path, constructe
     return len(rows)
 
 
-def check_manifest(folder: pathlib.Path, manifest_path: pathlib.Path) -> list:
-    """Compare the reply folder with the committed list. Returns the problems, by name only."""
-    listed = {}
-    for line in manifest_path.read_text(encoding="utf-8").splitlines():
-        m = re.fullmatch(r"([0-9a-f]{64})  (\S+)", line)
-        if m:
-            listed[m.group(2)] = m.group(1)
+def listed_files(text: str) -> dict:
+    """{file name: checksum} from the text of a public list."""
+    return {m.group(2): m.group(1) for m in re.finditer(r"^([0-9a-f]{64})  (\S+)$", text, flags=re.M)}
+
+
+def compare_with_folder(folder: pathlib.Path, listed: dict) -> list:
+    """The listed files that are not in the folder exactly as listed, by name only."""
     problems = []
     for name, checksum in sorted(listed.items()):
         path = folder / name
-        if not path.exists():
-            problems.append(f"{name}: listed, and missing from the folder")
-        elif sha256_hex(path.read_bytes()) != checksum:
-            problems.append(f"{name}: differs from its listed checksum")
+        try:
+            if not path.exists():
+                problems.append(f"{name}: listed, and missing from the folder")
+            elif checksum and sha256_hex(path.read_bytes()) != checksum:
+                problems.append(f"{name}: differs from its listed checksum")
+        except OSError as problem:
+            problems.append(f"{name}: listed, and cannot be opened ({type(problem).__name__})")
     return problems
+
+
+def check_manifest(folder: pathlib.Path, manifest_path: pathlib.Path) -> list:
+    """Compare the reply folder with the public list on disk."""
+    return compare_with_folder(folder, listed_files(manifest_path.read_text(encoding="utf-8")))
+
+
+def add_to_call_log(path: pathlib.Path, line: str) -> None:
+    """Add one line. Each starts on a new line, so that one cut short by a crash spoils no other."""
+    if not path.exists() and in_a_repositorys_record(path):
+        raise Refused("refused: the log of calls would be in a repository that does not ignore it")
+    os.makedirs(path.parent, exist_ok=True)
+    handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    with os.fdopen(handle, "ab") as f:
+        f.write(f"\n{line}\n".encode("utf-8"))
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def every_committed_list(path: pathlib.Path) -> dict:
+    """What every committed version of this public list names, on any branch. Reply files never change."""
+    near = path.parent
+    while not near.is_dir():
+        near = near.parent
+    run = lambda *a: subprocess.run(["git", "-C", str(near), *a], capture_output=True, text=True)       # noqa: E731
+    top = run("rev-parse", "--show-toplevel")
+    if top.returncode != 0:
+        return {}
+    repo = pathlib.Path(top.stdout.strip())
+    name = str((near.resolve() / path.relative_to(near)).relative_to(repo.resolve()))
+    listed = {}
+    for commit in git(repo, "log", "--all", "--full-history", "--format=%H", "--", name).split():
+        listed.update(listed_files((file_in_commit(repo, commit, name) or b"").decode("utf-8")))
+    return listed
+
+
+def check_nothing_vanished(folder: pathlib.Path, manifest_path: pathlib.Path, call_log: pathlib.Path,
+                           making_the_list: bool = False) -> None:
+    """Refuse if anything already asked and paid for is not on file as it was.
+
+    The running total comes from the reply folder, so a folder that was moved would look like a
+    round not yet begun. Three records are kept in three places, and each is compared with the
+    folder: the public list as it is on disk; every version of it ever committed; and the private
+    log of calls, which gains a line before each call and after each save. No one of them, and no
+    two, can go missing without the third showing it.
+    """
+    sent, saved = {}, {}
+    if call_log.exists():
+        for line in call_log.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = re.fullmatch(r"sent  (\S+)|saved  ([0-9a-f]{64})  (\S+)", line)
+            if m and m.group(1):
+                sent[f"{MARKERS}/{m.group(1)}"] = ""             # its marker must be there
+            elif m:
+                saved[m.group(3)] = m.group(2)
+    committed = every_committed_list(manifest_path)
+    on_disk = listed_files(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    problems = compare_with_folder(folder, {**sent, **on_disk, **committed, **saved})
+    if problems:
+        raise Refused(f"{len(problems)} file(s) already on record are not in the reply folder as they were. Nothing is asked, "
+                      "because the same messages could be asked and paid for twice. Put the folder back first: "
+                      + "; ".join(problems[:3]) + (" ..." if len(problems) > 3 else ""))
+    begun = sent or saved or committed or any(NAME.fullmatch(p.name) for sub in (folder, folder / APART, folder / MARKERS)
+                                              if sub.is_dir() for p in sub.iterdir()
+                                              if manifest_model(manifest_path) in p.name)
+    if begun and not manifest_path.exists() and not making_the_list:
+        raise Refused("calls have been made and their public list of names and checksums is missing. Nothing is asked. Bring "
+                      f"{manifest_path.name} back from git, or write it again with the manifest command")
+    if begun and not call_log.exists() and not making_the_list:
+        raise Refused("calls have been made and the private log of them is missing. Nothing is asked. Put it back, or run "
+                      "the manifest command, which writes it again from the reply folder once every listed file is there")
+
+
+def manifest_model(manifest_path: pathlib.Path) -> str:
+    """The model a public list is for, as it stands between underscores in a reply file's name."""
+    m = re.search(r"((?:claude|gemini)-[a-z0-9.\-]+?)(?:-test)?\.md$", manifest_path.name)
+    return f"__{m.group(1)}__" if m else "__"
 
 
 class RealWorld:
@@ -1990,6 +2331,19 @@ class RealWorld:
 
     def sleep(self, seconds: int) -> None:
         time.sleep(seconds)
+
+
+def when_to_ask_again(value: str | None, now: datetime.datetime) -> datetime.datetime | None:
+    """The time a `retry-after` header gives: a number of seconds, or a date. None if there is none."""
+    if not value:
+        return None
+    try:
+        if re.fullmatch(r"\s*\d{1,7}(\.\d+)?\s*", value):
+            return now + datetime.timedelta(seconds=float(value))
+        at = email.utils.parsedate_to_datetime(value)
+        return (at if at.tzinfo else at.replace(tzinfo=datetime.timezone.utc)).astimezone(datetime.timezone.utc)
+    except (ValueError, TypeError, OverflowError):
+        return None
 
 
 def read_key(model: Model) -> Secret:
@@ -2054,7 +2408,8 @@ def show(paths: Paths, plan: Plan, models: list, today: datetime.date) -> bool:
             say(f"  checks before the {kind}:" if kind == TEST else "  checks before the round (those that differ from the test's):")
             for label, ok, detail in results:
                 every = every and ok
-                if kind == TEST or label.startswith("John's spending go"):
+                if kind == TEST or label.startswith("John's spending go") or "the round is missing" in label \
+                        or label.startswith("an ordinary reply"):
                     say(f"    [{'pass' if ok else 'FAIL'}] {label}" + (f"\n           {detail}" if detail else ""))
         is_set = bool(os.environ.get(model.key_variable))
         say(f"    [{'pass' if is_set else 'FAIL'}] the environment variable {model.key_variable} is set "
@@ -2102,7 +2457,13 @@ def look(paths: Paths, plan: Plan, command: str, kind: str, folder: pathlib.Path
     for model in plan.models:
         path = paths.manifest(plan, model, kind)
         if command == "manifest":
+            log = paths.call_log(plan, model, kind)
+            check_nothing_vanished(folder, path, log, making_the_list=True)
             say(f"{write_manifest(folder, path, False, kind, model)} file(s) listed in {path}")
+            if not log.exists():
+                for name, checksum in listed_files(path.read_text(encoding="utf-8")).items():
+                    marker = name.startswith(MARKERS + "/")
+                    add_to_call_log(log, f"sent  {name[len(MARKERS) + 1:]}" if marker else f"saved  {checksum}  {name}")
         elif not path.exists():
             say(f"{model.name}: no public list yet")
         else:
@@ -2128,6 +2489,9 @@ def main(argv=None) -> int:
     p = sub.add_parser("run", help="ask the round of one model. Needs John's go for the round")
     p.add_argument("--model", required=True)
     p.add_argument("--stop-after", type=int, metavar="N", help="make at most N calls, then stop")
+    for p in sub.choices["run"], sub.choices["test"]:
+        p.add_argument("--ask-again-despite", action="append", default=[], metavar="FILE",
+                       help="a half-written reply file a session has looked at, whose answer is lost")
     for name, text in (("faults", "list faulty reply files by name, fault and count, never their words"),
                        ("labels", "list every attempt with the service's labels, never the reply's words"),
                        ("manifest", "write the public lists of file names and checksums"),
@@ -2169,13 +2533,15 @@ def main(argv=None) -> int:
             return 2
         engine = Engine(plan=plan, model=model, kind=kind, messages=learned["messages"], folder=folder_for(plan, kind),
                         transport=HttpsTransport(key), world=world, key=key, mode="real", commits=learned["commits"],
-                        manifest_path=paths.manifest(plan, model, kind), go=learned["go"], stop_after=stop_after)
+                        manifest_path=paths.manifest(plan, model, kind), go=learned["go"], test_reply=learned.get("test_reply"),
+                        call_log=paths.call_log(plan, model, kind), stop_after=stop_after,
+                        ask_again_despite=tuple(args.ask_again_despite))
         return 0 if engine.run_all() else 3
     except Refused as e:
         say(f"REFUSED. {e}")
         return 2
     except KeyboardInterrupt:
-        say("STOPPED by hand (Ctrl-C). Files already written stay. If a call was on its way and its file "
+        say("STOPPED by hand, by a kill or by the window closing. Files already written stay. If a call was on its way and its file "
             "was not written, the next start counts it at the most it could cost. Run the same command "
             "again to carry on.")
         return 130
