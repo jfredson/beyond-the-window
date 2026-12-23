@@ -43,7 +43,7 @@ Every command is run from the top folder of the repository. Nothing before step 
    python3 -I asking/build_messages.py --write
    ```
 
-2. **Rehearse,** after any change to the script, the plan or the rehearsal. It takes about half a
+2. **Rehearse,** after any change to the script, the plan or the rehearsal. It takes under a
    minute.
 
    ```bash
@@ -110,9 +110,13 @@ Every command is run from the top folder of the repository. Nothing before step 
    caffeinate -i python3 -I asking/asking.py run --model gemini-4-carbon
    ```
 
-   The same command carries on after Ctrl-C, a closed window, a lost connection, an error that has
+   The `run` command carries on, when it is given again, after Ctrl-C, a closed window, a lost connection, an error that has
    been fixed, or a day's tries used up. **It does not carry on by itself after a wrong model name, a
    stop at the ceiling, or a missing or unreadable file.** The table below says what each needs.
+
+   The `test` command is different, because one go covers one test. If the window was closed or the
+   connection lost after part of an answer had come, that was the test, and another needs a new go. If
+   nothing of an answer had come, the same command may be given again under the same go.
 
 9. **Look at what is on file:** `labels`, `faults` (empty, very short or cut-off answers, by name and
    count), `check-manifest` (whether any saved file has changed). Each run writes a public list of
@@ -131,7 +135,7 @@ There is one go for each model's test and one for each model's round, four in al
 words as a quotation with a block directly under it:
 
 ````markdown
-> Go for the test at commit abc1234. Anthropic, one test message, up to $1.50.
+> Go for the test at commit abc1234. Anthropic, one test message, up to $2.75.
 
 ```still-asking-go
 kind = "test"
@@ -139,8 +143,8 @@ round = "2026-12-first-round"
 model = "claude-fable-5-2"
 date = "2026-12-26"
 commit = "abc1234"
-ceiling_usd = "1.50"
-johns_words = "Anthropic, one test message, up to $1.50"
+ceiling_usd = "2.75"
+johns_words = "Anthropic, one test message, up to $2.75"
 ```
 ````
 
@@ -154,7 +158,9 @@ block and its quotation out of the record, because two for the same thing are re
 
 **A second session reads each go before it is used.** No code can judge the quotation: whether John
 said it, whether it says yes, or whether he has since changed his mind. The script would accept
-"I say no to" in front of the right words.
+"I say no to" in front of the right words. Look for bare numbers too: it reads a number as money only
+with a dollar sign or a word such as "dollars" beside it, so it would accept "up to $30.00 and another
+50". A go counts as a new one only if its commit, its date or John's words differ from the last.
 
 ## What each refusal means
 
@@ -168,7 +174,7 @@ said it, whether it says yes, or whether he has since changed his mind. The scri
 | must be equal | The plan's ceiling and John's figure differ | Change the plan to his figure, rehearse and commit. His go must name a commit with that plan |
 | not the same now as in the commit John's go names | The plan or the messages changed after his go | Ask again |
 | changed since the rehearsal that passed | The rehearsal was run on another version of the script, the plan or itself | Rehearse and commit the result |
-| no ordinary reply to a test message is on file | The round needs a whole answer to the test from that model first | Send the test. If the test's answer was cut off, blocked or empty, a second test needs a new go, and most likely a higher ceiling for the test in the plan, because the first test's cost still counts against it |
+| no ordinary reply to a test message is on file | The round needs a whole answer to the test from that model first | Send the test. If the test's answer was cut off, blocked or empty, a second test needs a new go. The proposed test ceilings, $2.75 and $1.40, leave room for two tests at the most each could cost, and no third |
 | file(s) already on record are not in the reply folder as they were | Answers already paid for are missing, changed or unreadable, or the whole folder was moved | Put the folder back. Nothing is asked until every file on record is there |
 | the public list, or the private log of calls, is missing | One of the three records of what was asked is gone | Bring the list back from git, or run the `manifest` command, which writes either again if every file still on record is there |
 | on file and cannot be opened | The file may hold a whole answer | Check permissions, and that iCloud has brought the file back. No command skips this |
@@ -184,7 +190,7 @@ And once a run has started:
 | the next call could pass the ceiling, or the first time through cost too much for the rest | Running it again stops again. John decides whether to raise the ceiling, which is a change to the plan, a new rehearsal and new goes |
 | the service did not report the model named | The answer is kept apart, and running it again stops again. A session looks at the name with `labels`. See "Correcting a model's name" below |
 | status 400, 401, 402, 403 or 404 | Fix what the line says, and run the same command again the same day |
-| left for the next day | Four tries a minute apart brought no answer, or seven over 68 minutes if the service said it was busy. Run it again the next day |
+| left for the next day | Four tries a minute apart brought no answer, or seven over 68 minutes if the service said it was busy. Or an overload was reported twice in one day inside a reply that had begun, which is counted at the most it could cost. Run it again the next day |
 | the service asked for a wait of more than an hour | Run the same command again after that |
 | the service reported more tokens than this call allowed | The larger figure is counted. A session compares the developer's billing page with the total first |
 | a reply could not be taken apart | Everything received is saved. A session looks at the script before going on |
@@ -206,6 +212,11 @@ not yet begun, and be paid for twice. The script therefore keeps two other recor
 the public list in `asking/reply-checksums/`, and a private log of calls under `docs/private/`. Before
 any call it compares the folder with both, and with every version of the list ever committed.
 
+A crash can cut a line short in either record. The script then says so and carries on, if the file that
+line was about is in the folder: a marker is always saved before its line in the log is begun, and a
+call is made only once that line is whole. A marker with no answer is counted at the most its call
+could cost.
+
 ## What happens to each kind of answer
 
 - **An ordinary answer** is one the service ended with `end_turn` (Anthropic) or `STOP` (Google). It
@@ -218,7 +229,8 @@ any call it compares the folder with both, and with every version of the list ev
   sealed capture's.
 - **No answer at all:** tried again up to three times, a minute apart. If the service says it is
   overloaded or being asked too fast, up to six times, after 1, 2, 5, 10, 20 and 30 minutes. A wait
-  the service asks for itself is obeyed. Each try is checked against the ceiling first.
+  the service asks for itself is obeyed. An overload reported inside a reply that has already begun
+  is counted at its full possible cost, so a model gets two of those a day and no more. Each try is checked against the ceiling first.
 
 Every record also says how much the model thinks by default ("high" for Claude Fable 5.2, "medium" for
 Gemini 4 Carbon), as read on the developer's page on 2026-12-23. It is not a setting that was sent.
