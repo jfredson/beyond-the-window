@@ -22,5 +22,5 @@ message      longest runs of 4   of   nearest    uncommon
 10-forward         3         0   85   none         11 of 34
 10-reversed        3         0   85   none         11 of 34
 11                 5         4   49   q01 (3)       5 of 15
-12                86       382 1171   q10 (83)     88 of 224   holds all ten by design
+12                59       367 1191   q10 (68)     82 of 218   holds all ten by design
 opening note      16        17  186   old note (17)   28 of 67   compared with the earlier opening note

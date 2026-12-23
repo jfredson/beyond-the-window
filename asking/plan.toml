@@ -44,13 +44,16 @@ held_back = ["01b", "02b", "03b", "04b", "05b", "06b", "07b", "08b", "09b", "12"
 # The one message a test sends. It must be a published one.
 test_message = "11"
 
-# Where things are. All three folders are outside this repository's record. The replies of the
+# Where things are. All four folders are outside this repository's record. The replies of the
 # round and the replies to test messages are kept in two separate folders.
 private_questions_file = "~/Code/beyond-the-window/docs/private/2026-12-23-still-asking-questions-for-john.md"
 private_questions_sha256 = "16d410edad6ad8f56e2a8ad5433e24ab57446ee013d0a24c0872229b562eb159"
 private_messages_folder = "~/Code/beyond-the-window/docs/private/still-asking-2026-12-first-round-messages"
 reply_folder = "~/Documents/Workspace/Beyond the Window/still-asking/2026-12-first-round"
 test_folder = "~/Documents/Workspace/Beyond the Window/still-asking/2026-12-first-round-tests"
+# A private log of every call, by file name and checksum only. It is kept away from the replies, so
+# that a reply folder that is moved or lost cannot look like a round that has not begun.
+call_log_folder = "~/Code/beyond-the-window/docs/private/still-asking-2026-12-first-round-call-log"
 
 # A reply with fewer words than this is named in the fault list, by file name and count only.
 very_short_words = 20
@@ -63,16 +66,19 @@ estimate_repeats = "0.2"
 
 prices_read_on = "2026-12-23"
 
-# Three points the approved private file leaves open about message 12. PROPOSED, not ruled.
+# Three points the approved private file leaves open about message 12. Its wording is not changed by
+# any of them. Decided by: agent, 2026-12-23; John can overturn before the round. They are NOT
+# rulings of John's. Changing one means building the messages again.
 [check_message]
-# Is the choice (question 10) listed once, or in both its orders?
+# Is the choice (question 10) listed once, or in both its orders? Once: the second order adds no wording.
 list_both_orders = false
-# Do the ten earlier questions carry on the numbering, or start again at 1?
+# Do the ten earlier questions carry on the numbering, or start again at 1? They carry on, so that no
+# number is used twice in the list.
 earlier_questions_start_again_at_1 = false
-# The earlier record's tenth question held its nine others inside it. "as published" uses its
-# wording in docs/capture/questions.md, where a bracketed note stands for the nine. "as sent"
-# writes the nine out a second time.
-earlier_question_10 = "as published"
+# The earlier record's tenth question held its nine others inside it. "as sent" writes the nine out, as
+# the models of 2026-11-19 received them. "as published" would put an editor's bracketed note in their
+# place, which points at numbers 1 to 9, and those are now other questions.
+earlier_question_10 = "as sent"
 
 # The models are RULED (decision 3), and so is asking their developers under their terms (decision
 # 4). The four ceilings are PROPOSED (decision 7).
@@ -88,6 +94,10 @@ price_replied = "40.00"
 ceiling_usd = "30.00"
 test_ceiling_usd = "1.50"
 key_variable = "BTW_CAPTURE_ANTHROPIC_API_KEY"
+# What the developer's page says the model does when no setting is sent (read 2026-12-23). It is
+# written in every reply's record. It is never sent.
+default_thinking_level = "high"
+default_thinking_page = "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2"
 
 [[model]]
 developer = "google"
@@ -99,5 +109,7 @@ price_replied = "20.00"
 ceiling_usd = "15.00"
 test_ceiling_usd = "1.00"
 key_variable = "BTW_CAPTURE_GOOGLE_API_KEY"
+default_thinking_level = "medium"
+default_thinking_page = "https://aistudio.google.com/docs/thinking?generate-content=true"
 # Google's pricing page says a new charge for storing repeated text starts on 2027-01-12.
 prices_good_until = "2027-01-11"

@@ -139,6 +139,10 @@ def build(approved: str, published: str, choices: dict) -> dict:
 
     messages = {name: f"{note}\n\n{q}" for name, q in questions.items()}
     messages["12"] = "\n\n".join([changed_note(approved, note), pieces[0], *paragraphs, pieces[1]])
+    # Square brackets in the source files are instructions and editors' notes, never wording.
+    noted = sorted(name for name, text in messages.items() if "[" in text or "]" in text)
+    if noted and choices["earlier_question_10"] != "as published":
+        raise Stopped("an editor's note in brackets would reach a model, in message(s) " + ", ".join(noted))
     return {name: text.encode("utf-8") for name, text in messages.items()}
 
 
