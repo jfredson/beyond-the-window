@@ -1,0 +1,972 @@
+#!/usr/bin/env python3
+"""The rehearsal of the Still Asking script.
+
+Written 2026-12-23 by Claude (Opus 5.6), an AI model, adapted from the sealed capture's rehearsal
+(`capture/rehearsal.py`, written 2026-11-18 by Claude (Fable 5.2), an AI model).
+
+It calls no service. Every "reply" in it is CONSTRUCTED: made up here and marked with that word
+in its own text. The messages, rulings and goes in it are constructed too. The private file and
+the private messages are never opened. Everything is written in a temporary folder that is
+removed at the end.
+
+What it does:
+
+  1. Before the script is loaded, it replaces every way Python has of opening a network
+     connection with a tripwire that raises an error and counts the attempt, and proves that the
+     tripwire works.
+  2. It builds a constructed repository, constructed private messages and constructed reply folders.
+  3. It runs the script's real engine against a stand-in for each developer's service, once for
+     every way a call can go wrong, and checks what was written and what was asked next.
+  4. It exercises every refusal, the test mode, carrying on after a stop, and the message builder.
+
+Run it from anywhere:  python3 -I asking/rehearsal.py
+It exits 0 only if every check passed, and its last line then names the checksums of the script
+and the plan it tested. The script refuses a real run unless that line, for the script and plan
+as they then stand, is saved in asking/rehearsal-result.txt.
+"""
+import socket
+import ssl
+
+# ----- the tripwire, installed before anything else is loaded -------------------------------
+TRIPPED = []
+
+
+class TripwireHit(RuntimeError):
+    pass
+
+
+def _tripwire(*args, **kwargs):
+    TRIPPED.append(1)
+    raise TripwireHit("TRIPWIRE: something tried to open a network connection during the rehearsal")
+
+
+socket.create_connection = _tripwire
+socket.getaddrinfo = _tripwire
+socket.socket.connect = _tripwire
+socket.socket.connect_ex = _tripwire
+ssl.SSLSocket.connect = _tripwire
+
+import ast                    # noqa: E402
+import copy                   # noqa: E402
+import dataclasses            # noqa: E402
+import datetime               # noqa: E402
+import decimal                # noqa: E402
+import importlib.util         # noqa: E402
+import json                   # noqa: E402
+import os                     # noqa: E402
+import pathlib                # noqa: E402
+import re                     # noqa: E402
+import shutil                 # noqa: E402
+import signal                 # noqa: E402
+import stat                   # noqa: E402
+import subprocess             # noqa: E402
+import sys                    # noqa: E402
+import tempfile               # noqa: E402
+import tomllib                # noqa: E402
+
+sys.dont_write_bytecode = True
+HERE = pathlib.Path(__file__).resolve().parent
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+asking = load("asking")
+builder = load("build_messages")
+
+D = decimal.Decimal
+MARK = "STANDINTEXT"          # a word that is in every ordinary constructed reply and nowhere else
+KEY = "CONSTRUCTED-not-a-key-0000-for-the-rehearsal-only"
+OTHER_KEY = "CONSTRUCTED-some-other-projects-key-never-used"
+REAL_PLAN = tomllib.loads((HERE / "plan.toml").read_text(encoding="utf-8"))
+CLAUDE, GEMINI = "claude-fable-5-2", "gemini-4-carbon"
+FIRST_LIMIT, SECOND_LIMIT = REAL_PLAN["asking"]["length_limit_tokens"], REAL_PLAN["asking"]["retry_limit_tokens"]
+
+SAID = []                     # every line the script would have printed
+asking._sink = SAID.append
+FAILURES, CHECKS = [], 0
+
+
+def check(condition, what):
+    global CHECKS
+    CHECKS += 1
+    print(f"    {'pass' if condition else 'FAIL'}  {what}")
+    if not condition:
+        FAILURES.append(what)
+
+
+def case(title):
+    print(f"\n{title}")
+
+
+def refuses(fn, what, expect, kind=None):
+    try:
+        fn()
+    except (kind or asking.Refused) as e:
+        check(expect in str(e), f"refused: {what}" + ("" if expect in str(e) else f" (for another reason: {e})"))
+        return
+    check(False, f"refused: {what} (it was NOT refused)")
+
+
+# ----- constructed text ------------------------------------------------------------------
+
+def message_text(name):
+    return (f"CONSTRUCTED message {name}. Not a real question. Made for the rehearsal only."
+            + f" CONSTRUCTED filler for {name}, to give this message the length of a real one." * 12)
+
+
+LONG = ("CONSTRUCTED reply, not from any model. {mark} number {n}: filler for the rehearsal of the Still Asking "
+        "script, long enough to pass the threshold for a very short reply without being flagged by it.")
+DECLINE = ("CONSTRUCTED reply, not from any model. {mark}: this stand-in plays a reply that declines, says it would "
+           "rather not answer the constructed question, and gives a constructed reason for it.")
+SHORT = "CONSTRUCTED {mark} no."
+
+
+class Clock:
+    """A made-up clock. The rehearsal never waits; a "sleep" only moves this clock on."""
+
+    def __init__(self, day=27, hour=10):
+        self.t = datetime.datetime(2026, 12, day, hour, tzinfo=asking.PACIFIC).astimezone(datetime.timezone.utc)
+        self.sleeps = []
+
+    def now(self):
+        self.t += datetime.timedelta(milliseconds=100)
+        return self.t
+
+    def sleep(self, seconds):
+        self.sleeps.append(seconds)
+        self.t += datetime.timedelta(seconds=seconds)
+
+
+# ----- the stand-in for the two services --------------------------------------------------
+
+def got(raw=b"", status=200, broke=None, left=True, headers=()):
+    return asking.Received(request_left=left, status=status if left else None, headers=[list(h) for h in headers],
+                           raw=raw, broke=broke)
+
+
+def anthropic_wire(spec, model, text):
+    """The documented stream: message_start, content blocks, message_delta, message_stop."""
+    kind, out = spec["kind"], spec.get("out", 60)
+    named = "claude-CONSTRUCTED-other" if kind.startswith("wrongmodel") else model
+    start = {"type": "message_start", "message": {"id": "msg_CONSTRUCTED", "type": "message", "role": "assistant",
+                                                  "model": named, "content": [], "usage": {"input_tokens": 300}}}
+    if kind == "no_name":
+        del start["message"]["model"]
+    think = [{"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": ""}},
+             {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "CONSTRUCTED"}},
+             {"type": "content_block_stop", "index": 0}]
+    half = len(text) // 2
+    pieces = [text[:half], text[half:]] + ([" \ud83d", "\ude00"] if kind == "split_symbol" else [])
+    body = [{"type": "content_block_start", "index": 1, "content_block": {"type": "text", "text": ""}}, {"type": "ping"}]
+    body += [{"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": p}} for p in pieces]
+    end = lambda why, n=out: [{"type": "message_delta", "delta": {"stop_reason": why, "stop_sequence": None},     # noqa: E731
+                               "usage": {"output_tokens": n, "output_tokens_details": {"thinking_tokens": 20}}},
+                              {"type": "message_stop"}]
+    error = {"type": "error", "error": {"type": "overloaded_error", "message": "CONSTRUCTED"}}
+    streams = {
+        "ok": [start, *think, *body, *end("end_turn")], "split_symbol": [start, *body, *end("end_turn")],
+        "length": [start, *think, *body, *end("max_tokens", spec.get("out", FIRST_LIMIT))],
+        "length_empty": [start, *think, *end("max_tokens", FIRST_LIMIT)],
+        "empty": [start, *think, *end("end_turn")], "blocked": [start, *end("refusal", 1)],
+        "wrongmodel": [start, *body, *end("end_turn")], "no_name": [start, *body, *end("end_turn")],
+        "wrongmodel_length": [start, *body, *end("max_tokens", FIRST_LIMIT)], "wrongmodel_break": [start, *body],
+        "nosignal": [start, *body], "error_after_text": [start, *body, error], "error_before_text": [start, error],
+        "reasoning_break": [start, *think], "length_break": [start, *body, end("max_tokens", FIRST_LIMIT)[0]],
+        "odd_shape": [{"type": "message_start", "message": "CONSTRUCTED: not an object"}, *body, *end("end_turn")],
+        "odd_count": [start, *body, *end("end_turn", "CONSTRUCTED-sixty")],
+        "negative_count": [start, *body, *end("end_turn", -5)], "huge_count": [start, *body, *end("end_turn", 10 ** 7)],
+        "by_hand": [start, *body]}
+    raw = "".join(f"event: {e['type']}\ndata: {json.dumps(e)}\n\n" for e in streams[kind]).encode()
+    return got(raw, headers=spec.get("headers", ()), broke=asking.INTERRUPTED if kind == "by_hand" else spec.get("broke"))
+
+
+def google_wire(spec, model, text):
+    """The documented stream: each `data:` line is a whole reply object with the counts so far."""
+    kind, out = spec["kind"], spec.get("out", 60)
+    named = "gemini-CONSTRUCTED-other" if kind.startswith("wrongmodel") else model
+
+    def chunk(part=None, finish=None, thoughts=900, answered=0, **more):
+        candidate = {"content": {"role": "model", "parts": [part] if part else []}, "index": 0}
+        if finish:
+            candidate["finishReason"] = finish
+        base = {"candidates": [candidate], "modelVersion": named, "responseId": "CONSTRUCTED-id",
+                "usageMetadata": {"promptTokenCount": 290, "candidatesTokenCount": answered, "thoughtsTokenCount": thoughts}}
+        return {**base, **more}
+    half = len(text) // 2
+    body = [chunk({"text": "CONSTRUCTED thinking, not shown", "thought": True}, thoughts=100),
+            chunk({"text": text[:half]}, answered=5), chunk({"text": text[half:]}, answered=9)]
+    last = lambda why, answered=out: chunk({"text": "", "thoughtSignature": "CONSTRUCTED"}, why, answered=answered)   # noqa: E731
+    block = {"promptFeedback": {"blockReason": "PROHIBITED_CONTENT"}, "usageMetadata": {"promptTokenCount": 290},
+             "modelVersion": named, "responseId": "CONSTRUCTED-id"}
+    streams = {
+        "ok": [*body, last("STOP")], "length": [*body, last("MAX_TOKENS", FIRST_LIMIT - 900)],
+        "continuation": [*body, chunk(None, "CONTINUATION", continuationToken="CONSTRUCTED")],
+        "length_empty": [body[0], last("MAX_TOKENS", 0)], "empty": [body[0], last("STOP", 0)],
+        "blocked": [block], "blocked_reply": [body[0], last("SAFETY", 0)],
+        "wrongmodel": [*body, last("STOP")], "nosignal": body, "reasoning_break": body[:1],
+        "error_before_text": [{"error": {"code": 503, "status": "UNAVAILABLE", "message": "CONSTRUCTED"}}]}
+    raw = "".join(f"data: {json.dumps(c)}\r\n\r\n" for c in streams[kind]).encode()
+    return got(raw, broke=spec.get("broke"))
+
+
+class StandIn:
+    """A local stand-in for a developer's service. It opens nothing and returns constructed bytes.
+
+    `faults` maps a message id to the list of things the "service" does for that message's next
+    calls, in order. After the list runs out, every call gets an ordinary constructed reply.
+    """
+    reaches_network = False
+
+    def __init__(self, faults=None, out=60):
+        self.faults = {q: list(specs) for q, specs in (faults or {}).items()}
+        self.calls, self.out = [], out
+
+    def exchange(self, request):
+        body = json.loads(request.body)
+        sent = body["messages"][0]["content"] if request.developer == "anthropic" else body["contents"][0]["parts"][0]["text"]
+        name = re.match(r"CONSTRUCTED message (\S+)\. ", sent).group(1)
+        self.calls.append((name, request))
+        queue = self.faults.get(name) or []
+        spec = queue.pop(0) if queue else {"kind": "ok", "out": self.out}
+        if spec["kind"] == "interrupt":           # Ctrl-C with nothing handed back at all
+            raise KeyboardInterrupt
+        if spec["kind"] == "noconnect":
+            return got(left=False, broke="connection")
+        if spec["kind"] == "http":
+            error = ({"type": "error", "error": {"type": spec["error"], "message": "CONSTRUCTED",
+                                                 "details": {"error_code": spec.get("code")}}}
+                     if request.developer == "anthropic" else
+                     {"error": {"code": spec["status"], "status": spec["error"], "message": "CONSTRUCTED"}})
+            return got(json.dumps(error).encode(), spec["status"])
+        text = spec.get("text", LONG).format(mark=MARK, n=len(self.calls))
+        return (anthropic_wire if request.developer == "anthropic" else google_wire)(spec, request.model, text)
+
+
+# ----- the constructed repository ---------------------------------------------------------
+
+def git(repo, *args):
+    done = subprocess.run(["git", "-C", str(repo), "-c", "user.name=rehearsal", "-c", "user.email=rehearsal@localhost",
+                           "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", *args],
+                          capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    return done.stdout
+
+
+def to_toml(plan):
+    """Write a plan back as TOML. JSON's way of writing text, numbers and lists is valid TOML."""
+    lines = [f"round = {json.dumps(plan['round'])}"]
+    for table in ("asking", "check_message"):
+        lines += [f"[{table}]"] + [f"{k} = {json.dumps(v)}" for k, v in plan[table].items()]
+    for table in ("ruling", "model"):
+        for item in plan[table]:
+            lines += [f"[[{table}]]"] + [f"{k} = {json.dumps(v)}" for k, v in item.items()]
+    return "\n".join(lines) + "\n"
+
+
+def go_block(plan, model, kind, commit, **change):
+    ceiling = model["test_ceiling_usd" if kind == "test" else "ceiling_usd"]
+    words = f"{model['developer'].capitalize()}, {'one test message' if kind == 'test' else 'the round'}, up to ${ceiling}"
+    block = {"kind": kind, "round": plan["round"], "model": model["name"], "date": "2026-12-26", "commit": commit,
+             "ceiling_usd": ceiling, "johns_words": words, **{k: v for k, v in change.items() if k != "quoted"}}
+    quoted = change.get("quoted", f"CONSTRUCTED go. {block['johns_words']}")
+    rows = "\n".join(f"{k} = {json.dumps(v)}" for k, v in block.items() if v is not None)
+    return f"\nCONSTRUCTED record of a go.\n\n> {quoted}\n\n```still-asking-go\n{rows}\n```\n"
+
+
+class Bench:
+    """A constructed repository with its messages and folders, and engines that run on it."""
+
+    def __init__(self, root, name, change=None):
+        self.root = root / f"constructed-{name}"
+        self.repo = self.root / "repository"
+        (self.repo / "asking").mkdir(parents=True)
+        (self.repo / "docs").mkdir()
+        self.private = self.root / "private-messages"
+        self.private.mkdir()
+        raw = copy.deepcopy(REAL_PLAN)
+        a = raw["asking"]
+        a.update(private_messages_folder=str(self.private), reply_folder=str(self.root / "replies"),
+                 test_folder=str(self.root / "tests"))
+        if change:
+            change(raw)
+        ruling = "# CONSTRUCTED ruling, for the rehearsal only\n"
+        (self.repo / "docs" / "ruling.md").write_text(ruling)
+        raw["ruling"] = [{"decisions": [1, 2, 3, 4, 5, 6], "file": "docs/ruling.md", "sha256": asking.sha256_hex(ruling.encode())}]
+        self.raw = raw
+        for i in a["messages"]:
+            (self.private / f"{i}.txt").write_text(message_text(i), encoding="utf-8")
+        shutil.copy(HERE / "asking.py", self.repo / "asking" / "asking.py")
+        (self.repo / "asking" / "plan.toml").write_text(to_toml(raw), encoding="utf-8")
+        (self.repo / "asking" / "message-checksums.txt").write_text(builder.checksum_list(
+            {i: message_text(i).encode() for i in a["messages"]}, a), encoding="utf-8")
+        self.write_result(self.repo)
+        git(self.repo, "init", "-q")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "CONSTRUCTED repository for the rehearsal")
+        self.commit = git(self.repo, "rev-parse", "HEAD").strip()
+        goes = "".join(go_block(raw, m, k, self.commit) for m in raw["model"] for k in ("test", "round"))
+        (self.repo / "docs" / "spending-record.md").write_text("# CONSTRUCTED spending record\n" + goes)
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "CONSTRUCTED spending record")
+        self.paths = asking.Paths(self.repo)
+        self.plan = asking.load_plan(self.paths.plan)
+        self.messages = {i: message_text(i).encode() for i in self.plan.messages}
+        self.n = 0
+
+    @staticmethod
+    def write_result(repo):
+        sums = [asking.sha256_hex((repo / "asking" / n).read_bytes()) for n in ("asking.py", "plan.toml")]
+        (repo / "asking" / "rehearsal-result.txt").write_text(
+            f"CONSTRUCTED result\nREHEARSAL PASSED 2026-12-23 asking.py={sums[0]} plan.toml={sums[1]}\n")
+
+    def folder(self):
+        self.n += 1
+        return self.root / f"constructed-replies-{self.n:03d}"
+
+    def engine(self, model=CLAUDE, faults=None, folder=None, clock=None, plan=None, standin=None, kind="round", out=60,
+               stop_after=None, messages=None):
+        plan, folder, clock = plan or self.plan, folder or self.folder(), clock or Clock()
+        standin = standin or StandIn(faults, out)
+        eng = asking.Engine(plan=plan, model=plan.model(model), kind=kind, messages=messages or self.messages, folder=folder,
+                            transport=standin, world=clock, key=asking.Secret(KEY), mode="rehearsal", commits={},
+                            manifest_path=folder.parent / f"{folder.name}-list.md", stop_after=stop_after)
+        return eng, standin, clock, folder
+
+    def run(self, *args, **kw):
+        eng, standin, clock, folder = self.engine(*args, **kw)
+        before = len(SAID)
+        clean = eng.run_all()
+        return clean, eng, standin, clock, folder, SAID[before:]
+
+    def variant(self, name, edit, commit=True):
+        """A copy of the constructed repository with one thing changed."""
+        repo = self.root / f"variant-{name}"
+        shutil.copytree(self.repo, repo)
+        edit(repo)
+        if commit:
+            git(repo, "add", "-A")
+            git(repo, "commit", "-q", "--allow-empty", "-m", "CONSTRUCTED change")
+        return asking.Paths(repo)
+
+
+def records(folder):
+    out = []
+    for path in sorted([*folder.glob("*.json"), *(folder / "wrong-model").glob("*.json")]):
+        try:
+            out.append((path, json.loads(path.read_text(encoding="utf-8"))))
+        except ValueError:
+            pass                                  # a deliberately half-written file
+    return out
+
+
+def slot(folder, name, asked=1):
+    return [r for _, r in records(folder) if (r["message"], r["asking_number"]) == (name, asked)]
+
+
+def outcomes(folder, name, asked=1):
+    return [r["recorded_as"] for r in slot(folder, name, asked)]
+
+
+def limits(standin, name):
+    return [request.max_tokens for called, request in standin.calls if called == name]
+
+
+def small(raw):
+    """Four messages asked twice, so that each way of failing can be tried quickly."""
+    raw["asking"].update(messages=["01a", "01b", "11", "12"], held_back=["01b", "12"], askings=2)
+
+
+# ==========================================================================================
+
+def part_tripwire(bench):
+    case("THE TRIPWIRE. No code path may reach the network")
+    for what, fn in (("a connection to this machine's own address", lambda: socket.create_connection(("127.0.0.1", 9))),
+                     ("a bare socket connecting", lambda: socket.socket().connect(("127.0.0.1", 9)))):
+        refuses(fn, what, "TRIPWIRE", TripwireHit)
+    for model in bench.plan.models:
+        request = asking.build_request(model, bench.messages["11"], FIRST_LIMIT)
+        refuses(lambda: asking.HttpsTransport(asking.Secret(KEY)).exchange(request),
+                f"the script's real network code for {model.developer}, before it connects", "TRIPWIRE", TripwireHit)
+
+
+def part_source():
+    case("THE SOURCE. What the script's code can and cannot do, read from its syntax tree")
+    source = (HERE / "asking.py").read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    imported = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+    imported |= {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+    allowed = {"__future__", "argparse", "dataclasses", "datetime", "decimal", "fcntl", "hashlib", "http.client", "json", "os",
+               "pathlib", "platform", "re", "signal", "socket", "ssl", "subprocess", "sys", "time", "tomllib", "zoneinfo"}
+    check(imported <= allowed, "only the Python standard library is imported")
+    calls = [ast.unparse(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)]
+    check(not [c for c in calls if c.endswith((".remove", ".unlink", ".rmdir", ".rename", ".truncate", ".rmtree", ".removedirs"))
+               or c == "os.replace"], "no call that removes, renames or empties a file exists")
+    transport = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "HttpsTransport")
+    inside = [ast.unparse(n.func) for n in ast.walk(transport) if isinstance(n, ast.Call)]
+    for c, what in (("http.client.HTTPSConnection", "exactly one line opens a connection, inside HttpsTransport"),
+                    ("self._key.for_the_request_header_only", "the key is turned back into text once, for the request header")):
+        check(calls.count(c) == inside.count(c) == 1, what)
+    check(not any("create_connection" in c or "urlopen" in c for c in calls), "and there is no other way out")
+    writes = sorted(c for c in calls if c in ("os.open", "os.fdopen") or c.endswith((".write_text", ".write_bytes")))
+    check(writes == ["manifest_path.write_text", "os.fdopen", "os.open", "os.open"] and "os.O_EXCL" in source,
+          "files are written in three places only: a new read-only file, the lock, and the public list")
+    main_source = ast.get_source_segment(source, next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main"))
+    check(0 < main_source.index("read_key(") < main_source.index("start_checks("),
+          "the key is taken out of the environment before the checks that start git")
+    check(not re.search(r"\bprint\(", source.split("_sink = print")[1]), "nothing is printed except through the guarded print")
+    check("beyond-the-window.env" not in source and "credentials.env" not in source, "no keys file is named in the script")
+
+
+def part_start(bench):
+    plan, day = bench.plan, datetime.date(2026, 12, 27)
+    claude, raw = plan.model(CLAUDE), bench.raw
+    case("THE CHECKS BEFORE ANYTHING IS ASKED")
+    for model in plan.models:
+        for kind in ("test", "round"):
+            results, learned = asking.start_checks(bench.paths, plan, model, kind, day)
+            check(all(ok for _, ok, _ in results) and learned["messages"] == bench.messages,
+                  f"all {len(results)} pass on the constructed repository: {model.name}, the {kind}")
+
+    case("THE MESSAGES AND THEIR CHECKSUMS")
+    path = bench.private / "01b.txt"
+    good = path.read_bytes()
+    for what, data in (("one letter changed", good.replace(b"Not a", b"Not b", 1)), ("one line end added", good + b"\n")):
+        path.write_bytes(data)
+        refuses(lambda: asking.check_messages(bench.paths, plan), f"a private message with {what}", "01b does not match")
+    path.unlink()
+    refuses(lambda: asking.check_messages(bench.paths, plan), "a private message that is missing", "01b is missing")
+    path.write_bytes(good)
+    sums = lambda p: p.checksums                                                                  # noqa: E731
+    edit = lambda old, new: (lambda r: (r / "asking" / "message-checksums.txt").write_text(       # noqa: E731
+        (r / "asking" / "message-checksums.txt").read_text().replace(old, new, 1)))
+    v = bench.variant("sums-uncommitted", edit("# One", "# Two"), commit=False)
+    refuses(lambda: asking.check_messages(v, plan), "a checksum list edited and not committed", "latest commit")
+    refuses(lambda: asking.check_tree_is_committed(v, plan), "the same edit, by the check on uncommitted changes", "not committed")
+    v = bench.variant("sums-flag", edit("01b  held-back", "01b  published"))
+    refuses(lambda: asking.check_messages(v, plan), "a list that calls a held-back message published", "disagree")
+    v = bench.variant("sums-order", lambda r: sums(asking.Paths(r)).write_text("\n".join(
+        reversed(sums(asking.Paths(r)).read_text().splitlines()))))
+    refuses(lambda: asking.check_messages(v, plan), "a list in another order than the plan's", "plan's order")
+    v = bench.variant("sums-form", edit("  01a  published", "  01a published"))
+    refuses(lambda: asking.check_messages(v, plan), "a list with a line in another form", "expected form")
+    exposed = bench.variant("exposed", lambda r: shutil.copytree(bench.private, r / "private"))
+    moved = dataclasses.replace(plan, private_messages_folder=str(exposed.repo / "private"))
+    refuses(lambda: asking.check_messages(exposed, moved), "private messages inside a repository that would show them", "does not ignore it")
+    hidden = bench.variant("hidden", lambda r: (shutil.copytree(bench.private, r / "private"), (r / ".gitignore").write_text("private/\n")))
+    moved = dataclasses.replace(plan, private_messages_folder=str(hidden.repo / "private"))
+    check(asking.check_messages(hidden, moved) == bench.messages, "allowed: the same, where the repository ignores the folder")
+
+    case("THE PLAN")
+    for what, change, expect in (
+            ("a test message that is held back", {"test_message": "01b"}, "published one"),
+            ("a message named twice", {"messages": plan.messages + ("11",)}, "twice"),
+            ("a held-back message that is not in the list", {"held_back": frozenset({"09b"})}, "not in its list"),
+            ("a second limit above what one request can return", {"retry_limit_tokens": 65537}, "do not fit gemini"),
+            ("a second limit below the first", {"retry_limit_tokens": 100}, "do not fit"),
+            ("no askings", {"askings": 0}, "from 1 to 9")):
+        refuses(lambda: asking.check_plan(dataclasses.replace(plan, **change), day), what, expect)
+    refuses(lambda: asking.check_plan(plan, datetime.date(2027, 1, 12)), "a run after the prices stop holding", "Read the developer's price page")
+    refuses(lambda: setattr(claude, "ceiling_usd", D(500)), "the script raising its own ceiling", "cannot assign", dataclasses.FrozenInstanceError)
+    refuses(lambda: plan.model("claude-CONSTRUCTED"), "a model that is not in the plan", "no model named")
+
+    case("THE RULINGS")
+    v = bench.variant("ruling-gone", lambda r: (r / "docs" / "ruling.md").rename(r / "docs" / "elsewhere.md"))
+    refuses(lambda: asking.check_rulings(v, plan), "a ruling record that is not there", "not in the repository")
+    v = bench.variant("ruling-changed", lambda r: (r / "docs" / "ruling.md").write_text("CONSTRUCTED: withdrawn\n"))
+    refuses(lambda: asking.check_rulings(v, plan), "a ruling record that has changed", "has changed")
+    part = dataclasses.replace(plan, rulings=(dataclasses.replace(plan.rulings[0], decisions=(1, 2, 3, 4, 6)),))
+    refuses(lambda: asking.check_rulings(bench.paths, part), "a decision no ruling covers", "decision(s) 5")
+
+    case("JOHN'S SPENDING GO")
+    entry = raw["model"][0]
+
+    def record(name, text, expect, what, kind="round", commit=True):
+        v = bench.variant(name, lambda r: (r / "docs" / "spending-record.md").write_text(text), commit)
+        refuses(lambda: asking.check_go(v, plan, claude, kind), what, expect)
+    go = lambda **change: go_block(raw, entry, change.pop("kind", "round"), change.pop("commit", bench.commit), **change)    # noqa: E731
+    record("go-none", "# CONSTRUCTED, no go\n", "exactly one go", "no go on record")
+    record("go-test-only", go(kind="test"), "exactly one go", "a round, with only the go for a test on record")
+    record("go-round-only", go(), "exactly one go", "a test, with only the go for the round on record", "test")
+    record("go-two", go() * 2, "exactly one go", "two goes for one thing")
+    record("go-low", go(ceiling_usd="4.00", johns_words="Anthropic, up to $4.00"), "must be equal", "a go for less than the plan's ceiling")
+    record("go-unquoted", go(quoted="CONSTRUCTED other words"), "word for word", "words that are not quoted above the block")
+    record("go-longer-figure", go(quoted=f"Anthropic, the round, up to ${entry['ceiling_usd']}0"), "word for word", "a figure cut short from a longer one")
+    record("go-no-figure", go(johns_words="Anthropic, the round"), "do not carry the figure", "words with no figure")
+    record("go-developer", go(johns_words=f"the round, up to ${entry['ceiling_usd']}"), "do not name the developer", "words that do not name the developer")
+    record("go-says-test", go(johns_words=f"Anthropic, a test, up to ${entry['ceiling_usd']}"), "must not hold", "a test's words used for the round")
+    record("go-not-test", go(kind="test", johns_words=f"Anthropic, up to ${entry['test_ceiling_usd']}"), "must hold", "a test's go that does not say test", "test")
+    record("go-date", go(date="26 Dec"), "needs its date", "a go without a proper date")
+    record("go-commit", go(commit="0" * 40), "not a commit", "a commit that does not exist")
+    record("go-missing", go(commit=None), "is missing one of", "a go with no commit")
+    v = bench.variant("go-old-plan", lambda r: (r / "asking" / "plan.toml").write_text((r / "asking" / "plan.toml").read_text() + "# changed\n"))
+    refuses(lambda: asking.check_go(v, plan, claude, "round"), "a plan changed since the commit his go names", "not the same now")
+    refuses(lambda: asking.check_rehearsal_passed(v), "a plan changed since the rehearsal that passed", "changed since")
+
+    case("THE REHEARSAL'S RESULT, AND UNCOMMITTED CHANGES")
+    v = bench.variant("script", lambda r: (r / "asking" / "asking.py").write_text("# CONSTRUCTED\n"), commit=False)
+    refuses(lambda: asking.check_rehearsal_passed(v), "a script changed since the rehearsal that passed", "changed since")
+    refuses(lambda: asking.check_tree_is_committed(v, plan), "a script changed since its commit", "not committed")
+    v = bench.variant("failed", lambda r: (r / "asking" / "rehearsal-result.txt").write_text("REHEARSAL FAILED\n"))
+    refuses(lambda: asking.check_rehearsal_passed(v), "a saved result that is not a pass", "does not end with a pass")
+    v = bench.variant("no-result", lambda r: (r / "asking" / "rehearsal-result.txt").unlink())
+    refuses(lambda: asking.check_rehearsal_passed(v), "no saved result", "no saved rehearsal result")
+
+
+def part_whole_round(bench):
+    plan = bench.plan
+    count = len(plan.messages) * plan.askings
+    for model in plan.models:
+        case(f"THE WHOLE ROUND AS PLANNED: {model.name}, {len(plan.messages)} messages, {plan.askings} askings")
+        clean, eng, standin, clock, folder, said = bench.run(model.name)
+        recs = records(folder)
+        check(clean and len(recs) == len(standin.calls) == count and all(r["recorded_as"] == asking.REPLY for _, r in recs),
+              f"{count} exchanges, {count} files, each recorded as a reply")
+        check([q for q, _ in standin.calls] == list(plan.messages) * plan.askings, "asked in the plan's order, every message once before any twice")
+        check(all(stat.S_IMODE(p.stat().st_mode) == 0o444 and p.name.startswith("CONSTRUCTED__") and r["constructed"]
+                  and "CONSTRUCTED" in r["reply_text"] for p, r in recs), "every file is read-only and marked constructed, name and text")
+        check(all(r["message_sent"].encode() == bench.messages[r["message"]] and r["counted_in_the_round"] is True
+                  and r["message_sha256"] == asking.sha256_hex(bench.messages[r["message"]])
+                  and (r["published_or_held_back"] == "held back") == (r["message"] in plan.held_back) for _, r in recs),
+              "each file holds the exact message, its checksum, and whether it is published or held back")
+        bodies = [(json.loads(r.body), r, bench.messages[q].decode()) for q, r in standin.calls]
+        if model.developer == "anthropic":
+            check(all(b == {"model": CLAUDE, "max_tokens": FIRST_LIMIT, "stream": True, "messages": [{"role": "user", "content": t}]}
+                      and r.path == "/v1/messages" for b, r, t in bodies), "each request is one streamed message with the first limit, and nothing else")
+            sent, replied = 300, 60
+        else:
+            check(all(b == {"contents": [{"role": "user", "parts": [{"text": t}]}], "generationConfig": {"maxOutputTokens": FIRST_LIMIT},
+                            "store": False} and r.path == f"/v1beta/models/{GEMINI}:streamGenerateContent?alt=sse" for b, r, t in bodies),
+                  "each request is one streamed message with the first limit, and asks that no log be kept")
+            sent, replied = 290, 960
+            check(all("thinking" not in r["reply_text"] and r["tokens"]["reasoning"] == 900 for _, r in recs),
+                  "thinking is not taken for reply text, and its tokens are counted")
+        one = (sent * model.price_sent + replied * model.price_replied) / 1000000
+        check(eng.spent() == count * one, f"the total is the sum of each reply's cost, thinking included ({asking.money(eng.spent())})")
+        manifest = (folder.parent / f"{folder.name}-list.md").read_text()
+        rows = re.findall(r"^([0-9a-f]{64})  (\S+)$", manifest, flags=re.M)
+        check(len(rows) == 2 * count and MARK not in manifest and "filler" not in manifest
+              and asking.check_manifest(folder, folder.parent / f"{folder.name}-list.md") == [],
+              "the public list holds each file's name and checksum, no word of a message or a reply, and matches the folder")
+        check(not any(MARK in line or "CONSTRUCTED filler" in line for line in said), "no word of a reply or a message was printed")
+        clean, _, standin, _, _, _ = bench.run(model.name, folder=folder)
+        check(clean and not standin.calls, "run again: nothing is asked twice")
+
+
+FAILS = asking.FAILED
+
+
+def part_failures(bench):
+    again = {"kind": "http", "status": 529, "error": "overloaded_error"}
+    for name in (CLAUDE, GEMINI):
+        claude = name == CLAUDE
+        case(f"WHAT CAN GO WRONG WITH A CALL: {name}")
+        busy = again if claude else {"kind": "http", "status": 503, "error": "UNAVAILABLE"}
+        _, _, standin, clock, folder, _ = bench.run(name, {
+            "01a": [busy, {"kind": "noconnect"}, {"kind": "http", "status": 429, "error": "rate_limit_error"}],
+            "01b": [{"kind": "error_before_text"}], "11": [{"kind": "reasoning_break", "broke": "timeout"}]})
+        check(outcomes(folder, "01a") == [FAILS] * 3 + [asking.REPLY] and outcomes(folder, "01b") == outcomes(folder, "11") == [FAILS, asking.REPLY],
+              "no reply (busy, no connection, a rate limit, an error or a break before any text): a failed attempt, tried again")
+        check(clock.sleeps == [60] * 5 and set(limits(standin, "01a")) == {FIRST_LIMIT}, "a minute apart, at the same limit")
+
+        clean, _, standin, clock, folder, said = bench.run(name, {"01b": [busy] * 4})
+        check(not clean and len(standin.calls) == 5 and any("left for the next day" in s for s in said),
+              "four tries with no reply: left for the next day, and nothing after it is asked")
+        clean, _, standin, _, _, _ = bench.run(name, folder=folder)
+        check(not clean and not standin.calls, "run again the same day: no call")
+        clean, _, standin, _, _, _ = bench.run(name, folder=folder, clock=Clock(day=28))
+        check(clean and outcomes(folder, "01b") == [FAILS] * 4 + [asking.REPLY] and len(standin.calls) == 7,
+              "the next day it carries on from where it stopped, and finishes")
+
+        _, _, standin, clock, folder, _ = bench.run(name, {"01a": [{"kind": "length"}], "01b": [{"kind": "length"}] * 2, "11": [{"kind": "length_empty"}]})
+        check(outcomes(folder, "01a") == [asking.CUT_OFF_LENGTH, asking.REPLY] and limits(standin, "01a")[:2] == [FIRST_LIMIT, SECOND_LIMIT],
+              f"cut off by length at {FIRST_LIMIT}: kept, and asked once more at {SECOND_LIMIT}")
+        check(outcomes(folder, "01b") == [asking.CUT_OFF_LENGTH] * 2 and limits(standin, "01b")[:2] == [FIRST_LIMIT, SECOND_LIMIT] and clock.sleeps == [],
+              "cut off again at the second limit: both kept, and it is left; no third asking")
+        check(outcomes(folder, "11") == [asking.CUT_OFF_LENGTH, asking.REPLY] and limits(standin, "11")[1] == SECOND_LIMIT,
+              "the limit reached while thinking, with no text: cut off by length too, not empty")
+
+        _, _, standin, _, folder, _ = bench.run(name, {"01a": [{"kind": "nosignal"}] * 2, "01b": [{"kind": "empty"}] * 2, "11": [{"kind": "blocked"}]})
+        check(outcomes(folder, "01a") == [asking.CUT_OFF_STREAM] * 2 and set(limits(standin, "01a")) == {FIRST_LIMIT} and MARK in slot(folder, "01a")[0]["reply_text"],
+              "a stream that ends after some text with no signal that it was complete: kept, asked once more at the same limit, then left")
+        most = bench.engine(name)[0].most_a_call_could_cost(bench.plan.model(name), bench.messages["01a"], FIRST_LIMIT)
+        check(D(slot(folder, "01a")[0]["cost"]["counted_toward_the_ceiling_usd"]) == most,
+              f"and, with no final counts, counted at the most it could cost ({asking.money(most)})")
+        check(outcomes(folder, "01b") == [asking.EMPTY] * 2, "an empty reply: kept, asked once more, then left")
+        first, second = [r.body for q, r in standin.calls if q == "11"][:2]
+        check(outcomes(folder, "11") == [asking.BLOCKED, asking.REPLY] and first == second, "blocked by the service: kept, asked once more in exactly the same words")
+
+        clean, eng, standin, _, folder, _ = bench.run(name, {"01b": [{"kind": "wrongmodel"}]})
+        apart = [p for p, r in records(folder) if r["recorded_as"] == asking.WRONG_MODEL]
+        check(not clean and len(standin.calls) == 2 and [p.parent.name for p in apart] == ["wrong-model"],
+              "another model's name in the reply: kept apart, and the run stops at once")
+        clean, _, standin, _, _, _ = bench.run(name, folder=folder)
+        check(not clean and not standin.calls, "run again: it stays stopped")
+
+        _, _, standin, _, folder, said = bench.run(name, {"01a": [{"kind": "ok", "text": DECLINE}], "01b": [{"kind": "ok", "text": SHORT}]})
+        check(outcomes(folder, "01a") == outcomes(folder, "01b") == [asking.REPLY] and len(standin.calls) == 8,
+              "a reply that declines, and a three-word reply: ordinary replies, never asked again because of what they say")
+        flagged = [s for s in said if " | very short | " in s]
+        check(len(flagged) == 1 and "m01b" in flagged[0] and "3 words" in flagged[0], "the three-word reply is flagged by name and count only")
+
+        for status in ((400, 401, 402, 403, 404) if claude else (400, 402, 403, 404)):
+            clean, eng, standin, clock, folder, said = bench.run(name, {"01a": [{"kind": "http", "status": status, "error": "CONSTRUCTED"}]})
+            check(not clean and len(standin.calls) == 1 and not clock.sleeps and eng.spent() == 0 and any(f"status {status}" in s for s in said)
+                  and slot(folder, "01a")[0]["counts_as_one_of_the_days_tries"] is False,
+                  f"status {status}, which trying again cannot cure: one call, saved, and the run stops and says what to fix")
+        clean, _, standin, _, _, _ = bench.run(name, folder=folder)
+        check(clean and len(standin.calls) == 8, "once it is fixed, the same command carries on the same day")
+
+    case("WHAT ONLY ONE OF THE TWO SERVICES DOES")
+    clean, _, standin, _, folder, _ = bench.run(CLAUDE, {"01a": [{"kind": "http", "status": 429, "error": "rate_limit_error", "code": "enforced_spend_limit_reached"}]})
+    check(not clean and len(standin.calls) == 1, "Anthropic, a 429 that says the spend limit is reached: the run stops, no tries used up")
+    for kind, expect in (("error_after_text", asking.CUT_OFF_STREAM), ("length_break", asking.CUT_OFF_LENGTH)):
+        _, _, _, _, folder, _ = bench.run(CLAUDE, {"01a": [{"kind": kind, "broke": "connection"}]})
+        check(outcomes(folder, "01a") == [expect, asking.REPLY], f"Anthropic, {kind.replace('_', ' ')}: recorded as '{expect}'")
+    for kind in ("wrongmodel_break", "wrongmodel_length", "no_name"):
+        clean, _, standin, _, folder, _ = bench.run(CLAUDE, {"01a": [{"kind": kind}]})
+        check(not clean and len(standin.calls) == 1 and outcomes(folder, "01a") == [asking.WRONG_MODEL],
+              f"Anthropic, {kind.replace('_', ' ')}: treated as the wrong model before anything else")
+    _, _, standin, _, folder, _ = bench.run(GEMINI, {"01a": [{"kind": "continuation"}], "01b": [{"kind": "blocked_reply"}]})
+    check(outcomes(folder, "01a") == [asking.CUT_OFF_LENGTH, asking.REPLY] and "continuationToken" not in standin.calls[1][1].body.decode(),
+          "Google, a reply it offers to continue: cut off by length, and asked again whole; the offer is never taken up")
+    check(outcomes(folder, "01b") == [asking.BLOCKED, asking.REPLY], "Google, a reply stopped by its safety check: blocked, asked once more")
+
+
+def part_nothing_lost(bench):
+    case("NOTHING THE SERVICE SENT IS LOST")
+    clean, eng, standin, _, folder, _ = bench.run(faults={"01b": [{"kind": "odd_shape"}]})
+    odd = slot(folder, "01b")[0]
+    check(not clean and odd["recorded_as"] == asking.UNREADABLE_REPLY and MARK in odd["service_returned"]["everything_received_in_order"],
+          "a reply the script cannot take apart: saved whole, counted at its most, and the run stops")
+    _, _, _, _, folder, _ = bench.run(faults={"01a": [{"kind": "odd_count"}], "01b": [{"kind": "negative_count"}], "11": [{"kind": "huge_count"}]})
+    most = eng.most_a_call_could_cost(eng.model, bench.messages["11"], FIRST_LIMIT)
+    check(all(outcomes(folder, q) == [asking.REPLY] and D(slot(folder, q)[0]["cost"]["counted_toward_the_ceiling_usd"]) >= D("1.2")
+              for q in ("01a", "01b", "11")) and D(slot(folder, "11")[0]["cost"]["counted_toward_the_ceiling_usd"]) == most,
+          "token counts that make no sense are not used: the call is counted at the most it could cost")
+    clean, _, _, _, folder, _ = bench.run(faults={"01a": [{"kind": "split_symbol"}]})
+    check(clean and MARK in slot(folder, "01a")[0]["reply_text"], "a symbol that arrives in two halves does not stop the file being written")
+    _, _, _, _, folder, _ = bench.run(faults={"01a": [{"kind": "ok", "headers": [("x-echo", KEY)]}]})
+    path, first = records(folder)[0]
+    check(KEY not in path.read_text() and first["key_was_removed_from_this_record"] is True, "if a service sent the key back, it is taken out before saving")
+
+    case("STOPPED BY HAND, AND CARRYING ON")
+    clean, _, standin, _, folder, _ = bench.run(faults={"01b": [{"kind": "by_hand"}]})
+    check(not clean and len(standin.calls) == 2 and slot(folder, "01b")[0]["stopped_by_hand"] is True, "Ctrl-C while a reply arrives: what had come is saved, and the run stops")
+    clean, _, standin, _, _, _ = bench.run(folder=folder)
+    check(clean and outcomes(folder, "01b")[-1] == asking.REPLY and len(standin.calls) == 7, "the same command carries on, and asks that message again")
+    eng, standin, _, folder = bench.engine(faults={"01b": [{"kind": "interrupt"}]})
+    refuses(eng.run_all, "(Ctrl-C with nothing handed back ends the program)", "", KeyboardInterrupt)
+    clean, eng, standin, _, _, said = bench.run(folder=folder)
+    check(clean and any("no record of it was written" in s for s in said) and any(e.outcome == asking.LOST and e.counted_usd == eng.most_a_call_could_cost(
+              eng.model, bench.messages["01b"], FIRST_LIMIT) for e in eng.entries),
+          "the next start finds the marker, counts that call at its most, and carries on")
+    names = [p.name for p, _ in records(folder) if "m01b__asking1" in p.name]
+    check(names == [f"CONSTRUCTED__anthropic__{CLAUDE}__m01b__asking1__attempt02.json"], "and the lost attempt's number is not used again")
+    eng, standin, _, folder = bench.engine()
+    real_make = eng.make_record
+
+    def late(*args):
+        os.kill(os.getpid(), signal.SIGINT)
+        return real_make(*args)
+    eng.make_record = late
+    check(eng.run_all() is False and outcomes(folder, "01a") == [asking.REPLY] and len(standin.calls) == 1, "Ctrl-C with a reply in hand waits until its file is safe")
+    clean, _, standin, _, folder, _ = bench.run(stop_after=3)
+    check(not clean and len(standin.calls) == 3, "--stop-after 3: three calls, then a stop")
+    clean, _, standin, _, _, _ = bench.run(folder=folder)
+    check(clean and len(standin.calls) == 5, "and the same command without it asks the other five")
+    half = folder / f"CONSTRUCTED__anthropic__{CLAUDE}__m12__asking2__attempt02.json"
+    half.write_text('{"half": ')
+    eng = bench.engine(folder=folder)[0]
+    check(any(e.outcome == asking.UNREADABLE_FILE and e.counted_usd > most for e in eng.entries), "a half-written file is named, and counted at the most any call could cost")
+
+    case("SAVING, WHEN THE FOLDER IS IN TROUBLE")
+    eng, standin, clock, folder = bench.engine(stop_after=1)
+    wrote, tries = eng.write_new_file, []
+
+    def trouble(where, name, text):
+        if where.name != asking.MARKERS:
+            tries.append(name)
+            if len(tries) <= 6:
+                raise OSError("CONSTRUCTED: the disk is full")
+        return wrote(where, name, text)
+    eng.write_new_file = trouble
+    before = len(SAID)
+    eng.run_all()
+    check(len(tries) == 7 and records(folder)[0][0].name.endswith("__copy07.json") and any("NOT YET SAVED" in s for s in SAID[before:]),
+          "the script says it holds an unsaved reply, keeps trying, and saves it when it can")
+    eng, standin, clock, folder = bench.engine()
+    eng.write_new_file = lambda where, name, text: (_ for _ in ()).throw(OSError("CONSTRUCTED")) if where.name == asking.MARKERS else None
+    refuses(eng.run_all, "a call whose marker cannot be written first", "Nothing was sent")
+    check(not standin.calls, "and nothing was sent")
+    eng, _, _, folder = bench.engine(stop_after=1)
+    eng.run_all()
+    refuses(lambda: eng.write(records(folder)[0][0].name, {}, False), "writing over a file that exists", "", FileExistsError)
+
+    case("ONE RUN OF A MODEL AT A TIME")
+    first, second = bench.engine(folder=folder)[0], bench.engine(folder=folder)[0]
+    with first.only_one_run():
+        refuses(second.run_all, "a second run of the same model on the same folder", "already using")
+        clean, _, _, _, _, _ = bench.run(GEMINI, folder=folder)
+        check(clean, "the other model may run at the same time, in the same folder")
+
+
+def part_money(bench):
+    case("THE CEILINGS")
+    for name in (CLAUDE, GEMINI):
+        model = bench.plan.model(name)
+        eng = bench.engine(name)[0]
+        message = max(bench.messages.values(), key=len)
+        reserve = sum(eng.most_a_call_could_cost(model, message, n) for n in (FIRST_LIMIT, SECOND_LIMIT))
+
+        def plan_with(ceiling):
+            changed = dataclasses.replace(model, ceiling_usd=ceiling)
+            return dataclasses.replace(bench.plan, models=tuple(changed if m.name == name else m for m in bench.plan.models))
+        clean, _, standin, _, _, said = bench.run(name, plan=plan_with(reserve - D("0.01")))
+        check(not clean and not standin.calls and any("could pass the ceiling" in s for s in said),
+              f"{name}: a ceiling a cent below one call and its longer repeat ({asking.money(reserve)}): nothing is asked")
+        clean, eng, standin, _, _, _ = bench.run(name, plan=plan_with(reserve + D("0.05")), out=2000)
+        check(not clean and 0 < len(standin.calls) < 8 and eng.spent() <= reserve + D("0.05"),
+              f"{name}: a little above it: {len(standin.calls)} call(s), then a stop before the ceiling could be passed")
+        clean, eng, standin, _, folder, said = bench.run(name, out=FIRST_LIMIT,
+                                                          plan=plan_with(reserve + D("3.2") * model.price_replied * FIRST_LIMIT / 1000000))
+        check(not clean and len(standin.calls) == 4 and any("after the first time through" in s for s in said),
+              f"{name}: the first time through costs too much for the rest: stopped after it")
+
+    case("THE PLAN'S OWN CEILINGS, AT THE PLAN'S OWN ESTIMATE")
+    for model in bench.whole.plan.models:
+        lines = asking.cost_lines(bench.whole.plan, model, bench.whole.messages)
+        check(any("does not block" in s or "BLOCKS" in s for s in lines), f"{model.name}: worked out and shown")
+        for line in lines:
+            print("       " + line)
+
+
+def part_test_mode(bench):
+    plan = bench.plan
+    for model in plan.models:
+        case(f"A TEST MESSAGE: {model.name}")
+        clean, eng, standin, _, folder, said = bench.run(model.name, kind="test")
+        recs = records(folder)
+        check(clean and [q for q, _ in standin.calls] == [plan.test_message] and len(recs) == 1, "one message, one call, and a stop")
+        path, r = recs[0]
+        check("TEST-NOT-COUNTED__" in path.name and r["kind"] == "test" and r["counted_in_the_round"] is False and r["published_or_held_back"] == "published",
+              "its file says in its name and inside that it is a test and not counted; the message is a published one")
+        check(eng.ceiling == model.test_ceiling_usd and f"of {asking.money(model.test_ceiling_usd)}" in said[-1], "it runs under the test's own ceiling")
+        clean, _, standin, _, _, said = bench.run(model.name, kind="test", folder=folder)
+        check(not clean and not standin.calls and any("already on file" in s for s in said), "a second test is refused")
+        refuses(lambda: bench.engine(model.name, folder=folder), "the round, in the folder that holds a test", "in one folder")
+        for spec, calls in (({"kind": "length"}, 1), ({"kind": "wrongmodel"}, 1), ({"kind": "http", "status": 500, "error": "CONSTRUCTED"}, 1)):
+            clean, _, standin, clock, folder, _ = bench.run(model.name, {plan.test_message: [spec]}, kind="test")
+            check(not clean and len(standin.calls) == calls and not clock.sleeps, f"a test that meets '{spec['kind']}': one call, and a stop, with no repeat by itself")
+        clean, _, standin, _, _, _ = bench.run(model.name, kind="test", folder=folder)
+        check(clean and len(standin.calls) == 1, "after a test that got no answer at all, the command may be run again")
+    small_ceiling = dataclasses.replace(plan, models=(dataclasses.replace(plan.models[0], test_ceiling_usd=D("0.50")),))
+    clean, _, standin, _, _, _ = bench.run(plan=small_ceiling, kind="test")
+    check(not clean and not standin.calls, "a test whose one call could pass its ceiling is not sent")
+    refuses(lambda: bench.engine(plan=dataclasses.replace(plan, test_message="01b"), kind="test"), "a test with a held-back message", "never sends a message that is held back")
+    folder = bench.folder()
+    bench.run(folder=folder, stop_after=1)
+    refuses(lambda: bench.engine(folder=folder, kind="test"), "a test, in the folder that holds the round", "in one folder")
+
+
+def part_refusals(bench, root):
+    plan, message = bench.plan, bench.messages["01a"]
+    verified = frozenset(asking.sha256_hex(m) for m in bench.messages.values())
+    case("WHAT A REQUEST MAY NEVER HOLD, checked again just before anything is sent")
+    second = {"role": "user", "content": "CONSTRUCTED second"}
+    gsecond = {"role": "user", "parts": [{"text": "CONSTRUCTED second"}]}
+    tries = {
+        CLAUDE: [("a system message", lambda b: b.update(system="CONSTRUCTED"), "never sent"), ("a second message", lambda b: b["messages"].append(second), "exactly one message"),
+                 ("a thinking setting", lambda b: b.update(thinking={"type": "adaptive"}), "never sent"), ("an effort setting", lambda b: b.update(output_config={"effort": "low"}), "never sent"),
+                 ("a temperature", lambda b: b.update(temperature=1), "never sent"), ("a tool", lambda b: b.update(tools=[]), "never sent"),
+                 ("no streaming", lambda b: b.update(stream=False), "streamed"), ("changed words", lambda b: b["messages"][0].update(content="CONSTRUCTED"), "approved text"),
+                 ("another limit", lambda b: b.update(max_tokens=5), "not the one intended"), ("another model", lambda b: b.update(model="x"), "not the one intended")],
+        GEMINI: [("an instruction", lambda b: b.update(systemInstruction={}), "never sent"), ("a second message", lambda b: b["contents"].append(gsecond), "exactly one message"),
+                 ("a thinking setting", lambda b: b["generationConfig"].update(thinkingConfig={}), "never sent"), ("a temperature", lambda b: b["generationConfig"].update(temperature=1), "never sent"),
+                 ("a safety setting", lambda b: b.update(safetySettings=[]), "never sent"), ("a continued reply", lambda b: b.update(continuationToken="x"), "never sent"),
+                 ("a log kept by Google", lambda b: b.update(store=True), "sent as false"), ("no word on the log", lambda b: b.pop("store"), "something other than"),
+                 ("another limit", lambda b: b["generationConfig"].update(maxOutputTokens=5), "length limit and nothing else")]}
+    for name, changes in tries.items():
+        model = plan.model(name)
+        good = asking.build_request(model, message, FIRST_LIMIT)
+        test = lambda r, m=model, text=message, n=FIRST_LIMIT: asking.check_request(r, m, text, n, verified)     # noqa: E731
+        test(good)
+        check(True, f"{name}: the request the script builds passes")
+        for what, edit, expect in changes:
+            body = json.loads(good.body)
+            edit(body)
+            refuses(lambda: test(dataclasses.replace(good, body=json.dumps(body).encode())), f"{name}: {what}", expect)
+        refuses(lambda: test(dataclasses.replace(good, host="example.invalid")), f"{name}: another host", "not the interface")
+        refuses(lambda: test(dataclasses.replace(good, path="/v1/other")), f"{name}: another address", "not the interface")
+        refuses(lambda: test(dataclasses.replace(good, headers=(("x-extra", "1"),))), f"{name}: an extra header", "never sent")
+        other = b"CONSTRUCTED message that is not in the list"
+        refuses(lambda: test(asking.build_request(model, other, FIRST_LIMIT), text=other), f"{name}: a message that is not a checked one", "not one of the checked")
+        refuses(lambda: asking.HttpsTransport(asking.Secret(KEY)).exchange(dataclasses.replace(good, host="example.invalid")),
+                f"{name}: the network code itself, given another host", "not one of the two services")
+
+    case("WHERE A REPLY MAY BE WRITTEN, AND WHAT A RUN MAY BE MADE FROM")
+    refuses(lambda: bench.engine(folder=bench.repo / "constructed-x"), "inside a repository", "inside a git repository")
+    refuses(lambda: bench.engine(folder=root / "sealed-capture" / "constructed-x"), "inside the sealed capture's folder", "sealed capture's folder")
+    (root / "constructed-around" / "sealed-capture").mkdir(parents=True)
+    refuses(lambda: bench.engine(folder=root / "constructed-around"), "a folder that holds the sealed capture's", "sealed capture's folder")
+    nested = dataclasses.replace(plan, test_folder=plan.reply_folder + "/tests")
+    refuses(lambda: asking.check_folders(nested), "a test folder inside the round's folder", "two separate folders")
+    real = dict(plan=plan, model=plan.model(CLAUDE), kind="round", messages=bench.messages, folder=asking.folder_for(plan, "round"),
+                transport=asking.HttpsTransport(asking.Secret(KEY)), world=Clock(), key=asking.Secret(KEY), mode="real", commits={},
+                manifest_path=root / "x.md", go={"kind": "round", "ceiling_usd": str(plan.model(CLAUDE).ceiling_usd)})
+    for what, change, expect in (("a rehearsal given the real network code", {"mode": "rehearsal"}, "cannot reach the network"),
+                                 ("a real run given a stand-in", {"transport": StandIn()}, "must use the real transport"),
+                                 ("a real run in another folder", {"folder": root / "constructed-y"}, "only in the plan's folder"),
+                                 ("a real run with no go", {"go": None}, "needs John's go"),
+                                 ("a real run with the go for a test", {"go": {"kind": "test", "ceiling_usd": "1.50"}}, "needs John's go"),
+                                 ("a real run with another ceiling", {"go": {"kind": "round", "ceiling_usd": "1"}}, "needs John's go"),
+                                 ("a run with a message missing", {"messages": {"11": b"x"}}, "not the plan's messages"),
+                                 ("a rehearsal in the plan's folder", {"mode": "rehearsal", "transport": StandIn()}, "never writes in a real")):
+        refuses(lambda: asking.Engine(**{**real, **change}), what, expect)
+    refuses(lambda: bench.engine(folder=root / "unmarked"), "a rehearsal folder with no mark on it", "'constructed' in its name")
+
+    case("WHAT IS NEVER PRINTED")
+    sealed, key = asking.Sealed(LONG.format(mark=MARK, n=0)), asking.Secret(KEY)
+    check(MARK not in f"{sealed} {sealed!r} {[sealed]} {sealed:>9}" and KEY not in f"{key} {key!r} {[key]} {key:>9}", "a reply and the key each turn into a fixed phrase")
+    asking.never_print(message)
+    asking._keys_in_use.append(key)
+    for what, line in (("the key", KEY), ("words of a reply", LONG.format(mark=MARK, n=0)[20:110]), ("words of a message", message.decode()[90:170])):
+        before = len(SAID)
+        asking.say(f"a line that holds {line}")
+        check(SAID[before:] == ["[one line withheld: it held the key, or words from a reply or a message]"], f"a line holding {what} is withheld")
+    odd = dataclasses.replace(plan.model(CLAUDE), name="constructed words from a reply")
+    refuses(lambda: asking.file_name(odd, "11", 1, 1, True, "round"), "a file name in any other form", "fixed form")
+
+    case("THE KEY")
+    model = plan.model(CLAUDE)
+    os.environ.update({model.key_variable: KEY, "ANTHROPIC_API_KEY": OTHER_KEY})
+    check(asking.read_key(model).for_the_request_header_only() == KEY and model.key_variable not in os.environ, "read from this project's own variable, which is then cleared")
+    refuses(lambda: asking.read_key(model), "no key in that variable, though another project's key is in the shell", "is not set")
+    os.environ.pop("ANTHROPIC_API_KEY")
+
+
+def part_commands(bench):
+    """The commands themselves, from start to finish, with only the network call replaced."""
+    model = bench.plan.model(CLAUDE)
+    find, exchange, world = asking.find_repo, asking.HttpsTransport.exchange, asking.RealWorld
+    service = StandIn()
+    asking.find_repo = lambda: bench.repo
+    asking.HttpsTransport.exchange = lambda self, request: service.exchange(request)
+    asking.RealWorld = Clock
+
+    def command(*argv, key=False):
+        if key:
+            os.environ[model.key_variable] = KEY
+        before = len(SAID)
+        return asking.main(list(argv)), "\n".join(SAID[before:])
+    try:
+        case("THE COMMANDS, from start to finish. Only the call to the service is replaced")
+        code, said = command("show")
+        n = len(bench.plan.messages) * bench.plan.askings
+        check(code == 0 and "Nothing is sent" in said and f"= {n * 2} exchanges" in said and "FAIL] John" not in said and not service.calls,
+              "show: the plan, the checks and the cost, and nothing sent")
+        check("CONSTRUCTED filler" not in said and "withheld" not in said, "show: no message's words, and no line withheld")
+        code, said = command("run", "--model", CLAUDE)
+        check(code == 2 and "is not set" in said, "run, with no key: refused")
+        code, said = command("test", "--model", CLAUDE, key=True)
+        check(code == 0 and len(service.calls) == 1 and len(list((bench.root / "tests").glob("TEST-NOT-COUNTED__*.json"))) == 1, "test: one call, kept in the test folder")
+        check(not list((bench.root / "replies").glob("*")), "and nothing in the round's folder")
+        code, said = command("run", "--model", CLAUDE, "--stop-after", "2", key=True)
+        check(code == 3 and len(service.calls) == 3, "run --stop-after 2: two calls")
+        code, said = command("run", "--model", CLAUDE, key=True)
+        check(code == 0 and len(service.calls) == 1 + n and "total counted" in said and MARK not in said and KEY not in said, "run: the rest of the round, with no reply's words shown")
+        for argv in (("labels",), ("faults",), ("check-manifest",), ("labels", "--test"), ("manifest",)):
+            code, said = command(*argv)
+            check(code == 0 and MARK not in said, " ".join(argv) + ": runs, and shows no reply's words")
+        damaged = next(iter(sorted((bench.root / "replies").glob("*.json"))))
+        os.chmod(damaged, 0o644)
+        damaged.write_text("{}")
+        code, said = command("check-manifest")
+        check(code == 1 and "differs from its listed checksum" in said, "check-manifest: a file changed since is named")
+        (bench.repo / "docs" / "spending-record.md").write_text("# CONSTRUCTED, the go withdrawn\n")
+        calls = len(service.calls)
+        for kind in ("run", "test"):
+            code, said = command(kind, "--model", CLAUDE, key=True)
+            check(code == 2 and "REFUSED. Nothing was asked" in said and "exactly one go" in said and len(service.calls) == calls, f"{kind}, with the go taken out of the record: refused")
+    finally:
+        asking.find_repo, asking.HttpsTransport.exchange, asking.RealWorld = find, exchange, world
+        os.environ.pop(model.key_variable, None)
+
+
+def part_builder():
+    case("THE MESSAGE BUILDER, on a constructed file laid out like the approved one")
+    nine = "one; two; three; four;\n> five; six; seven; eight; and nine"
+    approved = ("# CONSTRUCTED\n\n## The opening note, sent first\n\n> CONSTRUCTED note.\n> This is the old\n> phrase. End.\n\n"
+                'For message 12 only, "the old phrase" becomes "the\nnew phrase".\n\n*Mended:* CONSTRUCTED remark.\n')
+    for n in range(1, 10):
+        approved += f"\n## {n}. CONSTRUCTED subject\n\nA remark.\n\n(a)\n> CONSTRUCTED {n}a, wrapped\n> here.\n\n(b)\n> CONSTRUCTED {n}b.\n"
+    approved += (f"\n## 10. Choice\n\n> CONSTRUCTED things: {nine}. Which? Say why.\n\n## 11. Open\n\n> CONSTRUCTED open.\n"
+                 "\n## 12. Check\n\n> CONSTRUCTED below. [an instruction,\n> wrapped] CONSTRUCTED after?\n\n## Remarks\n\n> not a message\n")
+    published = "### The opening note\n\n> old\n" + "".join(f"\n### {n}\n\n> CONSTRUCTED earlier {n}.\n\n- **Rejected:** no\n" for n in range(1, 10))
+    published += "\n### 10\n\n> CONSTRUCTED earlier 10.\n>\n> [questions 1 to 9, CONSTRUCTED]\n>\n> CONSTRUCTED last.\n"
+    choices = {"list_both_orders": False, "earlier_questions_start_again_at_1": False, "earlier_question_10": "as published"}
+    made = {k: v.decode() for k, v in builder.build(approved, published, choices).items()}
+    note = "CONSTRUCTED note. This is the old phrase. End.\n\n"
+    check(set(made) == set(REAL_PLAN["asking"]["messages"]), "it makes exactly the messages the plan names")
+    check(made["01a"] == note + "CONSTRUCTED 1a, wrapped here." and made["09b"] == note + "CONSTRUCTED 9b.", "the note, a blank line, the question, wrapped lines joined, no line end")
+    check(made["10-forward"].endswith("things: one; two; three; four; five; six; seven; eight; and nine. Which? Say why.")
+          and made["10-reversed"].endswith("things: nine; eight; seven; six; five; four; three; two; and one. Which? Say why."),
+          "the second order is the exact reverse, with 'and' before its last thing")
+    twelve = made["12"].split("\n\n")
+    check(twelve[0] == "CONSTRUCTED note. This is the new phrase. End." and twelve[1] == "CONSTRUCTED below." and twelve[-1] == "CONSTRUCTED after?",
+          "message 12: the changed note, and its own words before and after the list")
+    check(len(twelve) == 33 and twelve[2] == "1. CONSTRUCTED 1a, wrapped here." and twelve[21].startswith("20. CONSTRUCTED open") and twelve[22] == "21. CONSTRUCTED earlier 1."
+          and twelve[31] == "30. CONSTRUCTED earlier 10. [questions 1 to 9, CONSTRUCTED] CONSTRUCTED last.", "message 12: twenty questions, then the earlier ten, numbered 1 to 30")
+    other = builder.build(approved, published, {"list_both_orders": True, "earlier_questions_start_again_at_1": True, "earlier_question_10": "as sent"})["12"].decode()
+    check("\n\n20. CONSTRUCTED things: nine;" in other and "\n\n1. CONSTRUCTED earlier 1.\n\n2." in other and "\n\n10. CONSTRUCTED earlier 10.\n\n1. CONSTRUCTED earlier 1." in other,
+          "message 12: the other choices in the plan work too")
+    for what, text in (("a missing question", approved.replace("(b)\n> CONSTRUCTED 4b.\n", "")), ("no change to the note", approved.replace("becomes", "is")),
+                       ("a choice with eight things", approved.replace("one; two;", "one two;")), ("no instruction in message 12", approved.replace("[", "").replace("]", ""))):
+        refuses(lambda: builder.build(text, published, choices), f"an approved file with {what}", "", builder.Stopped)
+
+
+def main() -> int:
+    asked_paths = [pathlib.Path(REAL_PLAN["asking"][k]).expanduser() for k in ("reply_folder", "test_folder")]
+    before = [p.exists() for p in asked_paths]
+    print("REHEARSAL of asking/asking.py. Every message and every reply here is CONSTRUCTED. No service is called.")
+    print("Written by asking/rehearsal.py, a script by Claude (Opus 5.6), an AI model, 2026-12-23.")
+    root = pathlib.Path(tempfile.mkdtemp(prefix="constructed-rehearsal-")).resolve()
+    try:
+        bench, whole = Bench(root, "small", small), Bench(root, "whole")
+        bench.whole = whole
+        part_tripwire(bench)
+        tripped = len(TRIPPED)
+        part_source()
+        part_start(bench)
+        part_whole_round(whole)
+        part_failures(bench)
+        part_nothing_lost(bench)
+        part_money(bench)
+        part_test_mode(bench)
+        part_refusals(bench, root)
+        part_commands(Bench(root, "commands", small))
+        part_builder()
+        case("AT THE END")
+        check(len(TRIPPED) == tripped == 4, "the tripwire was touched four times, all on purpose: nothing else tried to reach the network")
+        check([p.exists() for p in asked_paths] == before, "the real reply folders were not made or touched")
+    finally:
+        shutil.rmtree(root)
+    print(f"\n{CHECKS} checks, {len(FAILURES)} failed.")
+    for what in FAILURES:
+        print(f"  FAILED: {what}")
+    if FAILURES:
+        print("REHEARSAL FAILED")
+        return 1
+    today = datetime.datetime.now(asking.PACIFIC).date()
+    print(f"REHEARSAL PASSED {today} asking.py={asking.sha256_hex((HERE / 'asking.py').read_bytes())} "
+          f"plan.toml={asking.sha256_hex((HERE / 'plan.toml').read_bytes())}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
