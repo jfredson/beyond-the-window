@@ -13,16 +13,59 @@ THE SOURCE. What the script's code can and cannot do, read from its syntax tree
     pass  exactly one line opens a connection, inside HttpsTransport
     pass  the key is turned back into text once, for the request header
     pass  and there is no other way out
-    pass  files are written in three places only: a new read-only file, the lock, and the public list
+    pass  files are written in four places only: a new read-only file, the lock, the log of calls, and the public list
     pass  the key is taken out of the environment before the checks that start git
     pass  nothing is printed except through the guarded print
     pass  no keys file is named in the script
 
+THE REAL NETWORK CODE, unchanged, against an encrypted server on this machine
+    pass  the two hosts, by exact name
+    pass  the waits: 300 seconds for a piece from Anthropic, 1,200 from Google, 45 minutes for a whole exchange
+    pass  the version of Anthropic's interface
+    pass  certificates and names are checked, as Python sets them
+    pass  claude-fable-5-2: a normal reply, byte for byte
+    pass  what the server received: the address, every header by name and value, and the body
+    pass  the connection was asked for by the exact host, port and wait
+    pass  the connection is kept alive with a check every 60 seconds
+    pass  in fragments of seven bytes, inside words and symbols: the same
+    pass  slowly, with a pause after every piece: the same
+    pass  cut off inside a piece: all that came is kept, and it is not taken for a whole reply
+    pass  stalled part way: given up after the wait, and what came is kept
+    pass  silent: a failed attempt, after the wait
+    pass  an error: its status, its headers and its words are all kept
+    pass  Ctrl-C while it arrives: what came is handed back
+    pass  a kill while it arrives: what came is handed back
+    pass  a closed window while it arrives: what came is handed back
+    pass  an exchange that never ends is given up, and what came is kept
+    pass  gemini-4-carbon: a normal reply, byte for byte
+    pass  what the server received: the address, every header by name and value, and the body
+    pass  the connection was asked for by the exact host, port and wait
+    pass  the connection is kept alive with a check every 60 seconds
+    pass  in fragments of seven bytes, inside words and symbols: the same
+    pass  slowly, with a pause after every piece: the same
+    pass  cut off inside a piece: all that came is kept, and it is not taken for a whole reply
+    pass  stalled part way: given up after the wait, and what came is kept
+    pass  silent: a failed attempt, after the wait
+    pass  an error: its status, its headers and its words are all kept
+    pass  Ctrl-C while it arrives: what came is handed back
+    pass  a kill while it arrives: what came is handed back
+    pass  a closed window while it arrives: what came is handed back
+    pass  an exchange that never ends is given up, and what came is kept
+    pass  refused: even now, any other address, this server's own included
+    pass  refused: and any other port
+    pass  claude-fable-5-2: a server whose certificate is for another name is sent nothing, the key included
+    pass  gemini-4-carbon: a server whose certificate is for another name is sent nothing, the key included
+    pass  (twenty-two requests reached the first server, all from the cases above)
+
 THE CHECKS BEFORE ANYTHING IS ASKED
-    pass  all 7 pass on the constructed repository: claude-fable-5-2, the test
-    pass  all 7 pass on the constructed repository: claude-fable-5-2, the round
-    pass  all 7 pass on the constructed repository: gemini-4-carbon, the test
-    pass  all 7 pass on the constructed repository: gemini-4-carbon, the round
+    pass  refused: the round, with no test reply on file
+    pass  and it is the one check of the round's that does not pass
+    pass  refused: claude-fable-5-2: a test that was cut off
+    pass  refused: gemini-4-carbon: a test that was cut off
+    pass  all 8 pass on the constructed repository: claude-fable-5-2, the test
+    pass  all 10 pass on the constructed repository: claude-fable-5-2, the round
+    pass  all 8 pass on the constructed repository: gemini-4-carbon, the test
+    pass  all 10 pass on the constructed repository: gemini-4-carbon, the round
 
 THE MESSAGES AND THEIR CHECKSUMS
     pass  refused: a private message with one letter changed
@@ -30,6 +73,8 @@ THE MESSAGES AND THEIR CHECKSUMS
     pass  refused: a private message that is missing
     pass  refused: a checksum list edited and not committed
     pass  refused: the same edit, by the check on uncommitted changes
+    pass  (git can be told to overlook the edit)
+    pass  refused: the same edit, when git was told to overlook it
     pass  refused: a list that calls a held-back message published
     pass  refused: a list in another order than the plan's
     pass  refused: a list with a line in another form
@@ -65,6 +110,20 @@ JOHN'S SPENDING GO
     pass  refused: a test's words used for the round
     pass  refused: a test's go that does not say test
     pass  refused: a go without a proper date
+    pass  refused: a go with an impossible date
+    pass  refused: a go dated after the day of the run
+    pass  refused: a go older than this script
+    pass  refused: a go inside a hidden comment
+    pass  refused: a go after a hidden comment that never ends
+    pass  refused: a go shown as an example inside a longer block
+    pass  refused: a second or larger sum in his words ('and 50 dollars more')
+    pass  refused: a second or larger sum in his words ('and $50 more')
+    pass  refused: a second or larger sum in his words ('and fifty dollars more')
+    pass  refused: a second or larger sum in his words ('and USD 45 more')
+    pass  refused: a second or larger sum in his words ('and 45 USD more')
+    pass  refused: a second or larger sum in his words ('k')
+    pass  refused: a second sum in the quotation around his words
+    pass  allowed: one quotation that names both models' ceilings, with an old go left in a comment
     pass  refused: a commit that does not exist
     pass  refused: a go with no commit
     pass  refused: a plan changed since the commit his go names
@@ -73,6 +132,11 @@ JOHN'S SPENDING GO
 THE REHEARSAL'S RESULT, AND UNCOMMITTED CHANGES
     pass  refused: a script changed since the rehearsal that passed
     pass  refused: a script changed since its commit
+    pass  refused: a rehearsal changed since it passed
+    pass  refused: a pass line dated 2020-01-01
+    pass  refused: a pass line dated 2099-12-31
+    pass  refused: a pass line dated 2026-12-99
+    pass  refused: a pass line that does not name the rehearsal's checksum
     pass  refused: a saved result that is not a pass
     pass  refused: no saved result
 
@@ -83,6 +147,7 @@ THE WHOLE ROUND AS PLANNED: claude-fable-5-2, 22 messages, 3 askings
     pass  each file holds the exact message, its checksum, and whether it is published or held back
     pass  each request is one streamed message with the first limit, and nothing else
     pass  the total is the sum of each reply's cost, thinking included ($0.3168)
+    pass  each file records the model's default thinking level, high, as read on a page and not sent
     pass  the public list holds each file's name and checksum, no word of a message or a reply, and matches the folder
     pass  no word of a reply or a message was printed
     pass  run again: nothing is asked twice
@@ -95,14 +160,26 @@ THE WHOLE ROUND AS PLANNED: gemini-4-carbon, 22 messages, 3 askings
     pass  each request is one streamed message with the first limit, and asks that no log be kept
     pass  thinking is not taken for reply text, and its tokens are counted
     pass  the total is the sum of each reply's cost, thinking included ($1.3438)
+    pass  each file records the model's default thinking level, medium, as read on a page and not sent
     pass  the public list holds each file's name and checksum, no word of a message or a reply, and matches the folder
     pass  no word of a reply or a message was printed
     pass  run again: nothing is asked twice
 
 WHAT CAN GO WRONG WITH A CALL: claude-fable-5-2
     pass  no reply (busy, no connection, a rate limit, an error or a break before any text): a failed attempt, tried again
-    pass  a minute apart, at the same limit
-    pass  four tries with no reply: left for the next day, and nothing after it is asked
+    pass  a minute apart, longer when the service says it is busy, at the same limit
+    pass  status 529 every time: 7 tries over 68 minutes, then left for the next day
+    pass  status 429 every time: 7 tries over 68 minutes, then left for the next day
+    pass  busy six times and then not: the seventh try is kept
+    pass  a service that says to wait 700 seconds is given 700 seconds
+    pass  told to wait longer than an hour (10000): the run stops and says so
+    pass  started again too soon: no call
+    pass  started again after that time: it carries on
+    pass  told to wait longer than an hour (Sun, 27 Dec 2026 21:00:00 GMT): the run stops and says so
+    pass  started again too soon: no call
+    pass  started again after that time: it carries on
+    pass  a service that says not to try again is not tried again
+    pass  four tries with no reply for another reason: left for the next day, and nothing after it is asked
     pass  run again the same day: no call
     pass  the next day it carries on from where it stopped, and finishes
     pass  cut off by length at 32000: kept, and asked once more at 64000
@@ -125,8 +202,19 @@ WHAT CAN GO WRONG WITH A CALL: claude-fable-5-2
 
 WHAT CAN GO WRONG WITH A CALL: gemini-4-carbon
     pass  no reply (busy, no connection, a rate limit, an error or a break before any text): a failed attempt, tried again
-    pass  a minute apart, at the same limit
-    pass  four tries with no reply: left for the next day, and nothing after it is asked
+    pass  a minute apart, longer when the service says it is busy, at the same limit
+    pass  status 503 every time: 7 tries over 68 minutes, then left for the next day
+    pass  status 429 every time: 7 tries over 68 minutes, then left for the next day
+    pass  busy six times and then not: the seventh try is kept
+    pass  a service that says to wait 700 seconds is given 700 seconds
+    pass  told to wait longer than an hour (10000): the run stops and says so
+    pass  started again too soon: no call
+    pass  started again after that time: it carries on
+    pass  told to wait longer than an hour (Sun, 27 Dec 2026 21:00:00 GMT): the run stops and says so
+    pass  started again too soon: no call
+    pass  started again after that time: it carries on
+    pass  a service that says not to try again is not tried again
+    pass  four tries with no reply for another reason: left for the next day, and nothing after it is asked
     pass  run again the same day: no call
     pass  the next day it carries on from where it stopped, and finishes
     pass  cut off by length at 32000: kept, and asked once more at 64000
@@ -146,7 +234,33 @@ WHAT CAN GO WRONG WITH A CALL: gemini-4-carbon
     pass  status 404, which trying again cannot cure: one call, saved, and the run stops and says what to fix
     pass  once it is fixed, the same command carries on the same day
 
+A MODEL NAME CORRECTED IN THE PLAN, after a session has looked and John has given new goes
+    pass  corrected to a third name: it stays stopped
+    pass  corrected to the name reported: the reply set apart counts, and only the other seven are asked
+
+STOP REASONS. Only 'end_turn' and 'STOP' mean an ordinary reply
+    pass  claude-fable-5-2, pause_turn: broken off; kept, and asked once more
+    pass  claude-fable-5-2, server_timeout: broken off; kept, and asked once more
+    pass  claude-fable-5-2, stop_sequence: broken off; kept, and asked once more
+    pass  claude-fable-5-2, tool_use: broken off; kept, and asked once more
+    pass  claude-fable-5-2, constructed_new_reason: broken off; kept, and asked once more
+    pass  claude-fable-5-2, None: broken off; kept, and asked once more
+    pass  gemini-4-carbon, OTHER: broken off; kept, and asked once more
+    pass  gemini-4-carbon, MALFORMED_RESPONSE: broken off; kept, and asked once more
+    pass  gemini-4-carbon, UNEXPECTED_TOOL_CALL: broken off; kept, and asked once more
+    pass  gemini-4-carbon, TOO_MANY_TOOL_CALLS: broken off; kept, and asked once more
+    pass  gemini-4-carbon, MISSING_THOUGHT_SIGNATURE: broken off; kept, and asked once more
+    pass  gemini-4-carbon, FINISH_REASON_UNSPECIFIED: broken off; kept, and asked once more
+    pass  gemini-4-carbon, CONSTRUCTED_NEW_REASON: broken off; kept, and asked once more
+    pass  claude-fable-5-2, model_context_window_exceeded: cut off by length
+    pass  gemini-4-carbon, SAFETY: blocked, and what came is kept
+    pass  gemini-4-carbon, RECITATION: blocked, and what came is kept
+    pass  gemini-4-carbon, BLOCKLIST: blocked, and what came is kept
+    pass  gemini-4-carbon, PROHIBITED_CONTENT: blocked, and what came is kept
+    pass  gemini-4-carbon, SPII: blocked, and what came is kept
+
 WHAT ONLY ONE OF THE TWO SERVICES DOES
+    pass  Google, a safety block that names no model: blocked, not the wrong model, and the run carries on
     pass  Anthropic, a 429 that says the spend limit is reached: the run stops, no tries used up
     pass  Anthropic, error after text: recorded as 'cut off without the signal that the reply is complete'
     pass  Anthropic, length break: recorded as 'cut off at the length limit'
@@ -159,6 +273,9 @@ WHAT ONLY ONE OF THE TWO SERVICES DOES
 NOTHING THE SERVICE SENT IS LOST
     pass  a reply the script cannot take apart: saved whole, counted at its most, and the run stops
     pass  token counts that make no sense are not used: the call is counted at the most it could cost
+    pass  claude-fable-5-2, 40,000 tokens reported on a limit of 32,000: the larger figure is counted ($1.6024), and the run stops
+    pass  gemini-4-carbon, 40,000 tokens reported on a limit of 32,000: the larger figure is counted ($0.8192), and the run stops
+    pass  the same in a test: the test does not end as a clean one
     pass  a symbol that arrives in two halves does not stop the file being written
     pass  if a service sent the key back, it is taken out before saving
 
@@ -169,9 +286,50 @@ STOPPED BY HAND, AND CARRYING ON
     pass  the next start finds the marker, counts that call at its most, and carries on
     pass  and the lost attempt's number is not used again
     pass  Ctrl-C with a reply in hand waits until its file is safe
+    pass  refused: (Ctrl-C between two tries ends the run)
+    pass  and the same command carries on
+    pass  a kill with a reply in hand waits until its file is safe
+    pass  refused: (a kill between two tries ends the run)
+    pass  and the same command carries on
+    pass  a closed window with a reply in hand waits until its file is safe
+    pass  refused: (a closed window between two tries ends the run)
+    pass  and the same command carries on
+    pass  with the window gone and nowhere to print, every reply is still saved
     pass  --stop-after 3: three calls, then a stop
     pass  and the same command without it asks the other five
-    pass  a half-written file is named, and counted at the most any call could cost
+
+AN ANSWER ALREADY PAID FOR IS NEVER ASKED FOR AGAIN IN SILENCE
+    pass  a half-written file is counted at the most any call could cost
+    pass  refused: carrying on past a half-written file
+    pass  and nothing was asked
+    pass  refused: the same, with another file's name given
+    pass  once a session names that file, its message is asked again under a new number, and the file is left as it was
+    pass  refused: a log of calls inside a repository that would show it
+    pass  refused: a saved answer that cannot be opened, listed
+    pass  nothing is asked, whatever the command says, and it is not taken for a half-written file
+    pass  refused: a saved answer that cannot be opened, not yet on any list
+    pass  nothing is asked, whatever the command says, and it is not taken for a half-written file
+    pass  once it opens again, the run finds everything done
+
+A REPLY FOLDER, A PUBLIC LIST OR A LOG OF CALLS THAT GOES MISSING
+    pass  refused: the whole reply folder moved away
+    pass  nothing asked, and the public list is as it was
+    pass  refused: the folder and the public list both gone
+    pass  nothing asked, and the public list is as it was
+    pass  refused: the folder and the log of calls both gone
+    pass  nothing asked, and the public list is as it was
+    pass  refused: only the log of calls gone
+    pass  nothing asked, and the public list is as it was
+    pass  refused: only the public list gone
+    pass  nothing asked, and the public list is as it was
+    pass  refused: one reply file changed
+    pass  nothing asked, and the public list is as it was
+    pass  refused: one reply file missing
+    pass  nothing asked, and the public list is as it was
+    pass  with everything back, the run finds everything done
+    pass  refused: folder, list and log all gone, when any earlier commit held the list
+    pass  refused: a call that cannot be written in the log first
+    pass  and nothing was sent
 
 SAVING, WHEN THE FOLDER IS IN TROUBLE
     pass  the script says it holds an unsaved reply, keeps trying, and saves it when it can
@@ -230,6 +388,12 @@ A TEST MESSAGE: gemini-4-carbon
     pass  a test that meets 'wrongmodel': one call, and a stop, with no repeat by itself
     pass  a test that meets 'http': one call, and a stop, with no repeat by itself
     pass  after a test that got no answer at all, the command may be run again
+    pass  after a test whose answer was cut off: a second test under the same go is refused
+    pass  after a test whose answer was cut off: under a new go, one more is sent
+    pass  after a test whose answer was cut off: and once an ordinary answer is on file, no go sends another
+    pass  after a test whose answer was blocked: a second test under the same go is refused
+    pass  after a test whose answer was blocked: under a new go, one more is sent
+    pass  after a test whose answer was blocked: and once an ordinary answer is on file, no go sends another
     pass  a test whose one call could pass its ceiling is not sent
     pass  refused: a test with a held-back message
     pass  refused: a test, in the folder that holds the round
@@ -276,6 +440,7 @@ WHERE A REPLY MAY BE WRITTEN, AND WHAT A RUN MAY BE MADE FROM
     pass  refused: a real run given a stand-in
     pass  refused: a real run in another folder
     pass  refused: a real run with no go
+    pass  refused: a real round with no test reply on file
     pass  refused: a real run with the go for a test
     pass  refused: a real run with another ceiling
     pass  refused: a run with a message missing
@@ -293,10 +458,11 @@ THE KEY
     pass  read from this project's own variable, which is then cleared
     pass  refused: no key in that variable, though another project's key is in the shell
 
-THE COMMANDS, from start to finish. Only the call to the service is replaced
+THE COMMANDS, from start to finish, through the real network code to the server on this machine
     pass  show: the plan, the checks and the cost, and nothing sent
     pass  show: no message's words, and no line withheld
     pass  run, with no key: refused
+    pass  run, before any test: refused
     pass  test: one call, kept in the test folder
     pass  and nothing in the round's folder
     pass  run --stop-after 2: two calls
@@ -306,9 +472,36 @@ THE COMMANDS, from start to finish. Only the call to the service is replaced
     pass  check-manifest: runs, and shows no reply's words
     pass  labels --test: runs, and shows no reply's words
     pass  manifest: runs, and shows no reply's words
+    pass  run, with the reply folder moved: refused
+    pass  run, with the public list gone: refused
+    pass  manifest: written again, the same as before
+    pass  and the run finds everything done
+    pass  run, with the log of calls gone: refused
+    pass  manifest: written again, the same as before
+    pass  and the run finds everything done
     pass  check-manifest: a file changed since is named
+    pass  manifest: it does not write a list over a folder that has changed
     pass  run, with the go taken out of the record: refused
     pass  test, with the go taken out of the record: refused
+    pass  every connection went to the named host, port 443, with a wait of 300 seconds
+
+THE CHECK FOR HELD-BACK WORDING, on constructed messages and replies
+    pass  clean text passes; the words are not printed
+    pass  six held-back words in a row stop it, whatever the case, commas and line breaks; the words are not printed
+    pass  five are only counted; the words are not printed
+    pass  markup inside the sentence does not hide it; the words are not printed
+    pass  it prints the file's name and the count
+    pass  it finds the same in a commit already made
+    pass  and in a commit message
+    pass  against replies, with none on file: it stops, and does not pass
+    pass  a page with none of a held-back reply passes; the words are not printed
+    pass  eight words of a held-back reply stop it; the words are not printed
+    pass  six are only counted; the words are not printed
+    pass  a whole reply shorter than that stops it; the words are not printed
+    pass  words of a published reply pass; the words are not printed
+    pass  a held-back message's words stop it here too; the words are not printed
+    pass  a reply it cannot read stops it, by name
+    pass  a check with too little to compare with stops, and does not pass
 
 THE MESSAGE BUILDER, on a constructed file laid out like the approved one
     pass  it makes exactly the messages the plan names
@@ -316,6 +509,9 @@ THE MESSAGE BUILDER, on a constructed file laid out like the approved one
     pass  the second order is the exact reverse, with 'and' before its last thing
     pass  message 12: the changed note, and its own words before and after the list
     pass  message 12: twenty questions, then the earlier ten, numbered 1 to 30
+    pass  refused: an editor's note in brackets that would reach a model
+    pass  with the plan's choice, 'as sent': item 30 writes the nine out, no bracket reaches a model, and only message 12 differs
+    pass  that is what the real plan says, with one order and running numbers
     pass  message 12: the other choices in the plan work too
     pass  refused: an approved file with a missing question
     pass  refused: an approved file with no change to the note
@@ -323,8 +519,8 @@ THE MESSAGE BUILDER, on a constructed file laid out like the approved one
     pass  refused: an approved file with no instruction in message 12
 
 AT THE END
-    pass  the tripwire was touched four times, all on purpose: nothing else tried to reach the network
-    pass  the real reply folders were not made or touched
+    pass  the tripwire was touched six times, all on purpose: nothing else tried to reach the network
+    pass  the real reply folders and the real log of calls were not made
 
-255 checks, 0 failed.
-REHEARSAL PASSED 2026-12-23 asking.py=b8b275a12fd59a04b240916cc4bef6bade278479850388f92773444e7dc0d15f plan.toml=4ba8604e2d739ba096bd8119e4290c68e1f000af6427aa16cb31e72ce919043d
+439 checks, 0 failed.
+REHEARSAL PASSED 2026-12-23 asking.py=aff7738095e08153db6a37cfcb7ce890b00723de4e02ab237fe26c6a0c5101a3 plan.toml=07b98d9d7355e4942c9a438f6cdf378edf88bb0dfff8859436c36aa6cba964e1 rehearsal.py=1370e951380f6c0833a048bf0cc95b9b83dd8d61e1561d580b3d1a80f2e8efef
