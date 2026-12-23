@@ -2302,8 +2302,14 @@ def account_for_broken_lines(folder: pathlib.Path, model_part: str, sent: list, 
             what = f"the marker {match} is on file, and that call is counted" if match else None
         elif kind == "saved" and rest:
             checksum, _, name = rest.partition("  ")
-            match = next((n for n in files if n.startswith(name)
-                          and sha256_hex((folder / n).read_bytes()).startswith(checksum)), None)
+            checksum = checksum.strip()                  # a cut between the two spaces leaves one behind
+            try:
+                match = next((n for n in files if n.startswith(name)
+                              and sha256_hex((folder / n).read_bytes()).startswith(checksum)), None)
+            except OSError as problem:
+                problems.append(f"a reply file cannot be opened ({type(problem).__name__}), so a line cut short in the "
+                                "private log of calls cannot be matched to it")
+                continue
             what = f"the reply file {match} is on file" if match else None
         else:
             what = "too short to say what it was for; every marker on file is counted whether or not a line names it"
@@ -2385,6 +2391,9 @@ def check_nothing_vanished(folder: pathlib.Path, manifest_path: pathlib.Path, ca
     problems = compare_with_folder(folder, {**sent, **on_disk, **committed, **saved})
     notices, more = account_for_broken_lines(folder, manifest_model(manifest_path), names, broken)
     problems += more
+    if (broken or cut) and not any(NAME.fullmatch(p.name) and manifest_model(manifest_path) in p.name
+                                   for p in ((folder / MARKERS).iterdir() if (folder / MARKERS).is_dir() else ())):
+        problems.append("the log of calls or the public list is damaged, and the folder holds no marker of any call")
     if cut:
         notices.append("the public list was cut short, as by a crash. The log of calls names every call, so nothing is lost "
                        "by it, and the list is written again when this run ends")

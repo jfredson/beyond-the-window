@@ -988,7 +988,7 @@ def part_nothing_lost(bench):
 
     case("A LINE CUT SHORT BY A CRASH, in the log of calls or the public list")
     whole_line = asking.add_to_call_log
-    for kind, keep, call_made in (("sent", 1, False), ("sent", 4, False), ("sent", 6, False), ("sent", 50, False), ("saved", 5, True), ("saved", 40, True), ("saved", 71, True), ("saved", 100, True)):
+    for kind, keep, call_made in (("sent", 1, False), ("sent", 4, False), ("sent", 6, False), ("sent", 50, False), ("saved", 5, True), ("saved", 40, True), ("saved", 71, True), ("saved", 72, True), ("saved", 73, True), ("saved", 100, True)):
         lines = []
 
         def crash(log_file, line):
@@ -1023,6 +1023,14 @@ def part_nothing_lost(bench):
     reply = folder / marker.name
     log.write_text(re.sub(rf"(saved  \S+  {re.escape(marker.name[:-9])})\S+", r"\1", text))
     listed.write_text("\n".join(line for line in before.split("\n") if not line.endswith("  " + marker.name)))
+    really_read = pathlib.Path.read_bytes
+    pathlib.Path.read_bytes = lambda path: (_ for _ in ()).throw(PermissionError()) if path.parent == folder else really_read(path)
+    try:
+        notices, problems = asking.account_for_broken_lines(folder, f"__{CLAUDE}__", [], ["saved  0"])
+    finally:
+        pathlib.Path.read_bytes = really_read
+    check(not notices and len(problems) == 1 and "cannot be opened (PermissionError)" in problems[0],
+          "a 'saved' line cut short, and a reply file that cannot be opened: said plainly, as a reason to refuse")
     reply.rename(folder.parent / "constructed-reply")
     eng, standin, _, _ = bench.engine(folder=folder)
     refuses(eng.run_all, "a 'saved' line cut short, with its reply file gone", "a file that is not in the folder")
@@ -1039,7 +1047,11 @@ def part_nothing_lost(bench):
     log.rename(folder.parent / "constructed-log-gone")
     folder.rename(folder.parent / "constructed-folder-gone")
     eng, standin, _, _ = bench.engine(folder=folder)
-    refuses(eng.run_all, "a list cut short to nothing, with the folder and the log gone", "is missing")
+    refuses(eng.run_all, "a list cut short to nothing, with the folder and the log gone", "holds no marker")
+    check(not standin.calls, "nothing asked")
+    log.write_bytes(b"\0" * 400)
+    eng, standin, _, _ = bench.engine(folder=folder)
+    refuses(eng.run_all, "the same, with a log of nothing but zero bytes", "holds no marker")
     check(not standin.calls, "nothing asked")
 
     repo = bench.root / "constructed-list-repository"
@@ -1547,6 +1559,8 @@ def run_group(name) -> int:
 def main() -> int:
     if len(sys.argv) == 3 and sys.argv[1] == "--group":
         return run_group(sys.argv[2])
+    tested = [HERE / "asking.py", HERE / "plan.toml", pathlib.Path(__file__)]
+    at_the_start = [asking.sha256_hex(p.read_bytes()) for p in tested]
     asked_paths = [pathlib.Path(REAL_PLAN["asking"][k]).expanduser() for k in ("reply_folder", "test_folder", "call_log_folder")]
     before = [p.exists() for p in asked_paths]
     print("REHEARSAL of asking/asking.py. Every message and every reply here is CONSTRUCTED. No service is called.")
@@ -1570,6 +1584,8 @@ def main() -> int:
         failures += json.loads(result)["failures"]
     case("AT THE END")
     check([p.exists() for p in asked_paths] == before, "the real reply folders and the real log of calls were not made")
+    check([asking.sha256_hex(p.read_bytes()) for p in tested] == at_the_start,
+          "the script, the plan and this rehearsal did not change while it ran")
     checks, failures = checks + CHECKS, failures + FAILURES
     print(f"\n{checks} checks, {len(failures)} failed.")
     for what in failures:
@@ -1578,9 +1594,7 @@ def main() -> int:
         print("REHEARSAL FAILED")
         return 1
     today = datetime.datetime.now(asking.PACIFIC).date()
-    print(f"REHEARSAL PASSED {today} asking.py={asking.sha256_hex((HERE / 'asking.py').read_bytes())} "
-          f"plan.toml={asking.sha256_hex((HERE / 'plan.toml').read_bytes())} "
-          f"rehearsal.py={asking.sha256_hex(pathlib.Path(__file__).read_bytes())}")
+    print(f"REHEARSAL PASSED {today} " + " ".join(f"{p.name}={c}" for p, c in zip(tested, at_the_start)))
     return 0
 
 
