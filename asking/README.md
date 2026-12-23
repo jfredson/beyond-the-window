@@ -101,13 +101,14 @@ Every command is run from the top folder of the repository. Nothing before step 
    and the cost), and no word of the answer. The answer is kept in its own folder, marked "TEST, NOT
    COUNTED", and never joins the round.
 
-   **Straight after the first call, run `tests`, build, check, commit and publish.** The test message is one of
+   **Straight after the first call that reached the service, run `tests`, build, check, commit and publish.** The test message is one of
    the record's own questions, so from that moment the site may not say that no model has been asked.
    From the repository's root, with the day in Pacific time, and every model and day so far:
 
    ```bash
    python3 -I scripts/still_asking.py tests claude-fable-5-2=YYYY-MM-DD gemini-4-carbon=YYYY-MM-DD
    (cd site && npm run build) && git checkout site/src/data/window.json
+   git add data/still-asking asking/reply-checksums CHANGELOG.md
    python3 -I asking/check_no_leak.py
    ```
 
@@ -115,6 +116,30 @@ Every command is run from the top folder of the repository. Nothing before step 
    `asking/reply-checksums/`, and a dated line in `CHANGELOG.md`. The build works out the wording of the Still
    Asking page, About and the entries' pages from the first. The repository's README does not change. If the
    list is there and `tests.json` does not name the model, the build refuses.
+
+   **If the call failed, first see whether it reached the service.** The script writes its public list
+   either way. This prints each saved call's name, whether the request went out, and the status that came
+   back, and no word of an answer. For the round, use the folder without `-tests`:
+
+   ```bash
+   python3 -I -c '
+   import json, pathlib, sys
+   for p in sorted(pathlib.Path(sys.argv[1]).expanduser().glob("*__attempt*.json")):
+       r = json.loads(p.read_bytes()).get("service_returned") or {}
+       print(p.name, r.get("request_reached_the_service"), r.get("http_status"))
+   ' "~/Documents/Workspace/Beyond the Window/still-asking/2026-12-first-round-tests"
+   ```
+
+   | What it prints | Record the day? |
+   |---|---|
+   | `False` | No: nothing was sent |
+   | `True` and a status from 400 to 499 | No: the service turned the request away |
+   | `True` and anything else, a dropped connection or a 500 error included | Yes |
+   | An error, or a marker in `sent-markers/` with no file of its own here | Yes: it may have been sent |
+
+   Where the answer is no, record no day, and leave the list where it is, uncommitted. Never delete it: the
+   script reads a missing list as a lost one. Mend the cause and give the same command again. When a call
+   gets through, record that day and commit the list and `tests.json` together.
 
 8. **Ask the round.** This needs the go for the round, and an ordinary answer to that model's test on
    file. The two models can run at the same time, in two windows. `--stop-after 1` makes one call and
@@ -133,7 +158,7 @@ Every command is run from the top folder of the repository. Nothing before step 
    connection lost after part of an answer had come, that was the test, and another needs a new go. If
    nothing of an answer had come, the same command may be given again under the same go.
 
-   **Straight after the first call of the round, run `began`, build, check, commit and publish.** From that moment
+   **Straight after the first call of the round that reached the service, run `began`, build, check, commit and publish.** From that moment
    the site may not say that the first round has not been asked. The steps and the files are those of step 7,
    with this command in place of `tests`, naming every model whose round has begun:
 
@@ -143,7 +168,8 @@ Every command is run from the top folder of the repository. Nothing before step 
 
 9. **Look at what is on file:** `labels`, `faults` (empty, very short or cut-off answers, by name and
    count), `check-manifest` (whether any saved file has changed). Each run writes a public list of
-   file names and checksums in `asking/reply-checksums/`. A session commits it after every run.
+   file names and checksums in `asking/reply-checksums/`. A session commits it after every run,
+   unless no call has reached the service yet.
 
 10. **Before a page is built from the round, and again on the built page,** look for held-back replies
     in it. It stops on eight words in a row from a held-back reply, or six from a held-back message.

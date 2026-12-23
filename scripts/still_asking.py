@@ -388,7 +388,8 @@ def not_named(folder: Path, repo: Path, plan) -> list:
     except (ValueError, TypeError, AttributeError):
         return []                              # problems_of_tests says so
     return [f"asking/reply-checksums/{path.name} is on file, and {TESTS} does not say when {model.name} was "
-            + ("sent the test: run `tests`" if kind == ask.TEST else "first asked in the round: run `began`")
+            + (f"{'sent the test' if kind == ask.TEST else 'first asked in the round'}. If a call reached the service, run "
+               f"`{'tests' if kind == ask.TEST else 'began'}` with that day. If none did, record no day and see step 7 of asking/README.md")
             for model in plan.models for kind in (ask.TEST, ask.ROUND)
             if (path := ask.Paths(repo).manifest(plan, model, kind)).is_file() and model.name not in named[kind]]
 
