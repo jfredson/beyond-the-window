@@ -138,11 +138,13 @@ What it refuses (docs/first-version-choices.md, choice 18):
     d. A preview (BTW_STILL_ASKING_PREVIEW set to its folder) may be constructed or have marks John has
        not ruled. It must carry its banner and lie outside the repository. Without that setting,
        a page with the banner is refused.
-    e. Once there are answers, no page may still say that no model has been asked this record's questions.
+    e. The dates beside each model's name are those of all its tries, earlier ones included.
+    f. Once there are answers, no page may still say that no model has been asked this record's questions.
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import html
 import json
 import os
@@ -469,6 +471,17 @@ def set_answers_aside(raw: str, answers: list) -> tuple[str, list[str]]:
     return re.sub(ANSWER, " ", raw), []
 
 
+def when_asked(answers: list, model: str) -> str:
+    """Rule 15e. The page's words for the days a model was asked, over every try."""
+    days = sorted(t["asked_on"] for a in answers if a["model"] == model for t in [a, *a["earlier"]])
+
+    def long(day: str) -> str:
+        d = datetime.date.fromisoformat(day)
+        end = "th" if 11 <= d.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(d.day % 10, "th")
+        return f"{d:%B} {d.day}{end}, {d.year}"
+    return f"on {long(days[0])}" if days[0] == days[-1] else f"from {long(days[0])} to {long(days[-1])}"
+
+
 def label_problems(rel: str, raw: str, held_back: frozenset) -> list[str]:
     """Rule 15c, on any built file, with the checked answers already set aside."""
     found = []
@@ -514,6 +527,9 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
             if (PREVIEW_BANNER in raw) != bool(preview):
                 problems.append(f"{rel}: " + ("a preview without its banner" if preview else "is a preview"))
             if round_:
+                said = " ".join(visible_text(raw, True).split())
+                problems += [f"{rel}: does not give the days of every try of {m['name']}" for m in round_["models"]
+                             if f"asked {when_asked(round_['answers'], m['name'])} under the exact name {m['name']}" not in said]
                 raw, wrong = set_answers_aside(raw, round_["answers"])
                 problems += wrong
             elif "data-answer=" in raw or "data-asked-name" in raw:

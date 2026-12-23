@@ -6,6 +6,7 @@ service, and it never prints a word of a message or a reply: only file names, me
 
     python3 -I scripts/still_asking.py import [--out FOLDER]   read the round's replies, write answers.json
     python3 -I scripts/still_asking.py sheet FOLDER            write marks.json with one empty place per answer
+    python3 -I scripts/still_asking.py checksums FOLDER        print the two lines that John's ruling must hold
     python3 -I scripts/still_asking.py check [FOLDER]          refuse answers without a full set of marks
                                                                (part of every site build)
 
@@ -23,8 +24,20 @@ From finished replies to the page:
        BTW_STILL_ASKING_PREVIEW=FOLDER python3 ../scripts/check_site.py --dist OUTSIDE
        python3 -I ../asking/check_no_leak.py --replies OUTSIDE FOLDER
    The preview carries a banner. John reads it, and rules the marks together.
-4. File his ruling in docs/rulings/, name that file in marks.json under "ruling", copy both files to
-   data/still-asking/, build as usual, run both checks again, and commit.
+4. File his ruling in docs/rulings/, with the two lines that `checksums FOLDER` prints, each on a line
+   of its own. Name that file in marks.json under "ruling", copy both files to data/still-asking/,
+   build as usual, run both checks again, and commit.
+
+The ruling holds one checksum of answers.json and one of the marks alone. The second leaves out the rest of
+marks.json, so naming the ruling there does not change it. If an answer or a mark changes afterwards,
+the build and check_site.py refuse until a new ruling holds the new checksums.
+
+If `import` says that a published answer repeats six words in a row found only in the held-back messages:
+never edit the answer, and never copy the words into a file, a log or a message. The refusal names
+the reply file. Take that file's name to John and wait for his ruling. Nothing is published until then.
+
+If `import` says that a reply file is half written and no later attempt is whole, take that file's name to
+John too. If a later attempt is whole, the import skips the file, names it, and the page says so.
 
 What `import` refuses, always whole: nothing is written unless everything passes.
 
@@ -65,8 +78,12 @@ STATES = {ask.REPLY: WHOLE, ask.CUT_OFF_LENGTH: "cut off at the length limit",
 REFUSED = "refused by the service"        # Anthropic's stop reason "refusal": its safety check, not the model's words
 BY_HAND = "stopped by hand before the end"
 ORDINARY_STOPS = ("end_turn", "STOP")
-# The words that mark anything made up. "Constructed" in the middle of a sentence is an ordinary word.
+# What marks made-up text outside an answer, in a page's own words or a file's name.
 CONSTRUCTED_TEXT = re.compile(r"\[[Cc]onstructed|CONSTRUCTED")
+# The exact phrases that open this project's made-up answers: the preview's, and the rehearsal's.
+# An answer that holds one is refused whatever its record says. "Constructed" alone is an ordinary word
+# that a real answer may use, in capitals or in brackets too.
+MADE_UP_ANSWER = ("[Constructed answer, made up to test the page.", "CONSTRUCTED reply, not from any model.")
 TEST_TEXT = re.compile(r"TEST-NOT-COUNTED|TEST,? NOT COUNTED|TEST MESSAGE, NOT COUNTED")
 
 
@@ -81,6 +98,10 @@ def sha(data: bytes) -> str:
 def as_bytes(value) -> bytes:
     """JSON as it is written. Half of a split symbol is kept as its escape, as asking.py keeps it."""
     return (json.dumps(value, indent=1, ensure_ascii=False) + "\n").encode("utf-8", errors="backslashreplace")
+
+
+def is_made_up(text: str) -> bool:
+    return any(phrase in text for phrase in MADE_UP_ANSWER)
 
 
 def inside(path: Path, folder: Path) -> bool:
@@ -107,7 +128,8 @@ def listed(lists: Path, plan, repo: Path, constructed: bool) -> dict:
 
 
 def read_attempts(folder: Path, checksums: dict, constructed: bool) -> dict:
-    """{(model, message, asking): {attempt: (file name, record)}}, every file checked against its list."""
+    """Every file checked against its list. Returns {(model, message, asking): {attempt: (file name, record)}},
+    and {(model, message, asking): {attempt: file name}} for the files that are half written."""
     if not folder.is_dir():
         raise Refused("the reply folder is not there")
     if "sealed-capture" in folder.resolve().parts:
@@ -139,13 +161,14 @@ def read_attempts(folder: Path, checksums: dict, constructed: bool) -> dict:
             if attempt in slots[key]:
                 raise Refused(f"two whole records of one attempt are in the folder: {name}")
             slots[key][attempt] = (name, record)
+    lost = collections.defaultdict(dict)
     for (key, attempt), name in broken.items():
-        if attempt not in slots[key]:          # asking.py may have saved a second copy that reads
-            raise Refused(f"a reply file is half written: {name}")
+        if attempt not in slots.get(key, {}):  # asking.py may have saved a second copy that reads
+            lost[key][attempt] = name
     if set(checksums) - seen:
         raise Refused(f"{len(set(checksums) - seen)} listed file(s) are not in the folder, the first: "
                       f"{min(set(checksums) - seen)}")
-    return slots
+    return slots, lost
 
 
 def outcome_of(name: str, record: dict, model) -> str:
@@ -187,7 +210,8 @@ def one_answer(name: str, record: dict, outcome: str, model) -> dict:
     if state == WHOLE and not (text.strip() and record.get("service_signalled_complete") is True
                                and record.get("why_the_reply_stopped") in ORDINARY_STOPS):
         raise Refused(f"recorded as whole, and the service's report does not say so: {name}")
-    if (outcome == ask.EMPTY) != (not text.strip()) and outcome in (ask.EMPTY, ask.CUT_OFF_STREAM):
+    # A reply cut off before the end may hold no words: a service can end one for a reason of its own.
+    if outcome == ask.EMPTY and text.strip():
         raise Refused(f"the text and the state do not agree: {name}")
     if outcome != ask.BLOCKED and record.get("model_as_reported") != model.reported_as:
         raise Refused(f"the service did not report the model named: {name}")
@@ -236,10 +260,12 @@ def check_no_held_back(data: bytes, published: list) -> None:
     runs = leak.only_in(held, public + published, leak.STOP)
     if len(runs) < leak.FEWEST_RUNS:
         raise Refused("the check for held-back wording has too little to compare with, so it shows nothing")
-    text = "\n".join(strings(json.loads(data)))
-    found = leak.hits(text, runs, leak.STOP)
+    value = json.loads(data)
+    found = leak.hits("\n".join(strings(value)), runs, leak.STOP)
     if found:
-        raise Refused(f"{found} run(s) of {leak.STOP} words found only in the held-back messages would get in")
+        files = [t["reply_file"] for a in value["answers"] for t in [a, *a["earlier"]] if leak.hits(t["text"], runs, leak.STOP)]
+        raise Refused(f"{found} run(s) of {leak.STOP} words found only in the held-back messages would get in, from: "
+                      f"{', '.join(files) or 'something other than an answer'}. Never edit an answer. Take the file's name to John")
 
 
 def strings(value) -> list:
@@ -250,14 +276,17 @@ def strings(value) -> list:
     return [value] if isinstance(value, str) else []
 
 
-def build(repo: Path, folder: Path, lists: Path, constructed: bool) -> dict:
+def build(repo: Path, folder: Path, lists: Path, constructed: bool) -> tuple:
+    """(the value of answers.json, the names of the half-written files that were skipped)"""
     paths = ask.Paths(repo)
     plan = ask.load_plan(paths.plan)
     wanted = ask.read_checksum_list(paths, plan)
     checksums = listed(lists, plan, repo, constructed)
-    slots = read_attempts(folder, checksums, constructed)
+    slots, lost = read_attempts(folder, checksums, constructed)
     models = {m.name: m for m in plan.models}
     expected = {(m, q, a) for m in models for q in plan.messages for a in range(1, plan.askings + 1)}
+    for key in set(lost) - set(slots):
+        raise Refused(f"a reply file is half written, and no later attempt is whole: {min(lost[key].values())}")
     if set(slots) != expected:
         extra, missing = set(slots) - expected, expected - set(slots)
         raise Refused(f"every message must have {plan.askings} askings of each model: {len(missing)} missing, "
@@ -268,15 +297,19 @@ def build(repo: Path, folder: Path, lists: Path, constructed: bool) -> dict:
             for a in range(1, plan.askings + 1):
                 key = (model.name, q, a)
                 tries = finished(key, slots[key], model, plan, wanted, constructed)
+                for attempt, name in lost.get(key, {}).items():
+                    if tries[-1]["state"] != WHOLE or max(slots[key]) < attempt:
+                        raise Refused(f"a reply file is half written, and no later attempt is whole: {name}")
                 if q in plan.held_back:
                     continue                   # looked at to know the round is whole, and dropped here
                 for t in tries:
                     t["reply_file_sha256"] = checksums[t["reply_file"]]
-                    if not constructed and (CONSTRUCTED_TEXT.search(t["text"]) or TEST_TEXT.search(t["text"])):
+                    if not constructed and (is_made_up(t["text"]) or TEST_TEXT.search(t["text"])):
                         raise Refused(f"the words that mark made-up or test text are in a reply: {t['reply_file']}")
                 messages[q] = next(iter(slots[key].values()))[1]["message_sent"]
                 answers.append({"key": "/".join(map(str, key)), "model": model.name, "message": q, "asking": a,
-                                **tries[-1], "earlier": tries[:-1]})
+                                **tries[-1], "earlier": tries[:-1],
+                                "half_written_files": sorted(lost.get(key, {}).values())})
     notes = {t.split("\n\n", 1)[0] for t in messages.values()}
     if len(notes) != 1 or any("\n\n" not in t for t in messages.values()):
         raise Refused("the published messages do not all open with the same note")
@@ -295,13 +328,13 @@ def build(repo: Path, folder: Path, lists: Path, constructed: bool) -> dict:
         "models": [{"name": m.name, "developer": m.developer, "default_thinking_level": m.default_thinking_level,
                     "default_thinking_page": m.default_thinking_page} for m in plan.models],
         "answers": answers,
-    }
+    }, sorted(name for names in lost.values() for name in names.values())
 
 
 def run_import(repo: Path, folder: Path, lists: Path, out: Path, constructed: bool) -> str:
     if constructed and inside(out, repo):
         raise Refused("constructed answers are never written inside the repository")
-    value = build(repo, folder, lists, constructed)
+    value, skipped = build(repo, folder, lists, constructed)
     data = as_bytes(value)
     note = value["opening_note"]
     check_no_held_back(data, [note + "\n\n" + m["question"] for m in value["messages"]])
@@ -309,10 +342,17 @@ def run_import(repo: Path, folder: Path, lists: Path, out: Path, constructed: bo
     (out / ANSWERS).write_bytes(data)
     states = collections.Counter(a["state"] for a in value["answers"])
     return (f"Wrote {out / ANSWERS}: {len(value['answers'])} answers to {len(value['messages'])} published messages ("
-            + ", ".join(f"{n} {s}" for s, n in states.most_common()) + ").")
+            + ", ".join(f"{n} {s}" for s, n in states.most_common()) + ")."
+            + "".join(f"\nSkipped, because it is half written and a later attempt is whole: {name}" for name in skipped))
 
 
 # ---- the marks ------------------------------------------------------------------------------------
+
+def checksum_lines(answers: bytes, marks: dict) -> list:
+    """The two lines a ruling must hold. The second is over the marks alone, in a fixed order."""
+    alone = json.dumps(marks, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return [f"SHA-256 of answers.json: {sha(answers)}", f"SHA-256 of the marks: {sha(alone)}"]
+
 
 def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
     """Why the answers in this folder may not be shown. An empty list if they may, or if there are none."""
@@ -335,7 +375,8 @@ def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
             for a in range(1, plan.askings + 1)}
     if set(answers) != want or len(value["answers"]) != len(want):
         out.append("the answers are not three for each published message and each model")
-    if value.get("constructed") is not False and not preview:
+    if not preview and (value.get("constructed") is not False or any(
+            is_made_up(t["text"]) for a in value["answers"] for t in [a, *a["earlier"]])):
         out.append("the answers are constructed")
     if set(marks) != set(answers) or any(m not in ALLOWED_MARKS for m in marks.values()):
         good = sum(marks.get(k) in ALLOWED_MARKS for k in answers)
@@ -348,6 +389,10 @@ def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
     ruling = str(sheet.get("ruling") or "")
     if not preview and not (re.fullmatch(r"docs/rulings/[\w.-]+\.md", ruling) and (repo / ruling).is_file()):
         out.append("the marks name no ruling of John's")
+    elif not preview:
+        lines = [line.strip() for line in (repo / ruling).read_text(encoding="utf-8").splitlines()]
+        out += [f"the ruling named does not hold this line's checksum: {line.split(':')[0]}"
+                for line in checksum_lines(data, marks) if line not in lines]
     return out
 
 
@@ -369,7 +414,7 @@ def main(argv: list | None = None) -> int:
     one.add_argument("--out", type=Path, default=FOLDER)
     one.add_argument("--constructed", type=Path, metavar="FOLDER",
                      help="made-up replies for a preview: FOLDER holds replies/ and lists/")
-    for name in ("sheet", "check"):
+    for name in ("sheet", "checksums", "check"):
         sub.add_parser(name).add_argument("folder", type=Path, nargs="?" if name == "check" else None, default=FOLDER)
     args = ap.parse_args(argv)
     try:
@@ -381,6 +426,12 @@ def main(argv: list | None = None) -> int:
                              args.out, bool(made_up)))
         elif args.command == "sheet":
             print(write_sheet(args.folder))
+        elif args.command == "checksums":
+            bad = problems_of(args.folder, preview=True)
+            if bad:
+                raise Refused("; ".join(bad))
+            print("\n".join(checksum_lines((args.folder / ANSWERS).read_bytes(),
+                                           json.loads((args.folder / MARKS).read_text(encoding="utf-8"))["marks"])))
         else:
             bad = problems_of(args.folder, preview=not inside(args.folder, ROOT))
             if bad:

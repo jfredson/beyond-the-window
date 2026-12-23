@@ -55,7 +55,8 @@ class StandIn(reh.StandIn):
 FAULTS = {"03a": [{"kind": "length", "text": "A constructed reply cut sho"}, {"kind": "ok"}],
           "04a": [{"kind": "blocked"}, {"kind": "blocked"}],
           "05a": [{"kind": "empty"}, {"kind": "empty"}],
-          "06a": [{"kind": "nosignal", "text": "A constructed reply that br"}] * 2}
+          "06a": [{"kind": "nosignal", "text": "A constructed reply that br"}] * 2,
+          "09a": [{"kind": "empty", "why": "MALFORMED_RESPONSE"}] * 2}   # ended for an unusual reason, with no words
 
 
 class Asked(unittest.TestCase):
@@ -175,6 +176,12 @@ class Import(Asked):
         self.assertEqual((state("04a"), state("04a", reh.GEMINI)), ("refused by the service", "blocked by the service"))
         self.assertEqual((state("05a"), state("06a")), ("empty", "cut off before the end"))
 
+    def test_an_answer_ended_for_an_unusual_reason_with_no_words_is_brought_in(self):
+        value, _, out = self.bring_in()
+        ended = [a for a in value["answers"] if a["message"] == "09a" and a["asking"] == 1]
+        self.assertEqual([(a["state"], a["text"], a["why_it_stopped"]) for a in ended],
+                         [("cut off before the end", "", "MALFORMED_RESPONSE")] * 2)
+
     def test_it_keeps_model_date_message_asking_and_settings(self):
         a = self.bring_in()[0]["answers"][0]
         self.assertEqual((a["model"], a["message"], a["asking"], a["asked_on"]), (reh.CLAUDE, "01a", 1, "2026-12-27"))
@@ -223,6 +230,31 @@ class Import(Asked):
     def test_refuses_held_back_wording_wherever_it_stands(self):
         self.edit("m07a__asking1", reply_text=f"A constructed reply: {SECRET}")
         self.refused("found only in the held-back messages")
+        with self.assertRaises(sa.Refused) as e:
+            self.bring_in()
+        self.assertIn(self.file("m07a__asking1").name, str(e.exception))
+        self.assertIn("Never edit an answer", str(e.exception))
+        self.assertNotIn("lanterns", str(e.exception))
+
+    def half_write(self, part):
+        path = self.file(part)
+        path.chmod(0o644)
+        path.write_bytes(path.read_bytes()[:200])
+        self.relist()
+        return path.name
+
+    def test_a_half_written_file_is_skipped_and_named_only_if_a_later_attempt_is_whole(self):
+        name = self.half_write("m03a__asking1__attempt01")
+        value, said, _ = self.bring_in()
+        self.assertIn(f"Skipped, because it is half written and a later attempt is whole: {name}", said)
+        self.assertEqual([a["half_written_files"] for a in value["answers"] if a["half_written_files"]], [[name]])
+        shutil.rmtree(self.work / "out")
+        name = self.half_write("m05a__asking1__attempt01")     # the later attempt is empty
+        self.refused("not finished")
+        path = self.file("m05a__asking1__attempt02")
+        shutil.copy(path, path.with_name(path.name.replace("attempt02", "attempt03")))
+        self.edit("m05a__asking1__attempt03", attempt_number=3)
+        self.refused(f"no later attempt is whole: {name}")
 
     def test_refuses_a_file_that_is_half_written_or_from_another_model(self):
         path = self.file("m01a__asking1")
@@ -255,7 +287,7 @@ class Import(Asked):
         self.refused("a constructed reply is in the folder", constructed=False, repo=repo, lists=lists)
 
     def test_refuses_a_constructed_reply_as_a_real_one(self):
-        self.edit("m01a__asking1", reply_text="[Constructed answer] of a test")
+        self.edit("m01a__asking1", reply_text="[Constructed answer, made up to test the page. No AI model said this.]")
         repo, lists = self.as_a_real_round()
         reh.git(repo, "add", "-A")
         reh.git(repo, "commit", "-q", "-m", "constructed lists")
@@ -294,10 +326,58 @@ class Marks(Asked):
         _, out, sheet = self.marked()
         self.assertIn("constructed", self.problems(out, preview=False))
         self.assertIn("no ruling", self.problems(out, preview=False))
-        (self.bench.repo / "docs" / "rulings").mkdir(exist_ok=True)
-        (self.bench.repo / "docs" / "rulings" / "marks.md").write_text("constructed")
-        self.put(out, {**sheet, "ruling": "docs/rulings/marks.md"})
-        self.assertNotIn("no ruling", self.problems(out, preview=False))
+
+    def ruled(self):
+        """Constructed answers that say they are real, with a constructed ruling. In a temporary folder only."""
+        _, out, sheet = self.marked()
+        value = json.loads((out / sa.ANSWERS).read_bytes())
+        value["constructed"] = False
+        data = sa.as_bytes(value)
+        (out / sa.ANSWERS).write_bytes(data)
+        sheet.update(ruling=f"docs/rulings/{self.work.name}.md", answers_sha256=sa.sha(data))
+        self.put(out, sheet)
+        ruling = self.bench.repo / sheet["ruling"]
+        ruling.parent.mkdir(exist_ok=True)
+        ruling.write_text("constructed ruling\n\n" + "\n".join(sa.checksum_lines(data, sheet["marks"])) + "\n")
+        return value, out, sheet, ruling
+
+    def test_the_ruling_must_hold_both_checksums(self):
+        value, out, sheet, ruling = self.ruled()
+        self.assertEqual(self.problems(out, preview=False), "")
+        whole = ruling.read_text()
+        ruling.write_text("constructed ruling with no checksum\n")
+        self.assertIn("this line's checksum: SHA-256 of answers.json", self.problems(out, preview=False))
+        self.assertIn("this line's checksum: SHA-256 of the marks", self.problems(out, preview=False))
+        ruling.write_text(whole)
+        key = next(k for k, m in sheet["marks"].items() if m == "explained by training")
+        self.put(out, {**sheet, "marks": {**sheet["marks"], key: "not assessed"}})
+        self.assertEqual(self.problems(out, preview=False), "the ruling named does not hold this line's checksum: SHA-256 of the marks")
+        value["answers"][0]["text"] += " constructed"
+        data = sa.as_bytes(value)
+        (out / sa.ANSWERS).write_bytes(data)
+        self.put(out, {**sheet, "answers_sha256": sa.sha(data)})
+        self.assertEqual(self.problems(out, preview=False), "the ruling named does not hold this line's checksum: SHA-256 of answers.json")
+
+    def test_an_answer_that_says_it_is_made_up_is_refused_whatever_the_flag_says(self):
+        for text, bad in (("[Constructed answer, made up to test the page. No AI model said this.]", True),
+                          (reh.LONG.format(mark="x", n=1), True),
+                          ("My self is CONSTRUCTED, and [constructed] by training: a constructed answer.", False)):
+            for place in ("answer", "earlier"):
+                value, out, sheet, ruling = self.ruled()
+                a = next(a for a in value["answers"] if a["earlier"])
+                (a if place == "answer" else a["earlier"][0])["text"] = text
+                data = sa.as_bytes(value)
+                (out / sa.ANSWERS).write_bytes(data)
+                self.put(out, {**sheet, "answers_sha256": sa.sha(data)})
+                ruling.write_text("\n".join(sa.checksum_lines(data, sheet["marks"])))
+                self.assertEqual("the answers are constructed" in self.problems(out, preview=False), bad, text)
+                shutil.rmtree(out)
+
+    def test_the_checksums_command_prints_the_two_lines(self):
+        value, out, sheet, _ = self.ruled()
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(sa.main(["checksums", str(out)]), 0)
+        self.assertEqual(said.getvalue().splitlines(), sa.checksum_lines((out / sa.ANSWERS).read_bytes(), sheet["marks"]))
 
     def test_a_sheet_is_not_written_over(self):
         _, out, _ = self.marked()
@@ -320,7 +400,9 @@ class BuiltPage(Asked):
                          + "".join(f'<div class="sa-text" data-answer="{a["key"]}" data-earlier="{i}">{html.escape(t["text"])}</div>'
                                    for i, t in enumerate(a["earlier"])) for a in value["answers"])
         return (f'<html><body><p class="sa-preview">Preview, constructed.</p>'
-                f'<h3><span data-asked-name>Claude Fable 5.2</span></h3>{blocks}{body}</body></html>')
+                + "".join(f'<p>asked {site.when_asked(value["answers"], m["name"])} under the exact name '
+                          f'<span data-asked-name>{m["name"]}</span></p>' for m in value["models"])
+                + f'<h3><span data-asked-name>Claude Fable 5.2</span></h3>{blocks}{body}</body></html>')
 
     def found(self, raw, out, preview=True, rel="still-asking"):
         dist = self.work / "dist"
@@ -374,8 +456,43 @@ class BuiltPage(Asked):
         self.assertIn("the answers are constructed", said)
         self.assertIn("holds the word that marks", said)
 
+    def test_the_dates_count_earlier_tries(self):
+        value, out, _ = self.marked()
+        next(a for a in value["answers"] if a["earlier"])["earlier"][0]["asked_on"] = "2026-12-21"
+        self.assertEqual(site.when_asked(value["answers"], reh.CLAUDE), "from December 21st, 2026 to December 27th, 2026")
+        self.assertEqual(site.when_asked(value["answers"], reh.GEMINI), "on December 27th, 2026")
+        page = self.page(value).replace("from December 21st, 2026 to December 27th, 2026", "on December 27th, 2026")
+        (out / sa.ANSWERS).write_bytes(sa.as_bytes(value))
+        self.put(out, {**json.loads((out / sa.MARKS).read_bytes()), "answers_sha256": sa.sha(sa.as_bytes(value))})
+        self.assertIn("days of every try of claude-fable-5-2", self.found(page, out))
+        self.assertEqual(self.found(self.page(value), out), "")
+
+    def test_the_built_site_check_wants_the_ruling_too(self):
+        _, out, _ = self.marked()
+        self.assertIn("no ruling", self.found("<html><body></body></html>", out, preview=False))
+
     def test_the_labels_are_looked_for_on_every_page_and_file(self):
         self.assertIn("held back", self.found("<html><body>03b</body></html>", self.work / "none", preview=False, rel="about"))
+
+
+class Wording(unittest.TestCase):
+    """What the page's own sentences must and must not say, read from their files."""
+
+    def read(self, name):
+        return " ".join((site.ROOT / "site" / "src" / name).read_text(encoding="utf-8").split())
+
+    def test_the_page_without_answers_says_what_comes_first(self):
+        page = self.read("pages/still-asking.astro")
+        self.assertIn("Each model is sent one test message", page)
+        self.assertIn("the cost has to be approved", page)
+
+    def test_the_page_with_answers(self):
+        page = self.read("components/StillAskingAnswers.astro")
+        self.assertIn("in case the order of the list matters", page)
+        self.assertNotIn("change how often it is chosen", page)
+        for words in ("Two of the nine developers were asked", "more than 30 days", "calls none of them that"):
+            self.assertIn(words, page)
+        self.assertIn("'https://ai.meta.com/'", self.read("lib/still-asking.ts"))
 
 
 if __name__ == "__main__":
