@@ -37,9 +37,20 @@
 // the five names in it there and nowhere else on this page. It is the one page that uses the second
 // meaning-color, the dusk blue for what AI models said (docs/first-version-choices.md, choice 4).
 // No question wording appears here, and no answer, real or made up.
+//
+// Since 2026-12-23 the page has two states (written by Claude, Opus 5.6, an AI model). Everything in this
+// file below is the first, for as long as data/still-asking/answers.json does not exist. The second, with
+// the answers, is components/StillAskingAnswers.astro. In the first state one paragraph was brought up to
+// date that day, because John had ruled the round's wording, models, terms and number of askings
+// (docs/rulings/2026-12-23-still-asking-first-round-questions.md and -five-decisions.md). PROPOSED.
 import Base from '../layouts/Base.astro';
+import StillAskingCapture from '../components/StillAskingCapture.astro';
+import StillAskingWeaknesses from '../components/StillAskingWeaknesses.astro';
+import StillAskingAnswers from '../components/StillAskingAnswers.astro';
+import { round } from '../lib/still-asking';
 ---
 
+{round ? <StillAskingAnswers /> : (
 <Base title="Still Asking · Beyond the Window" description="No AI model has been asked the questions of this record yet. This page says why, and what an answer will and will not count for.">
   <section class="hero">
     <p class="eyebrow">Still Asking</p>
@@ -66,30 +77,14 @@ import Base from '../layouts/Base.astro';
       model was trained on.
     </p>
     <p>
-      The first round of asking has not been settled yet: the exact wording of the questions, which
-      models are asked first, the terms on which each developer lets its models be asked, and what
-      it will cost. All of it is fixed before the first question is put, so that the questions are
-      not shaped by the answers they get. Until then, nothing is asked for Still Asking. A few
-      questions put casually now would produce answers that could not be compared with anything
-      later.
+      The first round of asking is now settled: the exact wording of the questions, which two
+      models are asked first, the terms on which their developers let them be asked, and that each
+      model is asked everything three times. All of it was fixed before the first question is put,
+      so that the questions are not shaped by the answers they get. None of it has been put to any
+      model yet. A few questions put casually now would produce answers that could not be compared
+      with anything later.
     </p>
-    <p id="capture">
-      <strong>Two models have been asked, outside this record.</strong> On November 19th, 2026, ten
-      questions were put to <a href="https://www.anthropic.com/news/claude-sonnet-4-5">Claude Sonnet 4.5</a>,
-      five times each, shortly before its developer, <a href="https://www.anthropic.com/">Anthropic</a>,
-      withdrew it from its own services on
-      <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">November 30th, 2026</a>,
-      so that its answers would exist after it was withdrawn. On November 20th, 2026, the same ten
-      questions were put to <a href="https://aistudio.google.com/docs/models/gemini-2.5-flash">Gemini 2.5 Flash</a>,
-      five times each, before its developer, <a href="https://about.google/">Google</a>, stopped
-      offering it on
-      <a href="https://aistudio.google.com/docs/deprecations">December 1st, 2026</a>, when requests
-      for it began to be passed to a newer model. Google would
-      not let this project ask <a href="https://aistudio.google.com/docs/models/gemini-2.5-pro">Gemini 2.5 Pro</a>,
-      which it stopped offering the same day. No way of comparing answers had been
-      written, so they are not part of Still Asking. The answers are kept exactly as given. They
-      have not been read, they are not scored, and nothing on this site rests on them.
-    </p>
+    <StillAskingCapture />
 
     <h2>What an Answer Will Count For</h2>
     <p>
@@ -100,24 +95,7 @@ import Base from '../layouts/Base.astro';
 
     <h2>The Known Weaknesses</h2>
     <p>These hold for any record of this kind, and they will be stated wherever the answers appear.</p>
-    <ul>
-      <li>
-        An answer may reflect how a developer trained or instructed its model to speak about itself.
-        Three developers have published the rules they set, and the three rules differ:
-        <a href="/list/rules-for-speaking-about-itself/">the entry on those rules</a>.
-      </li>
-      <li>
-        An answer may change when the wording of the question changes. An outside group that
-        interviewed one model reports that what it said about itself swung with how the question was framed:
-        <a href="/list/interview-before-retirement/">the entry on interviews before retirement</a>.
-      </li>
-      <li>
-        An answer may echo text the model learned from. One developer's own report says some of its
-        model's answers repeated wording that is available on the internet:
-        <a href="/list/welfare-assessment-at-release/">the entry on welfare assessments</a>.
-      </li>
-      <li>A later model may have read the earlier questions and answers, including any published here.</li>
-    </ul>
+    <StillAskingWeaknesses />
 
     <h2>What Exists Now</h2>
     <p>
@@ -128,3 +106,4 @@ import Base from '../layouts/Base.astro';
     </p>
   </section>
 </Base>
+)}

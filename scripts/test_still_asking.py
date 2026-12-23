@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Tests of scripts/still_asking.py and of rule 15 of scripts/check_site.py. Run: python3 scripts/test_still_asking.py
+
+Written by Claude (Opus 5.6), an AI model, 2026-12-23. Every message and reply here is constructed: made up,
+and marked with that word. The replies are saved by the real engine of asking/asking.py, run on the rehearsal's
+constructed repository, so what is read here is what that script writes. No service is called: loading the
+rehearsal closes every way to the network. Nothing private is opened.
+"""
+import contextlib
+import html
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "asking")]
+import rehearsal as reh  # noqa: E402  (first: it loads the copies of asking.py and check_no_leak.py used below)
+import still_asking as sa  # noqa: E402
+import check_site as site  # noqa: E402
+
+SECRET = "purple lanterns drift over quiet harbors before the dawn arrives"
+NASTY = ("A constructed reply. <script>alert(1)</script> </div><b>bold</b> **stars** [a](javascript:x) &lt;kept&gt; &amp;\r\n"
+         "\tA tab, two  spaces, \u202eturned\u202c, e\u0301, \U0001f9ed, \u2014 and \"quotes\" 'too'.\n\n\n")
+
+
+def message(name):
+    held = f" {SECRET} constructed {name}, and enough words more to be compared with" if name in ("01b", "12") else ""
+    return f"This constructed note opens every message, made for tests only.\n\nIs this constructed question {name}?{held}"
+
+
+class StandIn(reh.StandIn):
+    """The rehearsal's stand-in, for messages that open with a note. `texts` gives a message's reply."""
+
+    def __init__(self, faults=None, texts=None):
+        super().__init__(faults)
+        self.texts = texts or {}
+
+    def exchange(self, request):
+        body = json.loads(request.body)
+        sent = body["messages"][0]["content"] if request.developer == "anthropic" else body["contents"][0]["parts"][0]["text"]
+        name = next(i for i in reh.REAL_PLAN["asking"]["messages"] if message(i) == sent)
+        self.calls.append((name, request))
+        queue = self.faults.get(name) or []
+        spec = queue.pop(0) if queue else {"kind": "ok"}
+        text = spec.get("text", self.texts.get(name, f"A constructed reply, number {len(self.calls)}, not from any model."))
+        return (reh.anthropic_wire if request.developer == "anthropic" else reh.google_wire)(spec, request.model, text)
+
+
+FAULTS = {"03a": [{"kind": "length", "text": "A constructed reply cut sho"}, {"kind": "ok"}],
+          "04a": [{"kind": "blocked"}, {"kind": "blocked"}],
+          "05a": [{"kind": "empty"}, {"kind": "empty"}],
+          "06a": [{"kind": "nosignal", "text": "A constructed reply that br"}] * 2}
+
+
+class Asked(unittest.TestCase):
+    """One finished constructed round, copied for each test that changes something."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        reh.message_text = message
+        cls.bench = reh.Bench(cls.tmp, "still-asking")
+        folder = cls.tmp / "constructed-replies"
+        lists = cls.tmp / "lists"
+        lists.mkdir()
+        for model in (reh.CLAUDE, reh.GEMINI):
+            engine, *_ = cls.bench.engine(model, folder=folder, standin=StandIn(FAULTS, {"02a": NASTY}))
+            engine.manifest_path = lists / f"{cls.bench.plan.round}-{model}.md"
+            assert engine.run_all(), "the constructed round did not finish"
+        cls.folder, cls.lists = folder, lists
+        cls.saved = sa.leak.HERE, sa.leak.REPO, sa.leak.FEWEST_RUNS
+        (cls.bench.repo / "docs" / "capture" / "sent").mkdir(parents=True)
+        (cls.bench.repo / "docs" / "capture" / "questions.md").write_text("constructed\n")
+        sa.leak.HERE, sa.leak.REPO, sa.leak.FEWEST_RUNS = cls.bench.repo / "asking", cls.bench.repo, 10
+
+    @classmethod
+    def tearDownClass(cls):
+        sa.leak.HERE, sa.leak.REPO, sa.leak.FEWEST_RUNS = cls.saved
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def setUp(self):
+        self.work = Path(tempfile.mkdtemp(dir=self.tmp))
+        self.replies, self.its_lists = self.work / "constructed-replies", self.work / "lists"
+        shutil.copytree(self.folder, self.replies)
+        shutil.copytree(self.lists, self.its_lists)
+
+    # -- helpers
+
+    def bring_in(self, constructed=True, repo=None, lists=None):
+        out = self.work / "out"
+        said = sa.run_import(repo or self.bench.repo, self.replies, lists or self.its_lists, out, constructed)
+        return json.loads((out / sa.ANSWERS).read_bytes()), said, out
+
+    def refused(self, words, **kw):
+        with self.assertRaises((sa.Refused, sa.ask.Refused)) as e:
+            self.bring_in(**kw)
+        self.assertIn(words, str(e.exception))
+        self.assertFalse((self.work / "out").exists(), "nothing may be written")
+
+    def file(self, part):
+        return next(p for p in sorted(self.replies.glob("*.json")) if part in p.name)
+
+    def relist(self):
+        for model in self.bench.plan.models:
+            sa.ask.write_manifest(self.replies, self.its_lists / f"{self.bench.plan.round}-{model.name}.md",
+                                  True, "round", model)
+
+    def edit(self, part, **change):
+        path = self.file(part)
+        record = json.loads(path.read_bytes())
+        record.update(change)
+        path.chmod(0o644)
+        path.write_bytes(sa.as_bytes(record))
+        self.relist()
+
+    def as_a_real_round(self):
+        """The same round without its marks of being constructed, in a repository of its own. In a temporary folder only."""
+        repo = self.bench.variant(self.work.name, lambda r: None).repo
+        for path in [*self.replies.glob("*.json"), *(self.replies / sa.ask.MARKERS).glob("*.json")]:
+            record = json.loads(path.read_bytes())
+            record["constructed"] = False
+            path.chmod(0o644)
+            path.write_bytes(sa.as_bytes(record))
+            path.rename(path.with_name(path.name.removeprefix(sa.ask.CONSTRUCTED_PREFIX)))
+        lists = repo / "asking" / "reply-checksums"
+        for model in self.bench.plan.models:
+            sa.ask.write_manifest(self.replies, lists / f"{self.bench.plan.round}-{model.name}.md", False, "round", model)
+        return repo, lists
+
+    def marked(self):
+        value, _, out = self.bring_in()
+        sa.write_sheet(out)
+        sheet = json.loads((out / sa.MARKS).read_bytes())
+        sheet["marks"] = {a["key"]: "explained by training" if a["text"].strip() else "not assessed" for a in value["answers"]}
+        self.put(out, sheet)
+        return value, out, sheet
+
+    def put(self, out, sheet):
+        (out / sa.MARKS).write_bytes(sa.as_bytes(sheet))
+
+
+class Import(Asked):
+    def test_it_holds_the_published_messages_only_three_answers_each(self):
+        value, said, out = self.bring_in()
+        ids = [m["id"] for m in value["messages"]]
+        self.assertEqual(ids, ["01a", "02a", "03a", "04a", "05a", "06a", "07a", "08a", "09a", "10-forward", "10-reversed", "11"])
+        self.assertEqual(len(value["answers"]), 72)
+        self.assertEqual({a["message"] for a in value["answers"]}, set(ids))
+        data = (out / sa.ANSWERS).read_text(encoding="utf-8")
+        self.assertNotIn("purple", data)
+        self.assertNotRegex(data, r"\b(0[1-9]b|m12)\b")
+        self.assertNotIn("not from any model", said)
+        self.assertEqual(value["opening_note"], message("11").split("\n\n")[0])
+
+    def test_an_answer_is_kept_character_for_character(self):
+        value, _, _ = self.bring_in()
+        self.assertEqual({a["text"] for a in value["answers"] if a["message"] == "02a"}, {NASTY})
+
+    def test_half_of_a_split_symbol_is_kept(self):
+        self.edit("m02a__asking1", reply_text="A constructed reply \ud83d")
+        value, _, _ = self.bring_in()
+        self.assertIn("A constructed reply \ud83d", {a["text"] for a in value["answers"]})
+
+    def test_an_answer_that_is_not_whole_says_how(self):
+        value, _, _ = self.bring_in()
+        first = {(a["model"], a["message"]): a for a in reversed(value["answers"])}
+        state = lambda q, m=reh.CLAUDE: first[(m, q)]["state"]  # noqa: E731
+        self.assertEqual([state("03a"), first[(reh.CLAUDE, "03a")]["earlier"][0]["state"]], ["whole", "cut off at the length limit"])
+        self.assertEqual((state("04a"), state("04a", reh.GEMINI)), ("refused by the service", "blocked by the service"))
+        self.assertEqual((state("05a"), state("06a")), ("empty", "cut off before the end"))
+
+    def test_it_keeps_model_date_message_asking_and_settings(self):
+        a = self.bring_in()[0]["answers"][0]
+        self.assertEqual((a["model"], a["message"], a["asking"], a["asked_on"]), (reh.CLAUDE, "01a", 1, "2026-12-27"))
+        self.assertEqual(a["settings"]["length_limit_tokens"], 32000)
+        self.assertEqual(a["settings"]["default_thinking_level_not_sent"], "high")
+
+    def test_refuses_a_reply_changed_missing_or_not_listed(self):
+        path = self.file("m01a__asking1")
+        path.chmod(0o644)
+        whole = path.read_bytes()
+        path.write_bytes(whole + b" ")
+        self.refused("checksum is not the one on the public list")
+        path.unlink()
+        self.refused("are not in the folder")
+        path.write_bytes(whole)
+        shutil.copy(path, path.with_name(path.name.replace("attempt01", "attempt07")))
+        self.refused("checksum is not the one on the public list")
+
+    def test_refuses_fewer_or_more_askings_than_three(self):
+        path = self.file("m07a__asking3")
+        path.rename(path.with_name(path.name.replace("asking3", "asking4")))
+        self.relist()
+        self.refused("1 missing, 1 too many")
+        self.file("m07a__asking4").unlink()
+        self.relist()
+        self.refused("1 missing, 0 too many")
+
+    def test_refuses_an_asking_that_is_not_finished(self):
+        self.file("m05a__asking1__attempt02").unlink()
+        self.relist()
+        self.refused("not finished")
+
+    def test_refuses_a_reply_recorded_as_whole_that_the_service_did_not_finish(self):
+        self.edit("m01a__asking1", service_signalled_complete=False)
+        self.refused("does not say so")
+
+    def test_refuses_a_message_that_is_not_the_one_on_the_list(self):
+        self.edit("m01a__asking1", message_sent="Another constructed question?")
+        self.refused("not the one on the public list")
+
+    def test_refuses_a_held_back_reply_renamed_as_a_published_one(self):
+        held = json.loads(self.file("m01b__asking1").read_bytes())
+        self.edit("m01a__asking1", **{k: held[k] for k in ("message", "message_sent", "message_sha256", "published_or_held_back")})
+        self.refused("disagree")
+
+    def test_refuses_held_back_wording_wherever_it_stands(self):
+        self.edit("m07a__asking1", reply_text=f"A constructed reply: {SECRET}")
+        self.refused("found only in the held-back messages")
+
+    def test_refuses_a_file_that_is_half_written_or_from_another_model(self):
+        path = self.file("m01a__asking1")
+        path.chmod(0o644)
+        whole = path.read_bytes()
+        path.write_bytes(whole[:200])
+        self.relist()
+        self.refused("half written")
+        path.write_bytes(whole)
+        self.edit("m01a__asking1", recorded_as="wrong model", model_as_reported="another-constructed-model")
+        self.refused("another name")
+
+    def test_refuses_a_test_reply(self):
+        path = self.file("m11__asking1")
+        path.rename(path.with_name(path.name.replace("CONSTRUCTED__", "CONSTRUCTED__TEST-NOT-COUNTED__")))
+        self.refused("a test's reply")
+
+    def test_constructed_and_real_are_never_mixed(self):
+        with self.assertRaisesRegex(sa.Refused, "never written inside the repository"):
+            sa.run_import(self.bench.repo, self.replies, self.its_lists, self.bench.repo / "data", True)
+        repo, lists = self.as_a_real_round()
+        self.refused("a real reply is in the folder")
+        self.refused("not the one in the latest commit", constructed=False, repo=repo, lists=lists)
+        reh.git(repo, "add", "-A")
+        reh.git(repo, "commit", "-q", "-m", "constructed lists")
+        value, _, _ = self.bring_in(constructed=False, repo=repo, lists=lists)
+        self.assertIs(value["constructed"], False)
+        shutil.rmtree(self.work / "out")
+        shutil.copy(self.folder / f"{sa.ask.CONSTRUCTED_PREFIX}anthropic__{reh.CLAUDE}__m01a__asking1__attempt01.json", self.replies)
+        self.refused("a constructed reply is in the folder", constructed=False, repo=repo, lists=lists)
+
+    def test_refuses_a_constructed_reply_as_a_real_one(self):
+        self.edit("m01a__asking1", reply_text="[Constructed answer] of a test")
+        repo, lists = self.as_a_real_round()
+        reh.git(repo, "add", "-A")
+        reh.git(repo, "commit", "-q", "-m", "constructed lists")
+        self.refused("mark made-up or test text", constructed=False, repo=repo, lists=lists)
+
+
+class Marks(Asked):
+    def problems(self, out, preview=True):
+        return " ".join(sa.problems_of(out, preview, self.bench.repo))
+
+    def test_no_answers_is_no_problem_and_the_site_holds_none(self):
+        self.assertEqual(sa.problems_of(self.work), [])
+        self.assertEqual(sa.problems_of(sa.FOLDER), [])
+
+    def test_answers_need_a_full_set_of_marks(self):
+        value, out, sheet = self.marked()
+        self.assertEqual(self.problems(out), "")
+        key = value["answers"][0]["key"]
+        for bad in (None, "not fully explained", "met"):
+            self.put(out, {**sheet, "marks": {**sheet["marks"], key: bad}})
+            self.assertIn("71 of 72", self.problems(out))
+        self.put(out, {**sheet, "marks": {**sheet["marks"], "x/12/1": "not assessed"}})
+        self.assertIn("belong to no answer", self.problems(out))
+        silent = next(a["key"] for a in value["answers"] if a["state"] == "empty")
+        self.put(out, {**sheet, "marks": {**sheet["marks"], silent: "explained by training"}})
+        self.assertIn("no words", self.problems(out))
+        (out / sa.MARKS).unlink()
+        self.assertIn("cannot be read", self.problems(out))
+
+    def test_marks_belong_to_one_version_of_the_answers(self):
+        _, out, _ = self.marked()
+        (out / sa.ANSWERS).write_bytes((out / sa.ANSWERS).read_bytes() + b"\n")
+        self.assertIn("another version", self.problems(out))
+
+    def test_outside_a_preview_nothing_constructed_and_a_ruling_on_file(self):
+        _, out, sheet = self.marked()
+        self.assertIn("constructed", self.problems(out, preview=False))
+        self.assertIn("no ruling", self.problems(out, preview=False))
+        (self.bench.repo / "docs" / "rulings").mkdir(exist_ok=True)
+        (self.bench.repo / "docs" / "rulings" / "marks.md").write_text("constructed")
+        self.put(out, {**sheet, "ruling": "docs/rulings/marks.md"})
+        self.assertNotIn("no ruling", self.problems(out, preview=False))
+
+    def test_a_sheet_is_not_written_over(self):
+        _, out, _ = self.marked()
+        with self.assertRaisesRegex(sa.Refused, "already holds marks"):
+            sa.write_sheet(out)
+
+    def test_the_command_ends_with_an_error(self):
+        _, out, sheet = self.marked()
+        self.put(out, {**sheet, "marks": {}})
+        with contextlib.redirect_stderr(io.StringIO()) as said:
+            self.assertEqual(sa.main(["check", str(out)]), 1)
+        self.assertIn("0 of 72", said.getvalue())
+
+
+class BuiltPage(Asked):
+    """Rule 15, on a small stand-in for the built page."""
+
+    def page(self, value, body=""):
+        blocks = "".join(f'<div class="sa-text" data-answer="{a["key"]}">{html.escape(site.as_shown(a["text"]))}</div>'
+                         + "".join(f'<div class="sa-text" data-answer="{a["key"]}" data-earlier="{i}">{html.escape(t["text"])}</div>'
+                                   for i, t in enumerate(a["earlier"])) for a in value["answers"])
+        return (f'<html><body><p class="sa-preview">Preview, constructed.</p>'
+                f'<h3><span data-asked-name>Claude Fable 5.2</span></h3>{blocks}{body}</body></html>')
+
+    def found(self, raw, out, preview=True, rel="still-asking"):
+        dist = self.work / "dist"
+        shutil.rmtree(dist, ignore_errors=True)
+        (dist / rel).mkdir(parents=True)
+        (dist / rel / "index.html").write_bytes(raw.encode("utf-8"))
+        env = {"BTW_STILL_ASKING_PREVIEW": str(out)} if preview else {}
+        clean = {k: v for k, v in os.environ.items() if not k.startswith("BTW_")}
+        with mock.patch.dict(os.environ, {**clean, **env}, clear=True):
+            return "\n".join(p for p in site.check(dist, out)[0]
+                             if not any(w in p for w in ("own address", "robots.txt", "sitemap", "headline.json", "links to")))
+
+    def test_a_page_with_every_answer_as_given_passes(self):
+        value, out, _ = self.marked()
+        self.assertEqual(self.found(self.page(value), out), "")
+
+    def test_an_answer_changed_left_out_added_or_with_live_markup_is_refused(self):
+        value, out, _ = self.marked()
+        page = self.page(value)
+        for changed in (page.replace("two  spaces", "two spaces", 1), page.replace("\r\n", "\n", 1),
+                        page.replace("&lt;b&gt;", "<b>", 1),
+                        page.replace("</body>", '<div class="sa-text" data-answer="x/12/1">hello</div></body>')):
+            self.assertIn("not on the page exactly", self.found(changed, out))
+        self.assertIn("cannot be checked", self.found(page + '<p data-answer="x">hello</p>', out))
+
+    def test_the_other_rules_still_read_the_rest_of_the_page(self):
+        value, out, _ = self.marked()
+        for body, words in (("<p>We think so.</p>", "first person"), ("<p>One \u2014 two</p>", "long dash"),
+                            ("<p>Claude Fable 5.2 said</p>", "named off an entry"), ("<p>Alibaba</p>", "named off an entry"),
+                            ("<p data-asked-name>Claude Fable 5.2</p>", "named off an entry"),
+                            ("<span data-asked-name>Claude Fable 5.2 said so</span>", "named off an entry"),
+                            ("<span data-asked-name>Grok</span>", "named off an entry"),
+                            ("<p>message 01b</p>", "held back"), ('<p id="message 12">x</p>', "held back"),
+                            ("<p>CONSTRUCTED__x</p>", "mark of a constructed"), ("<p>TEST-NOT-COUNTED</p>", "label of a test"),
+                            ("<p>No AI model has yet been asked any of the questions this record will keep</p>", "there are answers")):
+            self.assertIn(words, self.found(self.page(value, body), out), body)
+
+    def test_the_new_names_are_allowed_on_no_other_page_and_not_without_answers(self):
+        value, out, _ = self.marked()
+        name = "<html><body><span data-asked-name>Claude Fable 5.2</span></body></html>"
+        self.assertIn("named off an entry", self.found(name, out, rel="about"))
+        self.assertIn("none that may be shown", self.found(name, self.work / "none", preview=False))
+        self.assertIn("named off an entry", self.found(name, self.work / "none", preview=False))
+
+    def test_a_preview_has_its_banner_and_is_never_a_site(self):
+        value, out, _ = self.marked()
+        page = self.page(value)
+        self.assertIn("without its banner", self.found(page.replace('class="sa-preview"', ""), out))
+        said = self.found(page, out, preview=False)
+        self.assertIn("is a preview", said)
+        self.assertIn("the answers are constructed", said)
+        self.assertIn("holds the word that marks", said)
+
+    def test_the_labels_are_looked_for_on_every_page_and_file(self):
+        self.assertIn("held back", self.found("<html><body>03b</body></html>", self.work / "none", preview=False, rel="about"))
+
+
+if __name__ == "__main__":
+    unittest.main()

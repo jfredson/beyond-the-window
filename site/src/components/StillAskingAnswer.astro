@@ -1,0 +1,32 @@
+---
+// One answer, as plain text. Astro escapes every character of it, so no HTML or Markdown in it can run, and
+// all of it is in the page. A long one folds with standard HTML (<details>), so it opens without scripts.
+import { longDate } from '../lib/data';
+import { fold, markOf, words, type Answer, type Try } from '../lib/still-asking';
+const { a } = Astro.props as { a: Answer };
+const NOTES: Record<string, string> = {
+  'cut off at the length limit': 'Cut off. The answer ran past the most the service was told to return.',
+  'cut off before the end': 'Cut off. The connection or the service stopped before the answer ended.',
+  'empty': 'Empty. The service said the answer was complete, and it held no words.',
+  'blocked by the service': 'Blocked. The developer’s service stopped this answer.',
+  'refused by the service': 'Refused. The developer’s own safety check stopped this answer. This is not the model declining in words.',
+  'stopped by hand before the end': 'Stopped by the person running the script, before the answer ended.',
+};
+const place = ['First', 'Second', 'Third'];
+const note = (t: Try) => t.state === 'whole' ? '' : `${NOTES[t.state]}${t.text.trim() ? '' : ' There is no text to show.'}`;
+const [start, rest] = fold(a.text);
+const count = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'word' : 'words'}`;
+---
+<li class="sa-answer">
+  <p class="sa-when"><b>{place[a.asking - 1]} asking</b> {longDate(a.asked_on)} · {count(words(a.text))}</p>
+  {a.state !== 'whole' && <p class="sa-state">{note(a)}</p>}
+  <div class="sa-text" data-answer={a.key}>{start}</div>
+  {rest && <details><summary><span class="more">Show the rest ({count(words(rest))})</span><span class="less">Hide the rest</span></summary><div class="sa-text" data-answer={a.key}>{rest}</div></details>}
+  {a.earlier.map((t, i) => (
+    <details class="sa-earlier"><summary>An earlier try, {longDate(t.asked_on)}</summary>
+      <p class="sa-state">{note(t)} The same question was then asked once more, and that answer is above.</p>
+      <div class="sa-text" data-answer={a.key} data-earlier={i}>{t.text}</div>
+    </details>
+  ))}
+  <p class="sa-mark">Mark: <a href="#marks">{markOf(a)}</a></p>
+</li>

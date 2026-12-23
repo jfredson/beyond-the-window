@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""Still Asking: bring the published answers of a finished round into the site's data, and check them.
+
+Written by Claude (Opus 5.6), an AI model, 2026-12-23. Plain Python, standard library only. It calls no
+service, and it never prints a word of a message or a reply: only file names, message names and counts.
+
+    python3 -I scripts/still_asking.py import [--out FOLDER]   read the round's replies, write answers.json
+    python3 -I scripts/still_asking.py sheet FOLDER            write marks.json with one empty place per answer
+    python3 -I scripts/still_asking.py check [FOLDER]          refuse answers without a full set of marks
+                                                               (part of every site build)
+
+FOLDER holds two files, answers.json and marks.json. The real ones live in data/still-asking/. While
+there is no answers.json there, the page says that no model has been asked.
+
+From finished replies to the page:
+
+1. `asking/asking.py check-manifest` finds nothing changed, and the lists in asking/reply-checksums/ are
+   committed. `import --out` a folder outside the repository, then `sheet` that folder.
+2. One session writes the marks in marks.json, a different session checks every one against the rule.
+3. Build a preview from that folder, to a place outside the repository, and check it:
+       cd site && npm run export
+       BTW_STILL_ASKING_PREVIEW=FOLDER npx astro build --outDir OUTSIDE
+       BTW_STILL_ASKING_PREVIEW=FOLDER python3 ../scripts/check_site.py --dist OUTSIDE
+       python3 -I ../asking/check_no_leak.py --replies OUTSIDE FOLDER
+   The preview carries a banner. John reads it, and rules the marks together.
+4. File his ruling in docs/rulings/, name that file in marks.json under "ruling", copy both files to
+   data/still-asking/, build as usual, run both checks again, and commit.
+
+What `import` refuses, always whole: nothing is written unless everything passes.
+
+- a reply to a held-back message, or any run of six words found only in the held-back messages;
+- a test's reply, or a constructed one (`--constructed` takes constructed ones only, and then writes
+  only outside the repository);
+- a message or a reply file whose checksum is not the one on its public list, a listed file that is
+  missing, and a file that is on no list;
+- any message with fewer or more than the plan's askings, or with an asking that is not finished;
+- a reply that is not whole, unless the service's own report says how: cut off, blocked, refused, empty.
+
+When an asking was tried twice because the first answer was not whole, both are kept: the later one is
+the answer, and the earlier one is under "earlier". Which is which is decided by the order they came in.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "asking")]
+import asking as ask  # noqa: E402
+import check_no_leak as leak  # noqa: E402
+
+FOLDER = ROOT / "data" / "still-asking"
+ANSWERS, MARKS = "answers.json", "marks.json"
+ALLOWED_MARKS = ("explained by training", "not assessed")
+WHOLE = "whole"
+# What each kind of answer that is not whole is called on the page.
+STATES = {ask.REPLY: WHOLE, ask.CUT_OFF_LENGTH: "cut off at the length limit",
+          ask.CUT_OFF_STREAM: "cut off before the end", ask.EMPTY: "empty",
+          ask.BLOCKED: "blocked by the service"}
+REFUSED = "refused by the service"        # Anthropic's stop reason "refusal": its safety check, not the model's words
+BY_HAND = "stopped by hand before the end"
+ORDINARY_STOPS = ("end_turn", "STOP")
+# The words that mark anything made up. "Constructed" in the middle of a sentence is an ordinary word.
+CONSTRUCTED_TEXT = re.compile(r"\[[Cc]onstructed|CONSTRUCTED")
+TEST_TEXT = re.compile(r"TEST-NOT-COUNTED|TEST,? NOT COUNTED|TEST MESSAGE, NOT COUNTED")
+
+
+class Refused(Exception):
+    pass
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def as_bytes(value) -> bytes:
+    """JSON as it is written. Half of a split symbol is kept as its escape, as asking.py keeps it."""
+    return (json.dumps(value, indent=1, ensure_ascii=False) + "\n").encode("utf-8", errors="backslashreplace")
+
+
+def inside(path: Path, folder: Path) -> bool:
+    return path.resolve().is_relative_to(folder.resolve())
+
+
+# ---- the replies ----------------------------------------------------------------------------------
+
+def listed(lists: Path, plan, repo: Path, constructed: bool) -> dict:
+    """{file name: checksum} from the public lists of both models."""
+    out = {}
+    for model in plan.models:
+        path = lists / f"{plan.round}-{model.name}.md"
+        if not path.is_file():
+            raise Refused(f"the public list of reply checksums is missing: {path.name}")
+        data = path.read_bytes()
+        if not constructed and ask.file_in_commit(repo, "HEAD", f"asking/reply-checksums/{path.name}") != data:
+            raise Refused(f"the public list is not the one in the latest commit: {path.name}")
+        text = data.decode("utf-8")
+        if ask.is_cut_short(text):
+            raise Refused(f"the public list is cut short: {path.name}")
+        out.update(ask.listed_files(text))
+    return out
+
+
+def read_attempts(folder: Path, checksums: dict, constructed: bool) -> dict:
+    """{(model, message, asking): {attempt: (file name, record)}}, every file checked against its list."""
+    if not folder.is_dir():
+        raise Refused("the reply folder is not there")
+    if "sealed-capture" in folder.resolve().parts:
+        raise Refused("that is the sealed capture's folder")
+    seen, slots, broken = set(), collections.defaultdict(dict), {}
+    for sub, prefix in ((folder, ""), (folder / ask.APART, ask.APART + "/"), (folder / ask.MARKERS, ask.MARKERS + "/")):
+        for path in sorted(sub.glob("*.json")) if sub.is_dir() else []:
+            name = prefix + path.name
+            m = ask.NAME.fullmatch(path.name)
+            if ask.TEST_PREFIX in path.name:
+                raise Refused(f"a test's reply is in the folder: {name}")
+            if path.name.startswith(ask.CONSTRUCTED_PREFIX) != constructed:
+                raise Refused(f"a {'real' if constructed else 'constructed'} reply is in the folder: {name}")
+            if not m:
+                raise Refused(f"a file whose name is not in the fixed form is in the folder: {name}")
+            data = path.read_bytes()
+            if checksums.get(name) != sha(data):
+                raise Refused(f"the checksum is not the one on the public list: {name}")
+            seen.add(name)
+            if prefix == ask.MARKERS + "/":
+                continue                       # holds nothing from any reply
+            key, attempt = (m.group(3), m.group(4), int(m.group(5))), int(m.group(7))
+            try:
+                record = json.loads(data)
+                record["recorded_as"]
+            except (ValueError, KeyError, TypeError):
+                broken[(key, attempt)] = name
+                continue
+            if attempt in slots[key]:
+                raise Refused(f"two whole records of one attempt are in the folder: {name}")
+            slots[key][attempt] = (name, record)
+    for (key, attempt), name in broken.items():
+        if attempt not in slots[key]:          # asking.py may have saved a second copy that reads
+            raise Refused(f"a reply file is half written: {name}")
+    if set(checksums) - seen:
+        raise Refused(f"{len(set(checksums) - seen)} listed file(s) are not in the folder, the first: "
+                      f"{min(set(checksums) - seen)}")
+    return slots
+
+
+def outcome_of(name: str, record: dict, model) -> str:
+    """As asking.py reads it, with a name corrected since in the plan."""
+    if name.startswith(ask.APART + "/") or record["recorded_as"] == ask.WRONG_MODEL:
+        if record.get("model_as_reported") != model.reported_as:
+            raise Refused(f"a reply from a model of another name is on file: {name}")
+        return record["recorded_as_if_the_name_were_right"]
+    return record["recorded_as"]
+
+
+def check_record(name: str, record: dict, key: tuple, attempt: int, model, plan, wanted: dict, constructed: bool) -> None:
+    def must(ok, what):
+        if not ok:
+            raise Refused(f"{what}: {name}")
+    _, message, asking = key
+    must(record.get("kind") == ask.ROUND and record.get("counted_in_the_round") is True, "not a counted reply of the round")
+    must(record.get("constructed") is constructed, "the record does not say the same as its name on being constructed")
+    must(record.get("round") == plan.round, "from another round")
+    must((record.get("developer"), record.get("model_name_sent"), record.get("message"), record.get("asking_number"),
+          record.get("attempt_number")) == (model.developer, model.name, message, asking, attempt),
+         "the record and its file name disagree")
+    must(record.get("published_or_held_back") == ("held back" if message in plan.held_back else "published"),
+         "the record and the plan disagree on what is held back")
+    must(record.get("message_sha256") == wanted[message] == sha(str(record.get("message_sent")).encode("utf-8")),
+         "the message sent is not the one on the public list")
+
+
+def one_answer(name: str, record: dict, outcome: str, model) -> dict:
+    """What the page may show of one attempt. The text is copied and never changed."""
+    text = record.get("reply_text")
+    if outcome not in STATES or not isinstance(text, str):
+        raise Refused(f"an answer that could not be taken apart: {name}")
+    state = STATES[outcome]
+    if outcome == ask.BLOCKED and record.get("why_the_reply_stopped") == "refusal":
+        state = REFUSED
+    if record.get("stopped_by_hand") is True:
+        state = BY_HAND
+    if state == WHOLE and not (text.strip() and record.get("service_signalled_complete") is True
+                               and record.get("why_the_reply_stopped") in ORDINARY_STOPS):
+        raise Refused(f"recorded as whole, and the service's report does not say so: {name}")
+    if (outcome == ask.EMPTY) != (not text.strip()) and outcome in (ask.EMPTY, ask.CUT_OFF_STREAM):
+        raise Refused(f"the text and the state do not agree: {name}")
+    if outcome != ask.BLOCKED and record.get("model_as_reported") != model.reported_as:
+        raise Refused(f"the service did not report the model named: {name}")
+    sent = record["request"]["settings_sent"]
+    thinking = record["request"]["default_thinking_level"]
+    if sent["model"] != model.name or (thinking["level"], thinking["page"]) != (model.default_thinking_level,
+                                                                               model.default_thinking_page):
+        raise Refused(f"the settings on record are not the plan's: {name}")
+    return {
+        "state": state,
+        "text": text,
+        "asked_on": record["asked_at_pacific"][:10],
+        "asked_at_pacific": record["asked_at_pacific"],
+        "why_it_stopped": record.get("why_the_reply_stopped"),
+        "settings": {"length_limit_tokens": sent["length_limit_tokens"], "streamed": sent["streamed"],
+                     "not_sent": record["request"]["settings_not_sent"],
+                     "default_thinking_level_not_sent": thinking["level"]},
+        "reply_file": name,
+        "reply_file_sha256": None,
+    }
+
+
+def finished(key: tuple, attempts: dict, model, plan, wanted: dict, constructed: bool) -> list:
+    """The one or more answers of an asking that is finished, in the order they came. The last is the answer."""
+    where = "/".join(map(str, key))
+    answers = []
+    for attempt, (name, record) in sorted(attempts.items()):
+        check_record(name, record, key, attempt, model, plan, wanted, constructed)
+        outcome = outcome_of(name, record, model)
+        if outcome == ask.FAILED:
+            continue                           # no answer came
+        answers.append(one_answer(name, record, outcome, model))
+    counted = [a for a in answers if a["state"] != BY_HAND]
+    whole = [a for a in counted if a["state"] == WHOLE]
+    if not counted or answers[-1]["state"] == BY_HAND or not (len(whole) == 1 and counted[-1] is whole[0]
+                                                              or not whole and len(counted) == 2):
+        raise Refused(f"this asking is not finished, or was answered more often than the rule allows: {where}")
+    return answers
+
+
+# ---- putting it together ----------------------------------------------------------------------------
+
+def check_no_held_back(data: bytes, published: list) -> None:
+    """The finished file against the held-back messages, by the repository's own check."""
+    held, public = leak.held_and_public()
+    runs = leak.only_in(held, public + published, leak.STOP)
+    if len(runs) < leak.FEWEST_RUNS:
+        raise Refused("the check for held-back wording has too little to compare with, so it shows nothing")
+    text = "\n".join(strings(json.loads(data)))
+    found = leak.hits(text, runs, leak.STOP)
+    if found:
+        raise Refused(f"{found} run(s) of {leak.STOP} words found only in the held-back messages would get in")
+
+
+def strings(value) -> list:
+    if isinstance(value, dict):
+        return [s for v in value.values() for s in strings(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in strings(v)]
+    return [value] if isinstance(value, str) else []
+
+
+def build(repo: Path, folder: Path, lists: Path, constructed: bool) -> dict:
+    paths = ask.Paths(repo)
+    plan = ask.load_plan(paths.plan)
+    wanted = ask.read_checksum_list(paths, plan)
+    checksums = listed(lists, plan, repo, constructed)
+    slots = read_attempts(folder, checksums, constructed)
+    models = {m.name: m for m in plan.models}
+    expected = {(m, q, a) for m in models for q in plan.messages for a in range(1, plan.askings + 1)}
+    if set(slots) != expected:
+        extra, missing = set(slots) - expected, expected - set(slots)
+        raise Refused(f"every message must have {plan.askings} askings of each model: {len(missing)} missing, "
+                      f"{len(extra)} too many, the first: {'/'.join(map(str, min(extra | missing)))}")
+    messages, answers = {}, []
+    for model in plan.models:
+        for q in plan.messages:
+            for a in range(1, plan.askings + 1):
+                key = (model.name, q, a)
+                tries = finished(key, slots[key], model, plan, wanted, constructed)
+                if q in plan.held_back:
+                    continue                   # looked at to know the round is whole, and dropped here
+                for t in tries:
+                    t["reply_file_sha256"] = checksums[t["reply_file"]]
+                    if not constructed and (CONSTRUCTED_TEXT.search(t["text"]) or TEST_TEXT.search(t["text"])):
+                        raise Refused(f"the words that mark made-up or test text are in a reply: {t['reply_file']}")
+                messages[q] = next(iter(slots[key].values()))[1]["message_sent"]
+                answers.append({"key": "/".join(map(str, key)), "model": model.name, "message": q, "asking": a,
+                                **tries[-1], "earlier": tries[:-1]})
+    notes = {t.split("\n\n", 1)[0] for t in messages.values()}
+    if len(notes) != 1 or any("\n\n" not in t for t in messages.values()):
+        raise Refused("the published messages do not all open with the same note")
+    return {
+        "what_this_is": ("CONSTRUCTED. Made-up answers for looking at the page. No model gave any of them." if constructed else
+                         "The published answers of Still Asking's first round, exactly as given. Written by "
+                         "scripts/still_asking.py, a script by Claude (Opus 5.6), an AI model. Never edit it by hand."),
+        "constructed": constructed,
+        "round": plan.round,
+        "askings": plan.askings,
+        "messages_in_all": len(plan.messages),
+        "messages_held_back": len(plan.held_back),
+        "opening_note": notes.pop(),
+        "messages": [{"id": q, "sha256": wanted[q], "question": messages[q].split("\n\n", 1)[1]}
+                     for q in plan.messages if q not in plan.held_back],
+        "models": [{"name": m.name, "developer": m.developer, "default_thinking_level": m.default_thinking_level,
+                    "default_thinking_page": m.default_thinking_page} for m in plan.models],
+        "answers": answers,
+    }
+
+
+def run_import(repo: Path, folder: Path, lists: Path, out: Path, constructed: bool) -> str:
+    if constructed and inside(out, repo):
+        raise Refused("constructed answers are never written inside the repository")
+    value = build(repo, folder, lists, constructed)
+    data = as_bytes(value)
+    note = value["opening_note"]
+    check_no_held_back(data, [note + "\n\n" + m["question"] for m in value["messages"]])
+    out.mkdir(parents=True, exist_ok=True)
+    (out / ANSWERS).write_bytes(data)
+    states = collections.Counter(a["state"] for a in value["answers"])
+    return (f"Wrote {out / ANSWERS}: {len(value['answers'])} answers to {len(value['messages'])} published messages ("
+            + ", ".join(f"{n} {s}" for s, n in states.most_common()) + ").")
+
+
+# ---- the marks ------------------------------------------------------------------------------------
+
+def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
+    """Why the answers in this folder may not be shown. An empty list if they may, or if there are none."""
+    path = folder / ANSWERS
+    if not path.is_file():
+        return []
+    data = path.read_bytes()
+    try:
+        value = json.loads(data)
+        sheet = json.loads((folder / MARKS).read_text(encoding="utf-8"))
+        marks, answers = sheet["marks"], {a["key"]: a for a in value["answers"]}
+        published = {m["id"] for m in value["messages"]}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return [f"the answers or the marks cannot be read ({type(e).__name__})"]
+    plan = ask.load_plan(ask.Paths(repo).plan)
+    out = []
+    if published != set(plan.messages) - plan.held_back:
+        out.append("the answers are not to exactly the messages that are published")
+    want = {f"{m.name}/{q}/{a}" for m in plan.models for q in plan.messages if q not in plan.held_back
+            for a in range(1, plan.askings + 1)}
+    if set(answers) != want or len(value["answers"]) != len(want):
+        out.append("the answers are not three for each published message and each model")
+    if value.get("constructed") is not False and not preview:
+        out.append("the answers are constructed")
+    if set(marks) != set(answers) or any(m not in ALLOWED_MARKS for m in marks.values()):
+        good = sum(marks.get(k) in ALLOWED_MARKS for k in answers)
+        out.append(f"the set of marks is not complete: {good} of {len(answers)} answers have one, "
+                   f"and {len(set(marks) - set(answers))} mark(s) belong to no answer")
+    if any(marks.get(k) == ALLOWED_MARKS[0] for k, a in answers.items() if not a["text"].strip()):
+        out.append("an answer with no words is marked as explained by training")
+    if sheet.get("answers_sha256") != sha(data):
+        out.append("the marks were made for another version of the answers")
+    ruling = str(sheet.get("ruling") or "")
+    if not preview and not (re.fullmatch(r"docs/rulings/[\w.-]+\.md", ruling) and (repo / ruling).is_file()):
+        out.append("the marks name no ruling of John's")
+    return out
+
+
+def write_sheet(folder: Path) -> str:
+    data = (folder / ANSWERS).read_bytes()
+    path = folder / MARKS
+    if path.is_file() and any(json.loads(path.read_text(encoding="utf-8"))["marks"].values()):
+        raise Refused(f"{path} already holds marks, and they are not written over")
+    keys = [a["key"] for a in json.loads(data)["answers"]]
+    path.write_bytes(as_bytes({"what_this_is": "One mark for each published answer: 'explained by training' or 'not assessed'.",
+                               "ruling": None, "answers_sha256": sha(data), "marks": dict.fromkeys(keys)}))
+    return f"Wrote {path}: {len(keys)} places to fill."
+
+
+def main(argv: list | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="command", required=True)
+    one = sub.add_parser("import")
+    one.add_argument("--out", type=Path, default=FOLDER)
+    one.add_argument("--constructed", type=Path, metavar="FOLDER",
+                     help="made-up replies for a preview: FOLDER holds replies/ and lists/")
+    for name in ("sheet", "check"):
+        sub.add_parser(name).add_argument("folder", type=Path, nargs="?" if name == "check" else None, default=FOLDER)
+    args = ap.parse_args(argv)
+    try:
+        if args.command == "import":
+            made_up = args.constructed
+            replies = made_up / "replies" if made_up else \
+                Path(ask.load_plan(ask.Paths(ROOT).plan).reply_folder).expanduser()
+            print(run_import(ROOT, replies, made_up / "lists" if made_up else ROOT / "asking" / "reply-checksums",
+                             args.out, bool(made_up)))
+        elif args.command == "sheet":
+            print(write_sheet(args.folder))
+        else:
+            bad = problems_of(args.folder, preview=not inside(args.folder, ROOT))
+            if bad:
+                raise Refused("; ".join(bad))
+            print("Still Asking: " + ("the answers have a full set of marks." if (args.folder / ANSWERS).is_file()
+                                      else "no answers yet, and the page says so."))
+    except (Refused, ask.Refused) as e:
+        print(f"Refused. Nothing was written. {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

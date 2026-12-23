@@ -1,0 +1,44 @@
+/* Still Asking with its answers (2026-12-23). The site's own tokens; the dusk blue marks what AI models said. */
+.sa-preview { font: 600 14px/1.5 var(--sans); background: var(--text); color: var(--bg); padding: 12px 16px; margin: 20px 0 0; position: sticky; top: 72px; z-index: 5; }
+.sa-who { list-style: none; margin: 6px 0 0; padding: 0; font-size: 18px; line-height: 1.5; }
+.sa-who li { margin: 0 0 8px; }
+.sa-who span, .sa-note, .sa-text { overflow-wrap: anywhere; }
+.prose .sa-note { border-left-color: var(--accent-2); font-style: normal; font-size: 16px; line-height: 1.65; }
+
+.sa-jump { border-top: 1px solid var(--line-strong); margin: 26px 0 0; padding: 16px 0 0; font: 14px/1.5 var(--sans); }
+.sa-jump p { color: var(--muted); margin: 0 0 4px; }
+.sa-jump ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.sa-jump li a { display: inline-block; padding: 5px 0; }
+
+.sa-subject { border-top: 3px solid var(--accent-2); margin: 44px 0 0; padding: 18px 0 0; }
+.sa-subject h2 { font-size: clamp(24px, 2.6vw, 31px); line-height: 1.2; }
+.sa-subject h2 a, .sa-order a { color: inherit; text-decoration: none; }
+.sa-subject h2 a:hover, .sa-subject h2 a:focus-visible, .sa-order a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sa-aside { font: 14px/1.55 var(--sans); color: var(--muted); max-width: 72ch; margin: 8px 0 0; }
+.sa-order { font: 600 14px/1.4 var(--sans); margin: 26px 0 0; }
+.sa-question { margin: 12px 0 0; padding: 0; max-width: 72ch; font-size: 18.5px; line-height: 1.55; color: var(--text); }
+.sa-question p { margin: 0; }
+.sa-model { margin: 26px 0 0; }
+.sa-model h3 { font: 600 15px/1.4 var(--sans); color: var(--accent-2); margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line-strong); }
+.sa-three { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px; align-items: start; }
+.sa-answer { padding: 14px 0 6px; min-width: 0; }
+.sa-when { font: 12.5px/1.5 var(--sans); color: var(--muted); margin: 0 0 8px; }
+.sa-when b { color: var(--text); font-weight: 600; }
+.sa-state { font: 13px/1.5 var(--sans); color: var(--text); border-left: 3px solid var(--accent-2); padding: 1px 0 1px 10px; margin: 0 0 10px; }
+/* An answer keeps its own line breaks, and nothing in it can change the page around it. */
+.sa-text { white-space: pre-wrap; font-size: 15.5px; line-height: 1.6; color: var(--text-soft); overflow-x: clip; unicode-bidi: plaintext; }
+.sa-answer details { margin: 6px 0 0; }
+.sa-answer summary { font: 600 13px/1.4 var(--sans); color: var(--link); cursor: pointer; padding: 8px 0; }
+.sa-answer summary .less, .sa-answer details[open] > summary .more { display: none; }
+.sa-answer details[open] > summary .less { display: inline; }
+.sa-mark { font: 12.5px/1.5 var(--sans); color: var(--muted); margin: 10px 0 0; }
+.sa-mark a { color: inherit; }
+.sa-after { border-top: 1px solid var(--line-strong); margin-top: 48px; }
+.prose .sa-conditions { margin: 14px 0 0; }
+.prose .sa-conditions h3 { font: 600 16px/1.4 var(--sans); margin: 0 0 4px; }
+.kinds p.sa-stands { font: 14px/1.55 var(--sans); color: var(--text); }
+@media (max-width: 860px) {
+  .sa-three { grid-template-columns: minmax(0, 1fr); }
+  .sa-answer + .sa-answer { border-top: 1px solid var(--line); }
+  .sa-preview { position: static; }
+}
