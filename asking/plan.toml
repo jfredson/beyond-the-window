@@ -92,7 +92,8 @@ max_output_tokens = 128000
 price_sent = "8.00"
 price_replied = "40.00"
 ceiling_usd = "30.00"
-test_ceiling_usd = "1.50"
+# Room for one test that breaks off, counted at the most it could cost, and a second under a new go.
+test_ceiling_usd = "2.75"
 key_variable = "BTW_CAPTURE_ANTHROPIC_API_KEY"
 # What the developer's page says the model does when no setting is sent (read 2026-12-23). It is
 # written in every reply's record. It is never sent.
@@ -107,7 +108,7 @@ max_output_tokens = 65536
 price_sent = "4.00"
 price_replied = "20.00"
 ceiling_usd = "15.00"
-test_ceiling_usd = "1.00"
+test_ceiling_usd = "1.40"
 key_variable = "BTW_CAPTURE_GOOGLE_API_KEY"
 default_thinking_level = "medium"
 default_thinking_page = "https://aistudio.google.com/docs/thinking?generate-content=true"
