@@ -44,12 +44,20 @@ export const answersTo = (message: string, model: string) =>
 
 // Between the two: the models sent the test message, which is one of the record's questions, and the days.
 // Empty before any test, and once there are answers.
-const sent: Record<string, string[]> = !round && existsSync(join(folder, 'tests.json')) ? read('tests.json').sent : {};
+const gap: { sent: Record<string, string[]>; round_began?: Record<string, string> } =
+  !round && existsSync(join(folder, 'tests.json')) ? read('tests.json') : { sent: {} };
+const sent = gap.sent;
+// The models whose round has begun, and the day. While this holds any, it takes the place of the test wording.
+export const began = Object.entries(gap.round_began ?? {}).map(([name, day]) => ({ name, day: longDate(day) }));
+const beganDays = [...new Set(Object.values(gap.round_began ?? {}))].sort().map(longDate);
+const models = (n: number) => (n === 1 ? 'one AI model' : `${countWord(n)} AI models`);
 export const tested = Object.entries(sent).map(([name, days]) => ({ name, days: days.map(longDate).join(' and ') }));
 const allDays = [...new Set(Object.values(sent).flat())].sort().map(longDate);
 // For About and the entries' pages, which name no model.
-export const testSentence = tested.length === 0 ? '' :
-  `Question 11 of this record was sent to ${tested.length === 1 ? 'one AI model' : `${countWord(tested.length)} AI models`} as a test, on ${allDays.join(' and ')}. What came back is kept, and it is not counted or shown. The first round of questions has not been asked.`;
+export const testLine = `Question 11 was also sent to ${models(tested.length)} as a test, on ${allDays.join(' and ')}, and what came back is not counted or shown.`;
+export const gapSentence = tested.length === 0 ? '' : began.length > 0 ?
+  `The first round of this record’s questions has begun. Asking began on ${beganDays.join(' and ')}, with ${models(began.length)}. The answers are gathered and marked before any of them is shown. ${testLine}` :
+  `Question 11 of this record was sent to ${models(tested.length)} as a test, on ${allDays.join(' and ')}. What came back is kept, and it is not counted or shown. The first round of questions has not been asked.`;
 
 export const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 

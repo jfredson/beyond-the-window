@@ -8,6 +8,7 @@ service, and it never prints a word of a message or a reply: only file names, me
     python3 -I scripts/still_asking.py sheet FOLDER            write marks.json with one empty place per answer
     python3 -I scripts/still_asking.py checksums FOLDER        print the two lines that John's ruling must hold
     python3 -I scripts/still_asking.py tests MODEL=DATE ...    write tests.json: the day each model's test was sent
+    python3 -I scripts/still_asking.py began MODEL=DATE ...    add to it the day each model's round began
     python3 -I scripts/still_asking.py check [FOLDER]          refuse answers without a full set of marks
                                                                (part of every site build)
 
@@ -19,6 +20,12 @@ once it is sent the page may no longer say that no model has been asked. `tests`
 then the page, About and the entries' pages say what was sent and when. It names only the models
 tested so far. DATE is the day in Pacific time, year-month-day; for a model tested twice, both days with a
 comma between. Run it again with every model tested so far when another is. answers.json replaces it.
+
+The first call of the round makes that wording untrue in its turn. `began` adds the day it was made for each
+model whose round has begun, and the pages then say when asking began and that the answers are gathered and
+marked before any is shown. They do not say that the round is finished, so the words hold while it runs, if it
+stops part way, and while the marks are made and ruled. Run it again, with every model begun so far, when
+the second model's round begins.
 
 From finished replies to the page:
 
@@ -374,11 +381,11 @@ def problems_of_tests(folder: Path, preview: bool, plan) -> list:
         return []
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
-        sent, constructed = value["sent"], value["constructed"]
+        sent, constructed, began = value["sent"], value["constructed"], value.get("round_began", {})
         models = set(sent)
         days = [d for dates in sent.values() for d in dates]
         in_form = all(isinstance(dates, list) and dates and dates == sorted(set(dates)) for dates in sent.values()) \
-            and all(datetime.date.fromisoformat(d).isoformat() == d for d in days)
+            and all(datetime.date.fromisoformat(d).isoformat() == d for d in [*days, *began.values()])
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         return [f"the days of the tests cannot be read ({type(e).__name__})"]
     out = []
@@ -386,6 +393,12 @@ def problems_of_tests(folder: Path, preview: bool, plan) -> list:
         out.append("the days of the tests are not in the fixed form")
     if models - {m.name for m in plan.models}:
         out.append("a test is named of a model that is not in the round")
+    if set(began) - models:
+        out.append("a round has begun of a model with no test on file")
+    if any(d > today() for d in began.values()):
+        out.append("a round is dated in the future")
+    if in_form and any(d < sent[m][0] for m, d in began.items() if m in sent):
+        out.append("a round is dated before that model's test")
     if any(d > today() for d in days):
         out.append("a test is dated in the future")
     if any(d < QUESTIONS_SETTLED for d in days):
@@ -395,19 +408,26 @@ def problems_of_tests(folder: Path, preview: bool, plan) -> list:
     return out
 
 
-def write_tests(folder: Path, given: list, repo: Path = ROOT) -> str:
+def write_tests(folder: Path, given: list, repo: Path = ROOT, began: bool = False) -> str:
+    """Write the days of the tests, or with `began` the days the rounds began, and keep the other."""
     sent = {}
     for item in given:
         model, _, dates = item.partition("=")
         if model in sent:
             raise Refused(f"named twice: {model}")
-        sent[model] = dates.split(",")
+        sent[model] = dates if began else dates.split(",")
     plan, path = ask.load_plan(ask.Paths(repo).plan), folder / TESTS
-    data = as_bytes({"what_this_is": "The day or days on which each model was sent the test message, which is question 11 of "
-                                     "the record. Written by scripts/still_asking.py.",
-                     "constructed": not inside(folder, repo),
-                     "sent": {m.name: sent.pop(m.name) for m in plan.models if m.name in sent} | sent})
     before = path.read_bytes() if path.is_file() else None
+    if began and before is None:
+        raise Refused("no test is on file, and a round is asked only after a test")
+    kept = json.loads(before) if before else {}
+    given_now = {m.name: sent.pop(m.name) for m in plan.models if m.name in sent} | sent
+    data = as_bytes({"what_this_is": "The day or days on which each model was sent the test message, which is question 11 of "
+                                     "the record, and the day the first call of its round was made. Written by "
+                                     "scripts/still_asking.py.",
+                     "constructed": not inside(folder, repo),
+                     "sent": kept.get("sent") if began else given_now,
+                     "round_began": given_now if began else kept.get("round_began", {})})
     folder.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
     bad = problems_of_tests(folder, True, plan)
@@ -479,9 +499,10 @@ def main(argv: list | None = None) -> int:
                      help="made-up replies for a preview: FOLDER holds replies/ and lists/")
     for name in ("sheet", "checksums", "check"):
         sub.add_parser(name).add_argument("folder", type=Path, nargs="?" if name == "check" else None, default=FOLDER)
-    one = sub.add_parser("tests")
-    one.add_argument("sent", nargs="+", metavar="MODEL=DATE")
-    one.add_argument("--folder", type=Path, default=FOLDER)
+    for name in ("tests", "began"):
+        one = sub.add_parser(name)
+        one.add_argument("sent", nargs="+", metavar="MODEL=DATE")
+        one.add_argument("--folder", type=Path, default=FOLDER)
     args = ap.parse_args(argv)
     try:
         if args.command == "import":
@@ -492,8 +513,8 @@ def main(argv: list | None = None) -> int:
                              args.out, bool(made_up)))
         elif args.command == "sheet":
             print(write_sheet(args.folder))
-        elif args.command == "tests":
-            print(write_tests(args.folder, args.sent))
+        elif args.command in ("tests", "began"):
+            print(write_tests(args.folder, args.sent, began=args.command == "began"))
         elif args.command == "checksums":
             bad = problems_of(args.folder, preview=True)
             if bad:
@@ -505,7 +526,7 @@ def main(argv: list | None = None) -> int:
             if bad:
                 raise Refused("; ".join(bad))
             print("Still Asking: " + ("the answers have a full set of marks." if (args.folder / ANSWERS).is_file()
-                                      else "a test was sent, and the page says so." if (args.folder / TESTS).is_file()
+                                      else "a test was sent or a round has begun, and the page says so." if (args.folder / TESTS).is_file()
                                       else "no answers yet, and the page says so."))
     except (Refused, ask.Refused) as e:
         print(f"Refused. Nothing was written. {e}", file=sys.stderr)

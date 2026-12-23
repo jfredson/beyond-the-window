@@ -23,7 +23,7 @@
 // What "offered today" means was ruled by John on 2026-11-18
 // (docs/rulings/2026-11-18-what-offered-today-means.md). The words here are a fitting of that
 // meaning to the page, and are not ruled.
-import { round, testSentence } from '../lib/still-asking';
+import { round, gapSentence } from '../lib/still-asking';
 import Base from '../layouts/Base.astro';
 import { data, headline, longDate } from '../lib/data';
 
@@ -342,7 +342,7 @@ const fixesState =
     <p>
       {round
         ? <Fragment>Two AI models have been asked this record's own questions. <a href="/still-asking/">Still Asking</a> holds what they said.</Fragment>
-        : testSentence ? <Fragment>{testSentence}{' '}<a href="/still-asking/">Still Asking</a> says more.</Fragment>
+        : gapSentence ? <Fragment>{gapSentence}{' '}<a href="/still-asking/">Still Asking</a> says more.</Fragment>
         : <Fragment>No AI model has yet been asked any of the questions this record will keep. <a href="/still-asking/">Still Asking</a> says why.</Fragment>}
     </p>
   </section>

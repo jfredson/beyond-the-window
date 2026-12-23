@@ -141,6 +141,8 @@ What it refuses (docs/first-version-choices.md, choice 18):
     e. The dates beside each model's name are those of all its tries, earlier ones included.
     f. Between the two, when only tests.json is there: the page gives each tested model its one sentence, with
        the days of its test, and the names of tested models are allowed as in b. No other model's are.
+       Once the file says that a model's round has begun, the same holds of the models begun and the day,
+       and no page may still say that the first round has not been asked.
     g. Once a test is sent or there are answers, no page may still say that no model has been asked this record's questions.
 """
 from __future__ import annotations
@@ -229,6 +231,8 @@ PREVIEW_BANNER = 'class="sa-preview"'
 STILL_SAYS_NOT_ASKED = (r"\bNo AI model has (?:yet )?been asked (?:any of )?the(?:se)? questions\b"
                         r"|\bNone of (?:this record.s questions|it) has been put to any model\b"
                         r"|\bquestions have not been asked\b")
+STILL_SAYS_NO_ROUND = (r"\bfirst round\b[^.?!]{0,40}\b(?:has|have) not been (?:asked|run)\b"
+                       r"|\bround has not been put to any model\b|\ba record that does not exist yet\b")
 # The names each model goes by on that page: its own, its exact name and its developer's.
 NAMES_OF = {"claude-fable-5-2": ["Claude Fable 5.2", "claude-fable-5-2", "Anthropic"],
             "gemini-4-carbon": ["Gemini 4 Carbon", "gemini-4-carbon", "Google"]}
@@ -494,6 +498,12 @@ def test_sentence(model: str, days: list) -> str:
             f"as a test, under the exact name {exact}.")
 
 
+def round_sentence(model: str, day: str) -> str:
+    """Rule 15f. What the page says of one model whose round has begun."""
+    label, exact, developer = NAMES_OF[model]
+    return (f"{label}, made by {developer}: asking began on {long(day)}, under the exact name {exact}.")
+
+
 def when_asked(answers: list, model: str) -> str:
     """Rule 15e. The page's words for the days a model was asked, over every try."""
     days = sorted(t["asked_on"] for a in answers if a["model"] == model for t in [a, *a["earlier"]])
@@ -526,9 +536,12 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
     answers_file = asked / sa.ANSWERS
     round_ = json.loads(answers_file.read_bytes()) if answers_file.is_file() and not problems else None
     tests_file = asked / sa.TESTS
-    tested = json.loads(tests_file.read_bytes())["sent"] if tests_file.is_file() and not answers_file.is_file() \
-        and not problems else {}
-    allowed_names = ASKED_NAMES if round_ else [n for m in tested for n in NAMES_OF[m]]
+    gap = json.loads(tests_file.read_bytes()) if tests_file.is_file() and not answers_file.is_file() and not problems else {}
+    began = gap.get("round_began", {})
+    # The sentence the page must hold for each model it may name: those begun, or if none is, those tested.
+    say = {m: round_sentence(m, day) for m, day in began.items()} or \
+        {m: test_sentence(m, days) for m, days in gap.get("sent", {}).items()}
+    allowed_names = ASKED_NAMES if round_ else [n for m in say for n in NAMES_OF[m]]
     if preview and sa.inside(dist, ROOT):
         problems.append("a preview of Still Asking is built inside the repository")
     outside: dict[str, set[str]] = {}
@@ -554,10 +567,10 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
                              if f"asked {when_asked(round_['answers'], m['name'])} under the exact name {m['name']}" not in said]
                 raw, wrong = set_answers_aside(raw, round_["answers"])
                 problems += wrong
-            elif tested and "data-answer=" not in raw:
-                said = re.sub(r" ([,.])", r"\1", " ".join(visible_text(raw, True).split()))
-                problems += [f"{rel}: does not say when {m} was sent the test" for m, days in tested.items()
-                             if test_sentence(m, days) not in said]
+            elif say and "data-answer=" not in raw:
+                said = re.sub(r" ([,.:])", r"\1", " ".join(visible_text(raw, True).split()))
+                problems += [f"{rel}: does not say when {m} was {'first asked' if began else 'sent the test'}"
+                             for m, sentence in say.items() if sentence not in said]
             elif "data-answer=" in raw or "data-asked-name" in raw:
                 problems.append(f"{rel}: shows answers, and there are none that may be shown")
             if not preview and re.search(r"(?i)\bconstructed\b", visible_text(raw, keep_cites=True)):
@@ -565,6 +578,8 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
         problems += label_problems(rel, raw, held_back)
         if (answers_file.is_file() or tests_file.is_file()) and re.search(STILL_SAYS_NOT_ASKED, " ".join(visible_text(raw, True).split()), re.I):
             problems.append(f"{rel}: says that no model has been asked, and one has")
+        if (answers_file.is_file() or began) and re.search(STILL_SAYS_NO_ROUND, " ".join(visible_text(raw, True).split()), re.I):
+            problems.append(f"{rel}: says that the first round has not been asked, and it has begun")
         is_entry = re.match(r"^/(list|the-horizon)/[a-z-]+/$", rel) is not None
         is_draft = rel.startswith(DRAFT_PREFIX)
         text = visible_text(raw, keep_cites=False)

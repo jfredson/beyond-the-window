@@ -531,6 +531,66 @@ class TestSent(unittest.TestCase):
             self.put(sent)
             self.assertEqual(self.found(self.page(sent), self.work), "")
 
+    # -- the round has begun, and there are no answers to show
+
+    def begin(self, began, sent=None, constructed=True):
+        (self.work / sa.TESTS).write_bytes(sa.as_bytes({"constructed": constructed, "sent": sent or self.BOTH, "round_began": began}))
+
+    def asking_page(self, began, body=""):
+        said = "".join(f"<li><b><a data-asked-name href='#'>{site.NAMES_OF[m][0]}</a></b>, made by <a data-asked-name href='#'>"
+                       f"{site.NAMES_OF[m][2]}</a>: asking began on {site.long(day)}, under the exact name "
+                       f"<span data-asked-name>{m}</span>.</li>" for m, day in began.items())
+        return f'<html><body><p class="sa-preview">Preview.</p>{said}{body}</body></html>'
+
+    def test_began_is_added_to_the_tests_and_each_command_keeps_the_other(self):
+        out = self.work / "constructed"
+        with self.assertRaisesRegex(sa.Refused, "only after a test"):
+            sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-27"], began=True)
+        sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-26"])
+        sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-27"], began=True)
+        sa.write_tests(out, [f"{reh.CLAUDE}=2026-12-26", f"{reh.GEMINI}=2026-12-27"])
+        value = json.loads((out / sa.TESTS).read_bytes())
+        self.assertEqual(value["sent"], {reh.CLAUDE: ["2026-12-26"], reh.GEMINI: ["2026-12-27"]})
+        self.assertEqual(value["round_began"], {reh.CLAUDE: "2026-12-27"})
+
+    def test_bad_days_of_a_round_are_refused(self):
+        for began, sent, words in (({reh.CLAUDE: "2026-12-28"}, None, "a round is dated in the future"),
+                                   ({reh.CLAUDE: "2026-12-25"}, None, "before that model's test"),
+                                   ({reh.GEMINI: "2026-12-27"}, {reh.CLAUDE: ["2026-12-26"]}, "no test on file"),
+                                   ({reh.CLAUDE: "27 December"}, None, "cannot be read"), ({reh.CLAUDE: ["2026-12-27"]}, None, "cannot be read")):
+            self.begin(began, sent, constructed=False)
+            self.assertIn(words, " ".join(sa.problems_of(self.work)), began)
+        self.begin({reh.CLAUDE: "2026-12-28"}, constructed=False)
+        self.assertIn("in the future", self.found("<html><body></body></html>", self.work, preview=False))
+
+    def test_the_page_passes_with_both_rounds_begun_and_with_one(self):
+        for began in ({reh.CLAUDE: "2026-12-26", reh.GEMINI: "2026-12-27"}, {reh.CLAUDE: "2026-12-27"}, {reh.GEMINI: "2026-12-26"}):
+            self.begin(began)
+            self.assertEqual(self.found(self.asking_page(began), self.work), "")
+
+    def test_only_a_model_whose_round_has_begun_is_named(self):
+        both, one = {reh.CLAUDE: "2026-12-27", reh.GEMINI: "2026-12-27"}, {reh.CLAUDE: "2026-12-27"}
+        self.begin(one)
+        self.assertIn("named off an entry", self.found(self.asking_page(both), self.work))
+        self.assertIn("named off an entry", self.found(self.asking_page(one), self.work, rel="about"))
+        self.assertIn("named off an entry", self.found(self.asking_page(one, "<p>Claude Fable 5.2</p>"), self.work))
+        self.begin(both)
+        self.assertIn("when gemini-4-carbon was first asked", self.found(self.asking_page(one), self.work))
+        self.assertIn("when claude-fable-5-2 was first asked", self.found(self.asking_page({**both, reh.CLAUDE: "2026-12-26"}), self.work))
+
+    def test_the_wording_of_the_test_state_is_refused_once_a_round_has_begun(self):
+        began = {reh.CLAUDE: "2026-12-27"}
+        for old in ("The first round of questions has not been asked yet", "The first round of this record's questions has not been asked yet.",
+                    "Why the first round has not been asked yet", "The first round of questions has not been asked.",
+                    "Why the First Round Has Not Been Asked", "The round has not been put to any model yet.",
+                    "Still Asking is the name for a record that does not exist yet"):
+            for rel in ("still-asking", "about", "list/x"):
+                page = self.asking_page(began if rel == "still-asking" else {}, f"<p>{old}</p>")
+                self.begin(began)
+                self.assertIn("and it has begun", self.found(page, self.work, rel=rel), (old, rel))
+        self.begin(began)
+        self.assertIn("and one has", self.found(self.asking_page(began, "<p>No AI model has been asked these questions yet</p>"), self.work))
+
     def test_a_model_that_was_not_tested_may_not_be_named(self):
         one = {reh.CLAUDE: ["2026-12-26"]}
         self.put(one)
