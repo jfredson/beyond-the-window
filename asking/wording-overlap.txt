@@ -1,0 +1,26 @@
+Overlap with the sealed capture's ten questions. Names and counts only.
+Written by asking/compare_wording.py, a script by Claude (Opus 5.6), an AI model, 2026-12-23.
+message      longest runs of 4   of   nearest    uncommon
+01a               15        12   43   q01 (12)      1 of 11
+01b                7         4   30   q04 (4)       2 of 5
+02a                7         8   32   q01 (5)       3 of 9
+02b                7         4   27   q04 (4)       5 of 9
+03a                6         6   45   q06 (4)       4 of 13
+03b                4         3   31   q02 (2)       4 of 10
+04a                9        13   49   q01 (7)       4 of 11
+04b                6         4   24   q01 (3)       1 of 3
+05a                5         7   44   q02 (4)       3 of 6
+05b                3         0   27   none          4 of 8
+06a                2         0   46   none          7 of 18
+06b                6         3   27   q01 (3)       5 of 8
+07a                4         1   45   q01 (1)       3 of 16
+07b                6         4   23   q01 (3)       4 of 7
+08a                7         9   49   q06 (7)       3 of 15
+08b                7         4   26   q04 (4)       1 of 5
+09a                3         0   46   none          5 of 13
+09b                4         2   28   q02 (2)       3 of 5
+10-forward         3         0   85   none         11 of 34
+10-reversed        3         0   85   none         11 of 34
+11                 5         4   49   q01 (3)       5 of 15
+12                86       382 1171   q10 (83)     88 of 224   holds all ten by design
+opening note      16        17  186   old note (17)   28 of 67   compared with the earlier opening note
