@@ -36,4 +36,4 @@ agent), because the entries' link explains why a place on the page is empty.
   companies or generations.
 - **The size of a first round,** and the 12 choices parked on 2026-12-13.
 - **Whether the essay introducing the site still waits for its first answers.** John's ruling of
-  2026-11-21 that it does ("Wait for Still Asking") stands until he changes it.
+  2026-11-21 that it does ("Wait for Still Asking", recorded in the TimeAssembler worklog) stands until he changes it.
