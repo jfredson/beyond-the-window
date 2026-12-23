@@ -212,6 +212,12 @@ not yet begun, and be paid for twice. The script therefore keeps two other recor
 the public list in `asking/reply-checksums/`, and a private log of calls under `docs/private/`. Before
 any call it compares the folder with both, and with every version of the list ever committed.
 
+**One damaged start a session clears by hand.** The public list is first written before the first
+call. If a crash cuts that first write short, every later run is refused, with a message that the
+folder holds no marker of any call. If there is no log of calls, no marker and no reply file for
+that model, and no version of the list was ever committed, then nothing has been asked: delete the
+damaged list and give the command again. If any one of those exists, delete nothing and find out why.
+
 A crash can cut a line short in either record. The script then says so and carries on, if the file that
 line was about is in the folder: a marker is always saved before its line in the log is begun, and a
 call is made only once that line is whole. A marker with no answer is counted at the most its call
