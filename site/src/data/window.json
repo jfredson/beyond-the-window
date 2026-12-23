@@ -1,10 +1,10 @@
 {
-  "exported_on": "2026-12-20",
-  "commit": "3aefb0a",
+  "exported_on": "2026-12-23",
+  "commit": "0a2469c",
   "constructed": false,
   "headline": {
-    "computed_on": "2026-12-20",
-    "last_read": "2026-12-20",
+    "computed_on": "2026-12-23",
+    "last_read": "2026-12-23",
     "headline": {
       "count": 6,
       "words": "6 things past an AI model's ordinary limits are offered today by at least one AI developer",
@@ -3413,8 +3413,7 @@
       "placement_note": null,
       "limits": [
         "The full paper. The developer's summary page was read, not the paper it links.",
-        "Whether any outside group has repeated the result, or whether later models do better.",
-        "An outside safety researcher's reading of this study. One search found none."
+        "Whether the result on this developer's own models would hold if someone outside tested them, or whether its later models do better."
       ],
       "test": "A published study shows a leading AI model correctly reporting an internal state that the researchers set or measured by means other than the model's own word, at a stated rate.",
       "settled_by": "A paper or a developer's research page giving the method and the rate. A study by someone other than the model's maker would settle a stronger version.",
@@ -3428,13 +3427,13 @@
         "changes_checked": "2026-11-18",
         "added_to": "2026-11-19",
         "additions_checked": "2026-11-19",
-        "corrected": "2026-11-19",
-        "corrections_checked": "2026-11-19"
+        "corrected": "2026-12-23",
+        "corrections_checked": "2026-12-23"
       },
       "state": {
         "words": "Shown in research by one developer on its own models, published October 29th, 2025",
-        "detail": "The study is by [Anthropic](https://www.anthropic.com/). Its account says the check worked about one time in five at best. No repeat of it by an outside group was found.",
-        "set_on": "2026-11-17",
+        "detail": "The study is by [Anthropic](https://www.anthropic.com/). Its account says the check worked about one time in five at best. [Outside groups](https://arxiv.org/abs/2603.05414) have since found the same basic effect in open models made by other companies. Those models often could not name what had been planted, and [researchers dispute](https://arxiv.org/abs/2605.26242) what the effect shows. No repeat of the test on Anthropic's own models by an outside group was found.",
+        "set_on": "2026-12-23",
         "source": "introspection",
         "offered_today": null,
         "offered_by": []
@@ -3450,7 +3449,7 @@
           "heading": "Reports checked against an independent reading",
           "items": [
             {
-              "text": "The developer's account of the study says its best model noticed a planted concept about 20 percent of the time. It calls the ability \"highly unreliable and limited in scope\", and says the results do not show whether a model is conscious.",
+              "text": "The developer's account of the study says its best model noticed a planted concept and named it correctly about 20 percent of the time. It calls the ability \"highly unreliable and limited in scope\", and says the results do not show whether a model is conscious.",
               "source": "introspection"
             }
           ]
@@ -3508,6 +3507,20 @@
           "old": "On the list, in the group Reports checked against the workings, and not counted as offered today.",
           "new": "Beside the list, in a new group for what models can do, and not counted.",
           "why": "It measures what a model can do, not something a model might reach for. The entry on the List that would be reached for is the one on a model given a reading of its own workings. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
+        },
+        {
+          "date": "2026-12-23",
+          "field": "what the state says about outside repeats",
+          "old": "No repeat of it by an outside group was found.",
+          "new": "Outside groups have since found the same basic effect in open models made by other companies. Those models often could not name what had been planted, and researchers dispute what the effect shows. No repeat of the test on Anthropic's own models by an outside group was found.",
+          "why": "Outside groups had repeated the test on open models, and the earlier search missed them. The count does not change."
+        },
+        {
+          "date": "2026-12-23",
+          "field": "what the 20 percent counts",
+          "old": "Its best model noticed a planted concept about 20 percent of the time.",
+          "new": "Its best model noticed a planted concept and named it correctly about 20 percent of the time.",
+          "why": "The figure counts only the times when the model also named the planted concept."
         }
       ],
       "sources": [
@@ -3519,7 +3532,7 @@
           "published": "2025-10-29",
           "opened": "2026-11-17",
           "from_maker": true,
-          "says": "The developer's account of the study. It says the best model noticed a planted concept about 20 percent of the time, calls the ability \"highly unreliable and limited in scope\", and says the results do not show whether a model is conscious."
+          "says": "The developer's account of the study. It says the best model noticed a planted concept and named it correctly about 20 percent of the time, calls the ability \"highly unreliable and limited in scope\", and says the results do not show whether a model is conscious."
         },
         {
           "key": "interventions",
@@ -3551,6 +3564,35 @@
           "read": "part",
           "note": "By Iulia M. Comsa and Murray Shanahan, both listed on the paper at Google DeepMind. The summary and the second case study were read.",
           "says": "Examines two kinds of self-report by the developer's own models. It argues that a model's description of its creative process is not introspection, and that a model's correct estimate of its sampling temperature, which the researchers set, \"can be legitimately considered a minimal example of introspection\", presumably without conscious experience. It gives example answers and no rate, and says that with a simple question the model in most cases answered wrongly."
+        },
+        {
+          "key": "outside-repeat",
+          "label": "A University of Texas study that repeats the test on two open models",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2603.05414",
+          "published": "2026-03-05",
+          "opened": "2026-12-23",
+          "read": "part",
+          "note": "By Harvey Lederman and Kyle Mahowald. Read in its second version, dated April 7th, 2026."
+        },
+        {
+          "key": "reality-check",
+          "label": "A New York University study that repeats the test and disputes what it shows",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2605.26242",
+          "published": "2026-05-25",
+          "opened": "2026-12-23",
+          "read": "part",
+          "note": "By Shashwat Singh, Tal Linzen and Shauli Ravfogel. Read in its second version, dated August 21st, 2026."
+        },
+        {
+          "key": "outside-review",
+          "label": "A review of the evidence on whether language models can look inward, by Derek Shiller",
+          "publisher": "LessWrong",
+          "url": "https://www.lesswrong.com/posts/2fW9SL6d7xiabFumR/llm-introspection-where-are-we-now",
+          "published": "2026-12-04",
+          "opened": "2026-12-23",
+          "read": "part"
         }
       ]
     },
