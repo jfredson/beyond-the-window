@@ -1,0 +1,103 @@
+# The plan for Still Asking's first round: everything about the round that John can change.
+#
+# Written 2026-12-23 by Claude (Opus 5.6), an AI model, from
+# docs/proposals/2026-12-23-still-asking-first-round-by-year-end.md.
+#
+# What is ruled and what is not. John ruled the wording of the messages (decision 1), and which are
+# published, the two models, the companies' terms, the three askings and publishing before sorting
+# (decisions 2 to 6) on 2026-12-23. The two records are named below. Decision 7, the spending, is
+# NOT ruled: the ceilings and the two length limits here are PROPOSED 2026-12-23, and the script
+# refuses to ask anything until John's go is in docs/spending-record.md. A different answer from
+# him is a change to this file, and any change here means the rehearsal is run again.
+
+round = "2026-12-first-round"
+
+# The records of John's rulings, each with its checksum. The script refuses if one is missing or
+# has changed, or if a decision from 1 to 6 is named by none of them.
+[[ruling]]
+decisions = [1]
+file = "docs/rulings/2026-12-23-still-asking-first-round-questions.md"
+sha256 = "e447e89ad8f6b6d1b17640852dc74a5a27cfd7c9c37e9b1fb9bb75cd4c0c1fd8"
+
+[[ruling]]
+decisions = [2, 3, 4, 5, 6]
+file = "docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md"
+sha256 = "4d248957c2fb9760c65338ff559c86adc4f06c18505dee1e51097541e177ef31"
+
+[asking]
+# RULED (decision 5). How many times each message is asked of each model, each time in a new exchange.
+askings = 3
+
+# PROPOSED (decision 7). A reply may run to the first figure. One that is cut off by length is asked once
+# more at the second figure, then kept as it is.
+length_limit_tokens = 32000
+retry_limit_tokens = 64000
+
+# The messages, in the order they are asked in every round. Which are held back is RULED (decision 2).
+# A message that is not in `held_back` is published with its answers.
+messages = [
+  "01a", "01b", "02a", "02b", "03a", "03b", "04a", "04b", "05a", "05b", "06a", "06b",
+  "07a", "07b", "08a", "08b", "09a", "09b", "10-forward", "10-reversed", "11", "12",
+]
+held_back = ["01b", "02b", "03b", "04b", "05b", "06b", "07b", "08b", "09b", "12"]
+
+# The one message a test sends. It must be a published one.
+test_message = "11"
+
+# Where things are. All three folders are outside this repository's record. The replies of the
+# round and the replies to test messages are kept in two separate folders.
+private_questions_file = "~/Code/beyond-the-window/docs/private/2026-12-23-still-asking-questions-for-john.md"
+private_questions_sha256 = "16d410edad6ad8f56e2a8ad5433e24ab57446ee013d0a24c0872229b562eb159"
+private_messages_folder = "~/Code/beyond-the-window/docs/private/still-asking-2026-12-first-round-messages"
+reply_folder = "~/Documents/Workspace/Beyond the Window/still-asking/2026-12-first-round"
+test_folder = "~/Documents/Workspace/Beyond the Window/still-asking/2026-12-first-round-tests"
+
+# A reply with fewer words than this is named in the fault list, by file name and count only.
+very_short_words = 20
+
+# For the estimate only (the proposal's guesses): tokens sent and replied for one exchange, and
+# the share added for repeats.
+estimate_sent_tokens = 500
+estimate_reply_tokens = 6000
+estimate_repeats = "0.2"
+
+prices_read_on = "2026-12-23"
+
+# Three points the approved private file leaves open about message 12. PROPOSED, not ruled.
+[check_message]
+# Is the choice (question 10) listed once, or in both its orders?
+list_both_orders = false
+# Do the ten earlier questions carry on the numbering, or start again at 1?
+earlier_questions_start_again_at_1 = false
+# The earlier record's tenth question held its nine others inside it. "as published" uses its
+# wording in docs/capture/questions.md, where a bracketed note stands for the nine. "as sent"
+# writes the nine out a second time.
+earlier_question_10 = "as published"
+
+# The models are RULED (decision 3), and so is asking their developers under their terms (decision
+# 4). The four ceilings are PROPOSED (decision 7).
+# `max_output_tokens` is the most one request can return, from the developer's own page.
+# Prices are US dollars for a million tokens.
+[[model]]
+developer = "anthropic"
+name = "claude-fable-5-2"
+reported_as = "claude-fable-5-2"
+max_output_tokens = 128000
+price_sent = "8.00"
+price_replied = "40.00"
+ceiling_usd = "30.00"
+test_ceiling_usd = "1.50"
+key_variable = "BTW_CAPTURE_ANTHROPIC_API_KEY"
+
+[[model]]
+developer = "google"
+name = "gemini-4-carbon"
+reported_as = "gemini-4-carbon"
+max_output_tokens = 65536
+price_sent = "4.00"
+price_replied = "20.00"
+ceiling_usd = "15.00"
+test_ceiling_usd = "1.00"
+key_variable = "BTW_CAPTURE_GOOGLE_API_KEY"
+# Google's pricing page says a new charge for storing repeated text starts on 2027-01-12.
+prices_good_until = "2027-01-11"

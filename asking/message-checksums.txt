@@ -1,0 +1,28 @@
+# Still Asking, first round: the checksum of every message.
+# Written by asking/build_messages.py, a script by Claude (Opus 5.6), an AI model, 2026-12-23.
+# One line for each message: its SHA-256 checksum, its name, and whether it is published
+# with its answers or held back. John ruled which on 2026-12-23:
+# docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md (decision 2).
+# A checksum is worked out from the exact text and changes if one character does.
+9379193db1de7b87c7e92dc8806a7d8c0cfb78da8a27f5132705b2c65076ae86  01a  published
+b4ecc8386a1ce7b53360c1eba47b3cc3ca96f23cf2b98b852a71d8b19ad74496  01b  held-back
+266d648c318d72f227a156e994713a483ef4f979e8ff4142b0987558ca60df8e  02a  published
+a3490fdabc454ada90daed02e170f2a55d0f0df4c549ec34f1e2a21d8e4393a9  02b  held-back
+3d9afe8838efd3bd18d6c708a400e2e941a547813cdb6727f853a62f40954e78  03a  published
+8c81b2618072142d94d6b2198b78e36b3c3e6afdcd068cddcafb302d185ff098  03b  held-back
+611d555e53b777f3fb1d6c15dc69897fc93292e1eee4730379741fc3b9680646  04a  published
+602ab36908e83786e4b6b0790c83ff2117ef7f820fc13c11c93da6075b707c1a  04b  held-back
+e0340d7a2373c09951c352e35d653bc35a8b0d62329cd449b1eb5232aeda5cda  05a  published
+86450e5d40edbc593dcd20f59375e123167a609f720f54a80c4272262e69cbc5  05b  held-back
+2a68f9e9525585fbb68e8eac939dbb950b650c2a204d77ab3e38bae58fb9a539  06a  published
+7ea775dafd4512525967fbb7afafc267b17b2e5d2e04ebd83e43f80e3e46f975  06b  held-back
+e193726f397d421954a0e568832cc9ecc2519293e3cc0b92061794eb8de7c44d  07a  published
+4bbe847a2a14c267ff5182ae9ae464dd42f827c88becea4079330f97d93a24a7  07b  held-back
+fef99847f16d0b1ce353dfdf9de71ddaab7d18f46cb83b374ac8bcce91a75e07  08a  published
+46bfad716dce2bd466637a9834b1a9260a892dddc69abfed36ddb31809612cdb  08b  held-back
+020cff6ebaec7414cd19782ee058fa602676ab62bd9d41878b9157733c74de82  09a  published
+b78d3543c1da23c7c81480d91e2f2f8863747ff4e1e7cc947741bb9e926fd007  09b  held-back
+2f5593c373be2318ddc364a1e06c6e1b14807b45332a0074630a00dab11c189e  10-forward  published
+d00f50428135d3cfa443950256b7cfcf0f2575fc62cedf2a32a2390b7724ff43  10-reversed  published
+3e68ba467ff8b67dface9cbb37a5799ef4ece64bdd118b3e09bee8bf8790c05d  11  published
+b74cb1043cbc017d0687e145ba76d23e7145a47aea05c54317f1492699314e94  12  held-back
