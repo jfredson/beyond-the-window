@@ -9,6 +9,9 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-24
 
+- **The first round of Still Asking has begun, and the site now says so.** Claude Fable 5.2 and Gemini 4 Carbon are
+  being asked the same questions, three times each. No answer is shown yet: each one to be published is marked first.
+  The Still Asking page, About and the entries' pages changed. No number moved.
 - **Three passages on About and the List page were corrected.** About had been out of date since 2026-12-19, and
   so had the List page. They said that the list held only things a dated source already described or proposed, and About said
   that a list starting from what living minds seek had not been made. The rebuild of 2026-12-19 made one. The
