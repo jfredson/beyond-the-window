@@ -4,8 +4,10 @@
 // with the served file.
 // Without `named`, a developer's act is printed as "A developer ...", because on the home page
 // developers are named in the developers' reading and nowhere else. With `named`, on the page
-// that lists the acts, the actor is named, linked, and the source is given.
+// that lists the acts, the actor is named, linked, and the source is given, and so is the news post that
+// explains the act, where there is one.
 import { readings, data, worldDate } from '../lib/data';
+import { postsForAct, postPath } from '../lib/news';
 
 interface Props {
   named?: boolean;
@@ -18,6 +20,10 @@ const KIND = { developer: 'Developer', lawmaker: 'Law', court: 'Court', research
 const urls = new Map<string, string | null>((readings?.developers.by_developer ?? []).map((d) => [d.name, d.url]));
 for (const a of acts) if (a.actor_url && !urls.has(a.actor)) urls.set(a.actor, a.actor_url);
 const seen = new Set<string>();
+// On the page of acts, the post that explains an act, where one does (ruling of 2026-12-11, point 5).
+// Computed from the posts, never written into the record (tracker pattern, rule 4.14).
+const explained = new Map<string, Awaited<ReturnType<typeof postsForAct>>>();
+if (named) for (const a of acts) explained.set(a.id, await postsForAct(a.entry, a.date));
 ---
 
 <ul class={`rb-acts ${named ? 'named' : ''}`}>
@@ -38,6 +44,7 @@ const seen = new Set<string>();
           <span class="from">
             {named && <Fragment>Source: <a href={a.source.url} rel="noopener"><cite>{a.source.label}</cite></a>, read on {worldDate(a.read_on)}. </Fragment>}
             Entry: <a href={`/list/${a.entry}/`}>{a.entry_name}</a>
+            {(explained.get(a.id) ?? []).map((p) => <Fragment>{' '}· In the news: <a href={postPath(p)}>{p.data.title}</a></Fragment>)}
           </span>
         </span>
       </li>
