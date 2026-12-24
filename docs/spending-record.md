@@ -173,9 +173,9 @@ ceiling_usd = "2.75"
 johns_words = "Anthropic, one test message, up to $2.75"
 ```
 
-The go for Google. The cost at most is $0.65, and about $0.12 is expected. **It waits: John has not yet said
-which Google key is to be used,** a new one in the project's own Google project or the one made on
-2026-11-20 in an older project. No call is made to Google until he has.
+The go for Google. The cost at most is $0.65, and about $0.12 is expected. It waited until John said
+which key to use: "Use the November key", on 2026-12-24
+(`docs/rulings/2026-12-24-google-test-uses-the-november-key.md`).
 
 > Anthropic, one test message, up to $2.75. Google, one test message, up to $1.40. You may run it.
 
