@@ -484,9 +484,13 @@ class TestSent(unittest.TestCase):
     def setUp(self):
         self.work = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.work, True)
-        clock = mock.patch.object(sa, "today", lambda: "2026-12-27")
-        clock.start()
-        self.addCleanup(clock.stop)
+        # The repository's own lists of what was really sent say nothing about a made-up folder.
+        real = sa.not_named
+        for patch in (mock.patch.object(sa, "today", lambda: "2026-12-27"),
+                      mock.patch.object(sa, "not_named", lambda folder, repo, plan: []
+                                        if repo == sa.ROOT and folder != sa.FOLDER else real(folder, repo, plan))):
+            patch.start()
+            self.addCleanup(patch.stop)
 
     def put(self, sent, constructed=True):
         (self.work / sa.TESTS).write_bytes(sa.as_bytes({"constructed": constructed, "sent": sent}))

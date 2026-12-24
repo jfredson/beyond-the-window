@@ -4,6 +4,9 @@
  "sent": {
   "claude-fable-5-2": [
    "2026-12-24"
+  ],
+  "gemini-4-carbon": [
+   "2026-12-24"
   ]
  },
  "round_began": {}

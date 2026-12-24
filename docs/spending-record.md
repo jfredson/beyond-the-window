@@ -173,9 +173,9 @@ ceiling_usd = "2.75"
 johns_words = "Anthropic, one test message, up to $2.75"
 ```
 
-The go for Google. The cost at most is $0.65, and about $0.12 is expected. **It waits: John has not yet said
-which Google key is to be used,** a new one in the project's own Google project or the one made on
-2026-11-20 in an older project. No call is made to Google until he has.
+The go for Google. The cost at most is $0.65, and about $0.12 is expected. It waited until John said
+which key to use: "Use the November key", on 2026-12-24
+(`docs/rulings/2026-12-24-google-test-uses-the-november-key.md`).
 
 > Anthropic, one test message, up to $2.75. Google, one test message, up to $1.40. You may run it.
 
@@ -195,4 +195,8 @@ Neither go covers the round.
 used. On 2026-12-24 one test message went to Claude Fable 5.2. It came back whole and ended normally, and the
 service reported the model's name as the plan expects. 351 tokens were sent and 2,402 came back, thinking
 included. **Counted cost: $0.10 of the $2.75 ceiling** (vendor: Anthropic). Nobody has read the
-answer. That go is used up. Google's test has not been sent.
+answer. That go is used up.
+
+The same day, one test message went to Gemini 4 Carbon. It too came back whole, ended normally and carried the
+expected name. 303 tokens were sent and 2,104 came back, thinking included. **Counted cost: $0.04 of the
+$1.40 ceiling** (vendor: Google). Nobody has read the answer. That go is used up.
