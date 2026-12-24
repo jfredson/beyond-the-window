@@ -300,7 +300,7 @@ class Marks(Asked):
         return " ".join(sa.problems_of(out, preview, self.bench.repo))
 
     def test_no_answers_is_no_problem_and_the_site_holds_none(self):
-        self.assertEqual(sa.problems_of(self.work), [])
+        self.assertEqual(sa.problems_of(self.work, False, self.bench.repo), [])
         self.assertEqual(sa.problems_of(sa.FOLDER), [])
 
     def test_answers_need_a_full_set_of_marks(self):

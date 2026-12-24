@@ -190,3 +190,9 @@ johns_words = "Google, one test message, up to $1.40"
 ```
 
 Neither go covers the round.
+
+**What was sent and spent.** A different session read both goes against John's own message before either was
+used. On 2026-12-24 one test message went to Claude Fable 5.2. It came back whole and ended normally, and the
+service reported the model's name as the plan expects. 351 tokens were sent and 2,402 came back, thinking
+included. **Counted cost: $0.10 of the $2.75 ceiling** (vendor: Anthropic). Nobody has read the
+answer. That go is used up. Google's test has not been sent.

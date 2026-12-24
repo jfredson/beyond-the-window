@@ -9,6 +9,9 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-24
 
+- **One test message was sent to Claude Fable 5.2, and the site now says so.** It is one of Still Asking's own
+  questions, sent to see that the script works. The answer is kept, and it is not counted or shown. The
+  first round has not been asked. The Still Asking page and the entries' pages changed. No number moved.
 - **One sentence was changed on the five pages of The Horizon.** Under "Whether Any Model Wants It", each now
   says "Still Asking keeps what AI models say when asked, and none of it has been compared with this
   future." It was changed so that it stays true once the first round is asked. John approved the wording
