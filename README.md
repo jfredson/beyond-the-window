@@ -132,8 +132,8 @@ John has given no go for them.
 | `docs/design/2026-11-17-design-proposal.md` | A proposed design, for John to rule on: a skin called Glass built on a window, the strongest alternative, and three forms the top of the page could take. Pictures in `docs/design/pictures/`, the mock-up pages they were photographed from in `docs/design/mockups/`. Every number in them is a constructed example. |
 | `docs/research/` | The research session's sourced drafts: fifteen first entries, when current models are due to be withdrawn, and people to ask. |
 | `docs/first-version-choices.md` | Every provisional choice the first version of the site was built on, each decided by a session when it was made. Several have since been ruled, and the file says which. |
-| `data/` | The records (`entries/`, one file each), the groups, the developers named, and `headline.json`, the number as worked out. |
-| `scripts/` | `compute.py` checks the records and works out the number; `export.py` writes the one file the site reads; `check_site.py` checks the built pages; `still_asking.py` brings in the answers of Still Asking; the tests; `pictures.sh`. |
+| `data/` | The records (`entries/`, one file each), the groups, the developers named, and `headline.json`, the count and the total as worked out. |
+| `scripts/` | `compute.py` checks the records and works out the count and the total; `export.py` writes the one file the site reads; `check_site.py` checks the built pages; `still_asking.py` brings in the answers of Still Asking; the tests; `pictures.sh`. |
 | `site/` | The site (Astro, static). |
 | `docs/site-pictures/` | Dated pictures of the site as built. |
 | `CHANGELOG.md` | A dated line for every change. |
@@ -147,8 +147,10 @@ John has given no go for them.
 Settled: the name, and the address beyondthewindow.org.
 
 Ruled by John: the question as worded, and the kickoff's other decisions
-(`docs/rulings/2026-11-17-kickoff-decisions.md`); what "offered today" means, that the count
-stands with no total beside it, and the sentence beside the count; that every entry records
+(`docs/rulings/2026-11-17-kickoff-decisions.md`); what "offered today" means; that the count
+is shown against the number of things on the list, as in "6 of 16", with a sentence saying what the total counts
+and a dated list of how both numbers have moved
+(`docs/rulings/2026-11-21-headline-fraction-choices.md`); that every entry records
 three cautions, their headings and their order; that public pages do not say how the site was
 built, and do say plainly when an AI model has been asked the questions that make up the
 project's data; the shape of the About page; that the repository is public; how the site is

@@ -227,6 +227,14 @@ are offered today, worked out from the records, with no total beside it. Not rul
 sentence, whether memory across conversations is counted, and whether the second half of the
 question is ever summarised at the top. The question stays open for those.
 
+**Ruled further by John on 2026-11-21** (`docs/rulings/2026-11-21-headline-fraction-choices.md`),
+and built on 2026-12-24: the count is shown against the number of things on the List, "6 of 16",
+which replaces "no fraction" above. A sentence says what the total counts and that it will change,
+and a short dated list shows how both numbers have moved. Still open: whether a law protecting an
+AI system would move the count, which comes back to John when one is first recorded; when a chart
+of both numbers is worth drawing; and whether the second half of the question is ever summarised
+at the top.
+
 ## 5. The branches, and the starting list from biological minds
 
 **The question.** Which aspirations the site starts with.

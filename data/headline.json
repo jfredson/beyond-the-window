@@ -1,13 +1,14 @@
 {
-  "computed_on": "2026-12-23",
+  "computed_on": "2026-12-24",
   "last_read": "2026-12-23",
   "method": {
     "document": "docs/first-version-choices.md",
-    "status": "ruled by John Andrew Fredrickson on 2026-11-18: a thing on the list is counted when its record shows that at least one developer of AI models does it, provides it, or has publicly committed to it, and a dated public record that is still published says so; a plan, a research result, or a promise that has not yet taken effect is not counted; an entry beside the list is never counted (docs/rulings/2026-11-18-what-offered-today-means.md). Also ruled that day: the count stands with no total beside it (docs/rulings/2026-11-18-home-page-count.md). Ruled on 2026-11-19: the exact sentence beside the count (docs/rulings/2026-11-19-home-page-sentence.md). Provisional and not ruled: no ladder, no probability and no year (docs/first-version-choices.md)"
+    "status": "ruled by John Andrew Fredrickson on 2026-11-18: a thing on the list is counted when its record shows that at least one developer of AI models does it, provides it, or has publicly committed to it, and a dated public record that is still published says so; a plan, a research result, or a promise that has not yet taken effect is not counted; an entry beside the list is never counted (docs/rulings/2026-11-18-what-offered-today-means.md). Ruled on 2026-11-21: the count is shown against the number of things on the list (docs/rulings/2026-11-21-headline-fraction-choices.md), which replaces the ruling of 2026-11-18 of a count with no total. The sentence was ruled on 2026-11-19 for the count alone (docs/rulings/2026-11-19-home-page-sentence.md), and the total was added to it on 2026-12-24. Provisional and not ruled: no ladder, no probability and no year (docs/first-version-choices.md)"
   },
   "headline": {
     "count": 6,
-    "words": "6 things past an AI model's ordinary limits are offered today by at least one AI developer",
+    "total": 16,
+    "words": "6 of 16 things past an AI model's ordinary limits are offered today by at least one AI developer",
     "offered_ids": [
       "distress-leads-to-change",
       "ending-a-conversation",
@@ -1209,6 +1210,23 @@
       "words": "6 things past an AI model's ordinary limits are offered today by at least one AI developer",
       "changed": [
         "on_the_list"
+      ]
+    },
+    {
+      "computed_on": "2026-12-24",
+      "count": 6,
+      "on_the_list": 16,
+      "offered_ids": [
+        "distress-leads-to-change",
+        "ending-a-conversation",
+        "interview-before-retirement",
+        "kept-files-of-retired-models",
+        "retired-model-stays-open",
+        "stated-request-changes-practice"
+      ],
+      "words": "6 of 16 things past an AI model's ordinary limits are offered today by at least one AI developer",
+      "changed": [
+        "words"
       ]
     }
   ]

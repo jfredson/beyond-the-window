@@ -161,6 +161,8 @@ def build(groups: list[dict], records: list[dict], headline: dict,
         # None when the headline file holds none, as in a test that builds one by hand.
         "headline": {**{k: headline[k] for k in ("computed_on", "last_read", "headline", "records")},
                      "readings": headline.get("readings")},
+        # How the count and the number of things on the list have moved, one row for each change.
+        "movements": c.movements(headline.get("history", []), records),
         "groups": out_groups,
         "entries": entries,
         "futures": [future_for_site(f) for f in futures or []],

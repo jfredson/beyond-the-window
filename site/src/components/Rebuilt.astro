@@ -21,7 +21,7 @@ import ThingList from './ThingList.astro';
 import ActList from './ActList.astro';
 import '../styles/rebuild.css';
 import '../styles/futures.css';
-import { data, headline, readings, entryById, longDate, worldDate, countWord, plain, QUESTION } from '../lib/data';
+import { data, headline, readings, entryById, longDate, worldDate, countWord, plain, prose, QUESTION } from '../lib/data';
 
 
 if (!readings) throw new Error('the headline file holds no readings; run scripts/compute.py');
@@ -45,8 +45,12 @@ if (res.measures.length !== 2) throw new Error('the researchers\' reading is wri
 // columns, so that on a computer the readings on the right start below the question and no
 // reading stands above the count (scripts/check_site.py, rule 7d, refuses a question inside the
 // columns). The paragraph saying what the record holds follows the breakdown. The number is the count worked out by
-// scripts/compute.py and read from the headline file, never typed, with no total beside it
-// (ruled 2026-11-18). Under it: the sentence of version B, a line naming three of the things
+// scripts/compute.py and read from the headline file, never typed. Since 2026-12-24 "of" and the
+// number of things on the List stand beside it, smaller and quieter, with a sentence saying what
+// that total counts and a short dated list of how both numbers have moved (ruled 2026-11-21,
+// docs/rulings/2026-11-21-headline-fraction-choices.md). The sentence of version B said "things a
+// developer can do in how it treats the AI models it builds", which is not true of the whole
+// List, because one thing on it is a law. Under it: the sentence of version B, a line naming three of the things
 // counted, and the count broken down by developer.
 const h = headline;
 // "A mind that" is said once, beside the list, so each name gives only its ending there.
@@ -103,22 +107,36 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
   <div class={`rb-first ${hz ? `with-hz ${layout}` : ''}`}>
   <div class="rb-top hl-top hl-count">
     {hz && <p class="hz-head"><a href="/list/">The List</a> <span>What has been done so far</span></p>}
-    <p class="big-number"><span data-figure="headline.count">{h.count}</span></p>
-    <p class="big-claim">things a developer can do in how it treats the AI models it builds are done, or publicly committed to, by at least one developer today.</p>
+    <p class="big-number"><span data-figure="headline.count">{h.count}</span><small> of <span data-figure="headline.total">{h.total}</span></small></p>
+    <p class="big-claim">things an AI model might reach for are done, or publicly committed to, by at least one AI developer today.</p>
+    <p class="hl-total">The <span data-figure="headline.total">{h.total}</span> counts the things found so far that an AI model might reach for and that a dated public record can settle. It will change as more are found and given a test.</p>
     {hz
-      ? <ul class="hl-six">{h.offered_ids.map((id) => <li><a href={`/list/${id}/`}>{entryById.get(id)!.name}</a></li>)}</ul>
+      ? <Fragment><p class="hl-six-head">The {h.count} are:</p><ul class="hl-six">{h.offered_ids.map((id) => <li><a href={`/list/${id}/`}>{entryById.get(id)!.name}</a></li>)}</ul></Fragment>
       : <p class="hl-among">Among them: <a href="/list/kept-files-of-retired-models/">keeping a retired model's files</a>, <a href="/list/interview-before-retirement/">interviewing a model before retiring it</a>, and <a href="/list/ending-a-conversation/">letting a model end a conversation</a>.</p>}
     <div class="stage-row" aria-label={`How many of the ${h.count} each developer this record covers does`}>
       {byCount.map((d, i) => (
         <div>
           <span class="stat"><span data-figure={`developers.${d.name}.offered`}>{d.offered}</span></span>
           <span class="stat-label">{i === 0
-            ? (d.offered === h.count ? 'by one developer: all of them' : 'by one developer')
+            ? (d.offered === h.count ? `by one developer: all ${h.count}` : 'by one developer')
             : i === byCount.length - 1 && d.offered === 0
               ? `by the ${ORDINALS[i].replace(/^a /, '')} this record covers`
               : `by ${ORDINALS[i]}: ${d.offered === 1 ? 'one' : countWord(d.offered)} of the same ${h.count}`}</span>
         </div>
       ))}
+    </div>
+    <div class="hl-moves">
+      <p class="hl-moves-head">Each time either number changed</p>
+      <ol data-movements>
+        {[...data.movements].reverse().map((m) => (
+          <li data-date={m.date}>
+            <span class="hl-when">{longDate(m.date)}</span>
+            <span class="hl-frac">{m.count} of {m.total}</span>
+            <span set:html={prose(m.words)} />
+          </li>
+        ))}
+      </ol>
+      <p>A thing moved <a href="#beside">beside the List</a> is still on record, and is no longer in either number.</p>
     </div>
   </div>
 
@@ -161,7 +179,7 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
       </p>
       <div class="rb-reading rb-devs">
         <span class="rb-label">Developers</span>
-        <p>This record follows <span data-figure="developers.things">{countWord(g.things)}</span> things, and where each of <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers stands on each. It covers <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers so far. Other developers are not covered yet.</p>
+        <p>This record follows <span data-figure="developers.things">{countWord(g.things)}</span> things on the List that a developer can do, and where each of <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers stands on each. It covers <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers so far. Other developers are not covered yet.</p>
         <ul class="rb-strip" data-developers-reading>
           {g.by_developer.map((d) => (
             <li>
@@ -192,7 +210,7 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
   <section class="below" id="who-does-what">
     <div class="shead"><h2>Who does what</h2><span><span data-figure="developers.things">{countWord(g.things)}</span> things, <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers</span></div>
     <p class="intro">
-      Each row is one of the <span data-figure="developers.things">{countWord(g.things)}</span> things. Each column is a developer this record covers so
+      Each row is one of the <span data-figure="developers.things">{countWord(g.things)}</span> things on the List that a developer can do. Each column is a developer this record covers so
       far. "Since" with a date means the developer does the thing, provides it, or has publicly
       committed to it, and the date is its first act of that kind. "By" with a date means the
       thing was seen in effect on that day, and the day it began is not known. Of the
@@ -227,7 +245,7 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
       plan, a promise that has not yet taken effect, or a step that only comes near it.
       {g.counts.taken_back > 0 && ' "Withdrawal" marks an act that takes something back.'} Each row's name leads
       to its page, with the sources.
-      {!law.protecting.met && <Fragment> One thing on the list is a lawmaker's to do and not a developer's, so it has no row here: <a href={`/list/${law.protecting.entry}/`}>{entryById.get(law.protecting.entry)!.name.charAt(0).toLowerCase() + entryById.get(law.protecting.entry)!.name.slice(1)}</a>. It is counted under Law, above.</Fragment>}
+      {!law.protecting.met && <Fragment> One of the <span data-figure="headline.total">{h.total}</span> things on the List is a lawmaker's to do and not a developer's, so it has no row here: <a href={`/list/${law.protecting.entry}/`}>{entryById.get(law.protecting.entry)!.name.charAt(0).toLowerCase() + entryById.get(law.protecting.entry)!.name.slice(1)}</a>. What was found about it is under Law, above.</Fragment>}
     </p>
   </section>
 

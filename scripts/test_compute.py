@@ -211,26 +211,35 @@ class Count(unittest.TestCase):
         recs = [good("one-thing", offered=True), good("another-thing"), good("a-third-thing")]
         h = c.compute(recs)["headline"]
         self.assertEqual((h["count"], h["offered_ids"]), (1, ["one-thing"]))
-        self.assertEqual(h["words"], "1 thing past an AI model's ordinary limits is offered today "
+        self.assertEqual(h["words"], "1 of 3 things past an AI model's ordinary limits is offered today "
                                      "by at least one AI developer")
 
-    def test_the_sentence_is_the_one_ruled(self):
-        # Ruled 2026-11-19 (docs/rulings/2026-11-19-home-page-sentence.md).
-        self.assertEqual(c.words_for(5), "5 things past an AI model's ordinary limits are offered "
+    def test_the_sentence_is_the_one_ruled_with_the_total_in_it(self):
+        # Ruled 2026-11-19 for the count alone (docs/rulings/2026-11-19-home-page-sentence.md).
+        # The total was added on 2026-12-24, after the ruling of 2026-11-21.
+        self.assertEqual(c.words_for(5, 8), "5 of 8 things past an AI model's ordinary limits are offered "
                                          "today by at least one AI developer")
 
-    def test_the_headline_carries_no_total(self):
-        # Ruled 2026-11-18 (docs/rulings/2026-11-18-home-page-count.md): a count, no fraction.
+    def test_the_headline_carries_the_number_of_things_on_the_list(self):
+        # Ruled 2026-11-21 (docs/rulings/2026-11-21-headline-fraction-choices.md), in place of the
+        # ruling of 2026-11-18 of a count with no total.
         recs = [good("one-thing", offered=True), good("another-thing", offered=True),
                 good("a-third-thing"), good("a-fourth-thing"), good("a-fifth-thing")]
         out = c.compute(recs)
         h = out["headline"]
-        self.assertEqual(sorted(h), ["count", "offered_ids", "words"])
-        self.assertTrue(h["words"].startswith("2 things past "))
-        self.assertNotIn("5", h["words"])
-        self.assertNotRegex(h["words"], r"\d+ of \d+")
-        # how many things are on the list stays, as a plain fact about the records
-        self.assertEqual(out["records"]["on_the_list"], 5)
+        self.assertEqual(sorted(h), ["count", "offered_ids", "total", "words"])
+        self.assertTrue(h["words"].startswith("2 of 5 things past "))
+        self.assertEqual((h["total"], out["records"]["on_the_list"]), (5, 5))
+
+    def test_a_law_recorded_as_offered_stops_the_build(self):
+        # Choice 4 of the same ruling: whether such a law moves the count goes back to John.
+        law = good("a-made-up-law", offered=True); law["done_by"] = "lawmaker"
+        self.assertIn("goes back to John", c.law_counted_problem([good(), law]))
+        law["state"]["offered_today"] = False
+        self.assertIsNone(c.law_counted_problem([good(offered=True), law]))
+        _groups, real = c.checked(c.DEFAULT_DATA)
+        next(r for r in real if r["id"] == c.LAW_PROTECTING_ID)["state"]["offered_today"] = True
+        self.assertIsNotNone(c.law_counted_problem(real))
 
     def test_a_record_with_facts_to_verify_is_left_out(self):
         a, b = good("one-thing", offered=True), good("another-thing", offered=True)
@@ -318,6 +327,54 @@ class HeadlineFile(unittest.TestCase):
 
     def test_check_refuses_a_missing_file(self):
         self.assertEqual(c.stale_reasons(None, c.compute([good()])), ["the headline file is missing"])
+
+
+class Movements(unittest.TestCase):
+    """The dated list of how the count and the number of things on the list have moved."""
+    def rec(self, id, added, offered=False, beside=None):
+        r = good(id, offered=offered); r["added"] = dt.date.fromisoformat(added)
+        if beside:
+            r["beside"] = True
+            r["history"] = [{"date": dt.date.fromisoformat(beside), "field": "where the entry sits",
+                             "old": "On the list, in a group.", "new": "Beside the list.", "why": "x"}]
+        return r
+
+    def row(self, day, total, *ids):
+        return {"computed_on": day, "count": len(ids), "on_the_list": total, "offered_ids": list(ids)}
+
+    def test_the_real_history_reads_as_it_happened(self):
+        _groups, recs = c.checked(c.DEFAULT_DATA)
+        rows = c.movements(c.read_headline(c.DEFAULT_DATA / c.HEADLINE_NAME)["history"], recs)[:4]
+        self.assertEqual([(r["date"], r["count"], r["total"]) for r in rows],
+                         [("2026-11-17", 6, 9), ("2026-11-18", 5, 8),
+                          ("2026-12-19", 6, 15), ("2026-12-20", 6, 16)])
+        self.assertTrue(rows[1]["words"].startswith("One thing was moved beside the List, and it had been counted: "))
+        self.assertTrue(rows[2]["words"].startswith("Ten things were added, and two of them were counted: "))
+        self.assertIn("Three things were moved beside the List, and one of them had been counted: ", rows[2]["words"])
+        self.assertTrue(rows[3]["words"].startswith("One thing was added, and it was not counted: "))
+
+    def test_a_row_where_only_the_sentence_changed_is_left_out(self):
+        hist = [self.row("2026-11-17", 1), self.row("2026-11-18", 1)]
+        self.assertEqual(len(c.movements(hist, [self.rec("one-thing", "2026-11-17")])), 1)
+
+    def test_a_thing_already_on_the_list_can_begin_and_stop_being_counted(self):
+        recs = [self.rec("one-thing", "2026-11-17")]
+        hist = [self.row("2026-11-17", 1), self.row("2026-11-20", 1, "one-thing"), self.row("2026-11-22", 1)]
+        words = [r["words"] for r in c.movements(hist, recs)]
+        self.assertTrue(words[1].startswith("Began to be counted: "))
+        self.assertTrue(words[2].startswith("Stopped being counted: "))
+
+    def test_an_old_row_keeps_its_reason_when_the_thing_later_leaves_the_list(self):
+        recs = [self.rec("one-thing", "2026-11-17"), self.rec("a-second-thing", "2026-11-19", beside="2026-11-25")]
+        hist = [self.row("2026-11-17", 1), self.row("2026-11-19", 2), self.row("2026-11-25", 1)]
+        words = [r["words"] for r in c.movements(hist, recs)]
+        self.assertTrue(words[1].startswith("One thing was added, and it was not counted: "))
+        self.assertTrue(words[2].startswith("One thing was moved beside the List, and it had not been counted: "))
+
+    def test_a_change_the_records_do_not_explain_is_given_as_figures_only(self):
+        hist = [self.row("2026-11-17", 3), self.row("2026-11-19", 1)]
+        self.assertEqual(c.movements(hist, [self.rec("one-thing", "2026-11-17")])[1]["words"],
+                         "The number of things on the List went from 3 to 1.")
 
 
 class Export(unittest.TestCase):
@@ -971,55 +1028,115 @@ class SiteCheck(unittest.TestCase):
 
 
 class HomeHeadline(unittest.TestCase):
-    """Rule 7d of the site check: the first figure on the home page is the count, alone."""
+    """Rule 7d of the site check: the first figure on the home page is the count, and the total follows it."""
     # Since 2026-11-21 the question opens the page in a row of its own, above the two columns
     # (docs/rulings/2026-11-21-the-question-opens-the-home-page.md).
+    BIG = ('<p class="big-number"><span data-figure="headline.count">5</span>'
+           '<small> of <span data-figure="headline.total">8</span></small></p>')
     GOOD = ('<html><body><div class="hl-head"><p class="eyebrow">A record</p>'
             '<h1 class="question">A question?</h1></div>'
             '<div class="rb-first"><div class="hl-top">'
-            '<p class="big-number"><span data-figure="headline.count">5</span></p>'
+            + BIG +
             '<p class="big-claim">things are counted.</p></div>'
             '<div class="rb-side"><p class="rb-reading"><span data-figure="researchers.0">1</span>%</p>'
             '</div></div></body></html>')
 
-    def test_the_count_alone_and_first_passes(self):
-        self.assertEqual(s.headline_problems(self.GOOD, 5), [])
+    def test_the_count_and_then_the_total_passes(self):
+        self.assertEqual(s.headline_problems(self.GOOD, 5, 8), [])
 
-    def test_refuses_a_number_that_is_not_the_count(self):
-        self.assertTrue(s.headline_problems(self.GOOD, 6))
+    def test_refuses_a_count_or_a_total_that_is_not_the_served_one(self):
+        self.assertTrue(s.headline_problems(self.GOOD, 6, 8))
+        self.assertTrue(s.headline_problems(self.GOOD, 5, 9))
 
-    def test_refuses_a_total_beside_the_count(self):
-        page = self.GOOD.replace(">5</span></p>", ">5</span><small>of 8</small></p>")
-        self.assertTrue(s.headline_problems(page, 5))
+    def test_refuses_the_count_with_no_total(self):
+        page = self.GOOD.replace('<small> of <span data-figure="headline.total">8</span></small>', "")
+        self.assertTrue(s.headline_problems(page, 5, 8))
+
+    def test_refuses_a_missing_space_before_of(self):
+        self.assertTrue(any("5of 8" in m for m in
+                            s.headline_problems(self.GOOD.replace("<small> of", "<small>of"), 5, 8)))
 
     def test_refuses_a_page_whose_top_is_not_the_count(self):
-        page = self.GOOD.replace('<p class="big-number"><span data-figure="headline.count">5</span></p>', "")
-        self.assertTrue(s.headline_problems(page, 5))
+        page = self.GOOD.replace(self.BIG, "")
+        self.assertTrue(s.headline_problems(page, 5, 8))
 
     def test_refuses_another_figure_or_a_reading_before_the_count(self):
         page = self.GOOD.replace('<p class="eyebrow">A record</p>',
                                  '<p class="rb-reading"><span data-figure="law.against.count">4</span></p>')
-        self.assertTrue(s.headline_problems(page, 5))
+        self.assertTrue(s.headline_problems(page, 5, 8))
 
     def test_refuses_an_unmarked_count(self):
         page = self.GOOD.replace(' data-figure="headline.count"', "")
-        self.assertTrue(s.headline_problems(page, 5))
+        self.assertTrue(s.headline_problems(page, 5, 8))
 
     def test_refuses_the_question_inside_the_columns(self):
         # The layout of the first draft of 2026-11-21: on a computer the readings column started
         # beside the question, so a reading stood above the count on the screen.
         page = self.GOOD.replace('<h1 class="question">A question?</h1></div>', '</div>').replace(
             '<div class="hl-top">', '<div class="hl-top"><h1 class="question">A question?</h1>')
-        self.assertTrue(any("inside the two columns" in m for m in s.headline_problems(page, 5)))
+        self.assertTrue(any("inside the two columns" in m for m in s.headline_problems(page, 5, 8)))
 
     def test_refuses_the_count_above_the_question(self):
         page = self.GOOD.replace('<h1 class="question">A question?</h1>', '').replace(
             '</body>', '<h1 class="question">A question?</h1></body>')
-        self.assertTrue(any("count stands above the question" in m for m in s.headline_problems(page, 5)))
+        self.assertTrue(any("count stands above the question" in m for m in s.headline_problems(page, 5, 8)))
 
     def test_refuses_a_page_without_the_question(self):
         page = self.GOOD.replace('<h1 class="question">A question?</h1>', '')
-        self.assertTrue(s.headline_problems(page, 5))
+        self.assertTrue(s.headline_problems(page, 5, 8))
+
+
+class HomeMovements(unittest.TestCase):
+    """Rule 7d: the List shows as many things as the total, and the dated list is the history."""
+    HISTORY = [
+        {"computed_on": "2026-11-17", "count": 6, "total": 9},
+        {"computed_on": "2026-11-18", "count": 6, "on_the_list": 9},
+        {"computed_on": "2026-11-18", "count": 5, "on_the_list": 8},
+        {"computed_on": "2026-11-19", "count": 5, "on_the_list": 8},
+    ]
+    PAGE = ('<ol data-movements><li data-date="2026-11-18">November 18th, 2026 <span class="hl-frac">5 of 8'
+            '</span> <span>A thing moved.</span></li><li data-date="2026-11-17">November 17th, 2026 '
+            '<span class="hl-frac">6 of 9</span></li></ol><section class="below" id="list">'
+            + "".join(f'<li><a href="/list/{w}-thing/">x</a></li>' for w in "abcdefgh") + "</section>")
+
+    def said(self, page, count=5, total=8):
+        return "\n".join(s.movement_problems(page, count, total, self.HISTORY))
+
+    def test_the_history_as_served_passes(self):
+        self.assertEqual(self.said(self.PAGE), "")
+
+    def test_refuses_rows_that_are_not_the_history(self):
+        for old, new in ((">6 of 9<", ">6 of 10<"), ('"2026-11-17"', '"2026-11-16"'),
+                         (" data-movements", ""), ("November 17th", "November 16th")):
+            self.assertNotEqual(self.said(self.PAGE.replace(old, new)), "", old)
+
+    def test_refuses_a_list_that_shows_another_number_of_things(self):
+        self.assertIn("shows 7 things", self.said(self.PAGE.replace('<li><a href="/list/a-thing/">x</a></li>', "")))
+
+    def test_refuses_a_history_that_does_not_end_at_today(self):
+        self.assertIn("does not end at", self.said(self.PAGE, count=4))
+
+    def share(self, text, rel="about"):
+        with tempfile.TemporaryDirectory() as d:
+            page = Path(d) / rel / "index.html"
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(text, encoding="utf-8")
+            return s.fraction_problems(Path(d), [page], 5, 8, self.HISTORY)
+
+    def test_a_share_of_the_list_must_agree_with_the_records(self):
+        for text in ("5 of 8 things are done.", "five of the 8 things", "one of the 7 things",
+                     "4 of the 5 things counted as offered", "9 of 24 items"):
+            self.assertEqual(self.share(text), [], text)
+        for text in ("6 of 9", "4 of 8", "six of the nine things", "5 of 7 things", "4 out of 8", "all, 6 of all the 8"):
+            self.assertEqual(len(self.share(text)), 1, text)
+
+    def test_an_entrys_page_may_quote_a_sources_figures(self):
+        self.assertEqual(self.share("It happened in 6 of 9 trials.", "list/a-thing"), [])
+        self.assertTrue(self.share("6 of 9 things are done.", "list/a-thing"))
+
+    def test_only_the_figures_of_the_dated_list_are_passed_over(self):
+        self.assertEqual(self.share(self.PAGE, "."), [])
+        self.assertTrue(self.share(self.PAGE.replace("A thing moved.", "Now 6 of 9."), "."))
 
 
 if __name__ == "__main__":
