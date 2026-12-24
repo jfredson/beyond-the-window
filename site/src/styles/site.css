@@ -80,6 +80,9 @@
 .entry-head { padding: 40px 0 0; max-width: 780px; }
 .entry-head .lede { font-size: 17px; font-style: normal; color: var(--text-soft); line-height: 1.65; }
 .entry-head .chips { margin-top: 14px; align-items: center; }
+/* "In the news" on an entry's page (ruling of 2026-12-11, point 5), as on Outrunning Ageing's record pages. */
+.in-the-news { border-left: 3px solid var(--accent); padding: 10px 14px; margin: 18px 0 0; background: var(--callout-bg); font-family: var(--sans); font-size: 14px; max-width: 760px; }
+.in-the-news .k { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
 .state { border-top: 3px solid var(--text); border-bottom: 1px solid var(--line-strong); margin: 26px 0 0; padding: 18px 0 20px; max-width: 780px; }
 .state .k { font: 600 10.5px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; color: var(--accent-3); }
 .state .k i { width: 10px; height: 10px; display: inline-block; flex: none; background: var(--accent-3); }
