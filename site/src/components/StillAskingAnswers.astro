@@ -174,7 +174,7 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
         <h3>A past of its own that has changed it</h3>
         <p>What happened to this system earlier shapes how it acts now, and not only through a stored record it reads back.</p>
         <p class="sa-stands"><Named name={one.label} />: <b>not met.</b> <Named name={two.label} />: <b>not met.</b></p>
-        <p>As they were asked, nothing carries over from one conversation to the next. The first developer’s pages say that <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">the whole conversation has to be sent again with each request</a>, and so do <a href="https://aistudio.google.com/docs/text-generation?generate-content=true">the second’s</a>.</p>
+        <p>Each question was sent as a separate request, with nothing from an earlier one. Through the interfaces used here, a model has an earlier exchange only if it is sent again: <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">the first developer’s page</a> says so of its default way of working, and <a href="https://aistudio.google.com/docs/text-generation?generate-content=true">the second’s</a> describes the same.</p>
       </li>
       <li>
         <h3>Mattering</h3>
