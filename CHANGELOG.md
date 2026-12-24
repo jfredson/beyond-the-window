@@ -9,12 +9,19 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-24
 
+- **Three sentences on About and the List page were brought up to date.** They said that the list held only things
+  already found, and that a list starting from what living minds seek had not been made. The list was rebuilt
+  that way on 2026-12-19. No number moved.
 - **The home page shows the count against the total, "6 of 16"**, as John ruled on 2026-11-21
   (`docs/rulings/2026-11-21-headline-fraction-choices.md`). Beside it stand a sentence saying what the 16
   counts and a dated list of each time either number changed. The sentence next to the number is reworded,
   because one of the 16 things is a law and not a developer's to do. The list's own page and About give the
   total too, and `data/headline.json` holds it as `headline.total`. No number moved: 6 things are counted
   and 16 are on the List, as on 2026-12-20.
+- **One test message each was sent to Claude Fable 5.2 and Gemini 4 Carbon, and the site now says so.** It is
+  one of Still Asking's own questions, sent to see that the script works. The answers are kept, and they are
+  not counted or shown. The
+  first round has not been asked. The Still Asking page and the entries' pages changed. No number moved.
 - **One sentence was changed on the five pages of The Horizon.** Under "Whether Any Model Wants It", each now
   says "Still Asking keeps what AI models say when asked, and none of it has been compared with this
   future." It was changed so that it stays true once the first round is asked. John approved the wording

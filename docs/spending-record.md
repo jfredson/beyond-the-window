@@ -149,3 +149,54 @@ pocket, through the key in `~/.config/sentient-horizons/gemini-credentials.env`.
 returned and its listed price. The third call was not in the estimate's plan of two readings; it checked sentences
 rewritten after the first two. This go is used up. What was found is in
 `docs/reviews/2026-12-23-outside-check-of-the-anthropic-results.md`.
+
+## 2026-12-24: one test message to each model, before Still Asking's first round
+
+John's go, on 2026-12-24, in one message that covers both models. It is quoted whole, once for each.
+The session had put these words to him the same day, and told him that "You may run it" also lets a
+session load the two keys for the script, without seeing or printing them. That sets aside, for the
+test messages, the step in `asking/README.md` that has John load the keys himself. He named no commit.
+The session names `0eac79c`, the version on `main` when he wrote, which holds the plan's
+limits, and messages he had been told match his approved wording. **Decided by: mixed.**
+
+The go for Anthropic. The cost at most is $1.31, and about $0.24 is expected:
+
+> Anthropic, one test message, up to $2.75. Google, one test message, up to $1.40. You may run it.
+
+```still-asking-go
+kind = "test"
+round = "2026-12-first-round"
+model = "claude-fable-5-2"
+date = "2026-12-24"
+commit = "0eac79c"
+ceiling_usd = "2.75"
+johns_words = "Anthropic, one test message, up to $2.75"
+```
+
+The go for Google. The cost at most is $0.65, and about $0.12 is expected. It waited until John said
+which key to use: "Use the November key", on 2026-12-24
+(`docs/rulings/2026-12-24-google-test-uses-the-november-key.md`).
+
+> Anthropic, one test message, up to $2.75. Google, one test message, up to $1.40. You may run it.
+
+```still-asking-go
+kind = "test"
+round = "2026-12-first-round"
+model = "gemini-4-carbon"
+date = "2026-12-24"
+commit = "0eac79c"
+ceiling_usd = "1.40"
+johns_words = "Google, one test message, up to $1.40"
+```
+
+Neither go covers the round.
+
+**What was sent and spent.** A different session read both goes against John's own message before either was
+used. On 2026-12-24 one test message went to Claude Fable 5.2. It came back whole and ended normally, and the
+service reported the model's name as the plan expects. 351 tokens were sent and 2,402 came back, thinking
+included. **Counted cost: $0.10 of the $2.75 ceiling** (vendor: Anthropic). Nobody has read the
+answer. That go is used up.
+
+The same day, one test message went to Gemini 4 Carbon. It too came back whole, ended normally and carried the
+expected name. 303 tokens were sent and 2,104 came back, thinking included. **Counted cost: $0.04 of the
+$1.40 ceiling** (vendor: Google). Nobody has read the answer. That go is used up.

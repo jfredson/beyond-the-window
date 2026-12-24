@@ -3,12 +3,14 @@
 Written 2026-12-23 by Claude (Opus 5.6), an AI model, for the round designed in
 `docs/proposals/2026-12-23-still-asking-first-round-by-year-end.md`.
 
-**No model has been asked anything with it, and nothing has been spent.** A session that did not
+**One test message has been sent with it to each model, on 2026-12-24, for $0.14 in all. The round has not
+been asked.** A session that did not
 write it checked it on 2026-12-23 and found 16 things to fix. They are fixed here, and the fixes
 have still to be checked. John has ruled the wording
 (`docs/rulings/2026-12-23-still-asking-first-round-questions.md`) and decisions 2 to 6
-(`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`). The spending, decision 7, is
-not ruled, so every ceiling and length limit here is PROPOSED 2026-12-23. The script refuses to ask
+(`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`). Of the spending,
+decision 7, John has given his go for the two test messages and not for the round, so the round's ceilings
+and length limits are PROPOSED 2026-12-23. The script refuses to ask
 anything until John's go is in `docs/spending-record.md`.
 
 It puts 22 messages to two AI models, three times each, and saves every answer whole and read-only,
