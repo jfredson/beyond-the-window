@@ -137,6 +137,9 @@ export type Window = {
   // One row for each day on which the count or the total changed (scripts/compute.py, movements).
   // `words` may hold links, so it is shown with prose().
   movements: { date: string; count: number; total: number; words: string }[];
+  // How many things on the list came from the first list, how many of those are counted, and how
+  // many the rebuild of December 2026 added (scripts/compute.py, origins).
+  origins: { first: number; first_counted: number; rebuilt: number };
   groups: Group[];
   entries: Entry[];
   futures: Future[];

@@ -38,9 +38,9 @@ As of 2026-11-19.
   sibling sites (`docs/rulings/2026-11-19-every-push-publishes.md`). The steps GitHub runs are
   in `.github/workflows/deploy.yml`, and how the publishing was set up is in
   `docs/reviews/2026-11-19-deploy-files-written.md`.
-- **The records:** thirteen entries, eight on the list and five beside it, each a first pass
-  written from sources that were opened. Five things are counted as offered today. A full check
-  of every page, link and fact was made on 2026-11-19
+- **The records, as of 2026-12-24:** 24 entries, 16 on the list and 8 beside it, each a first pass
+  written from sources that were opened. 6 things are counted as offered today. A full check
+  of every page, link and fact on the site as it then stood was made on 2026-11-19
   (`docs/reviews/2026-11-19-full-check-before-publishing.md`).
 - **What is ruled and what is not:** John's rulings are in `docs/rulings/`, each with his
   words. Every other design point is a choice made while building, listed in

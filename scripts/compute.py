@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -1195,6 +1196,39 @@ def table_date_problems(previous: dict | None, computed: dict, records: list[dic
     return problems
 
 
+# ---- the history is only ever added to ------------------------------------------------------
+# Each row of the history has a line in data/history-checksums.txt: its date and a checksum of the
+# row and of every row before it. scripts/compute.py adds the line when it adds the row. A row
+# that is changed, dropped, moved or put in by hand no longer matches, and the check, the export
+# and the next write all refuse it. The rows in the last commit must also still be there as they
+# were, so changing both files at once is refused too, until it is committed.
+CHECKSUMS_NAME = "history-checksums.txt"
+
+
+def checksum_lines(history: list[dict]) -> list[str]:
+    lines, so_far = [], hashlib.sha256()
+    for row in history:
+        so_far.update(json.dumps(row, sort_keys=True, ensure_ascii=False).encode("utf-8") + b"\n")
+        lines.append(f"{row['computed_on']} {so_far.hexdigest()}")
+    return lines
+
+
+def history_problem(path: Path) -> str | None:
+    """Why the history in the headline file at `path` is not the one that was written."""
+    existing = read_headline(path)
+    if existing is None:
+        return None
+    history = existing.get("history", [])
+    kept = path.with_name(CHECKSUMS_NAME)
+    want = kept.read_text(encoding="utf-8").splitlines() if kept.is_file() else []
+    before = (committed_headline(path) or {}).get("history", [])
+    if checksum_lines(history) != want or history[:len(before)] != before:
+        return (f"a past row of the history in {path.name} was changed, dropped or added by hand, or "
+                f"{CHECKSUMS_NAME} was. The history is only ever added to, by scripts/compute.py. "
+                "Put both files back as they were committed")
+    return None
+
+
 def write_headline(path: Path, computed: dict, today: str | None = None,
                    why: str | None = None) -> bool:
     """Write the headline file if the records now say something new. Returns True when written.
@@ -1248,6 +1282,7 @@ def write_headline(path: Path, computed: dict, today: str | None = None,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.with_name(CHECKSUMS_NAME).write_text("\n".join(checksum_lines(history)) + "\n", encoding="utf-8")
     return True
 
 
@@ -1351,31 +1386,75 @@ def first_caution_problem(records: list[dict]) -> str | None:
 
 
 def law_counted_problem(records: list[dict]) -> str | None:
-    """A thing that only a lawmaker can do is on the list and in its total, and whether a law
-    that does it would move the count is John's to decide when it first happens (choice 4 of
-    docs/rulings/2026-11-21-headline-fraction-choices.md). Until then such a record stops the build."""
-    for r in shown(records):
-        if (r.get("beside") is not True and r.get("done_by", "developer") != "developer"
-                and r["state"].get("offered_today") is True):
-            return (f"'{r['id']}' is not a developer's to do and is marked as offered today, which "
-                    "would add it to the count at the top of the site. Whether it counts goes back "
-                    "to John before the site is built "
+    """A law protecting an AI system is on the list and in its total, and whether such a law would
+    move the count is John's to decide when it first happens (choice 4 of
+    docs/rulings/2026-11-21-headline-fraction-choices.md). Until then a record of one as offered
+    stops the build. The entry is known by its id, so a missing or wrong `done_by` is no way
+    past; any other thing that is not a developer's to do is stopped too. This runs before every
+    other rule, on records nobody has checked yet, so that its message is the one given."""
+    for r in records:
+        state = r.get("state")
+        offered = state.get("offered_today") if isinstance(state, dict) else None
+        if offered and (r.get("id") == LAW_PROTECTING_ID
+                        or r.get("done_by", "developer") != "developer"):
+            return (f"'{r.get('id')}' is not a developer's to do and is marked as offered today, "
+                    "which would add it to the count at the top of the site. Whether it counts goes "
+                    "back to John before the site is built "
                     "(docs/rulings/2026-11-21-headline-fraction-choices.md, choice 4)")
+    return None
+
+
+# ---- where the things on the list came from ------------------------------------------------
+# About and the list's own page say how many things came from the first list and how many the
+# rebuild added (docs/proposals/2026-12-19-the-rebuilt-list.md; Room to play came a day later, as
+# the test for play that the rebuild had left open). The figures follow the records. The build
+# stops when a sentence would no longer be true, and the sentences are then reworded.
+FIRST_LIST_DAY = dt.date(2026, 11, 17)
+REBUILD_DAYS = (dt.date(2026, 12, 19), dt.date(2026, 12, 20))
+
+
+def origins(records: list[dict]) -> dict:
+    live = [r for r in shown(records) if r.get("beside") is not True]
+    first = [r for r in live if r["added"] == FIRST_LIST_DAY]
+    return {"first": len(first),
+            "first_counted": sum(r["state"]["offered_today"] is True for r in first),
+            "rebuilt": sum(r["added"] in REBUILD_DAYS for r in live)}
+
+
+def origins_problem(records: list[dict]) -> str | None:
+    live = [r for r in shown(records) if r.get("beside") is not True]
+    o, total = origins(records), len(live)
+    offered = sum(r["state"]["offered_today"] is True for r in live)
+    wrong = []
+    if o["first"] + o["rebuilt"] != total:
+        wrong.append("a thing on the list was added on a day that is neither the first list's nor "
+                     "the rebuild's")
+    if o["rebuilt"] * 2 <= total:
+        wrong.append("the rebuild no longer gave most of the list")
+    if offered * 2 >= total:
+        wrong.append("most of the list is no longer without a developer that offers it")
+    if not 1 < o["first_counted"] < o["first"]:
+        wrong.append("the words on how many of the first list's things are counted no longer fit")
+    if wrong:
+        return ("About and the list's own page say where the things on the list came from, and "
+                + "; ".join(wrong) + ". Reword those sentences before the site is built")
     return None
 
 
 def checked(data_dir: Path) -> tuple[list[dict], list[dict]]:
     """Load and validate, or raise Refused with every broken rule."""
     groups, records, errors = load(data_dir)
+    problem = law_counted_problem(records)  # first, so no other rule's message hides this one
+    if problem:
+        raise Refused(problem)
     developers, dev_errors = load_developers(data_dir)
     errors += dev_errors + validate(groups, records, developers)
     if errors:
         raise Refused("\n".join(errors))
-    # Only once every record is sound: the rules that send a question back to John, two on
-    # sentences of the About page and one on a law that would be counted. They are here, and not among the rules for one record, so that
-    # both the count and the export stop on them before any page is built.
+    # Only once every record is sound: the rules that read all the records together for a
+    # sentence on a page. They are here, and not among the rules for one record, so that both the count and the export stop on them before any page is built.
     problem = (first_caution_problem(records) or second_caution_problem(records)
-               or law_counted_problem(records))
+               or origins_problem(records))
     if problem:
         raise Refused(problem)
     return groups, records
@@ -1399,6 +1478,9 @@ def main(argv: list[str] | None = None) -> int:
     computed = compute(records, developers)
     problems = table_date_problems(committed_headline(headline_path), computed, records,
                                    pacific_today())
+    past = history_problem(headline_path)
+    if past:
+        problems.append(past)
     if problems:
         print("Refused. Nothing was written.\n" + "\n".join(problems), file=sys.stderr)
         return 1

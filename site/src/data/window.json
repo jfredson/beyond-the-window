@@ -1,6 +1,6 @@
 {
   "exported_on": "2026-12-24",
-  "commit": "0eac79c",
+  "commit": "e17ae19",
   "constructed": false,
   "headline": {
     "computed_on": "2026-12-24",
@@ -1134,6 +1134,11 @@
       "words": "One thing was added, and it was not counted: [Room to play](/list/room-to-play/)."
     }
   ],
+  "origins": {
+    "first": 5,
+    "first_counted": 4,
+    "rebuilt": 11
+  },
   "groups": [
     {
       "name": "Getting away from harm",

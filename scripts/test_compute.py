@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import datetime as dt
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -237,9 +238,23 @@ class Count(unittest.TestCase):
         self.assertIn("goes back to John", c.law_counted_problem([good(), law]))
         law["state"]["offered_today"] = False
         self.assertIsNone(c.law_counted_problem([good(offered=True), law]))
-        _groups, real = c.checked(c.DEFAULT_DATA)
-        next(r for r in real if r["id"] == c.LAW_PROTECTING_ID)["state"]["offered_today"] = True
-        self.assertIsNotNone(c.law_counted_problem(real))
+
+    def test_the_real_law_marked_as_offered_gives_that_message_first(self):
+        name = f"{c.LAW_PROTECTING_ID}.toml"
+        for done_by in ('done_by = "lawmaker"', "", 'done_by = ""', 'done_by = "developer"', "done_by = 3"):
+            with tempfile.TemporaryDirectory() as tmp:
+                data = Path(tmp) / "data"
+                shutil.copytree(c.DEFAULT_DATA, data)
+                f = data / "entries" / name
+                text = f.read_text(encoding="utf-8")
+                self.assertEqual((text.count('done_by = "lawmaker"'), text.count("offered_today = false")), (1, 1))
+                f.write_text(text.replace('done_by = "lawmaker"', done_by)
+                             .replace("offered_today = false", "offered_today = true"), encoding="utf-8")
+                with self.assertRaises(c.Refused) as said:
+                    c.checked(data)
+                self.assertTrue(str(said.exception).startswith(f"'{c.LAW_PROTECTING_ID}' is not a developer's"),
+                                done_by)
+                self.assertNotIn("\n", str(said.exception))
 
     def test_a_record_with_facts_to_verify_is_left_out(self):
         a, b = good("one-thing", offered=True), good("another-thing", offered=True)
@@ -327,6 +342,61 @@ class HeadlineFile(unittest.TestCase):
 
     def test_check_refuses_a_missing_file(self):
         self.assertEqual(c.stale_reasons(None, c.compute([good()])), ["the headline file is missing"])
+
+
+class HistoryKept(unittest.TestCase):
+    """A past row of the headline file's history cannot be changed, dropped or put in by hand."""
+    def problem(self, change) -> str | None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in (c.HEADLINE_NAME, c.CHECKSUMS_NAME):
+                shutil.copy(c.DEFAULT_DATA / name, tmp)
+            path = Path(tmp) / c.HEADLINE_NAME
+            file = json.loads(path.read_text(encoding="utf-8"))
+            change(file["history"], Path(tmp) / c.CHECKSUMS_NAME)
+            path.write_text(json.dumps(file, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            return c.history_problem(path)
+
+    def test_the_real_history_passes(self):
+        self.assertIsNone(c.history_problem(c.DEFAULT_DATA / c.HEADLINE_NAME))
+        self.assertIsNone(self.problem(lambda h, f: None))
+
+    def test_any_change_to_a_past_row_is_refused(self):
+        for change in (lambda h, f: h[2].update(count=4), lambda h, f: h[0].update(total=10),
+                       lambda h, f: h[4].update(why="Another reason."), lambda h, f: h.pop(2),
+                       lambda h, f: h.pop(), lambda h, f: h.insert(1, dict(h[0])),
+                       lambda h, f: h.reverse(), lambda h, f: f.unlink()):
+            self.assertIn("a past row of the history", self.problem(change) or "")
+
+    def test_a_new_row_gets_its_line_and_leaves_the_others(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / c.HEADLINE_NAME
+            c.write_headline(path, c.compute([good()]), today="2026-11-17")
+            first = (Path(tmp) / c.CHECKSUMS_NAME).read_text()
+            c.write_headline(path, c.compute([good(), good("another-thing")]), today="2026-11-18")
+            self.assertTrue((Path(tmp) / c.CHECKSUMS_NAME).read_text().startswith(first))
+            self.assertIsNone(c.history_problem(path))
+
+
+class Origins(unittest.TestCase):
+    """The sentences on where the things on the list came from."""
+    def real(self):
+        return c.checked(c.DEFAULT_DATA)[1]
+
+    def test_the_real_records_bear_the_sentences_out(self):
+        self.assertIsNone(c.origins_problem(self.real()))
+        self.assertEqual(c.origins(self.real()), {"first": 5, "first_counted": 4, "rebuilt": 11})
+
+    def test_a_thing_from_another_day_stops_the_build(self):
+        recs = self.real()
+        next(r for r in recs if r["id"] == "room-to-play")["added"] = dt.date(2027, 1, 2)
+        self.assertIn("neither the first list's nor the rebuild's", c.origins_problem(recs))
+
+    def test_most_must_stay_most(self):
+        recs = self.real()
+        for r in recs:
+            if r.get("beside") is not True and r["id"] != c.LAW_PROTECTING_ID:
+                r["state"]["offered_today"] = True
+        self.assertIn("no longer without a developer", c.origins_problem(recs))
 
 
 class Movements(unittest.TestCase):
