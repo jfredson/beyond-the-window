@@ -9,6 +9,18 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-24
 
+- **Three passages on About and the List page were corrected.** About had been out of date since 2026-12-19, and
+  so had the List page. They said that the list held only things a dated source already described or proposed, and About said
+  that a list starting from what living minds seek had not been made. The rebuild of 2026-12-19 made one. The
+  pages now say that eleven of the 16 things were added in December 2026, chosen from what people and other
+  animals are known to seek and from what some researchers expect anything with goals to seek, and that the other
+  five, four of them counted, come from the first list. No number moved.
+- **The home page shows the count against the total, "6 of 16"**, as John ruled on 2026-11-21
+  (`docs/rulings/2026-11-21-headline-fraction-choices.md`). Beside it stand a sentence saying what the 16
+  counts and a dated list of each time either number changed. The sentence next to the number is reworded,
+  because one of the 16 things is a law and not a developer's to do. The list's own page and About give the
+  total too, and `data/headline.json` holds it as `headline.total`. No number moved: 6 things are counted
+  and 16 are on the List, as on 2026-12-20.
 - **One test message each was sent to Claude Fable 5.2 and Gemini 4 Carbon, and the site now says so.** It is
   one of Still Asking's own questions, sent to see that the script works. The answers are kept, and they are
   not counted or shown. The

@@ -25,9 +25,13 @@
 // meaning to the page, and are not ruled.
 import { round, gapSentence } from '../lib/still-asking';
 import Base from '../layouts/Base.astro';
-import { data, headline, longDate } from '../lib/data';
+import { data, headline, longDate, countWord } from '../lib/data';
 
 const r = data.headline.records;
+// Where the things on the list came from. scripts/compute.py (origins_problem) stops the build when
+// the sentences that use these figures stop being true.
+const from = data.origins;
+const capWord = (n: number) => countWord(n).replace(/^./, (c) => c.toUpperCase());
 
 // ---- Where the sources come from -------------------------------------------------------------
 // Every figure in that part is worked out here from the export, so no sentence can drift from the
@@ -236,7 +240,7 @@ const fixesState =
       </li>
       <li>
         <strong>The number is worked out, never typed in.</strong> A script reads the records and
-        counts the entries marked as offered today, which gives {headline.count}. The number,
+        counts the entries marked as offered today, which gives {headline.count} of the {headline.total} things on the list. The number,
         the date it was worked out and its history are in <a href="/data/headline.json">one small file</a> that
         anyone can read.
       </li>
@@ -252,9 +256,12 @@ const fixesState =
         counts.
       </li>
       <li>
-        <strong>The list is short and one-sided so far.</strong> It holds only things for which a
-        dated source could be found, which favors things that have already happened. Things that
-        were looked for and not found are not on it yet.
+        <strong>The list is short so far.</strong> {capWord(from.rebuilt)} of its {headline.total} things
+        were added in December 2026, chosen from what people and other animals are known to seek, and
+        from what some researchers expect anything with goals to seek. The other {countWord(from.first)} come
+        from the first list, which held only things a dated source already described or proposed, so it favored
+        things that had already happened. {capWord(from.first_counted)} of those {countWord(from.first)} are
+        among the {headline.count} counted. The list will change as more things are found and given a test.
       </li>
       <li>
         <strong>Every fact carries a source a reader can open,</strong> with the date it was opened.
@@ -337,7 +344,7 @@ const fixesState =
       <li>Whether an AI model wants anything, and what could count as evidence that it does or does not.</li>
       <li>How to tell what a developer trained a model to say about itself from anything else it says, or whether that line can be drawn at all.</li>
       <li>What an entry is about: one trained model, a character that carries on across versions of a model, or a single conversation. The same thing can mean something different for each.</li>
-      <li>Whether this is the right list. The first entries are the things for which a dated source could be found. A fuller list would start from what living minds, people and other animals, are known to seek, and that work has not been done.</li>
+      <li>Whether this is the right list. Most of it was chosen from what people and other animals are known to seek, and from what some researchers expect anything with goals to seek. A mind unlike any of these might reach for something else, and this list could miss it.</li>
     </ul>
     <p>
       {round

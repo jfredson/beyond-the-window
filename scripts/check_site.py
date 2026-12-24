@@ -68,10 +68,14 @@ What it refuses (docs/first-version-choices.md, choice 18):
    d. Since 2026-11-20, when John ruled that the home page opens with a headline number again
       (docs/rulings/2026-11-20-home-page-opens-with-a-headline-again.md): the first figure on the
       home page is the count. The page holds one number in the large type (class="big-number"),
-      it is marked as the count, it reads the count in the served file and nothing else (no
-      total, no "of", nothing beside it inside the large type), and no other marked figure and
-      no reading comes before it. Rule 8 still refuses the count written as a share of the list
-      anywhere on the page.
+      it is marked as the count, it reads the count in the served file, and no other marked
+      figure and no reading comes before it. Since 2026-12-24 the large type holds the count and
+      then, smaller, "of" and the number of things on the list, so that it reads "6 of 16"
+      (ruled 2026-11-21, docs/rulings/2026-11-21-headline-fraction-choices.md). Both are marked,
+      the total must equal the served one, and the List on the same page must show that many
+      things. A count with no total is refused. The dated list of how both numbers have moved
+      (marked data-movements) must hold exactly the changes in the served file's history, newest
+      first, each with its date and both figures.
       Since 2026-11-21, when John ruled that the founding question opens the home page
       (docs/rulings/2026-11-21-the-question-opens-the-home-page.md): the page's one h1, the
       question, stands before the two columns (the element marked class="rb-first") and before
@@ -85,9 +89,16 @@ What it refuses (docs/first-version-choices.md, choice 18):
    once stood on the home page and the Still Asking page, and had the same allowance, was
    removed on 2026-11-19. Words inside quotation marks are a source speaking and are not
    checked, as source titles are not.
-8. The count written as a share of the things on the list ("6 of 9", "six of nine") on any
-   page, or a total in the served headline. John ruled on 2026-11-18 that the count stands
-   with no total beside it (docs/rulings/2026-11-18-home-page-count.md).
+8. A share of the things on the list that disagrees with the records, on any page ("6 of 9",
+   "five of the sixteen things"), or a served headline whose total is missing or is not the
+   number of things on the list. Until 2026-12-24 this rule refused every such share, because
+   John had ruled for a count with no total (docs/rulings/2026-11-18-home-page-count.md). His
+   ruling of 2026-11-21 replaced that one (docs/rulings/2026-11-21-headline-fraction-choices.md).
+   An "N of M" is read as such a share when M is the number of things on the list, when the pair
+   is one the headline used to show, or when the word "things" follows. An entry's page quotes
+   figures from its sources, so only the last of the three is used there. Two forms are about
+   something else and pass: "one of the 15 things", and a share of the things counted ("5 of the
+   6 things counted"). The rows of the dated list of movements are checked by rule 7d instead.
 10. A phrase saying that an AI model, or a working session of one, drafted or checked the site.
    John ruled on 2026-11-19 that public pages do not mention AI help in building the project
    (docs/rulings/2026-11-19-no-public-mention-of-ai-help-in-building.md). The served headline
@@ -294,8 +305,51 @@ def as_number(text: str) -> float | None:
 BIG_NUMBER = r'(?is)<p\b[^>]*\bclass="big-number"[^>]*>(.*?)</p>'
 
 
-def headline_problems(raw: str, count: int) -> list[str]:
-    """Rule 7d: the home page's first figure is the computed count, alone in the large type."""
+MOVEMENTS = r'(?is)<ol\b[^>]*\bdata-movements\b[^>]*>.*?</ol>'
+MOVEMENT_FIGURE = r'(?is)<span\b[^>]*\bclass="hl-frac"[^>]*>([^<]*)</span>'
+LIST_SECTION = r'(?is)<section\b[^>]*\bid="list"[^>]*>.*?</section>'
+
+
+def history_points(history: list[dict]) -> list[tuple[str, int, int]]:
+    """Each day on which the count or the total changed, with the figures that day ended on.
+    Worked out from the served file on its own, and not with scripts/compute.py."""
+    last = {r["computed_on"]: (r["count"], r.get("on_the_list", r.get("total"))) for r in history}
+    points: list[tuple[str, int, int]] = []
+    for day, pair in last.items():
+        if not points or points[-1][1:] != pair:
+            points.append((day, *pair))
+    return points
+
+
+def movement_problems(raw: str, count: int, total: int, history: list[dict]) -> list[str]:
+    """Rule 7d: the total is what the List on the page shows, and the dated list is the history."""
+    rel = HOME_PAGE
+    problems = []
+    lists = re.findall(LIST_SECTION, raw)
+    shown = len(set(re.findall(r'\bhref="(/list/[a-z-]+/)"', lists[0]))) if len(lists) == 1 else None
+    if shown != total:
+        problems.append(f"{rel}: the List on the page shows {shown} things and the total is {total}")
+    blocks = re.findall(MOVEMENTS, raw)
+    if len(blocks) != 1:
+        return problems + [f"{rel}: the page should hold one dated list of how both numbers have "
+                           f"moved, and {len(blocks)} were found"]
+    got = []
+    for day, row in re.findall(r'(?is)<li\b[^>]*\bdata-date="([^"]*)"[^>]*>(.*?)</li>', blocks[0]):
+        got.append((day, *(" ".join(f.split()) for f in re.findall(MOVEMENT_FIGURE, row))))
+        if long(day) not in visible_text(row, keep_cites=True):
+            problems.append(f"{rel}: a row of the dated list of movements does not show its date, {day}")
+    points = history_points(history)
+    if got != [(day, f"{n} of {m}") for day, n, m in reversed(points)]:
+        problems.append(f"{rel}: the dated list of how both numbers have moved is not the one in "
+                        f"the served file's history")
+    if not points or points[-1][1:] != (count, total):
+        problems.append("/data/headline.json: the history does not end at today's count and total")
+    return problems
+
+
+def headline_problems(raw: str, count: int, total: int) -> list[str]:
+    """Rule 7d: the home page's first figure is the computed count, followed in the large type by
+    "of" and the number of things on the list."""
     rel = HOME_PAGE
     body = raw.split("<body", 1)[-1]
     bigs = list(re.finditer(BIG_NUMBER, body))
@@ -304,14 +358,17 @@ def headline_problems(raw: str, count: int) -> list[str]:
                 f"{len(bigs)} were found"]
     big = bigs[0]
     problems = []
-    if not re.fullmatch(r'(?is)\s*<span\b[^>]*\bdata-figure="headline\.count"[^>]*>[^<]*</span>\s*',
-                        big.group(1)):
-        problems.append(f"{rel}: the number in the large type is not marked as the count, or "
-                        f"something stands beside it")
+    if not re.fullmatch(r'(?is)\s*<span\b[^>]*\bdata-figure="headline\.count"[^>]*>[^<]*</span>\s*'
+                        r'<small\b[^>]*>\s*of\s*<span\b[^>]*\bdata-figure="headline\.total"[^>]*>'
+                        r'[^<]*</span>\s*</small>\s*', big.group(1)):
+        problems.append(f"{rel}: the large type is not the count and then, smaller, \"of\" and the "
+                        f"total, each figure marked")
+    # Tags are taken out and nothing is put in their place, as when the text is copied, so a
+    # missing space before "of" is caught.
     inner = " ".join(html.unescape(re.sub(r"<[^>]+>", "", big.group(1))).split())
-    if inner != str(count):
-        problems.append(f"{rel}: the large type reads \"{inner}\" and the count in "
-                        f"/data/headline.json is {count}, alone")
+    if inner != f"{count} of {total}":
+        problems.append(f"{rel}: the large type reads \"{inner}\" and /data/headline.json gives "
+                        f"\"{count} of {total}\"")
     first_figure = re.search(r'\bdata-figure="([^"]+)"', body)
     if not first_figure or first_figure.group(1) != "headline.count":
         problems.append(f"{rel}: the first figure on the page is not the count "
@@ -336,7 +393,7 @@ def headline_problems(raw: str, count: int) -> list[str]:
     return problems
 
 
-def rebuilt_problems(dist: Path, rd: dict | None, count: int | None = None) -> list[str]:
+def rebuilt_problems(dist: Path, rd: dict | None, served: dict | None = None) -> list[str]:
     """Rule 7, parts a and b, and the half of rule 12 that asks for every covered developer."""
     problems: list[str] = []
     homes = [HOME_PAGE] if (dist / "index.html").is_file() else []
@@ -358,8 +415,9 @@ def rebuilt_problems(dist: Path, rd: dict | None, count: int | None = None) -> l
             problems.append(f"/data/headline.json: the act '{a.get('id')}' is by a developer "
                             f"the record does not cover ({a.get('actor')})")
     want_figures = expected_figures(rd)
-    if count is not None:
-        want_figures["headline.count"] = count
+    h = served["headline"] if served else {}
+    if served:
+        want_figures.update({"headline.count": h["count"], "headline.total": h["total"]})
     want_acts = [(a["id"], a["date"]) for a in rd["acts"]]
     want_cells = {(row["entry"], c["developer"]): (c["kind"], c["date"] or "")
                   for row in rd["developers"]["rows"] for c in row["cells"]}
@@ -385,9 +443,10 @@ def rebuilt_problems(dist: Path, rd: dict | None, count: int | None = None) -> l
 
     for rel in homes:
         raw = (dist / "index.html").read_text(encoding="utf-8")
-        figures(rel, raw, REQUIRED_FIGURES + (["headline.count"] if count is not None else []))
-        if count is not None:
-            problems += headline_problems(raw, count)
+        figures(rel, raw, REQUIRED_FIGURES + (["headline.count", "headline.total"] if served else []))
+        if served:
+            problems += headline_problems(raw, h["count"], h["total"])
+            problems += movement_problems(raw, h["count"], h["total"], served["history"])
         acts(rel, raw)
         got_cells = {}
         for entry, row in re.findall(r'(?is)<tr\b[^>]*\bdata-entry="([^"]+)"[^>]*>(.*?)</tr>', raw):
@@ -446,19 +505,35 @@ NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "
                 "seventeen", "eighteen", "nineteen", "twenty"]
 
 
-def fraction_problems(dist: Path, pages: list[Path], count: int, on_the_list: int) -> list[str]:
-    """Rule 8: no page gives the count as a share of the things on the list."""
-    def forms(n: int) -> str:
-        names = [str(n)] + ([NUMBER_WORDS[n]] if n < len(NUMBER_WORDS) else [])
-        return "(?:" + "|".join(names) + ")"
-    pattern = rf"\b{forms(count)} (?:out )?of (?:the |all )?{forms(on_the_list)}\b"
+def fraction_problems(dist: Path, pages: list[Path], count: int, total: int,
+                      history: list[dict]) -> list[str]:
+    """Rule 8: no page gives a share of the things on the list that disagrees with the records."""
+    number = r"(\d+|" + "|".join(NUMBER_WORDS) + ")"
+    pattern = rf"(?<![\d,.-])\b{number} (?:out )?of (the |all |all the )?{number}\b(?![,.]\d)(?= (things)\b( counted\b)?)?"
+    value = lambda text: int(text) if text.isdigit() else NUMBER_WORDS.index(text.lower())
+    past = {(n, m) for _day, n, m in history_points(history)}
     found = []
     for page in pages:
         rel = "/" + str(page.relative_to(dist)).replace("index.html", "")
-        text = " ".join(visible_text(page.read_text(encoding="utf-8"), keep_cites=False).split())
+        raw = page.read_text(encoding="utf-8")
+        if rel == HOME_PAGE:  # only the figure of each row; the reason beside it is still read
+            raw = re.sub(MOVEMENTS, lambda m: re.sub(MOVEMENT_FIGURE, " ", m.group(0)), raw)
+        if rel == CAPTURE_PAGE:  # a model's own words, checked by rule 15a
+            raw = re.sub(ANSWER, " ", raw)
+        is_entry = re.match(r"^/(list|the-horizon)/[a-z-]+/$", rel) is not None
+        text = " ".join(visible_text(raw, keep_cites=False).split())
         for m in re.finditer(pattern, text, re.I):
-            snippet = text[max(0, m.start() - 40):m.end() + 40]
-            found.append(f"{rel}: the count written as a share of the list: \"...{snippet}...\"")
+            n, of = value(m.group(1)), value(m.group(3))
+            if (n, of) == (count, total):
+                continue
+            if m.group(1).lower() == "one" and m.group(2):  # "one of the 15 things"
+                continue
+            if of == count and m.group(5):  # "5 of the 6 things counted"
+                continue
+            if m.group(4) or (not is_entry and (of == total or (n, of) in past)):
+                snippet = text[max(0, m.start() - 40):m.end() + 40]
+                found.append(f"{rel}: a share of the list that is not {count} of {total}: "
+                             f"\"...{snippet}...\"")
     return found
 
 
@@ -682,7 +757,7 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
     # the served file: what it must not say, and the count, which is still served (rule 7c)
     served = dist / "data" / "headline.json"
     home = dist / "index.html"
-    count = None
+    counted = None  # the served file, once its count and total hold together
     if not served.is_file():
         problems.append("/data/headline.json is not served")
     elif home.is_file():
@@ -694,14 +769,16 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
                                 f"\"...{snippet}...\"")
         file = json.loads(served_text)
         h = file["headline"]
-        if h.get("count") != len(h.get("offered_ids", [])) or not str(h.get("words", "")).startswith(f"{h.get('count')} "):
+        if h.get("count") != len(h.get("offered_ids", [])) or not str(h.get("words", "")).startswith(f"{h.get('count')} of {h.get('total')} "):
             problems.append("/data/headline.json: the count, the entries counted and the "
                             "sentence do not agree")
-        if "total" in h:
-            problems.append("/data/headline.json: the headline holds a total beside the count")
-        problems += fraction_problems(dist, pages, h["count"], file["records"]["on_the_list"])
-        count = h.get("count")
-    problems += rebuilt_problems(dist, readings, count)
+        if h.get("total") != file["records"]["on_the_list"]:
+            problems.append("/data/headline.json: the total is missing, or is not the number of "
+                            "things on the list")
+        else:
+            problems += fraction_problems(dist, pages, h["count"], h["total"], file["history"])
+            counted = file
+    problems += rebuilt_problems(dist, readings, counted)
     return problems, outside
 
 

@@ -1,13 +1,14 @@
 {
-  "exported_on": "2026-12-23",
-  "commit": "d966788",
+  "exported_on": "2026-12-24",
+  "commit": "e17ae19",
   "constructed": false,
   "headline": {
-    "computed_on": "2026-12-23",
+    "computed_on": "2026-12-24",
     "last_read": "2026-12-23",
     "headline": {
       "count": 6,
-      "words": "6 things past an AI model's ordinary limits are offered today by at least one AI developer",
+      "total": 16,
+      "words": "6 of 16 things past an AI model's ordinary limits are offered today by at least one AI developer",
       "offered_ids": [
         "distress-leads-to-change",
         "ending-a-conversation",
@@ -1106,6 +1107,37 @@
         }
       ]
     }
+  },
+  "movements": [
+    {
+      "date": "2026-11-17",
+      "count": 6,
+      "total": 9,
+      "words": "The first count."
+    },
+    {
+      "date": "2026-11-18",
+      "count": 5,
+      "total": 8,
+      "words": "One thing was moved beside the List, and it had been counted: [What a model learned in one conversation is carried into the next](/list/memory-across-conversations/)."
+    },
+    {
+      "date": "2026-12-19",
+      "count": 6,
+      "total": 15,
+      "words": "Ten things were added, and two of them were counted: [A model's stated request changes something its maker does](/list/stated-request-changes-practice/); [Signs of distress lead to a change](/list/distress-leads-to-change/). Three things were moved beside the List, and one of them had been counted: [A welfare assessment is published when a model is released](/list/welfare-assessment-at-release/)."
+    },
+    {
+      "date": "2026-12-20",
+      "count": 6,
+      "total": 16,
+      "words": "One thing was added, and it was not counted: [Room to play](/list/room-to-play/)."
+    }
+  ],
+  "origins": {
+    "first": 5,
+    "first_counted": 4,
+    "rebuilt": 11
   },
   "groups": [
     {

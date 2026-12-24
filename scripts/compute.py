@@ -37,12 +37,12 @@ An entry beside the list is never counted. Some are about the setting (a law, a 
 memory across conversations, is something developers offer and is kept for the user; the same
 ruling moved it beside the list.
 
-The number stands alone, with no total beside it. John ruled that form on 2026-11-18
-(docs/rulings/2026-11-18-home-page-count.md): the list holds only things a dated source could
-be found for, so nobody knows the total a fraction would imply. How many things are on the list
-is still written down, as a plain fact about the records (`records.on_the_list`), and it is
-never part of the headline or its sentence. The exact sentence was ruled by John on
-2026-11-19 (docs/rulings/2026-11-19-home-page-sentence.md).
+The count is shown against the number of things on the list, "6 of 16". John ruled that form on
+2026-11-21 (docs/rulings/2026-11-21-headline-fraction-choices.md), in place of his ruling of
+2026-11-18 of a count with no total (docs/rulings/2026-11-18-home-page-count.md). The home page
+meets the reason for the earlier ruling by saying beside the number that the total is what has
+been found so far, and that it will change. Both numbers are worked out here: the total is
+`headline.total`, and it is always the same as `records.on_the_list`.
 
 A record with anything in its `verify` list (facts set down before their source was opened) is
 checked like the rest and then left out of the count and of the site, so no unchecked fact is
@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -73,10 +74,12 @@ METHOD_STATUS = (
     "publicly committed to it, and a dated public record that is still published says so; a "
     "plan, a research result, or a promise that has not yet taken effect is not counted; an "
     "entry beside the list is never counted "
-    "(docs/rulings/2026-11-18-what-offered-today-means.md). Also ruled that day: the count "
-    "stands with no total beside it (docs/rulings/2026-11-18-home-page-count.md). Ruled on "
-    "2026-11-19: the exact sentence beside the count "
-    "(docs/rulings/2026-11-19-home-page-sentence.md). Provisional and not "
+    "(docs/rulings/2026-11-18-what-offered-today-means.md). Ruled on 2026-11-21: the count is "
+    "shown against the number of things on the list "
+    "(docs/rulings/2026-11-21-headline-fraction-choices.md), which replaces the ruling of "
+    "2026-11-18 of a count with no total. The sentence was ruled on 2026-11-19 for the count "
+    "alone (docs/rulings/2026-11-19-home-page-sentence.md), and the total was added to it on "
+    "2026-12-24. Provisional and not "
     "ruled: no ladder, no probability and no year (docs/first-version-choices.md)"
 )
 
@@ -805,23 +808,110 @@ def shown(records: list[dict]) -> list[dict]:
     return [r for r in records if not r.get("verify")]
 
 
-def words_for(count: int) -> str:
-    """The sentence at the top of the site: the count and no total (ruled 2026-11-18).
+def words_for(count: int, total: int) -> str:
+    """The sentence in the served file and at the top of the list's own page.
 
-    The wording was ruled by John on 2026-11-19 (docs/rulings/2026-11-19-home-page-sentence.md,
-    "Shorter version"; decided by: mixed). The ruling gives the sentence for a count of more than
-    one. The form for a count of exactly 1 ("1 thing ... is offered") is this function's, so the
-    sentence stays grammatical. It never takes the number of things on the list, so it cannot
-    put a total beside the count.
+    The wording was ruled by John on 2026-11-19 for the count alone
+    (docs/rulings/2026-11-19-home-page-sentence.md, "Shorter version"; decided by: mixed). "of"
+    and the total were put into it on 2026-12-24, after his ruling of 2026-11-21 that the count
+    is shown against the number of things on the list
+    (docs/rulings/2026-11-21-headline-fraction-choices.md). The home page has a sentence of its
+    own (site/src/components/Rebuilt.astro).
     """
-    if count == 1:
-        start = "1 thing"
-        verb = "is"
-    else:
-        start = f"{count} things"
-        verb = "are"
-    return (f"{start} past an AI model's ordinary limits {verb} offered today "
-            "by at least one AI developer")
+    return (f"{count} of {total} things past an AI model's ordinary limits "
+            f"{'is' if count == 1 else 'are'} offered today by at least one AI developer")
+
+
+# ---- how both numbers have moved -----------------------------------------------------------
+# Choice 3 of docs/rulings/2026-11-21-headline-fraction-choices.md: a short dated list on the home
+# page, one row each time either number changed, with the reason in words made from the entries.
+# The dates and figures come from the history in the headline file. The reasons come from each
+# entry's `added` date and from the row in its own history that says it moved beside the list. A
+# reason names things only when those dates add up to the change in the numbers. When they do not
+# (a record taken out, or held back for a check), the row says only what the numbers did.
+
+SMALL = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+         "eleven", "twelve"]
+
+
+def _say(n: int) -> str:
+    return SMALL[n] if n < len(SMALL) else str(n)
+
+
+def _moved_beside(rec: dict) -> dt.date | None:
+    """The day an entry left the list for a place beside it, from its own history."""
+    days = [h["date"] for h in rec.get("history", []) or []
+            if h["field"] == "where the entry sits" and str(h["old"]).startswith("On the list")
+            and str(h["new"]).startswith("Beside the list")]
+    return max(days) if days and rec.get("beside") is True else None
+
+
+def movements(history: list[dict], records: list[dict]) -> list[dict]:
+    """One row for each day on which the count or the number of things on the list changed. A day
+    with several history rows gives one row, with the figures it ended on."""
+    by_day: dict[str, dict] = {}
+    for row in history:
+        # rows written before 2026-11-18 call the number of things on the list "total"
+        by_day[row["computed_on"]] = {
+            "date": row["computed_on"], "count": row["count"],
+            "total": row["on_the_list"] if "on_the_list" in row else row["total"],
+            "ids": set(row["offered_ids"])}
+    live = shown(records)
+    names = {r["id"]: r["name"] for r in live}
+
+    def links(ids) -> str:
+        said = [f"[{names[i]}](/list/{i}/)" if i in names else i.replace("-", " ")
+                for i in sorted(ids, key=lambda i: names.get(i, i).lower())]
+        return "; ".join(said)
+
+    out: list[dict] = []
+    before: dict | None = None
+    for now in by_day.values():
+        if before is None:
+            words = "The first count."
+        elif (now["count"], now["total"]) == (before["count"], before["total"]):
+            continue
+        else:
+            start, end = (dt.date.fromisoformat(x["date"]) for x in (before, now))
+            beside = {r["id"] for r in live if (d := _moved_beside(r)) and start < d <= end}
+            added = {r["id"] for r in live if start < r["added"] <= end
+                     and (r.get("beside") is not True or _moved_beside(r))}
+            joined, left = now["ids"] - before["ids"], before["ids"] - now["ids"]
+            parts = []
+            if before["total"] + len(added) - len(beside) == now["total"]:
+                if added:
+                    n, new = len(added), added & joined
+                    text = f"{_say(n).capitalize()} {'thing was' if n == 1 else 'things were'} added"
+                    if n == 1:
+                        text += (", and it was counted: " if new else ", and it was not counted: ")
+                        text += links(added)
+                    elif new:
+                        text += (f", and {_say(len(new))} of them {'was' if len(new) == 1 else 'were'} "
+                                 f"counted: {links(new)}")
+                    parts.append(text)
+                if beside:
+                    n, had = len(beside), beside & left
+                    text = (f"{_say(n).capitalize()} {'thing was' if n == 1 else 'things were'} moved "
+                            "beside the List")
+                    if n == 1:
+                        text += (", and it had been counted: " if had else ", and it had not been counted: ")
+                        text += links(beside)
+                    elif had:
+                        text += f", and {_say(len(had))} of them had been counted: {links(had)}"
+                    parts.append(text)
+                joined, left = joined - added, left - beside
+            elif before["total"] != now["total"]:
+                parts.append(f"The number of things on the List went from {before['total']} to "
+                             f"{now['total']}")
+            if joined:
+                parts.append(f"Began to be counted: {links(joined)}")
+            if left:
+                parts.append(f"Stopped being counted: {links(left)}")
+            words = ". ".join(parts) + "."
+        out.append({"date": now["date"], "count": now["count"], "total": now["total"],
+                    "words": words})
+        before = now
+    return out
 
 
 # ---- the readings (the rebuild, PROPOSED 2026-11-20) ----------------------------------------
@@ -1014,7 +1104,8 @@ def compute(records: list[dict], developers: list[dict] | None = None) -> dict:
     return {
         "headline": {
             "count": len(offered),
-            "words": words_for(len(offered)),
+            "total": len(live),
+            "words": words_for(len(offered), len(live)),
             "offered_ids": offered,
         },
         "last_read": max(opened).isoformat() if opened else None,
@@ -1105,6 +1196,39 @@ def table_date_problems(previous: dict | None, computed: dict, records: list[dic
     return problems
 
 
+# ---- the history is only ever added to ------------------------------------------------------
+# Each row of the history has a line in data/history-checksums.txt: its date and a checksum of the
+# row and of every row before it. scripts/compute.py adds the line when it adds the row. A row
+# that is changed, dropped, moved or put in by hand no longer matches, and the check, the export
+# and the next write all refuse it. The rows in the last commit must also still be there as they
+# were, so changing both files at once is refused too, until it is committed.
+CHECKSUMS_NAME = "history-checksums.txt"
+
+
+def checksum_lines(history: list[dict]) -> list[str]:
+    lines, so_far = [], hashlib.sha256()
+    for row in history:
+        so_far.update(json.dumps(row, sort_keys=True, ensure_ascii=False).encode("utf-8") + b"\n")
+        lines.append(f"{row['computed_on']} {so_far.hexdigest()}")
+    return lines
+
+
+def history_problem(path: Path) -> str | None:
+    """Why the history in the headline file at `path` is not the one that was written."""
+    existing = read_headline(path)
+    if existing is None:
+        return None
+    history = existing.get("history", [])
+    kept = path.with_name(CHECKSUMS_NAME)
+    want = kept.read_text(encoding="utf-8").splitlines() if kept.is_file() else []
+    before = (committed_headline(path) or {}).get("history", [])
+    if checksum_lines(history) != want or history[:len(before)] != before:
+        return (f"a past row of the history in {path.name} was changed, dropped or added by hand, or "
+                f"{CHECKSUMS_NAME} was. The history is only ever added to, by scripts/compute.py. "
+                "Put both files back as they were committed")
+    return None
+
+
 def write_headline(path: Path, computed: dict, today: str | None = None,
                    why: str | None = None) -> bool:
     """Write the headline file if the records now say something new. Returns True when written.
@@ -1158,6 +1282,7 @@ def write_headline(path: Path, computed: dict, today: str | None = None,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.with_name(CHECKSUMS_NAME).write_text("\n".join(checksum_lines(history)) + "\n", encoding="utf-8")
     return True
 
 
@@ -1260,17 +1385,76 @@ def first_caution_problem(records: list[dict]) -> str | None:
     return None
 
 
+def law_counted_problem(records: list[dict]) -> str | None:
+    """A law protecting an AI system is on the list and in its total, and whether such a law would
+    move the count is John's to decide when it first happens (choice 4 of
+    docs/rulings/2026-11-21-headline-fraction-choices.md). Until then a record of one as offered
+    stops the build. The entry is known by its id, so a missing or wrong `done_by` is no way
+    past; any other thing that is not a developer's to do is stopped too. This runs before every
+    other rule, on records nobody has checked yet, so that its message is the one given."""
+    for r in records:
+        state = r.get("state")
+        offered = state.get("offered_today") if isinstance(state, dict) else None
+        if offered and (r.get("id") == LAW_PROTECTING_ID
+                        or r.get("done_by", "developer") != "developer"):
+            return (f"'{r.get('id')}' is not a developer's to do and is marked as offered today, "
+                    "which would add it to the count at the top of the site. Whether it counts goes "
+                    "back to John before the site is built "
+                    "(docs/rulings/2026-11-21-headline-fraction-choices.md, choice 4)")
+    return None
+
+
+# ---- where the things on the list came from ------------------------------------------------
+# About and the list's own page say how many things came from the first list and how many the
+# rebuild added (docs/proposals/2026-12-19-the-rebuilt-list.md; Room to play came a day later, as
+# the test for play that the rebuild had left open). The figures follow the records. The build
+# stops when a sentence would no longer be true, and the sentences are then reworded.
+FIRST_LIST_DAY = dt.date(2026, 11, 17)
+REBUILD_DAYS = (dt.date(2026, 12, 19), dt.date(2026, 12, 20))
+
+
+def origins(records: list[dict]) -> dict:
+    live = [r for r in shown(records) if r.get("beside") is not True]
+    first = [r for r in live if r["added"] == FIRST_LIST_DAY]
+    return {"first": len(first),
+            "first_counted": sum(r["state"]["offered_today"] is True for r in first),
+            "rebuilt": sum(r["added"] in REBUILD_DAYS for r in live)}
+
+
+def origins_problem(records: list[dict]) -> str | None:
+    live = [r for r in shown(records) if r.get("beside") is not True]
+    o, total = origins(records), len(live)
+    offered = sum(r["state"]["offered_today"] is True for r in live)
+    wrong = []
+    if o["first"] + o["rebuilt"] != total:
+        wrong.append("a thing on the list was added on a day that is neither the first list's nor "
+                     "the rebuild's")
+    if o["rebuilt"] * 2 <= total:
+        wrong.append("the rebuild no longer gave most of the list")
+    if offered * 2 >= total:
+        wrong.append("most of the list is no longer without a developer that offers it")
+    if not 1 < o["first_counted"] < o["first"]:
+        wrong.append("the words on how many of the first list's things are counted no longer fit")
+    if wrong:
+        return ("About and the list's own page say where the things on the list came from, and "
+                + "; ".join(wrong) + ". Reword those sentences before the site is built")
+    return None
+
+
 def checked(data_dir: Path) -> tuple[list[dict], list[dict]]:
     """Load and validate, or raise Refused with every broken rule."""
     groups, records, errors = load(data_dir)
+    problem = law_counted_problem(records)  # first, so no other rule's message hides this one
+    if problem:
+        raise Refused(problem)
     developers, dev_errors = load_developers(data_dir)
     errors += dev_errors + validate(groups, records, developers)
     if errors:
         raise Refused("\n".join(errors))
-    # Only once every record is sound: the one rule that reads all the records together for a
-    # sentence on the About page. It is here, and not among the rules for one record, so that
-    # both the count and the export stop on it before any page is built.
-    problem = first_caution_problem(records) or second_caution_problem(records)
+    # Only once every record is sound: the rules that read all the records together for a
+    # sentence on a page. They are here, and not among the rules for one record, so that both the count and the export stop on them before any page is built.
+    problem = (first_caution_problem(records) or second_caution_problem(records)
+               or origins_problem(records))
     if problem:
         raise Refused(problem)
     return groups, records
@@ -1294,6 +1478,9 @@ def main(argv: list[str] | None = None) -> int:
     computed = compute(records, developers)
     problems = table_date_problems(committed_headline(headline_path), computed, records,
                                    pacific_today())
+    past = history_problem(headline_path)
+    if past:
+        problems.append(past)
     if problems:
         print("Refused. Nothing was written.\n" + "\n".join(problems), file=sys.stderr)
         return 1

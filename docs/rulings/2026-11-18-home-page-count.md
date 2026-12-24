@@ -1,5 +1,7 @@
 # Ruling: the home page opens with a count and no fraction
 
+**2026-12-24:** replaced on the point of a total by the ruling of 2026-11-21 (`docs/rulings/2026-11-21-headline-fraction-choices.md`).
+
 Ruled by John on 2026-11-18, in conversation with the master planning session. **Decided by:
 mixed** (a session proposed and recommended, John chose). Written by Claude (Fable 5.2), an AI
 model.

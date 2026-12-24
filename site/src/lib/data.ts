@@ -126,13 +126,20 @@ export type Window = {
   headline: {
     computed_on: string;
     last_read: string | null;
-    // The count and its sentence. There is no total here: the count stands alone (ruled
-    // 2026-11-18, docs/rulings/2026-11-18-home-page-count.md). How many things are on the list
-    // is records.on_the_list, a plain fact about the records, never shown beside the count.
-    headline: { count: number; words: string; offered_ids: string[] };
+    // The count, the number of things on the list, and the sentence that holds both. The count is
+    // shown against the total (ruled 2026-11-21,
+    // docs/rulings/2026-11-21-headline-fraction-choices.md). The total is always the same as
+    // records.on_the_list.
+    headline: { count: number; total: number; words: string; offered_ids: string[] };
     records: { total: number; on_the_list: number; beside_the_list: number; first_pass: number; reviewed: number; left_out_unverified: number; constructed: boolean };
     readings?: Readings | null;
   };
+  // One row for each day on which the count or the total changed (scripts/compute.py, movements).
+  // `words` may hold links, so it is shown with prose().
+  movements: { date: string; count: number; total: number; words: string }[];
+  // How many things on the list came from the first list, how many of those are counted, and how
+  // many the rebuild of December 2026 added (scripts/compute.py, origins).
+  origins: { first: number; first_counted: number; rebuilt: number };
   groups: Group[];
   entries: Entry[];
   futures: Future[];

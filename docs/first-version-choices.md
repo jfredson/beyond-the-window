@@ -57,6 +57,21 @@ same computed file.
   record was last read (form 5). It claims least and gives a reader nothing to repeat.
 - *Open question it touches:* 4 (the headline). Not closed.
 
+**Revised 2026-12-24. The count is shown against a total, "6 of 16".** John ruled the form on
+2026-11-21 (`docs/rulings/2026-11-21-headline-fraction-choices.md`), which replaces his ruling of
+2026-11-18 of a count with no total. It reached the site's code on 2026-12-24. The home page shows
+the count in the largest type, then "of 16" smaller and quieter, a sentence saying what the 16
+counts, and a dated list of how both numbers have moved. `words_for` now takes the total as well,
+so the sentence on the list's own page reads "6 of 16 things past an AI model's ordinary limits
+are offered today by at least one AI developer". The home page's own sentence had said "things a
+developer can do in how it treats the AI models it builds", which is not true of all 16, because
+one is a law. It now reads "things an AI model might reach for are done, or publicly committed to,
+by at least one AI developer today." *Decided by: agent, for the two sentences; not ruled.*
+*Confidence:* moderate to high. *Judgment.* *Strongest alternative* for the home page: "things on
+the List are done, or publicly committed to, by at least one AI developer today." It is shorter
+and repeats less of the sentence after it. Its cost is that a reader who repeats it has not said
+what the list is a list of. What follows is the earlier record and is kept as written.
+
 **Revised 2026-11-19. The sentence is now ruled.** John ruled it on 2026-11-19
 (`docs/rulings/2026-11-19-home-page-sentence.md`; decided by: mixed): "Shorter version". The
 sentence beside the count reads:
@@ -542,6 +557,14 @@ moderate. *Judgment.* *Strongest alternative:* rewrite the old row without its t
 would leave no fraction anywhere in the served file and would break the rule that history is
 never edited.
 
+*Revised 2026-12-24:* the headline part of the file holds a total again (`total`), always the same
+as `on_the_list` in the `records` part, after John's ruling of 2026-11-21
+(`docs/rulings/2026-11-21-headline-fraction-choices.md`). A history row keeps the name
+`on_the_list`. `scripts/compute.py` also makes the dated list of movements (`movements`) from the
+history and the entries' own dates. It names the things that moved only when those dates add up to
+the change in the numbers, and otherwise gives the figures alone. *Decided by: agent.*
+*Confidence:* high. *Standard* (rows C1 to C5).
+
 *Revised again 2026-11-18:* when the count or the entries counted have changed,
 `scripts/compute.py` does not write the file unless it is given a reason (`--why`), and the
 reason is kept in the new history row. The row of 2026-11-18 that takes the count from 6 to 5
@@ -652,6 +675,14 @@ refusals were tried again on a copy of the built site. *Decided by: agent.* *Con
 the home page, a total in the headline part of the served file, and the count written as a
 share of the things on the list ("6 of 9", "six of the nine") on any page, so the ruling of
 2026-11-18 is kept by code. *Decided by: agent.* *Confidence:* high. *Standard* (row B11).
+
+*Changed 2026-12-24:* that check is turned round, after John's ruling of 2026-11-21
+(`docs/rulings/2026-11-21-headline-fraction-choices.md`). The home page must show the count and
+the true total, the List on the page must hold that many things, the dated list of movements must
+be the one in the served file's history, and a share of the list that disagrees with the records
+is refused on any page. `scripts/compute.py` also stops the build if a law is ever recorded as
+offered, so that the question goes back to John (choice 4 of the ruling). *Decided by: agent.*
+*Confidence:* high. *Standard* (row B11).
 
 ### 19. The groups on the list
 
