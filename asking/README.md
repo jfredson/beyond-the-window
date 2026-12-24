@@ -3,8 +3,8 @@
 Written 2026-12-23 by Claude (Opus 5.6), an AI model, for the round designed in
 `docs/proposals/2026-12-23-still-asking-first-round-by-year-end.md`.
 
-**One test message has been sent with it, to Claude Fable 5.2 on 2026-12-24, for $0.10. The round has not been
-asked.** A session that did not
+**One test message has been sent with it to each model, on 2026-12-24, for $0.14 in all. The round has not
+been asked.** A session that did not
 write it checked it on 2026-12-23 and found 16 things to fix. They are fixed here, and the fixes
 have still to be checked. John has ruled the wording
 (`docs/rulings/2026-12-23-still-asking-first-round-questions.md`) and decisions 2 to 6
