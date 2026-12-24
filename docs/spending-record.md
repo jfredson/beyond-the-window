@@ -149,3 +149,44 @@ pocket, through the key in `~/.config/sentient-horizons/gemini-credentials.env`.
 returned and its listed price. The third call was not in the estimate's plan of two readings; it checked sentences
 rewritten after the first two. This go is used up. What was found is in
 `docs/reviews/2026-12-23-outside-check-of-the-anthropic-results.md`.
+
+## 2026-12-24: one test message to each model, before Still Asking's first round
+
+John's go, on 2026-12-24, in one message that covers both models. It is quoted whole, once for each.
+The session had put these words to him the same day, and told him that "You may run it" also lets a
+session load the two keys for the script, without seeing or printing them. That sets aside, for the
+test messages, the step in `asking/README.md` that has John load the keys himself. He named no commit.
+The session names `0eac79c`, the version on `main` when he wrote, which holds the plan and the message
+checksums he had been told about. **Decided by: mixed.**
+
+The go for Anthropic. The cost at most is $1.31, and about $0.24 is expected:
+
+> Anthropic, one test message, up to $2.75. Google, one test message, up to $1.40. You may run it.
+
+```still-asking-go
+kind = "test"
+round = "2026-12-first-round"
+model = "claude-fable-5-2"
+date = "2026-12-24"
+commit = "0eac79c"
+ceiling_usd = "2.75"
+johns_words = "Anthropic, one test message, up to $2.75"
+```
+
+The go for Google. The cost at most is $0.65, and about $0.12 is expected. **It waits: John has not yet said
+which Google key is to be used,** a new one in the project's own Google project or the one made on
+2026-11-20 in an older project. No call is made to Google until he has.
+
+> Anthropic, one test message, up to $2.75. Google, one test message, up to $1.40. You may run it.
+
+```still-asking-go
+kind = "test"
+round = "2026-12-first-round"
+model = "gemini-4-carbon"
+date = "2026-12-24"
+commit = "0eac79c"
+ceiling_usd = "1.40"
+johns_words = "Google, one test message, up to $1.40"
+```
+
+Neither go covers the round.
