@@ -156,8 +156,8 @@ John's go, on 2026-12-24, in one message that covers both models. It is quoted w
 The session had put these words to him the same day, and told him that "You may run it" also lets a
 session load the two keys for the script, without seeing or printing them. That sets aside, for the
 test messages, the step in `asking/README.md` that has John load the keys himself. He named no commit.
-The session names `0eac79c`, the version on `main` when he wrote, which holds the plan and the message
-checksums he had been told about. **Decided by: mixed.**
+The session names `0eac79c`, the version on `main` when he wrote, which holds the plan's
+limits, and messages he had been told match his approved wording. **Decided by: mixed.**
 
 The go for Anthropic. The cost at most is $1.31, and about $0.24 is expected:
 
