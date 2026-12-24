@@ -11,7 +11,7 @@ first_pass = true
 limits = [
   "Whether other developers publish such a rule. Three were looked at.",
   "Whether the revised version of the draft has been published. The draft said toward the end of 2026.",
-  "How far any model's behaviour follows its maker's published rule.",
+  "How far any model's behavior follows its maker's published rule.",
   "An independent test of either safety argument. None was found.",
 ]
 notes = "From entry 11 of docs/research/2026-11-17-first-entries.md."

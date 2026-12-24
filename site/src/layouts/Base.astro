@@ -6,7 +6,7 @@
 // Three things differ from the siblings, each a provisional choice in
 // docs/first-version-choices.md:
 // - the theme follows the visitor's own light or dark setting, with no default (choice 4);
-// - the attribution line carries no licence words, because whether the family's licence suits
+// - the attribution line carries no license words, because whether the family's license suits
 //   this project has not been decided (choice 15);
 // Until 2026-11-19 every page also asked search engines not to list it. That line is gone, so
 // that the site can be listed as the sibling sites are (John's standing principle of that day is
@@ -103,6 +103,7 @@ const currentYear = new Date().getFullYear();
             <a href="/acts/">Everything, by date</a>
             <a href="/acts.xml">Feed of acts</a>
             <a href="/news/">News</a>
+            {data.futures.length > 0 && <a href="/the-horizon/">The Horizon</a>}
             <a href="/still-asking/">Still Asking</a>
             <a href="/about/">About</a>
             <a href="/about/#not-known">What is not known yet</a>

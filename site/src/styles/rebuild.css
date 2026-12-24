@@ -83,6 +83,25 @@
 .rb-first > .hl-top { padding-top: 0; }
 .hl-top .stage-row + .lede { padding-top: 14px; border-top: 1px solid var(--line); max-width: 600px; }
 .hl-top .checked { margin: 14px 0 16px; }
+/* The number of things on the List beside the count, in The Upgrade Tree's form: smaller and
+   quieter on the same line. The space before "of" is inside the small type, so that copied or
+   spoken text says "6 of 16" (ruled 2026-11-21,
+   docs/rulings/2026-11-21-headline-fraction-choices.md). */
+.hl-top .big-number { white-space: nowrap; }
+.hl-top .big-number small { font-size: 0.36em; letter-spacing: -0.03em; word-spacing: -0.22em; color: var(--muted); }
+.hl-top .hl-total { font: 15px/1.5 var(--sans); color: var(--text-soft); margin: 0 0 14px; max-width: 680px; }
+.hl-six-head { font: 600 14.5px/1.45 var(--sans); color: var(--text); margin: 0 0 2px; }
+.hl-moves { font: 13.5px/1.5 var(--sans); color: var(--text-soft); max-width: 780px; }
+.hl-moves p { margin: 0 0 8px; }
+.hl-moves .hl-moves-head { font-weight: 600; color: var(--text); }
+.hl-moves ol { list-style: none; margin: 0 0 8px; padding: 0; }
+.hl-moves li { display: grid; grid-template-columns: 11.5em 4.5em minmax(0, 1fr); gap: 0 10px; padding: 4px 0; }
+.hl-moves .hl-when { color: var(--muted); }
+.hl-moves .hl-frac { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
+@media (max-width: 600px) {
+  .hl-moves li { grid-template-columns: auto minmax(0, 1fr); }
+  .hl-moves li > :last-child { grid-column: 1 / -1; }
+}
 @media (max-width: 900px) {
   .rb-first { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .rb-side { padding-top: 6px; }

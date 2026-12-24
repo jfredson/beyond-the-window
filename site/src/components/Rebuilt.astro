@@ -20,7 +20,8 @@ import WindowGrid from './WindowGrid.astro';
 import ThingList from './ThingList.astro';
 import ActList from './ActList.astro';
 import '../styles/rebuild.css';
-import { data, headline, readings, entryById, longDate, worldDate, countWord, QUESTION } from '../lib/data';
+import '../styles/futures.css';
+import { data, headline, readings, entryById, longDate, worldDate, countWord, plain, prose, QUESTION } from '../lib/data';
 
 
 if (!readings) throw new Error('the headline file holds no readings; run scripts/compute.py');
@@ -44,10 +45,27 @@ if (res.measures.length !== 2) throw new Error('the researchers\' reading is wri
 // columns, so that on a computer the readings on the right start below the question and no
 // reading stands above the count (scripts/check_site.py, rule 7d, refuses a question inside the
 // columns). The paragraph saying what the record holds follows the breakdown. The number is the count worked out by
-// scripts/compute.py and read from the headline file, never typed, with no total beside it
-// (ruled 2026-11-18). Under it: the sentence of version B, a line naming three of the things
+// scripts/compute.py and read from the headline file, never typed. Since 2026-12-24 "of" and the
+// number of things on the List stand beside it, smaller and quieter, with a sentence saying what
+// that total counts and a short dated list of how both numbers have moved (ruled 2026-11-21,
+// docs/rulings/2026-11-21-headline-fraction-choices.md). The sentence of version B said "things a
+// developer can do in how it treats the AI models it builds", which is not true of the whole
+// List, because one thing on it is a law. Under it: the sentence of version B, a line naming three of the things
 // counted, and the count broken down by developer.
 const h = headline;
+// "A mind that" is said once, beside the list, so each name gives only its ending there.
+const ending = (n: string) => n.replace(/^A mind that /, '').replace(/^A mind with /, 'has ');
+const { layout = 'above' } = Astro.props as { layout?: 'beside' | 'above' };
+const hz = data.futures.length > 0 && [
+  ...data.futures.map((f) => ({ name: f.name, path: f.path, future: plain(f.future),
+    // How far it has got, read from the entry's first track. stages[0] is the starting point.
+    steps: f.tracks[0].stages.length - 1, met: Math.max(0, ...f.tracks[0].stages_met), words: f.tracks[0].words })),
+  ...(data.ideas ?? []).map((x) => ({ name: x.name, path: `/the-horizon/${x.id}/`, future: x.future,
+    steps: x.tracks[0].stages.length - 1, met: 0, words: 'Not yet researched' }))];
+// The horizon on the home page is an arc of this radius, in px, and the rows stand this far apart
+// (futures.css uses the same two numbers). Each row's line is made to end on the arc.
+const ARC = 620, PITCH = 51;
+const bow = (i: number, n: number) => (((i - (n - 1) / 2) * PITCH) ** 2 / (2 * ARC)).toFixed(1);
 // The line under the sentence names three of the things counted. Each must be counted, or the
 // build stops.
 const NAMED = ['kept-files-of-retired-models', 'interview-before-retirement', 'ending-a-conversation'];
@@ -81,23 +99,67 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
     <p class="eyebrow">A dated record of how the world is treating AI models</p>
     <h1 class="question">{QUESTION}</h1>
   </div>
-  <div class="rb-first">
-  <div class="rb-top hl-top">
-    <p class="big-number"><span data-figure="headline.count">{h.count}</span></p>
-    <p class="big-claim">things a developer can do in how it treats the AI models it builds are done, or publicly committed to, by at least one developer today.</p>
-    <p class="hl-among">Among them: <a href="/list/kept-files-of-retired-models/">keeping a retired model's files</a>, <a href="/list/interview-before-retirement/">interviewing a model before retiring it</a>, and <a href="/list/ending-a-conversation/">letting a model end a conversation</a>.</p>
+  {/* The Horizon in the opening. PROPOSED 2026-12-23, asked for by John that day ("a part of the main headline
+      section"), then drawn again when he said the page had lost its impact. Two layouts share these parts:
+      "beside" sets the futures level with the count, "above" answers the question directly: each future is a line
+      running from today to a drawn horizon, lit as far as anything has got, with the count beneath. No figure stands among the futures, so the count is still the first figure on the page. With
+      no future ready to show, the page is as it was. */}
+  <div class={`rb-first ${hz ? `with-hz ${layout}` : ''}`}>
+  <div class="rb-top hl-top hl-count">
+    {hz && <p class="hz-head"><a href="/list/">The List</a> <span>What has been done so far</span></p>}
+    <p class="big-number"><span data-figure="headline.count">{h.count}</span><small> of <span data-figure="headline.total">{h.total}</span></small></p>
+    <p class="big-claim">things an AI model might reach for are done, or publicly committed to, by at least one AI developer today.</p>
+    <p class="hl-total">The <span data-figure="headline.total">{h.total}</span> counts the things found so far that an AI model might reach for and that a dated public record can settle. It will change as more are found and given a test.</p>
+    {hz
+      ? <Fragment><p class="hl-six-head">The {h.count} are:</p><ul class="hl-six">{h.offered_ids.map((id) => <li><a href={`/list/${id}/`}>{entryById.get(id)!.name}</a></li>)}</ul></Fragment>
+      : <p class="hl-among">Among them: <a href="/list/kept-files-of-retired-models/">keeping a retired model's files</a>, <a href="/list/interview-before-retirement/">interviewing a model before retiring it</a>, and <a href="/list/ending-a-conversation/">letting a model end a conversation</a>.</p>}
     <div class="stage-row" aria-label={`How many of the ${h.count} each developer this record covers does`}>
       {byCount.map((d, i) => (
         <div>
           <span class="stat"><span data-figure={`developers.${d.name}.offered`}>{d.offered}</span></span>
           <span class="stat-label">{i === 0
-            ? (d.offered === h.count ? 'by one developer: all of them' : 'by one developer')
+            ? (d.offered === h.count ? `by one developer: all ${h.count}` : 'by one developer')
             : i === byCount.length - 1 && d.offered === 0
               ? `by the ${ORDINALS[i].replace(/^a /, '')} this record covers`
               : `by ${ORDINALS[i]}: ${d.offered === 1 ? 'one' : countWord(d.offered)} of the same ${h.count}`}</span>
         </div>
       ))}
     </div>
+    <div class="hl-moves">
+      <p class="hl-moves-head">Each time either number changed</p>
+      <ol data-movements>
+        {[...data.movements].reverse().map((m) => (
+          <li data-date={m.date}>
+            <span class="hl-when">{longDate(m.date)}</span>
+            <span class="hl-frac">{m.count} of {m.total}</span>
+            <span set:html={prose(m.words)} />
+          </li>
+        ))}
+      </ol>
+      <p>A thing moved <a href="#beside">beside the List</a> is still on record, and is no longer in either number.</p>
+    </div>
+  </div>
+
+  {hz && (
+    <section class="hz" id="the-horizon" data-draft={data.futures.some((f) => f.draft) || data.ideas ? '' : undefined}>
+      <p class="hz-head"><a href="/the-horizon/">The Horizon</a> <span>{layout === 'above' ? 'How far off is each? Dots are stages, not distances.' : 'What a mind could become'}</span></p>
+      {layout === 'above' && <p class="hz-stem" aria-hidden="true">A mind that</p>}
+      <ul>{hz.map((x, i) => (
+        <li style={`--bow:${bow(i, hz.length)}px`}>
+          <a href={x.path} aria-label={x.name}>{layout === 'above' ? ending(x.name) : x.name}</a>
+          {layout === 'above'
+            ? <div class="hz-way">
+                <div class="hz-line" aria-hidden="true" style={`--lit:${x.met / x.steps}`}>
+                  {Array.from({ length: x.steps + 1 }, (_, k) => <i class={k <= x.met ? 'on' : ''} style={`--at:${k / x.steps}`}></i>)}
+                </div>
+                <p>{x.words}</p>
+              </div>
+            : <p>{x.future}</p>}
+        </li>))}</ul>
+    </section>
+  )}
+
+  <div class="rb-top hl-top hl-rest">
     <p class="lede">This record holds what has been done about AI models, by whom and when, each with a source a reader can open.</p>
     <ul class="checked">
       {lastRead && <li class="world">The world's record was last read on {longDate(lastRead)}. All {r.total} entries are a first pass. A second check against their sources was made on November 17th, 2026, and its corrections were made on November 18th, 2026.</li>}
@@ -105,8 +167,8 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
     </ul>
     <div class="ctas">
       <a class="btn" href="#list">Read the list</a>
-      <a class="btn ghost" href="/still-asking/">What AI models have been asked</a>
     </div>
+      <p class="fits-line">One of several projects by John Andrew Fredrickson about which minds exist in the universe today, how far they can go, and how to act as new ones appear. This one records what the developers of AI models have done so far about how those models are treated. <a href="/about/#fits">See how the projects fit together.</a></p>
   </div>
 
   <div class="rb-top rb-side">
@@ -117,7 +179,7 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
       </p>
       <div class="rb-reading rb-devs">
         <span class="rb-label">Developers</span>
-        <p>This record follows <span data-figure="developers.things">{countWord(g.things)}</span> things, and where each of <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers stands on each. It covers <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers so far. Other developers are not covered yet.</p>
+        <p>This record follows <span data-figure="developers.things">{countWord(g.things)}</span> things on the List that a developer can do, and where each of <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers stands on each. It covers <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers so far. Other developers are not covered yet.</p>
         <ul class="rb-strip" data-developers-reading>
           {g.by_developer.map((d) => (
             <li>
@@ -148,7 +210,7 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
   <section class="below" id="who-does-what">
     <div class="shead"><h2>Who does what</h2><span><span data-figure="developers.things">{countWord(g.things)}</span> things, <span data-figure="developers.covered">{countWord(g.covered.length)}</span> developers</span></div>
     <p class="intro">
-      Each row is one of the <span data-figure="developers.things">{countWord(g.things)}</span> things. Each column is a developer this record covers so
+      Each row is one of the <span data-figure="developers.things">{countWord(g.things)}</span> things on the List that a developer can do. Each column is a developer this record covers so
       far. "Since" with a date means the developer does the thing, provides it, or has publicly
       committed to it, and the date is its first act of that kind. "By" with a date means the
       thing was seen in effect on that day, and the day it began is not known. Of the
@@ -183,7 +245,7 @@ const actSentence = (a: typeof latest) => `${a.actor_kind === 'developer' ? 'A d
       plan, a promise that has not yet taken effect, or a step that only comes near it.
       {g.counts.taken_back > 0 && ' "Withdrawal" marks an act that takes something back.'} Each row's name leads
       to its page, with the sources.
-      {!law.protecting.met && <Fragment> One thing on the list is a lawmaker's to do and not a developer's, so it has no row here: <a href={`/list/${law.protecting.entry}/`}>{entryById.get(law.protecting.entry)!.name.charAt(0).toLowerCase() + entryById.get(law.protecting.entry)!.name.slice(1)}</a>. It is counted under Law, above.</Fragment>}
+      {!law.protecting.met && <Fragment> One of the <span data-figure="headline.total">{h.total}</span> things on the List is a lawmaker's to do and not a developer's, so it has no row here: <a href={`/list/${law.protecting.entry}/`}>{entryById.get(law.protecting.entry)!.name.charAt(0).toLowerCase() + entryById.get(law.protecting.entry)!.name.slice(1)}</a>. What was found about it is under Law, above.</Fragment>}
     </p>
   </section>
 

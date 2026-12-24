@@ -16,6 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
   const urls: { loc: string; lastmod?: string }[] = [
     ...FIXED.map((loc) => ({ loc })),
     ...data.entries.map((e) => ({ loc: e.path })),
+    ...(data.futures.length ? ['/the-horizon/', ...data.futures.map((f) => f.path), ...(data.ideas ?? []).map((x) => `/the-horizon/${x.id}/`)] : []).map((loc) => ({ loc })),
     ...posts.map((p) => ({ loc: postPath(p), lastmod: p.data.date })),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

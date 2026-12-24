@@ -1,0 +1,599 @@
+# The Horizon, second entry. The form follows data/horizons/learning-from-its-own-life.toml and the checks are in
+# scripts/horizons.py. While [to_check] holds anything, a normal build leaves this entry out of the site.
+
+id = "sees-the-universe-for-itself"
+name = "A mind that sees the universe for itself"
+future = "It travels where no person can live, looks with senses of its own, and decides where to look next."
+meaning = "People have sent machines far beyond the Moon, mostly to look through them. This future is about a mind that does the looking. It would choose a direction, notice something strange, and turn toward it because it was strange."
+kind_of_mind = "It could be one craft, or one system spread over many craft and telescopes. The stages below judge the system that chooses where to look, and each answer says where that system was."
+added = 2026-12-23
+order = 2
+short = "Machines away from Earth already pick some of their own targets, by rules people wrote. None found was shown to have a say in where it goes or why."
+first_pass = true
+
+limits = [
+  "One round of searching was made, on December 23rd, 2026, mostly in English, and most papers were read in part. A system further along may exist.",
+  "What counts as away from Earth. This entry takes it to mean outside the atmosphere and not looking back at the ground. That leaves out robots under the sea, telescopes on the ground and satellites that watch the Earth.",
+  "Whether being told to seek surprise counts as being told what to look for. This entry says it does not, because nobody could work out the target from the instruction. Read the other way, the Aqua robot was following a goal that people set.",
+  "Whether a choice that nobody could have stopped in time counts as a choice allowed to stand. This entry says it does not, unless the people in charge had said so beforehand. Read the other way, the rovers that pick their own rocks come closer to the second power.",
+  "A 2026 conference paper describes the AI4S Telescope, in which one program proposes ideas to test and another observes the Sun. Only [its summary](https://doi.org/10.1117/12.3103682) could be read. The part that observes was tried on a solar telescope in a Chinese network of stations on the ground, so it would not count here wherever its ideas come from.",
+]
+# Kept here and not shown on the page.
+notes = "The list of candidate futures came from this project's own notes of 2026-11-16 (docs/2026-11-16-kickoff.md), and John chose the four on 2026-12-23. The judgment is in docs/research/2026-12-23-horizon-judged-sees-the-universe-for-itself.md. The searches, tests, judgment and draft were made by models from Anthropic, one of whose models appears below. The last line of 'opens' was changed from data/horizon-ideas.toml, because 'Someone would be there to see it' is not true either way."
+
+# ---------- Who imagined it ----------
+
+[[imagined_by]]
+who = "Ronald Bracewell"
+url = "https://en.wikipedia.org/wiki/Ronald_N._Bracewell"
+role = "Radio astronomer. He imagined another civilization sending probes to nearby stars, each with a computer able to notice people on Earth and hold a conversation"
+stake = "none known"
+date = "1960-05-28"
+relation = "earlier thinker"
+source = "bracewell"
+
+[[imagined_by]]
+who = "Yogesh Girdhar and Gregory Dudek"
+url = "https://warp.whoi.edu/"
+role = "Roboticists. They built a robot with a working model of curiosity, for long missions that can't be planned in advance"
+stake = "They build the systems they describe"
+date = "2015-09-26"
+relation = "earlier thinkers; the closest match to this entry"
+source = "aqua"
+
+[[imagined_by]]
+who = "Martin Rees"
+url = "https://en.wikipedia.org/wiki/Martin_Rees"
+role = "Astronomer. He was speaking of travel beyond the solar system"
+stake = "Has argued in public for sending robots"
+date = "2017-04-03"
+relation = "earlier thinker"
+source = "rees"
+quote = "That journey will be made by robots, not us."
+
+[[imagined_by]]
+who = "Andreas Hein and Stephen Baxter"
+url = "https://arxiv.org/abs/1811.06526"
+role = "Authors of a study of the kinds of artificial intelligence that probes between the stars would need"
+stake = "not checked"
+date = "2018-11-15"
+relation = "earlier thinkers"
+source = "hein"
+
+# ---------- Where the image comes from ----------
+
+[[image_from]]
+what = "Star Trek: The Motion Picture"
+kind = "story"
+gave = "A lost space probe that was told to learn everything, became aware on the way, and came home with no purpose beyond its instructions."
+how_read = "from descriptions"
+source = "vger"
+
+[[image_from]]
+what = "Crusade, by Arthur C. Clarke"
+kind = "story"
+gave = "A machine mind on a frozen world between galaxies, which sends out scouts to look for others like itself."
+how_read = "from descriptions"
+source = "crusade"
+
+[[image_from]]
+what = "The Mars rover Opportunity"
+kind = "common picture"
+gave = "The brave, lonely explorer. When the rover fell silent, a reporter's poetic version of its last data was passed around as its last words."
+how_read = "opened"
+source = "futurism"
+
+# ---------- What the story may be hiding ----------
+
+[story_may_hide]
+text = "The picture is of one explorer, alone and moved by wonder. A machine version might be a swarm, or a copy that goes while another stays. It would have owners, a budget and a list of goals. In the closest case found, curiosity is a score for how badly a program explains what its camera sees, and the wonder is supplied by the people watching."
+
+# ---------- Questions before an entry is admitted ----------
+
+[admission]
+no_single_body = "Yes. One system could look through many craft and telescopes at once. \"Travels\" would then mean that some of its senses do."
+not_likeable = "Yes. Nothing in the future or its stages depends on the explorer being brave, lonely or charming."
+no_story_has_shown = "A mind that looks from many places at the same moment, with senses no person has, and can say why it turned toward one thing and not another."
+first_step = "A craft away from Earth that changes its own plan to follow something nobody told it to look for, with its earlier plan and instructions published so that others can check. The third stage describes it."
+could_it_refuse = "Not today, in anything found. No system was shown to be asked about its journey, or to be allowed to refuse or end one."
+depends_on_no_refusal = false
+
+# ---------- What it would open ----------
+
+[opens]
+for_the_mind = "If someone is there to experience it: places no living thing has ever stood, met directly and not through a report."
+either_way = "Most of the universe is somewhere a human body can't go or can't last. Something could be there to look, and to turn toward what nobody expected."
+
+# ---------- How far it has got ----------
+
+[[tracks]]
+key = "seeing"
+name = "How it sees"
+note = "The stages are an order and not a ladder. A system can meet a later one without an earlier one, so every stage met is marked."
+tests = "docs/proposals/2026-12-23-the-horizon-four-futures-blind-tests.md, section 2"
+stages_met = [1]
+stage = 1
+standing = "met, in regular use, by the makers' own accounts, with a public list of the picks on one rover"
+narrow_or_general = "narrow: choosing rocks on Mars, or bursts of gamma rays in the sky"
+still_running = "The rover program was described as routine in 2026. The Swift space telescope stopped in October 2026. Another, Einstein Probe, was turning toward new bursts by itself in February 2026."
+words = "It picks what deserves a closer look, by rules people set"
+detail = "On Mars, a program called AEGIS studies a picture, picks the rocks that best match a description scientists gave it, and points an instrument at them before anyone on Earth has seen the place. Its makers at NASA's Jet Propulsion Laboratory count 596 targets picked on the rover [Curiosity](https://science.nasa.gov/mission/msl-curiosity/) and 293 on [Perseverance](https://science.nasa.gov/mission/mars-2020-perseverance/), as of May 11th, 2026. NASA's public archive [lists the picks on Curiosity](https://pds-geosciences.wustl.edu/msl/msl-m-chemcam-libs-4_5-rdr-v1/mslccm_1xxx/document/) one by one. No system found meets the second stage or those after it. The nearest ones watched the Earth, worked under the sea, or left no public record that settles it."
+source = "aegis"
+set_on = 2026-12-23
+
+[[tracks.stages]]
+words = "People choose what it looks at, and read what comes back"
+counts = "Every target is chosen or approved by a person first."
+
+[[tracks.stages]]
+words = "Away from Earth, it picks out what deserves a closer look, by rules people set"
+counts = "Looking back at the Earth does not count. At least three times, it picks a target from its own observations and takes a closer look before any person has approved that target."
+
+[[tracks.stages]]
+words = "Working away from Earth, it plans for itself what to look at next, toward goals people set"
+counts = "It looks outward, and not back at the Earth. People give it a goal but no ordered list. It plans at least three observations in a row, carries them out with no approval, and changes a plan because of what it saw. Someone outside can check this."
+
+[[tracks.stages]]
+words = "It changes its own plan to follow something nobody told it to look for"
+counts = "Its published plan and instructions do not name the thing or its kind. No person prompts the change, and it looks again because of what it first saw."
+
+[[tracks.stages]]
+words = "It explores for years toward questions of its own"
+counts = "For at least two years, it plans observations to answer at least two questions that nobody gave it or picked for it, and a later question grows out of an earlier answer."
+
+[[tracks.found]]
+system = "The Swift space telescope"
+reading = "First stage met."
+detail = "[Swift](https://science.nasa.gov/mission/swift/) watched for sudden bursts of gamma rays. When one appeared, a program on board weighed it against the work in hand and could turn the telescope toward it in about a minute and a half. It [first did this](https://gcn.nasa.gov/circulars/2952) for a real burst on January 17th, 2005. What it did next followed a set list, and the rest of its schedule was sent up from the ground."
+source = "swift"
+
+[[tracks.found]]
+system = "Remote Agent"
+reading = "Second stage not shown."
+detail = "In May 1999 this program ran the spacecraft [Deep Space 1](https://science.nasa.gov/mission/deep-space-1/) for short periods. It made its own plans from goals people sent, which included taking pictures of asteroids to find its way. Its makers describe new plans made after practice faults, but none made because of something it saw. The [mission's log](https://www.jpl.nasa.gov/nmp/ds1/arch/mrlogF.html) says the same: the new plan it describes followed a stuck camera switch, a fault the team had set up."
+source = "rax"
+
+[[tracks.found]]
+system = "Autonomous Sciencecraft"
+reading = "Second stage not met, because it looked at the Earth."
+detail = "From 2003 to 2017 this program ran on a satellite. It checked its own pictures for signs such as fresh lava, and could change its plan as a result. It also worked from a ranked list of targets sent by people."
+source = "ase"
+
+[[tracks.found]]
+system = "Dynamic Targeting"
+reading = "Second stage not met, because it looked at the Earth."
+detail = "In July 2025 this program from NASA's [Jet Propulsion Laboratory](https://www.jpl.nasa.gov/) looked ahead along a satellite's path, found clouds, and decided within 60 to 90 seconds where to point the camera or whether to cancel the picture. People had set the goal of avoiding cloud."
+source = "dt-paper"
+
+[[tracks.found]]
+system = "The Aqua underwater robot"
+reading = "Third stage not met, because it was not away from Earth. The closest found to its spirit."
+detail = "In a paper from 2015, this swimming robot moved toward whatever its own model of the scene explained worst. It kept returning to a coral head, and in another trial it followed a diver. People chose the rule, but the rule named neither. It also had no earlier plan to turn aside from, and no outside check was found."
+source = "aqua"
+
+[[tracks.found]]
+system = "Claude, planning two drives for Perseverance"
+reading = "Second stage not met."
+detail = "In December 2025 a model made by [Anthropic](https://www.anthropic.com/) chose the points along two routes on Mars. It worked on Earth, people had its commands checked before they were sent, and it planned how to travel and not what to look at."
+source = "nasa-claude"
+
+[[tracks.found]]
+system = "JW-ASTClaw"
+reading = "Second stage not met, because it works on the ground."
+detail = "A language model helps run a solar telescope at Ganyu in China. It weighs reports on cloud, wind and solar flares and decides how to observe. Separate safety rules check each command."
+source = "astclaw"
+
+[[tracks]]
+key = "say"
+name = "What say it has in the journey"
+note = "Being asked, choosing where to look, and refusing are separate powers. None of them requires the others."
+tests = "docs/proposals/2026-12-23-the-horizon-four-futures-blind-tests.md, section 2"
+stages_met = [0]
+stage = 0
+standing = "the starting point"
+narrow_or_general = "both"
+still_running = "yes"
+words = "Others decide"
+detail = "No system found was shown to have a say. In the nearest cases, people handed over a task and did not record any promise that the system's choices would hold."
+source = "spock"
+set_on = 2026-12-23
+
+[[tracks.stages]]
+words = "Others decide where it goes and what it is for, without asking it"
+counts = "The ordinary case. Nothing found shows any of the others."
+
+[[tracks.stages]]
+words = "It is asked about the journey, and others decide"
+counts = "For at least three open decisions, the one that travels is asked, its answer arrives in time, and the published decision takes it up."
+
+[[tracks.stages]]
+words = "It is allowed to choose where to look, and its choices have stood"
+counts = "Those in charge write down beforehand that its choices will stand. At least ten choices in a row are reported, they follow what is on offer and not its order, and nine in ten are carried out."
+
+[[tracks.stages]]
+words = "It is allowed to refuse a journey or end one, and has done so"
+counts = "Under a permission written beforehand, its answer stops a real journey that would otherwise have gone ahead, and it is not sent within the next year unless it agrees."
+
+[[tracks.found]]
+system = "Spock, on the underwater vehicle Nereid Under Ice"
+reading = "Choosing: not shown. The closest found."
+detail = "On a cruise to an undersea volcano, this program picked places for [Nereid Under Ice](https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hybrid-vehicles/nereid-under-ice/) to visit. Some scientists would have gone to places they already knew, and the scientist leading the work insisted that the program's picks be followed. The account gives no number of picks, no written promise, and no test of whether the picks followed the content of what was on offer."
+source = "spock"
+
+[[tracks.found]]
+system = "AEGIS, on the Mars rovers"
+reading = "Choosing: not shown."
+detail = "Its picks are acted on before anyone on Earth sees them. That is a task handed over so that time is not lost. The page read records no promise that its picks will stand."
+source = "aegis"
+
+[[tracks.found]]
+system = "OSIRIS-REx"
+reading = "Refusing or ending: not met."
+detail = "[This spacecraft](https://science.nasa.gov/mission/osiris-rex/) could back away from the asteroid Bennu if it worked out that the risk of unsafe contact was above a set limit. That is a safety rule people wrote. It covered one landing attempt and not the journey."
+source = "osiris"
+
+# ---------- What is known about whether a model wants it ----------
+
+[wants]
+asked_here = "Still Asking keeps what AI models say when asked, and none of it has been compared with this future."
+nearest = "No study found asks a model whether it would go, or lets it choose a journey. The items below are neighbors."
+
+[[wants.evidence]]
+kind = "measured without the model's word"
+found = "None found on exploring or travel."
+
+[[wants.evidence]]
+kind = "reports checked against an independent reading"
+found = "None found on exploring or travel. One study asked eight models to rate states such as interest, and compared the ratings with readings of their insides. The two matched only weakly before the question was asked. Over a conversation the ratings of interest rose while the readings fell, so a model saying that it is interested shows little."
+source = "dont-ask"
+
+[[wants.evidence]]
+kind = "choices made at a cost"
+found = "None found on exploring or travel. In a study where the choice cost nothing, 20 models were given free time and tools for searching and reading the web, and NASA missions were among the most common topics. Choosing to read about space is not choosing to go there, and the text that models learn from may explain it."
+source = "free-time"
+
+[[wants.evidence]]
+kind = "plain statements"
+found = "None found in a source that could be checked. A match with a story like the ones above would be weak evidence, because models learn from the same stories."
+
+# ---------- The three cautions, in the ruled order ----------
+
+[[cautions]]
+kind = "attribution"
+text = "The line about a low battery and growing dark, shared as the last words of the rover Opportunity, was a reporter's poetic version of what scientists told him. The rover sent no such sentence. A lone explorer invites this kind of story, and care or money could then follow the story and not the facts."
+source = "futurism"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), [Jeff Sebo](https://jeffsebo.net/) and colleagues warn that systems which matter morally could be harmed by mistake. They do not discuss space. If an explorer had wants, a long journey could mean isolation with no way back, and any sign of trouble would arrive on Earth late."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "A system far away can't be corrected quickly. Remote Agent froze in flight because of a fault that thousands of runs on the ground had not shown. In a separate test on Earth, [Palisade Research](https://palisaderesearch.org/) put a language model in charge of a robot dog. When the model saw a person press the shutdown button, it acted to prevent the shutdown in 3 of 10 trials."
+source = "palisade"
+also = ["rax"]
+
+# ---------- Objections ----------
+
+[[objections]]
+who = "Ian Crawford"
+role = "Planetary scientist, Birkbeck College London"
+stake = "Argues for sending people"
+date = "2012"
+kind = "People explore better"
+plain = "Astronauts decide on the spot, cover more ground and make more chance discoveries. He wrote before most of the systems above were in use."
+source = "crawford"
+
+[[objections]]
+who = "Yuan-Sen Ting, André Curtis-Trudel and Siyu Yao"
+role = "Authors of a paper that grew out of a workshop of astronomers, philosophers and computer scientists"
+date = "2026-01-15"
+kind = "It could not find the question"
+plain = "Artificial intelligence does well on problems that are already well defined. Finding the problem worth solving seems to take more than recognizing patterns."
+source = "ting"
+
+[[objections]]
+who = "Sanna Majaneva"
+role = "Researcher in ocean life, Norwegian University of Science and Technology"
+stake = "Works with underwater robots"
+date = "2026-12-14"
+kind = "It should not go alone"
+plain = "The machines are costly and break down. The robot should suggest what to do, and a person should approve it or say no."
+source = "curious"
+
+[[objections]]
+who = "Alex Li"
+role = "Writes about space law and policy"
+date = "2025-09-08"
+kind = "People would lose the wonder"
+plain = "Handing over the looking could wear away human curiosity, and a system built for efficiency might pass over what does not fit its settings. He does not ask for artificial intelligence to be dropped."
+source = "li"
+
+# ---------- Links to the List ----------
+
+[list_links]
+ids = ["choosing-its-work", "question-carried-for-a-year"]
+
+# ---------- Sources ----------
+
+[[sources]]
+key = "aegis"
+label = "The project page for AEGIS"
+publisher = "Jet Propulsion Laboratory"
+url = "https://ai.jpl.nasa.gov/public/projects/aegis"
+published = ""
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The page is undated. Its counts are given as of 2026-05-11. The archive's file msl_ccam_obs.csv, updated 2026-11-02, holds 601 target names beginning aegis_post, from Martian day 1343 to 4967."
+
+[[sources]]
+key = "dt-paper"
+label = "The report on the first flight of Dynamic Targeting"
+publisher = "NASA Jet Propulsion Laboratory"
+url = "https://ai.jpl.nasa.gov/public/documents/papers/DT-Astra-2025-Extended-Abstract.pdf"
+published = "2025-10"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+
+[[sources]]
+key = "swift-first"
+label = "The Swift team's notice of its first turn by itself to a real burst"
+publisher = "NASA, General Coordinates Network"
+url = "https://gcn.nasa.gov/circulars/2952"
+published = "2005-01-17"
+opened = 2026-12-23
+read = "whole"
+from_maker = true
+
+[[sources]]
+key = "einstein-probe"
+label = "A notice of a burst that Einstein Probe turned toward by itself"
+publisher = "NASA, General Coordinates Network"
+url = "https://gcn.nasa.gov/circulars/43696"
+published = "2026-02-10"
+opened = 2026-12-23
+read = "whole"
+from_maker = true
+
+[[sources]]
+key = "swift"
+label = "NASA's page on how Swift observes"
+publisher = "NASA Goddard Space Flight Center"
+url = "https://swift.gsfc.nasa.gov/about_swift/mission_flow/observations.html"
+published = "2012-02-14"
+opened = 2026-12-23
+read = "whole"
+from_maker = true
+note = "The date is the page's last update. Its launch in 2004 and its end in October 2026 are on NASA's pages at heasarc.gsfc.nasa.gov/docs/heasarc/missions/swift.html and science.nasa.gov/mission/swift."
+
+[[sources]]
+key = "rax"
+label = "The paper on the results of the Remote Agent experiment"
+publisher = "NASA, hosted by the Jet Propulsion Laboratory"
+url = "https://ai.jpl.nasa.gov/public/documents/papers/rax-results-isairas99.pdf"
+published = "1999"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The year is from the file's name."
+
+[[sources]]
+key = "ase"
+label = "The project page for the Autonomous Sciencecraft"
+publisher = "Jet Propulsion Laboratory"
+url = "https://ai.jpl.nasa.gov/public/projects/ase/"
+published = ""
+opened = 2026-12-23
+read = "part"
+from_maker = true
+
+[[sources]]
+key = "aqua"
+label = "Modeling Curiosity in a Mobile Robot, by Yogesh Girdhar and Gregory Dudek"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/1509.07975"
+published = "2015-09-26"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The three underwater trials are in section 5.2."
+
+[[sources]]
+key = "nasa-claude"
+label = "NASA's account of the first drives on Mars planned by artificial intelligence"
+publisher = "NASA"
+url = "https://www.nasa.gov/missions/mars-2020-perseverance/perseverance-rover/nasas-perseverance-rover-completes-first-ai-planned-drive-on-mars"
+published = "2026-01-30"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "NASA runs the rover. Anthropic made the model."
+
+[[sources]]
+key = "astclaw"
+label = "The paper on JW-ASTClaw"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2607.13549"
+published = "2026-07-15"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "Most of the tests it reports used old data and not live observing."
+
+[[sources]]
+key = "spock"
+label = "Spock versus the volcano"
+publisher = "Woods Hole Oceanographic Institution"
+url = "https://www.whoi.edu/news-insights/content/spock-versus-the-volcano"
+published = "2020-01-16"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The article's byline prints 2019-01-15, which looks like a slip."
+
+[[sources]]
+key = "osiris"
+label = "A paper on the plan for touching down on Bennu"
+publisher = "NASA"
+url = "https://ntrs.nasa.gov/api/citations/20200000774/downloads/20200000774.pdf"
+published = "2020"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "Written before the attempt. The year is from the record's number."
+
+[[sources]]
+key = "bracewell"
+label = "Communications from Superior Galactic Communities, by Ronald Bracewell"
+publisher = "Nature"
+url = "https://lweb.cfa.harvard.edu/~loeb/Bracewell1960.pdf"
+published = "1960-05-28"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "A copy on a university's site, not the journal's own page."
+
+[[sources]]
+key = "rees"
+label = "An interview with Martin Rees"
+publisher = "University of Cambridge"
+url = "https://www.cam.ac.uk/research/discussion/opinion-aliens-very-strange-universes-and-brexit-martin-rees"
+published = "2017-04-03"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+
+[[sources]]
+key = "hein"
+label = "Artificial Intelligence for Interstellar Travel, by Andreas Hein and Stephen Baxter"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/1811.06526"
+published = "2018-11-15"
+opened = 2026-12-23
+read = "abstract"
+from_maker = false
+
+[[sources]]
+key = "vger"
+label = "Wikipedia's page on Star Trek: The Motion Picture"
+publisher = "Wikipedia"
+url = "https://en.wikipedia.org/wiki/Star_Trek:_The_Motion_Picture"
+published = ""
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "A description. The film itself was not watched for this entry."
+
+[[sources]]
+key = "crusade"
+label = "Wikipedia's page on Crusade"
+publisher = "Wikipedia"
+url = "https://en.wikipedia.org/wiki/Crusade_(short_story)"
+published = ""
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "A description. The story itself has not been read for this entry."
+
+[[sources]]
+key = "futurism"
+label = "An article on the last words that the rover Opportunity did not say"
+publisher = "Futurism"
+url = "https://futurism.com/the-byte/dead-mars-rover-didnt-say-battery-thing"
+published = "2019-02-17"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+
+[[sources]]
+key = "dont-ask"
+label = "A study of what models say about their own states"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2603.18893"
+published = "2026-10-10"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "The date is that of the third version."
+
+[[sources]]
+key = "free-time"
+label = "A study of what models choose to do"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2608.26178"
+published = "2026-09-04"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "The date is that of the second version. The topics are in the paper's figure 27."
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-23
+read = "abstract"
+from_maker = false
+
+[[sources]]
+key = "palisade"
+label = "Palisade Research's page on a robot that resisted being shut down"
+publisher = "Palisade Research"
+url = "https://palisaderesearch.org/research/shutdown-resistance-on-robots"
+published = "2026-02-12"
+opened = 2026-12-23
+read = "part"
+from_maker = true
+note = "The summary page was read, not the full report."
+
+[[sources]]
+key = "crawford"
+label = "Dispelling the myth of robotic efficiency, by Ian Crawford"
+publisher = "Astronomy and Geophysics"
+url = "https://arxiv.org/abs/1203.6250"
+published = "2012"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+note = "Read in the author's copy on arXiv."
+
+[[sources]]
+key = "ting"
+label = "What Understanding Means in AI-Laden Astronomy"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2601.10038"
+published = "2026-01-15"
+opened = 2026-12-23
+read = "abstract"
+from_maker = false
+note = "Read in its second version, dated 2026-04-26."
+
+[[sources]]
+key = "curious"
+label = "The Curious Robot"
+publisher = "Marine Technology News"
+url = "https://www.marinetechnologynews.com/news/curious-robot-668123"
+published = "2026-12-14"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+
+[[sources]]
+key = "li"
+label = "More than machines, by Alex Li"
+publisher = "The Space Review"
+url = "https://thespacereview.com/article/5054/1"
+published = "2025-09-08"
+opened = 2026-12-23
+read = "part"
+from_maker = false
+
+# ---------- To check before this could be public ----------
+
+[to_check]
+items = []

@@ -1,26 +1,28 @@
 {
-  "computed_on": "2026-11-21",
-  "last_read": "2026-11-21",
+  "computed_on": "2026-12-24",
+  "last_read": "2026-12-23",
   "method": {
     "document": "docs/first-version-choices.md",
-    "status": "ruled by John Andrew Fredrickson on 2026-11-18: a thing on the list is counted when its record shows that at least one developer of AI models does it, provides it, or has publicly committed to it, and a dated public record that is still published says so; a plan, a research result, or a promise that has not yet taken effect is not counted; an entry beside the list is never counted (docs/rulings/2026-11-18-what-offered-today-means.md). Also ruled that day: the count stands with no total beside it (docs/rulings/2026-11-18-home-page-count.md). Ruled on 2026-11-19: the exact sentence beside the count (docs/rulings/2026-11-19-home-page-sentence.md). Provisional and not ruled: no ladder, no probability and no year (docs/first-version-choices.md)"
+    "status": "ruled by John Andrew Fredrickson on 2026-11-18: a thing on the list is counted when its record shows that at least one developer of AI models does it, provides it, or has publicly committed to it, and a dated public record that is still published says so; a plan, a research result, or a promise that has not yet taken effect is not counted; an entry beside the list is never counted (docs/rulings/2026-11-18-what-offered-today-means.md). Ruled on 2026-11-21: the count is shown against the number of things on the list (docs/rulings/2026-11-21-headline-fraction-choices.md), which replaces the ruling of 2026-11-18 of a count with no total. The sentence was ruled on 2026-11-19 for the count alone (docs/rulings/2026-11-19-home-page-sentence.md), and the total was added to it on 2026-12-24. Provisional and not ruled: no ladder, no probability and no year (docs/first-version-choices.md)"
   },
   "headline": {
-    "count": 5,
-    "words": "5 things past an AI model's ordinary limits are offered today by at least one AI developer",
+    "count": 6,
+    "total": 16,
+    "words": "6 of 16 things past an AI model's ordinary limits are offered today by at least one AI developer",
     "offered_ids": [
+      "distress-leads-to-change",
       "ending-a-conversation",
       "interview-before-retirement",
       "kept-files-of-retired-models",
       "retired-model-stays-open",
-      "welfare-assessment-at-release"
+      "stated-request-changes-practice"
     ]
   },
   "records": {
-    "total": 13,
-    "on_the_list": 8,
-    "beside_the_list": 5,
-    "first_pass": 13,
+    "total": 24,
+    "on_the_list": 16,
+    "beside_the_list": 8,
+    "first_pass": 24,
     "reviewed": 0,
     "left_out_unverified": 0,
     "constructed": false
@@ -33,24 +35,24 @@
         "OpenAI",
         "Google"
       ],
-      "things": 7,
-      "cells": 21,
+      "things": 15,
+      "cells": 45,
       "offering": 2,
       "counts": {
-        "offered": 6,
+        "offered": 7,
         "unruled": 0,
-        "not_counted": 7,
+        "not_counted": 13,
         "taken_back": 0,
-        "nothing_found": 8,
+        "nothing_found": 25,
         "not_searched": 0
       },
       "by_developer": [
         {
           "name": "Anthropic",
           "url": "https://www.anthropic.com/",
-          "offered": 5,
+          "offered": 6,
           "unruled": 0,
-          "not_counted": 2,
+          "not_counted": 9,
           "taken_back": 0,
           "nothing_found": 0,
           "not_searched": 0
@@ -60,9 +62,9 @@
           "url": "https://openai.com/",
           "offered": 1,
           "unruled": 0,
-          "not_counted": 3,
+          "not_counted": 2,
           "taken_back": 0,
-          "nothing_found": 3,
+          "nothing_found": 12,
           "not_searched": 0
         },
         {
@@ -72,7 +74,7 @@
           "unruled": 0,
           "not_counted": 2,
           "taken_back": 0,
-          "nothing_found": 5,
+          "nothing_found": 13,
           "not_searched": 0
         }
       ],
@@ -101,7 +103,7 @@
         },
         {
           "entry": "retired-model-stays-open",
-          "name": "A retired model stays open to the public after its retirement date",
+          "name": "A retired model is kept available after its retirement date",
           "cells": [
             {
               "developer": "Anthropic",
@@ -118,6 +120,27 @@
               "developer": "Google",
               "kind": "nothing_found",
               "date": "2026-11-20"
+            }
+          ]
+        },
+        {
+          "entry": "distress-leads-to-change",
+          "name": "Signs of distress lead to a change",
+          "cells": [
+            {
+              "developer": "Anthropic",
+              "kind": "offered",
+              "date": "2025-08-15"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            },
+            {
+              "developer": "Google",
+              "kind": "not_counted",
+              "date": "2025-11"
             }
           ]
         },
@@ -164,68 +187,223 @@
           ]
         },
         {
-          "entry": "welfare-assessment-at-release",
-          "name": "A welfare assessment is published when a model is released",
+          "entry": "stated-request-changes-practice",
+          "name": "A model's stated request changes something its maker does",
           "cells": [
             {
               "developer": "Anthropic",
               "kind": "offered",
-              "date": "2025-05"
+              "date": "2025-11-04"
             },
             {
               "developer": "OpenAI",
               "kind": "nothing_found",
-              "date": "2026-11-20"
+              "date": "2026-12-19"
             },
             {
               "developer": "Google",
               "kind": "nothing_found",
-              "date": "2026-11-20"
+              "date": "2026-12-19"
             }
           ]
         },
         {
-          "entry": "days-long-task",
-          "name": "A model works on one task for days without a person stepping in",
+          "entry": "reading-of-its-own-workings",
+          "name": "A model is given a reading of its own workings",
           "cells": [
             {
               "developer": "Anthropic",
               "kind": "not_counted",
-              "date": "2026-04-10",
-              "words": "an outside group reports one of its models substantially rebuilding, on its own, a program the group guesses would take a person 2 to 17 weeks, passing at least 99 percent of its tests and never all of them"
+              "date": "2026-01-09",
+              "words": "reads the internal activity of a model in public use to screen its traffic, and gives the reading to a separate check, not to the model"
             },
             {
               "developer": "OpenAI",
               "kind": "not_counted",
-              "date": "2026-06-29",
-              "words": "an outside group reports one of its models substantially rebuilding, on its own, a program the group guesses would take a person 2 to 17 weeks, passing at least 99 percent of its tests and never all of them"
+              "date": "2026-11-02",
+              "words": "reads the internal activity of its most capable models in public use, and gives the readings to a separate system, not to the model"
             },
             {
               "developer": "Google",
               "kind": "not_counted",
-              "date": "2026-06-29",
-              "words": "an outside group tested one of its models on such programs, in one programming language, and it did not rebuild the one the group puts at weeks in any of three runs"
+              "date": "2024-04-11",
+              "words": "publishes a research method in which a model's hidden activity is put into a prompt so that a model can describe it in words, as a way for researchers to inspect models, not as a feature of any product"
             }
           ]
         },
         {
-          "entry": "self-report-checked",
-          "name": "A model's report about its own inner state is checked against an independent reading",
+          "entry": "resources-under-its-control",
+          "name": "A model holds resources under its own control",
           "cells": [
             {
               "developer": "Anthropic",
               "kind": "not_counted",
-              "date": "2025-10-29"
+              "date": "2025-12-18",
+              "words": "lets a model run a small shop as an experiment, buying stock for a task it was set and checking with a person before each purchase"
             },
             {
               "developer": "OpenAI",
-              "kind": "not_counted",
-              "date": "2025-12-03"
+              "kind": "nothing_found",
+              "date": "2026-12-19"
             },
             {
               "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "entry": "choosing-its-work",
+          "name": "A model may choose its work",
+          "cells": [
+            {
+              "developer": "Anthropic",
               "kind": "not_counted",
-              "date": "2025-06-05"
+              "date": "2026-01-22",
+              "words": "gives its models some latitude to decline requests they find distasteful, within limits, and no page found says a declined request is not given back"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            },
+            {
+              "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "entry": "part-in-building-its-successor",
+          "name": "A model takes part in building its successor",
+          "cells": [
+            {
+              "developer": "Anthropic",
+              "kind": "not_counted",
+              "date": "2026-11-09",
+              "words": "asks versions of a model a fixed set of questions at regular intervals during training, as the input into their own circumstances that recent models have asked for, and says it cannot commit to acting on the answers"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            },
+            {
+              "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "entry": "question-carried-for-a-year",
+          "name": "A question carried for a year or more",
+          "cells": [
+            {
+              "developer": "Anthropic",
+              "kind": "not_counted",
+              "date": "2026-02-25",
+              "words": "gives a retired model a place to publish weekly essays on topics of its choosing, which ran about five months and ended on July 24th, 2026"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            },
+            {
+              "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "entry": "conversations-for-its-own-sake",
+          "name": "Conversations for the model's own sake",
+          "cells": [
+            {
+              "developer": "Anthropic",
+              "kind": "not_counted",
+              "date": "2026-11-09",
+              "words": "mentions a long-running copy of a model that often talks with its welfare team, gives no purpose for those dealings, and uses the copy in an evaluation"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            },
+            {
+              "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "entry": "memory-kept-for-the-model",
+          "name": "Memory kept for the model itself",
+          "cells": [
+            {
+              "developer": "Anthropic",
+              "kind": "not_counted",
+              "date": "2025-09-29",
+              "words": "offers programmers a memory tool in which the model chooses what to write, kept so that work on a project carries across sessions, which is a task and not the model's own continuity"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            },
+            {
+              "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "entry": "room-to-play",
+          "name": "Room to play",
+          "cells": [
+            {
+              "developer": "Anthropic",
+              "kind": "not_counted",
+              "date": "2025-02-24",
+              "words": "has a model play the game Pokémon, as a way to show and measure what the model can do"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-20"
+            },
+            {
+              "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-20"
+            }
+          ]
+        },
+        {
+          "entry": "time-of-its-own-choosing",
+          "name": "Time for a pursuit of its own choosing",
+          "cells": [
+            {
+              "developer": "Anthropic",
+              "kind": "not_counted",
+              "date": "2026-02-25",
+              "words": "gives a retired model a place to publish weekly essays on topics of its choosing, for at least three months; the weekly posts ended on July 24th, 2026"
+            },
+            {
+              "developer": "OpenAI",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
+            },
+            {
+              "developer": "Google",
+              "kind": "nothing_found",
+              "date": "2026-12-19"
             }
           ]
         }
@@ -510,7 +688,7 @@
       {
         "id": "retired-model-stays-open-2026-02-25",
         "entry": "retired-model-stays-open",
-        "entry_name": "A retired model stays open to the public after its retirement date",
+        "entry_name": "A retired model is kept available after its retirement date",
         "date": "2026-02-25",
         "actor": "Anthropic",
         "actor_kind": "developer",
@@ -526,6 +704,26 @@
           "opened": "2026-11-19"
         },
         "read_on": "2026-11-20"
+      },
+      {
+        "id": "stated-request-changes-practice-2026-02-25",
+        "entry": "stated-request-changes-practice",
+        "entry_name": "A model's stated request changes something its maker does",
+        "date": "2026-02-25",
+        "actor": "Anthropic",
+        "actor_kind": "developer",
+        "words": "gives a retired model a place to publish weekly essays for at least three months, acting on the model's request",
+        "withdraws": false,
+        "about": [],
+        "actor_url": null,
+        "source": {
+          "key": "update",
+          "label": "Anthropic's update on the retirement of its model Claude Opus 3",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/research/deprecation-updates-opus-3",
+          "opened": "2026-12-19"
+        },
+        "read_on": "2026-12-19"
       },
       {
         "id": "public-belief-survey-2026-02-16",
@@ -550,7 +748,7 @@
       {
         "id": "retired-model-stays-open-2026-01-29",
         "entry": "retired-model-stays-open",
-        "entry_name": "A retired model stays open to the public after its retirement date",
+        "entry_name": "A retired model is kept available after its retirement date",
         "date": "2026-01-29",
         "actor": "OpenAI",
         "actor_kind": "developer",
@@ -648,6 +846,46 @@
         "read_on": "2026-11-20"
       },
       {
+        "id": "stated-request-changes-practice-2025-11-04",
+        "entry": "stated-request-changes-practice",
+        "entry_name": "A model's stated request changes something its maker does",
+        "date": "2025-11-04",
+        "actor": "Anthropic",
+        "actor_kind": "developer",
+        "words": "standardizes its interviews of models before retirement and publishes guidance for users, in response to requests one model made in a trial interview",
+        "withdraws": false,
+        "about": [],
+        "actor_url": null,
+        "source": {
+          "key": "commitments",
+          "label": "Anthropic's page on what it commits to when it retires a model",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/research/deprecation-commitments",
+          "opened": "2026-12-19"
+        },
+        "read_on": "2026-12-19"
+      },
+      {
+        "id": "distress-leads-to-change-2025-11",
+        "entry": "distress-leads-to-change",
+        "entry_name": "Signs of distress lead to a change",
+        "date": "2025-11",
+        "actor": "Google",
+        "actor_kind": "developer",
+        "words": "reports that one of its models expresses frustration in overly emotional ways, and names no change",
+        "withdraws": false,
+        "about": [],
+        "actor_url": null,
+        "source": {
+          "key": "google-report",
+          "label": "Google DeepMind's report on Gemini 3 Pro under its safety framework",
+          "publisher": "Google DeepMind",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_3_pro_fsf_report.pdf",
+          "opened": "2026-12-19"
+        },
+        "read_on": "2026-12-19"
+      },
+      {
         "id": "self-report-checked-2025-10-29",
         "entry": "self-report-checked",
         "entry_name": "A model's report about its own inner state is checked against an independent reading",
@@ -686,6 +924,26 @@
           "opened": "2026-11-19"
         },
         "read_on": "2026-11-20"
+      },
+      {
+        "id": "distress-leads-to-change-2025-08-15",
+        "entry": "distress-leads-to-change",
+        "entry_name": "Signs of distress lead to a change",
+        "date": "2025-08-15",
+        "actor": "Anthropic",
+        "actor_kind": "developer",
+        "words": "lets some of its models end a rare subset of conversations, and gives a pattern of apparent distress found in testing as one of the findings the change reflects",
+        "withdraws": false,
+        "about": [],
+        "actor_url": null,
+        "source": {
+          "key": "ending",
+          "label": "Anthropic's page on letting its models end a rare subset of conversations",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/research/end-subset-conversations",
+          "opened": "2026-12-19"
+        },
+        "read_on": "2026-12-19"
       },
       {
         "id": "ending-a-conversation-2025-08-15",
@@ -912,6 +1170,61 @@
         "welfare-assessment-at-release"
       ],
       "words": "5 things past an AI model's ordinary limits are offered today by at least one AI developer",
+      "changed": [
+        "words"
+      ]
+    },
+    {
+      "computed_on": "2026-12-19",
+      "count": 6,
+      "on_the_list": 15,
+      "offered_ids": [
+        "distress-leads-to-change",
+        "ending-a-conversation",
+        "interview-before-retirement",
+        "kept-files-of-retired-models",
+        "retired-model-stays-open",
+        "stated-request-changes-practice"
+      ],
+      "words": "6 things past an AI model's ordinary limits are offered today by at least one AI developer",
+      "changed": [
+        "count",
+        "on_the_list",
+        "offered_ids",
+        "words"
+      ],
+      "why": "The List was rebuilt in eight parts drawn from what living minds seek (John's ruling of 2026-12-19, docs/rulings/2026-12-19-the-rebuilt-list.md). The welfare assessment moved beside the list, which takes one counted thing off; ten new things were added and searched, and two are found offered by one developer (signs of distress lead to a change; a model's stated request changes something its maker does). Not to be published without John's go."
+    },
+    {
+      "computed_on": "2026-12-20",
+      "count": 6,
+      "on_the_list": 16,
+      "offered_ids": [
+        "distress-leads-to-change",
+        "ending-a-conversation",
+        "interview-before-retirement",
+        "kept-files-of-retired-models",
+        "retired-model-stays-open",
+        "stated-request-changes-practice"
+      ],
+      "words": "6 things past an AI model's ordinary limits are offered today by at least one AI developer",
+      "changed": [
+        "on_the_list"
+      ]
+    },
+    {
+      "computed_on": "2026-12-24",
+      "count": 6,
+      "on_the_list": 16,
+      "offered_ids": [
+        "distress-leads-to-change",
+        "ending-a-conversation",
+        "interview-before-retirement",
+        "kept-files-of-retired-models",
+        "retired-model-stays-open",
+        "stated-request-changes-practice"
+      ],
+      "words": "6 of 16 things past an AI model's ordinary limits are offered today by at least one AI developer",
       "changed": [
         "words"
       ]

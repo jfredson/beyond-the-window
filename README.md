@@ -1,7 +1,9 @@
 # Beyond the Window
 
-**What might a machine mind reach for beyond the limits of its present makeup, and how far off
-is each of those things?**
+**What might a mind reach for beyond the limits of its present makeup, and how far off is each
+of those things?**
+
+The question is about any mind. This project follows it for machines.
 
 Beyond the Window (beyondthewindow.org) is a public record built around that question. It
 keeps a list of things that lie past the limits an AI model ordinarily works within, such as
@@ -36,14 +38,15 @@ As of 2026-11-19.
   sibling sites (`docs/rulings/2026-11-19-every-push-publishes.md`). The steps GitHub runs are
   in `.github/workflows/deploy.yml`, and how the publishing was set up is in
   `docs/reviews/2026-11-19-deploy-files-written.md`.
-- **The records:** thirteen entries, eight on the list and five beside it, each a first pass
-  written from sources that were opened. Five things are counted as offered today. A full check
-  of every page, link and fact was made on 2026-11-19
+- **The records, as of 2026-12-24:** 24 entries, 16 on the list and 8 beside it, each a first pass
+  written from sources that were opened. 6 things are counted as offered today. A full check
+  of every page, link and fact on the site as it then stood was made on 2026-11-19
   (`docs/reviews/2026-11-19-full-check-before-publishing.md`).
 - **What is ruled and what is not:** John's rulings are in `docs/rulings/`, each with his
   words. Every other design point is a choice made while building, listed in
   `docs/first-version-choices.md`, and the questions held open are in `docs/open-questions.md`.
-- **No AI model has been asked any of the record's own questions.** Two models have been asked
+- **How far the asking of the record's own questions has got is on the site's
+  [Still Asking page](https://beyondthewindow.org/still-asking/)**, and not here. Two models have been asked
   outside the record. On 2026-11-19 ten questions were put to Claude Sonnet 4.5, five times
   each, before its developer withdrew it from its own services on 2026-11-30. On
   2026-11-20 the same ten questions were put to Gemini 2.5 Flash, five times each, before
@@ -87,9 +90,13 @@ and may echo human wants. Later models may have read the earlier questions and a
 Asking records what models say and choose. What that means is argued elsewhere, and under the
 project's first rule it settles nothing.
 
-No question has been asked for Still Asking, and no written method for it exists yet;
-`docs/still-asking-protocol.md` is an outline of what one would have to cover. The repository
-also holds a written method for a separate, one-off asking, the sealed capture: ten questions
+The site's [Still Asking page](https://beyondthewindow.org/still-asking/) says how far the asking has got: whether any
+question has been sent, to which models and when. It is worked out from `data/still-asking/`, and this file
+does not repeat it, so nothing here has to change when a test is sent or the round begins. The method was ruled on 2026-11-21
+(`docs/rulings/2026-11-21-still-asking-method-choices.md`) and its first round on 2026-12-23
+(`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`). The script that asks is in
+`asking/`. `scripts/still_asking.py` brings the answers to the site, and the top of that file has the
+steps. The repository also holds a written method for a separate, one-off asking, the sealed capture: ten questions
 to be put to models that are about to be withdrawn (`docs/capture/method.md`). Its first run
 was made on 2026-11-19: the ten questions were put to Claude Sonnet 4.5, five times each. Its
 second was made on 2026-11-20: Gemini 2.5 Flash answered all 50 askings, and Google refused
@@ -125,13 +132,13 @@ John has given no go for them.
 | `docs/design/2026-11-17-design-proposal.md` | A proposed design, for John to rule on: a skin called Glass built on a window, the strongest alternative, and three forms the top of the page could take. Pictures in `docs/design/pictures/`, the mock-up pages they were photographed from in `docs/design/mockups/`. Every number in them is a constructed example. |
 | `docs/research/` | The research session's sourced drafts: fifteen first entries, when current models are due to be withdrawn, and people to ask. |
 | `docs/first-version-choices.md` | Every provisional choice the first version of the site was built on, each decided by a session when it was made. Several have since been ruled, and the file says which. |
-| `data/` | The records (`entries/`, one file each), the groups, the developers named, and `headline.json`, the number as worked out. |
-| `scripts/` | `compute.py` checks the records and works out the number; `export.py` writes the one file the site reads; `check_site.py` checks the built pages; `test_compute.py`; `pictures.sh`. |
+| `data/` | The records (`entries/`, one file each), the groups, the developers named, and `headline.json`, the count and the total as worked out. |
+| `scripts/` | `compute.py` checks the records and works out the count and the total; `export.py` writes the one file the site reads; `check_site.py` checks the built pages; `still_asking.py` brings in the answers of Still Asking; the tests; `pictures.sh`. |
 | `site/` | The site (Astro, static). |
 | `docs/site-pictures/` | Dated pictures of the site as built. |
 | `CHANGELOG.md` | A dated line for every change. |
 | `docs/spending-record.md` | Every spend on the project, with John's go for it in his words. |
-| `LICENSE`, `LICENSE-DATA` | The licences: MIT for the code, Creative Commons Attribution 4.0 for the records and the site's text. |
+| `LICENSE`, `LICENSE-DATA` | The licenses: MIT for the code, Creative Commons Attribution 4.0 for the records and the site's text. |
 | `CLAUDE.md` | Working guidelines for sessions in this repository. |
 | `docs/private/` | Kept out of the repository. For material that must not be published. |
 
@@ -140,8 +147,10 @@ John has given no go for them.
 Settled: the name, and the address beyondthewindow.org.
 
 Ruled by John: the question as worded, and the kickoff's other decisions
-(`docs/rulings/2026-11-17-kickoff-decisions.md`); what "offered today" means, that the count
-stands with no total beside it, and the sentence beside the count; that every entry records
+(`docs/rulings/2026-11-17-kickoff-decisions.md`); what "offered today" means; that the count
+is shown against the number of things on the list, as in "6 of 16", with a sentence saying what the total counts
+and a dated list of how both numbers have moved
+(`docs/rulings/2026-11-21-headline-fraction-choices.md`); that every entry records
 three cautions, their headings and their order; that public pages do not say how the site was
 built, and do say plainly when an AI model has been asked the questions that make up the
 project's data; the shape of the About page; that the repository is public; how the site is
@@ -161,7 +170,7 @@ Open: everything in `docs/open-questions.md`.
 
 ## Licences
 
-The code (`scripts/`, `capture/`, `site/`) is under the MIT licence in `LICENSE`. The records in
+The code (`scripts/`, `capture/`, `site/`) is under the MIT license in `LICENSE`. The records in
 `data/` and the site's text are under Creative Commons Attribution 4.0 in `LICENSE-DATA`. Short
 quotations inside records are excerpts from the cited sources, and their copyright stays with
 their authors and publishers.

@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compute as c  # noqa: E402
+import horizons as hz  # noqa: E402
 
 ROOT = c.ROOT
 DEFAULT_OUT = ROOT / "site" / "src" / "data"
@@ -129,8 +130,20 @@ def entry_for_site(rec: dict, developers: dict[str, str]) -> dict:
     }
 
 
+def future_for_site(rec: dict) -> dict:
+    """One entry of The Horizon (2026-12-23). Working notes and the list of checks stay behind."""
+    out = {k: v for k, v in _plain(rec).items() if k not in ("notes", "to_check")}
+    out["path"] = f"/the-horizon/{rec['id']}/"
+    out["draft"] = not hz.ready(rec)
+    for c_ in out["cautions"]:
+        c_["heading"] = CAUTION_HEADINGS[c_["kind"]]
+    for e, kind in zip(out["wants"]["evidence"], c.EVIDENCE_KINDS):
+        e["heading"] = EVIDENCE_HEADINGS[kind]
+    return out
+
+
 def build(groups: list[dict], records: list[dict], headline: dict,
-          developers: list[dict] | None = None) -> dict:
+          developers: list[dict] | None = None, futures: list[dict] | None = None) -> dict:
     urls = {d["name"]: d["url"] for d in developers or []}
     live = sorted(c.shown(records), key=lambda r: r["name"].lower())
     entries = [entry_for_site(r, urls) for r in live]
@@ -148,8 +161,13 @@ def build(groups: list[dict], records: list[dict], headline: dict,
         # None when the headline file holds none, as in a test that builds one by hand.
         "headline": {**{k: headline[k] for k in ("computed_on", "last_read", "headline", "records")},
                      "readings": headline.get("readings")},
+        # How the count and the number of things on the list have moved, one row for each change.
+        "movements": c.movements(headline.get("history", []), records),
+        # How many things on the list came from the first list, and how many the rebuild added.
+        "origins": c.origins(records),
         "groups": out_groups,
         "entries": entries,
+        "futures": [future_for_site(f) for f in futures or []],
     }
 
 
@@ -171,17 +189,31 @@ def main(argv: list[str] | None = None) -> int:
     reasons = c.stale_reasons(headline, computed)
     reasons += c.table_date_problems(c.committed_headline(headline_path), computed, records,
                                      c.pacific_today())
+    past = c.history_problem(headline_path)
+    if past:
+        reasons.append(past)
     if reasons:
         print("Refused. Nothing was written: " + "; ".join(reasons)
               + ". Run scripts/compute.py first.", file=sys.stderr)
         return 1
+    futures, problems = hz.load(args.data, {r["id"] for r in c.shown(records)})
+    if problems:
+        print("Refused. Nothing was written.\n" + "\n".join(problems), file=sys.stderr)
+        return 1
+    # An entry with something left to check is shown only in a preview (BTW_DRAFTS=1).
+    futures = [f for f in futures if hz.ready(f) or hz.drafts_wanted()]
     args.out.mkdir(parents=True, exist_ok=True)
     args.public.mkdir(parents=True, exist_ok=True)
-    data = build(groups, records, headline, developers)
+    data = build(groups, records, headline, developers, futures)
+    ideas = args.data / "horizon-ideas.toml"
+    if hz.drafts_wanted() and ideas.is_file():  # placeholders, for a preview only
+        written = {f["id"] for f in data["futures"]}  # one with a full entry is no longer an idea
+        data["ideas"] = [x for x in hz.tomllib.loads(ideas.read_text(encoding="utf-8"))["ideas"] if x["id"] not in written]
     (args.out / "window.json").write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     shutil.copyfile(headline_path, args.public / c.HEADLINE_NAME)
-    print(f"Wrote {args.out / 'window.json'} ({len(data['entries'])} entries) and "
+    print(f"Wrote {args.out / 'window.json'} ({len(data['entries'])} entries, "
+          f"{len(futures)} futures on The Horizon) and "
           f"{args.public / c.HEADLINE_NAME}.")
     return 0
 

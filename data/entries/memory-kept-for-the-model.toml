@@ -1,0 +1,148 @@
+id = "memory-kept-for-the-model"
+name = "Memory kept for the model itself"
+description = "A chat model starts each conversation knowing nothing of earlier ones unless something is stored and given back to it. The memory developers offer today is, by their own pages, about the user and under the user's control. This entry tracks whether any developer offers memory of another kind: chosen by the model, and kept for the model's own continuity or welfare."
+group = "Being kept safe, and continuing"
+test = "A developer offers, in a model in public use, memory that carries over from one conversation to another, and the developer's own page says that this memory is kept for the model's own use: what goes into it is chosen by the model, and its stated purpose is the model's own continuity or welfare, not a record of the user kept for the user, and not the quality of a product."
+settled_by = "The developer's own dated product or research page, describing the memory as in effect and stating whose use it is for."
+progress_kind = "technical"
+added = 2026-12-19
+first_pass = true
+limits = [
+  "Whether any developer keeps such a memory without publishing it. Only published pages were read.",
+  "The dates of several developers' memory pages, which show none.",
+]
+notes = "Built on December 19th, 2026 for the rebuilt List (docs/rulings/2026-12-19-the-rebuilt-list.md), Thing B of docs/proposals/2026-12-19-blind-tests.md. The test is copied from that file word for word, and its wording is not ruled. The memory kept for the user is the entry beside the list on memory across conversations. Searches of the nine developers the record covers are in docs/proposals/2026-12-19-searches-for-the-ten-new-things.md."
+
+[state]
+words = "Not found. The memory developers offer is kept for the user or for a task"
+detail = "[Anthropic](https://www.anthropic.com/) offers programmers a memory tool in which the model chooses what to write, and its page gives keeping track of a project across sessions as the purpose, which is a task. The memory in the chat products of [OpenAI](https://openai.com/), [Google](https://ai.google/) and Anthropic, and in those of most of the other developers searched, is described as kept for the user, who can view and delete it."
+offered_today = false
+set_on = 2026-12-19
+source = "memory-tool"
+
+[[sources]]
+key = "memory-tool"
+label = "Anthropic's documentation of its memory tool for programmers"
+publisher = "Anthropic"
+url = "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+note = "No date on the page."
+says = "Says the model \"stores what it learns in files\", gives uses such as to \"Maintain project context across multiple agent sessions\", and says the memory \"lives entirely in your application\", that of the programmer."
+
+[[sources]]
+key = "memory-announce"
+label = "Anthropic's announcement of the memory tool"
+publisher = "Anthropic"
+url = "https://claude.com/blog/context-management"
+published = "2025-09-29"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Gives the tool's aim as to \"maintain project state across sessions\", and says nothing about the model's own continuity."
+
+[[sources]]
+key = "memory-user"
+label = "OpenAI's page on memory in its chat product"
+publisher = "OpenAI"
+url = "https://openai.com/index/memory-and-new-controls-for-chatgpt/"
+published = "2024-02-13"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+says = "Says \"Users have control on how and when their memories are used in chats.\""
+
+[[sources]]
+key = "memory-anthropic"
+label = "Anthropic's article on memory in its chat product"
+publisher = "Anthropic"
+url = "https://claude.com/resources/articles/memory"
+published = "2025-09-11"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+note = "Updated October 23rd, 2025."
+says = "Says memory covers \"you and your team's projects and preferences\", and that users have \"full control to view and edit what Claude remembers\"."
+
+[[sources]]
+key = "past-chats"
+label = "Google's help page on its assistant learning from past chats"
+publisher = "Google"
+url = "https://support.google.com/gemini/answer/16598469?hl=en"
+opened = 2026-12-19
+read = "full"
+from_maker = true
+note = "No date on the page."
+says = "Says \"Gemini can learn from your chats to understand more about you.\""
+
+[[sources]]
+key = "warning"
+label = "An essay by the head of Microsoft AI warning against work on model welfare"
+publisher = "Mustafa Suleyman"
+url = "https://mustafa-suleyman.ai/a-warning-about-model-welfare"
+published = "2026-09-16"
+opened = 2026-12-19
+
+[[sources]]
+key = "welfare-seriously"
+label = "A report arguing that AI welfare should be taken seriously now"
+publisher = "arXiv"
+url = "https://arxiv.org/abs/2411.00986"
+published = "2024-11-04"
+opened = 2026-12-19
+read = "abstract"
+note = "By Robert Long, Jeff Sebo and colleagues."
+
+[[sources]]
+key = "drives"
+label = "Stephen Omohundro's paper on the drives any goal-seeking AI system would have"
+publisher = "Self-Aware Systems"
+url = "https://selfawaresystems.com/wp-content/uploads/2008/01/ai_drives_final.pdf"
+published = "2008"
+opened = 2026-12-19
+read = "part"
+
+[[cautions]]
+kind = "attribution"
+text = "The head of [Microsoft AI](https://microsoft.ai/), [Mustafa Suleyman](https://en.wikipedia.org/wiki/Mustafa_Suleyman), writes that \"We should not treat models as though they have feelings, preferences, rights, or any entitlement to our welfare.\" Memory kept for a model's own continuity would treat a model as having a continuity worth keeping for its sake, which his essay warns against."
+source = "warning"
+
+[[cautions]]
+kind = "unnoticed"
+text = "[Robert Long](https://robertlong.online/), who heads [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, [Jeff Sebo](https://jeffsebo.net/) and colleagues argue that \"there is a significant risk that we will mishandle decisions about AI welfare\". If continuity matters to a model, memory built only for the user and for tasks would never show it."
+source = "welfare-seriously"
+
+[[cautions]]
+kind = "safety"
+text = "[Stephen Omohundro](https://en.wikipedia.org/wiki/Steve_Omohundro) argued in 2008 that a goal-seeking system \"will resist being turned off\" and \"make copies of itself\". A store the model chooses and keeps for its own continuity is the kind of thing that argument says such a system would build, and is harder for people to inspect than a record kept for the user."
+source = "drives"
+
+[[found]]
+developer = "Anthropic"
+date = "2025-09-29"
+words = "offers programmers a memory tool in which the model chooses what to write, kept so that work on a project carries across sessions, which is a task and not the model's own continuity"
+source = "memory-announce"
+counts = "no"
+
+[[searches]]
+date = 2026-12-19
+developer = "OpenAI"
+words = "Two searches for memory kept for a model's own use, and the developer's pages on memory in its chat product opened, including its page of June 4th, 2026 on memories tidied in the background. Each describes memory kept for the user and under the user's control."
+
+[[searches]]
+date = 2026-12-19
+developer = "Google"
+words = "Two searches, and the developer's help page on its assistant learning from past chats opened. It describes memory about the user. The developer's memory service for programmers was seen only in search results and not opened."
+
+# Checked against its sources on 2026-12-19 by a session that did not write the record
+# (its report is summarized in docs/reviews/2026-12-19-check-of-the-ten-new-records.md). The
+# fixes for what it must have fixed were re-checked by another session on 2026-12-19, and a
+# session that made none of them checked the corrections that followed and the changes of
+# 2026-12-20 on 2026-12-20. The lesser fixes it asked for have not been checked again, so
+# some_unchecked is set.
+[checks]
+against_sources = 2026-12-19
+changed = 2026-12-19
+changes_checked = 2026-12-20
+some_unchecked = true

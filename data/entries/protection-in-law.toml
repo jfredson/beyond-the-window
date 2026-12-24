@@ -1,14 +1,14 @@
 id = "protection-in-law"
 name = "A law or an official body gives an AI system protection for its own sake"
 description = "This entry tracks whether any government has protected AI systems in law for their own sake, without calling them persons, or has set up a body to review whether to do so as evidence comes in."
-group = "Protection in law"
+group = "Being kept safe, and continuing"
 test = "A national or state government has enacted a law, or set up a standing official body, whose stated purpose includes the welfare or interests of AI systems themselves."
 settled_by = "The statute, or the body's founding document, on a government site."
 progress_kind = "political"
 added = 2026-11-17
 first_pass = true
 limits = [
-  "The absence itself, beyond two searches in English centred on the United States. A search in another language or country could overturn it.",
+  "The absence itself, beyond two searches in English centered on the United States. A search in another language or country could overturn it.",
   "A United Kingdom committee on animal sentience that the opinion piece points to as a model. Its page was not opened.",
 ]
 # Who could do this thing. Added 2026-11-20 for the rebuild, PROPOSED: the grid of developers
@@ -18,7 +18,7 @@ notes = "From entry 10 of docs/research/2026-11-17-first-entries.md. An absence:
 
 [state]
 words = "Not found. An idea only, argued for in opinion pieces"
-detail = "No source says this has happened. Two searches in English on November 17th, 2026, centred on the United States, returned only laws and bills that run the other way (see [the entry on those laws](/list/law-against-legal-personhood/)) and laws on chat products and children. One opinion piece proposes that the state bans carry an expiry date or a review clause."
+detail = "No source says this has happened. Two searches in English on November 17th, 2026, centered on the United States, returned only laws and bills that run the other way (see [the entry on those laws](/list/law-against-legal-personhood/)) and laws on chat products and children. One opinion piece proposes that the state bans carry an expiry date or a review clause."
 offered_today = false
 set_on = 2026-11-17
 source = "review-clause"
@@ -98,7 +98,7 @@ source = "warning"
 
 [[cautions]]
 kind = "safety"
-text = "A declaration signed by 908 named people and 313 organisations adds that AI systems should not be designed so that they come to deserve personhood."
+text = "A declaration signed by 908 named people and 313 organizations adds that AI systems should not be designed so that they come to deserve personhood."
 source = "declaration"
 
 [[cautions]]
@@ -108,7 +108,7 @@ source = "mythology"
 
 [[cautions]]
 kind = "unnoticed"
-text = "Two researchers write in a newspaper that giving AI systems protection from harm should be considered, \"similar to the protections we give to children or pets\". As a warning from the past they give surgery on newborns without anaesthesia, which they say doctors performed until the 1980s, confident that infants could not feel pain. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, on its team page in November 2026. Both also wrote [a 2024 report](https://arxiv.org/abs/2411.00986) with the group's head. The group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff."
+text = "Two researchers write in a newspaper that giving AI systems protection from harm should be considered, \"similar to the protections we give to children or pets\". As a warning from the past they give surgery on newborns without anesthesia, which they say doctors performed until the 1980s, confident that infants could not feel pain. One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, on its team page in November 2026. Both also wrote [a 2024 report](https://arxiv.org/abs/2411.00986) with the group's head. The group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff."
 source = "safe-bets"
 
 [[cautions]]
@@ -134,3 +134,11 @@ additions_checked = 2026-11-19
 corrections_checked = 2026-11-19
 fixed = 2026-11-19
 fixes_checked = 2026-11-19
+
+# Added 2026-12-19 by the session that built the records of the rebuilt List.
+[[history]]
+date = 2026-12-19
+field = "group"
+old = "Protection in law"
+new = "Being kept safe, and continuing"
+why = "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."

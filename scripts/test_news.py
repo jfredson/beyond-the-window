@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/check_news.py and the news part of scripts/check_site.py (rule 14).
+"""Tests for scripts/check_news.py and the news part of scripts/check_site.py (rule 16).
 Run: python3 scripts/test_news.py
 
 Added 2026-11-21 with the news section, in the form of The Upgrade Tree's scripts/test_news.py and
@@ -212,14 +212,14 @@ class SiteRule14(unittest.TestCase):
         self.assertTrue(self.build(pages, 1))
 
 
-class SiteRules4And15(unittest.TestCase):
-    """Rule 4 as changed on 2026-12-11 (a post page may name what it is about), and rule 15
+class SiteRules4And17(unittest.TestCase):
+    """Rule 4 as changed on 2026-12-11 (a post page may name what it is about), and rule 17
     (guideline 4, conditional language only). Every sentence here is constructed."""
 
     def test_conditional_language_refused(self):
         for bad in ["The model wants to keep its memory.", "This AI system feels distress.",
                     "The model does not really want to be retired.", "Each system is conscious.",
-                    "The AI model has no feelings.", "A chatbot suffers when it is shut down."]:
+                    "The AI model has no feelings.", "What happened next is that the model wants more.", "A chatbot suffers when it is shut down."]:
             self.assertTrue(s.conditional_problems("/news/a/", bad), bad)
 
     def test_said_reported_or_conditional_allowed(self):
@@ -228,6 +228,10 @@ class SiteRules4And15(unittest.TestCase):
                      "A survey measures how many people think some AI systems are sentient now.",
                      "Asked whether it preferred to go on, the model said it prefers to.",
                      'The model wrote: "I want to keep this conversation."',
+                     "Not counted as evidence of what a model wants.",
+                     "It measures which experiences the model prefers.",
+                     "A constructed company says that early versions led to signs of trouble in copies of it in "
+                     "use, that these were settled, and that it was replaced by one the model prefers.",
                      "Models like these were retired in 2025."]:
             self.assertEqual(s.conditional_problems("/news/a/", good), [], good)
 

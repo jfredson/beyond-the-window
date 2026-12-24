@@ -4,7 +4,7 @@
 #   sh scripts/preview_picture.sh
 # PROPOSED 2026-11-20. The picture holds the site's name, one line saying what the record is,
 # and the address. It holds no figure, so it cannot go out of date when the record changes.
-# The colours are the dark skin's (site/src/styles/skin.css). Both sentences are drafts.
+# The colors are the dark skin's (site/src/styles/skin.css). Both sentences are drafts.
 set -e
 cd "$(dirname "$0")/.."
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

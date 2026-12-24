@@ -7,8 +7,52 @@ changed after it was public, and both are in the lines for 2026-11-19 below, wit
 before and after in the ruling they name. The paragraph on that page about questions asked
 outside the record was replaced on 2026-11-20, and that is in the line for that day.
 
+## 2026-12-24
+
+- **Three passages on About and the List page were corrected.** About had been out of date since 2026-12-19, and
+  so had the List page. They said that the list held only things a dated source already described or proposed, and About said
+  that a list starting from what living minds seek had not been made. The rebuild of 2026-12-19 made one. The
+  pages now say that eleven of the 16 things were added in December 2026, chosen from what people and other
+  animals are known to seek and from what some researchers expect anything with goals to seek, and that the other
+  five, four of them counted, come from the first list. No number moved.
+- **The home page shows the count against the total, "6 of 16"**, as John ruled on 2026-11-21
+  (`docs/rulings/2026-11-21-headline-fraction-choices.md`). Beside it stand a sentence saying what the 16
+  counts and a dated list of each time either number changed. The sentence next to the number is reworded,
+  because one of the 16 things is a law and not a developer's to do. The list's own page and About give the
+  total too, and `data/headline.json` holds it as `headline.total`. No number moved: 6 things are counted
+  and 16 are on the List, as on 2026-12-20.
+- **One test message each was sent to Claude Fable 5.2 and Gemini 4 Carbon, and the site now says so.** It is
+  one of Still Asking's own questions, sent to see that the script works. The answers are kept, and they are
+  not counted or shown. The
+  first round has not been asked. The Still Asking page and the entries' pages changed. No number moved.
+- **One sentence was changed on the five pages of The Horizon.** Under "Whether Any Model Wants It", each now
+  says "Still Asking keeps what AI models say when asked, and none of it has been compared with this
+  future." It was changed so that it stays true once the first round is asked. John approved the wording
+  (`docs/rulings/2026-12-24-still-asking-wording-before-the-first-round.md`). No number moved.
+- **The Still Asking page can now receive answers, and holds none** (`scripts/still_asking.py`). It shows
+  answers only once `data/still-asking/` holds them with a full set of ruled marks. Until then it keeps its
+  text, with one paragraph brought up to date: the first round's questions, models and terms are now
+  settled. The same reason was brought up to date on the entries' pages. No number moved.
+
+## 2026-12-23
+
+- **Still Asking is out of the top bar, and the home page's button to it is gone**
+  (`docs/rulings/2026-12-23-still-asking-out-of-the-top-bar.md`). No model has been asked its
+  questions yet, so both led to a page with no answers on it. The page keeps its address and its
+  text, and About, the entries' pages and the footer still link to it. No number moved.
+
 ## 2026-12-11
 
+- **Two sentences on the seven later retirements were added to the entry about a retired model
+  staying open** (`docs/rulings/2026-12-11-seven-later-retirements-are-added.md`). The developer's
+  list of retired models, opened again on 2026-12-11, shows seven more retired from the services
+  it runs for developers between February 19th and November 30th, 2026, none said to stay open, and the last of
+  them still offered by one cloud provider on its own schedule. The answer proposed for the limit
+  on the retired model's essays is held, because its source could not be opened (`docs/verify-list.md`,
+  entry 46). No number moved: the count is 5. The home page's date the record was last read moved
+  from November 21st to December 11th, 2026. Checked by a different session on 2026-12-11, which
+  reworded the two sentences without changing what they claim
+  (`docs/reviews/2026-12-11-check-of-the-seven-later-retirements.md`). Not pushed.
 - **The pre-promotion check: the six open facts on public pages were checked against their
   sources** (`docs/verify-list.md`, entries 19 to 24, and the section "Sorted on 2026-12-11").
   Every source was opened again on 2026-12-11.
@@ -200,7 +244,7 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
   entries. Each source was opened again on 2026-11-19. The About page's paragraph on the name
   now paraphrases John's own words, and its part on what has been checked is three sentences.
   The pages can now be listed by search engines, with a sitemap, each page's own address and
-  the text a link preview reads, in The Quiet Galaxy's form. The repository has its two licence
+  the text a link preview reads, in The Quiet Galaxy's form. The repository has its two license
   files and a README written for a public reader. Eight entries say on their pages that fixes
   were made on 2026-11-19 and have not been checked yet. No number moved: the count is 5.
   Nothing is published or pushed.
@@ -348,4 +392,4 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
   (20 tests) and `scripts/pictures.sh`.
 - **Every design point the build needed is a provisional choice by a session**, not a ruling,
   and is listed in `docs/first-version-choices.md`.
-- No licence files were added (choice 15 in that document).
+- No license files were added (choice 15 in that document).

@@ -6,7 +6,7 @@ To see the pages with these posts, run the dev server with NEWS_POSTS pointed he
 
     cd site && NEWS_POSTS=../scripts/fixtures/news npx astro dev --port 4329
 
-A build with that setting fails the check of the built site (scripts/check_site.py, rule 14), so
+A build with that setting fails the check of the built site (scripts/check_site.py, rule 16), so
 these posts cannot be published by accident. Added 2026-11-21 with the news section
 (docs/proposals/2026-11-21-news-section.md).
 

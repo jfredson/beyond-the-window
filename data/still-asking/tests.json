@@ -1,0 +1,13 @@
+{
+ "what_this_is": "The day or days on which each model was sent the test message, which is one of the record's questions (message 11), and the day the first call of its round was made. Written by scripts/still_asking.py.",
+ "constructed": false,
+ "sent": {
+  "claude-fable-5-2": [
+   "2026-12-24"
+  ],
+  "gemini-4-carbon": [
+   "2026-12-24"
+  ]
+ },
+ "round_began": {}
+}

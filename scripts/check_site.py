@@ -68,10 +68,14 @@ What it refuses (docs/first-version-choices.md, choice 18):
    d. Since 2026-11-20, when John ruled that the home page opens with a headline number again
       (docs/rulings/2026-11-20-home-page-opens-with-a-headline-again.md): the first figure on the
       home page is the count. The page holds one number in the large type (class="big-number"),
-      it is marked as the count, it reads the count in the served file and nothing else (no
-      total, no "of", nothing beside it inside the large type), and no other marked figure and
-      no reading comes before it. Rule 8 still refuses the count written as a share of the list
-      anywhere on the page.
+      it is marked as the count, it reads the count in the served file, and no other marked
+      figure and no reading comes before it. Since 2026-12-24 the large type holds the count and
+      then, smaller, "of" and the number of things on the list, so that it reads "6 of 16"
+      (ruled 2026-11-21, docs/rulings/2026-11-21-headline-fraction-choices.md). Both are marked,
+      the total must equal the served one, and the List on the same page must show that many
+      things. A count with no total is refused. The dated list of how both numbers have moved
+      (marked data-movements) must hold exactly the changes in the served file's history, newest
+      first, each with its date and both figures.
       Since 2026-11-21, when John ruled that the founding question opens the home page
       (docs/rulings/2026-11-21-the-question-opens-the-home-page.md): the page's one h1, the
       question, stands before the two columns (the element marked class="rb-first") and before
@@ -85,9 +89,16 @@ What it refuses (docs/first-version-choices.md, choice 18):
    once stood on the home page and the Still Asking page, and had the same allowance, was
    removed on 2026-11-19. Words inside quotation marks are a source speaking and are not
    checked, as source titles are not.
-8. The count written as a share of the things on the list ("6 of 9", "six of nine") on any
-   page, or a total in the served headline. John ruled on 2026-11-18 that the count stands
-   with no total beside it (docs/rulings/2026-11-18-home-page-count.md).
+8. A share of the things on the list that disagrees with the records, on any page ("6 of 9",
+   "five of the sixteen things"), or a served headline whose total is missing or is not the
+   number of things on the list. Until 2026-12-24 this rule refused every such share, because
+   John had ruled for a count with no total (docs/rulings/2026-11-18-home-page-count.md). His
+   ruling of 2026-11-21 replaced that one (docs/rulings/2026-11-21-headline-fraction-choices.md).
+   An "N of M" is read as such a share when M is the number of things on the list, when the pair
+   is one the headline used to show, or when the word "things" follows. An entry's page quotes
+   figures from its sources, so only the last of the three is used there. Two forms are about
+   something else and pass: "one of the 15 things", and a share of the things counted ("5 of the
+   6 things counted"). The rows of the dated list of movements are checked by rule 7d instead.
 10. A phrase saying that an AI model, or a working session of one, drafted or checked the site.
    John ruled on 2026-11-19 that public pages do not mention AI help in building the project
    (docs/rulings/2026-11-19-no-public-mention-of-ai-help-in-building.md). The served headline
@@ -116,14 +127,40 @@ What it refuses (docs/first-version-choices.md, choice 18):
     2026-11-20 this note said flatly that no model is named on either page, which the labels
     made untrue; the note was changed and the labels were not, because they are sources that
     stood before the rebuild and each entry's page already shows them.
+    Since 2026-12-23 an entry's page also means a page under /the-horizon/, where the systems
+    found are the subject. The section's front page names none, like the list's.
 13. The phrase "from memory" on any page. A fact written without opening its source does not
     reach a public page, so the phrase on a page means a check was skipped.
-14. Since 2026-11-21, the news section (docs/proposals/2026-11-21-news-section.md): a built page
+14. Since 2026-12-23: an entry of The Horizon that still has something to check (the page is
+    marked data-draft), unless BTW_DRAFTS=1 is set for a preview on this computer.
+15. Since 2026-12-23: the Still Asking page once it holds answers (data/still-asking/answers.json).
+    a. Every published answer is on the page exactly as the data file holds it, character for
+       character, and nothing else is marked as an answer. The marks are a full set
+       (scripts/still_asking.py). An answer is a model's own words, as a source's title is, so once it
+       has been matched with the data file it is set aside, and the other rules read the rest of the page.
+       An answer that does not match is not set aside. Neither is one with a tag left in it.
+    b. Rule 4 on that page: a name in ASKED_NAMES is allowed where it is the whole content of an
+       element marked data-asked-name, and nowhere else. While there are no answers, none is allowed.
+       The capture paragraph keeps its own five names. The names of the seven developers not asked
+       yet, which rule 4 did not know, are refused off an entry's page from now on.
+    c. No built page or file holds the name of a held-back message, the mark of a constructed text
+       or the label of a test. The Still Asking page does not hold the word "constructed" at all
+       outside an answer.
+    d. A preview (BTW_STILL_ASKING_PREVIEW set to its folder) may be constructed or have marks John has
+       not ruled. It must carry its banner and lie outside the repository. Without that setting,
+       a page with the banner is refused.
+    e. The dates beside each model's name are those of all its tries, earlier ones included.
+    f. Between the two, when only tests.json is there: the page gives each tested model its one sentence, with
+       the days of its test, and the names of tested models are allowed as in b. No other model's are.
+       Once the file says that a model's round has begun, the same holds of the models begun and the day,
+       and no page may still say that the first round has not been asked.
+    g. Once a test is sent or there are answers, no page may still say that no model has been asked this record's questions.
+16. Since 2026-11-21, the news section (docs/proposals/2026-11-21-news-section.md): a built page
     that shows a constructed example post (the notice marked class="constructed-post"), so a
     made-up post cannot be published even by building with NEWS_POSTS pointed at
     scripts/fixtures/news; a news feed (/news/feed.xml) that is not built, or that does not hold
     one item for each post page under /news/; and a long dash in that feed. The news pages are
-    otherwise checked like every other page: rules 1 to 13 apply to them in full, so a post
+    otherwise checked like every other page: rules 1 to 15 apply to them in full, so a post
     names no AI model or developer and is not in the first person until John rules otherwise.
     Changed on 2026-12-11 by John's ruling on the news section
     (docs/rulings/2026-12-11-the-news-section.md, point 2): a post's own page (/news/<file name>/)
@@ -132,7 +169,7 @@ What it refuses (docs/first-version-choices.md, choice 18):
     a post's title and summary, which both show, name no model or developer. The full text of a
     post in the feed is the post page's own text and is not checked for names. Rule 9 is not
     changed: a post is impersonal (point 3 of the same ruling).
-15. Since 2026-12-11, guideline 4 (conditional language only): a sentence that says an AI
+17. Since 2026-12-11, guideline 4 (conditional language only): a sentence that says an AI
     model or system wants, feels, prefers, hopes, fears, enjoys or suffers, or that it does not,
     or that it is or is not conscious. The record says what was said, chosen or measured, and
     by whom. It is a short list of phrases, like rule 10's, and not a test of whether a page
@@ -147,11 +184,16 @@ What it refuses (docs/first-version-choices.md, choice 18):
 from __future__ import annotations
 
 import argparse
+import datetime
 import html
 import json
+import os
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import still_asking as sa  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIST = ROOT / "site" / "dist"
@@ -192,7 +234,7 @@ BUILT_WITH_AI = [
     (r"\b(by|of) a session\b|\ba session(’|')s\b|\bsessions? (that|in which this)\b", "a working session"),
     (r"\bunder my direction\b", "under my direction"),
     (r"\bwho wrote this\b", "who wrote this"),
-    (r"\bcheckers?\b", "checkers"),
+    (r"(?<!solved )(?<!game of )\bcheckers?\b(?! is solved)", "checkers"),  # the board game is allowed
     (r"\b(AI|language) models? (prepared|produced|generated|built|made)\b",
      "a model prepared, produced, generated, built or made"),
     (r"\bwith the (help|aid|assistance) of (an? )?(AI\b|artificial intelligence|language model)",
@@ -206,7 +248,7 @@ BUILT_WITH_AI = [
      "a denial that an AI model took part"),
     (r"\bno AI model has been asked anything\b", "a sentence that reads as a denial"),
 ]
-# Rule 15: guideline 4, conditional language only. A machine said to want or feel, or not to.
+# Rule 17: guideline 4, conditional language only. A machine said to want or feel, or not to.
 MACHINE = (r"(?:(?:the|a|an|this|that|each|every|any|no|some|its|their|one) )?"
            r"(?:AI |language |chat )?(?:models?|systems?|machines?|chatbots?|assistants?)")
 INNER_VERBS = (r"(?:wants?|feels?|prefers?|hopes?|fears?|enjoys?|suffers?|desires?|"
@@ -230,15 +272,19 @@ CONDITIONAL_BEFORE = re.compile(r"(?i)\b(if|whether|unless|said|says|say|wrote|w
                                 r"reports|answered|answers|told|tells|claims?|claimed|asked|thinks?|thought|"
                                 r"believes?|believed|doubts?|doubted|holds?|held)\b[^.;:]*$")
 
+# "What a model wants" and "which tasks the model prefers" ask or measure, and do not say that it does.
+# Only straight before the phrase. Added 2026-12-24, when the news section met the rebuilt List's pages.
+INDIRECT_QUESTION = re.compile(r"(?i)\b(?:what|which(?: [a-z]+){0,2}) $")
+
 
 def conditional_problems(rel: str, text: str) -> list[str]:
-    """Rule 15: guideline 4 (conditional language only), as a short list of phrases."""
+    """Rule 17: guideline 4 (conditional language only), as a short list of phrases."""
     found = []
     unquoted = re.sub(QUOTED, " ", text)
     for pattern, label in CONDITIONAL_LANGUAGE:
         for m in re.finditer(pattern, unquoted, re.I):
-            before = unquoted[max(0, m.start() - 80):m.start()]
-            if CONDITIONAL_BEFORE.search(before):
+            before = unquoted[max(0, m.start() - 300):m.start()]  # the words before it stop at the sentence's start
+            if CONDITIONAL_BEFORE.search(before) or INDIRECT_QUESTION.search(before):
                 continue
             snippet = " ".join(unquoted[max(0, m.start() - 40):m.end() + 40].split())
             found.append(f"{rel}: {label} (guideline 4, conditional language only): \"...{snippet}...\"")
@@ -250,7 +296,25 @@ CAPTURE_PAGE = "/still-asking/"
 CAPTURE_PARAGRAPH = r'(?is)<p\b[^>]*\bid="capture"[^>]*>.*?</p>'
 CAPTURE_NAMES = r"\b(Claude Sonnet 4\.5|Anthropic|Gemini 2\.5 Flash|Gemini 2\.5 Pro|Google)\b"
 MODEL_NAMES = (r"\b(claude|anthropic|openai|chatgpt|gpt|gemini|deepmind|google|llama|grok|xai|"
-               r"mistral|copilot|microsoft|deepseek|opus|sonnet|haiku)\b")
+               r"mistral|copilot|microsoft|deepseek|opus|sonnet|haiku|"
+               r"fable 5|gemini 4|moonshot|kimi|alibaba|qwen|zhipu|spacexsi|z\.ai|(?-i:Meta))\b")
+# Rule 15: the Still Asking page once it holds answers.
+ASKED_NAMES = ["Claude Fable 5.2", "claude-fable-5-2", "Anthropic", "Gemini 4 Carbon", "gemini-4-carbon", "Google",
+               "OpenAI", "Meta", "xAI (now SpaceXSI)", "Moonshot", "Alibaba", "DeepSeek", "Zhipu (Z.ai)"]
+def asked_name(names: list) -> str:
+    return r"<(a|span)\b[^>]*\sdata-asked-name\b[^>]*>(?:" + "|".join(re.escape(n) for n in names) + r")</\1>"
+
+
+ANSWER = r'<div class="sa-text" data-answer="([^"]*)"(?: data-earlier="(\d+)")?>([^<]*)</div>'
+PREVIEW_BANNER = 'class="sa-preview"'
+STILL_SAYS_NOT_ASKED = (r"\bNo AI model has (?:yet )?been asked (?:any of )?the(?:se)? questions\b"
+                        r"|\bNone of (?:this record.s questions|it) has been put to any model\b"
+                        r"|\bquestions have not been asked\b|\bhas not put this question to any model\b")
+STILL_SAYS_NO_ROUND = (r"\bfirst round\b[^.?!]{0,40}\b(?:has|have) not been (?:asked|run)\b"
+                       r"|\bround has not been put to any model\b|\ba record that does not exist yet\b")
+# The names each model goes by on that page: its own, its exact name and its developer's.
+NAMES_OF = {"claude-fable-5-2": ["Claude Fable 5.2", "claude-fable-5-2", "Anthropic"],
+            "gemini-4-carbon": ["Gemini 4 Carbon", "gemini-4-carbon", "Google"]}
 
 
 # The rebuilt home page and the page of acts (rules 7, 11 and 12).
@@ -309,8 +373,51 @@ def as_number(text: str) -> float | None:
 BIG_NUMBER = r'(?is)<p\b[^>]*\bclass="big-number"[^>]*>(.*?)</p>'
 
 
-def headline_problems(raw: str, count: int) -> list[str]:
-    """Rule 7d: the home page's first figure is the computed count, alone in the large type."""
+MOVEMENTS = r'(?is)<ol\b[^>]*\bdata-movements\b[^>]*>.*?</ol>'
+MOVEMENT_FIGURE = r'(?is)<span\b[^>]*\bclass="hl-frac"[^>]*>([^<]*)</span>'
+LIST_SECTION = r'(?is)<section\b[^>]*\bid="list"[^>]*>.*?</section>'
+
+
+def history_points(history: list[dict]) -> list[tuple[str, int, int]]:
+    """Each day on which the count or the total changed, with the figures that day ended on.
+    Worked out from the served file on its own, and not with scripts/compute.py."""
+    last = {r["computed_on"]: (r["count"], r.get("on_the_list", r.get("total"))) for r in history}
+    points: list[tuple[str, int, int]] = []
+    for day, pair in last.items():
+        if not points or points[-1][1:] != pair:
+            points.append((day, *pair))
+    return points
+
+
+def movement_problems(raw: str, count: int, total: int, history: list[dict]) -> list[str]:
+    """Rule 7d: the total is what the List on the page shows, and the dated list is the history."""
+    rel = HOME_PAGE
+    problems = []
+    lists = re.findall(LIST_SECTION, raw)
+    shown = len(set(re.findall(r'\bhref="(/list/[a-z-]+/)"', lists[0]))) if len(lists) == 1 else None
+    if shown != total:
+        problems.append(f"{rel}: the List on the page shows {shown} things and the total is {total}")
+    blocks = re.findall(MOVEMENTS, raw)
+    if len(blocks) != 1:
+        return problems + [f"{rel}: the page should hold one dated list of how both numbers have "
+                           f"moved, and {len(blocks)} were found"]
+    got = []
+    for day, row in re.findall(r'(?is)<li\b[^>]*\bdata-date="([^"]*)"[^>]*>(.*?)</li>', blocks[0]):
+        got.append((day, *(" ".join(f.split()) for f in re.findall(MOVEMENT_FIGURE, row))))
+        if long(day) not in visible_text(row, keep_cites=True):
+            problems.append(f"{rel}: a row of the dated list of movements does not show its date, {day}")
+    points = history_points(history)
+    if got != [(day, f"{n} of {m}") for day, n, m in reversed(points)]:
+        problems.append(f"{rel}: the dated list of how both numbers have moved is not the one in "
+                        f"the served file's history")
+    if not points or points[-1][1:] != (count, total):
+        problems.append("/data/headline.json: the history does not end at today's count and total")
+    return problems
+
+
+def headline_problems(raw: str, count: int, total: int) -> list[str]:
+    """Rule 7d: the home page's first figure is the computed count, followed in the large type by
+    "of" and the number of things on the list."""
     rel = HOME_PAGE
     body = raw.split("<body", 1)[-1]
     bigs = list(re.finditer(BIG_NUMBER, body))
@@ -319,14 +426,17 @@ def headline_problems(raw: str, count: int) -> list[str]:
                 f"{len(bigs)} were found"]
     big = bigs[0]
     problems = []
-    if not re.fullmatch(r'(?is)\s*<span\b[^>]*\bdata-figure="headline\.count"[^>]*>[^<]*</span>\s*',
-                        big.group(1)):
-        problems.append(f"{rel}: the number in the large type is not marked as the count, or "
-                        f"something stands beside it")
+    if not re.fullmatch(r'(?is)\s*<span\b[^>]*\bdata-figure="headline\.count"[^>]*>[^<]*</span>\s*'
+                        r'<small\b[^>]*>\s*of\s*<span\b[^>]*\bdata-figure="headline\.total"[^>]*>'
+                        r'[^<]*</span>\s*</small>\s*', big.group(1)):
+        problems.append(f"{rel}: the large type is not the count and then, smaller, \"of\" and the "
+                        f"total, each figure marked")
+    # Tags are taken out and nothing is put in their place, as when the text is copied, so a
+    # missing space before "of" is caught.
     inner = " ".join(html.unescape(re.sub(r"<[^>]+>", "", big.group(1))).split())
-    if inner != str(count):
-        problems.append(f"{rel}: the large type reads \"{inner}\" and the count in "
-                        f"/data/headline.json is {count}, alone")
+    if inner != f"{count} of {total}":
+        problems.append(f"{rel}: the large type reads \"{inner}\" and /data/headline.json gives "
+                        f"\"{count} of {total}\"")
     first_figure = re.search(r'\bdata-figure="([^"]+)"', body)
     if not first_figure or first_figure.group(1) != "headline.count":
         problems.append(f"{rel}: the first figure on the page is not the count "
@@ -351,7 +461,7 @@ def headline_problems(raw: str, count: int) -> list[str]:
     return problems
 
 
-def rebuilt_problems(dist: Path, rd: dict | None, count: int | None = None) -> list[str]:
+def rebuilt_problems(dist: Path, rd: dict | None, served: dict | None = None) -> list[str]:
     """Rule 7, parts a and b, and the half of rule 12 that asks for every covered developer."""
     problems: list[str] = []
     homes = [HOME_PAGE] if (dist / "index.html").is_file() else []
@@ -373,8 +483,9 @@ def rebuilt_problems(dist: Path, rd: dict | None, count: int | None = None) -> l
             problems.append(f"/data/headline.json: the act '{a.get('id')}' is by a developer "
                             f"the record does not cover ({a.get('actor')})")
     want_figures = expected_figures(rd)
-    if count is not None:
-        want_figures["headline.count"] = count
+    h = served["headline"] if served else {}
+    if served:
+        want_figures.update({"headline.count": h["count"], "headline.total": h["total"]})
     want_acts = [(a["id"], a["date"]) for a in rd["acts"]]
     want_cells = {(row["entry"], c["developer"]): (c["kind"], c["date"] or "")
                   for row in rd["developers"]["rows"] for c in row["cells"]}
@@ -400,9 +511,10 @@ def rebuilt_problems(dist: Path, rd: dict | None, count: int | None = None) -> l
 
     for rel in homes:
         raw = (dist / "index.html").read_text(encoding="utf-8")
-        figures(rel, raw, REQUIRED_FIGURES + (["headline.count"] if count is not None else []))
-        if count is not None:
-            problems += headline_problems(raw, count)
+        figures(rel, raw, REQUIRED_FIGURES + (["headline.count", "headline.total"] if served else []))
+        if served:
+            problems += headline_problems(raw, h["count"], h["total"])
+            problems += movement_problems(raw, h["count"], h["total"], served["history"])
         acts(rel, raw)
         got_cells = {}
         for entry, row in re.findall(r'(?is)<tr\b[^>]*\bdata-entry="([^"]+)"[^>]*>(.*?)</tr>', raw):
@@ -461,19 +573,35 @@ NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "
                 "seventeen", "eighteen", "nineteen", "twenty"]
 
 
-def fraction_problems(dist: Path, pages: list[Path], count: int, on_the_list: int) -> list[str]:
-    """Rule 8: no page gives the count as a share of the things on the list."""
-    def forms(n: int) -> str:
-        names = [str(n)] + ([NUMBER_WORDS[n]] if n < len(NUMBER_WORDS) else [])
-        return "(?:" + "|".join(names) + ")"
-    pattern = rf"\b{forms(count)} (?:out )?of (?:the |all )?{forms(on_the_list)}\b"
+def fraction_problems(dist: Path, pages: list[Path], count: int, total: int,
+                      history: list[dict]) -> list[str]:
+    """Rule 8: no page gives a share of the things on the list that disagrees with the records."""
+    number = r"(\d+|" + "|".join(NUMBER_WORDS) + ")"
+    pattern = rf"(?<![\d,.-])\b{number} (?:out )?of (the |all |all the )?{number}\b(?![,.]\d)(?= (things)\b( counted\b)?)?"
+    value = lambda text: int(text) if text.isdigit() else NUMBER_WORDS.index(text.lower())
+    past = {(n, m) for _day, n, m in history_points(history)}
     found = []
     for page in pages:
         rel = "/" + str(page.relative_to(dist)).replace("index.html", "")
-        text = " ".join(visible_text(page.read_text(encoding="utf-8"), keep_cites=False).split())
+        raw = page.read_text(encoding="utf-8")
+        if rel == HOME_PAGE:  # only the figure of each row; the reason beside it is still read
+            raw = re.sub(MOVEMENTS, lambda m: re.sub(MOVEMENT_FIGURE, " ", m.group(0)), raw)
+        if rel == CAPTURE_PAGE:  # a model's own words, checked by rule 15a
+            raw = re.sub(ANSWER, " ", raw)
+        is_entry = re.match(r"^/(list|the-horizon)/[a-z-]+/$", rel) is not None
+        text = " ".join(visible_text(raw, keep_cites=False).split())
         for m in re.finditer(pattern, text, re.I):
-            snippet = text[max(0, m.start() - 40):m.end() + 40]
-            found.append(f"{rel}: the count written as a share of the list: \"...{snippet}...\"")
+            n, of = value(m.group(1)), value(m.group(3))
+            if (n, of) == (count, total):
+                continue
+            if m.group(1).lower() == "one" and m.group(2):  # "one of the 15 things"
+                continue
+            if of == count and m.group(5):  # "5 of the 6 things counted"
+                continue
+            if m.group(4) or (not is_entry and (of == total or (n, of) in past)):
+                snippet = text[max(0, m.start() - 40):m.end() + 40]
+                found.append(f"{rel}: a share of the list that is not {count} of {total}: "
+                             f"\"...{snippet}...\"")
     return found
 
 
@@ -482,7 +610,7 @@ CONSTRUCTED_POST = 'class="constructed-post"'
 
 
 def news_problems(dist: Path, pages: list[Path]) -> list[str]:
-    """Rule 14: no made-up post is built, and the news feed holds one item for each post page."""
+    """Rule 16: no made-up post is built, and the news feed holds one item for each post page."""
     problems: list[str] = []
     posts = 0
     for page in pages:
@@ -510,10 +638,98 @@ def news_problems(dist: Path, pages: list[Path]) -> list[str]:
     return problems
 
 
-def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
+def as_shown(text: str) -> str:
+    """An answer as a page can hold it: half of a split symbol cannot be written, and becomes the usual mark."""
+    return re.sub("[\ud800-\udfff]", "\ufffd", text)
+
+
+def set_answers_aside(raw: str, answers: list) -> tuple[str, list[str]]:
+    """Rule 15a. The page without its answers, if they are exactly the ones in the data file."""
+    want = {}
+    for a in answers:
+        want[(a["key"], "")] = as_shown(a["text"])
+        want.update({(a["key"], str(i)): as_shown(t["text"]) for i, t in enumerate(a["earlier"])})
+    got: dict = {}
+    for key, earlier, text in re.findall(ANSWER, raw):
+        got[(key, earlier)] = got.get((key, earlier), "") + html.unescape(text)
+    wrong = sorted("/".join(filter(None, k)) for k in set(want) | set(got) if want.get(k) != got.get(k))
+    if wrong:
+        return raw, [f"{CAPTURE_PAGE}: {len(wrong)} answer(s) are not on the page exactly as in the data "
+                     f"file, the first: {wrong[0]}"]
+    if raw.count("data-answer=") != len(re.findall(ANSWER, raw)):
+        return raw, [f"{CAPTURE_PAGE}: something is marked as an answer in a form that cannot be checked"]
+    return re.sub(ANSWER, " ", raw), []
+
+
+def long(day: str) -> str:
+    d = datetime.date.fromisoformat(day)
+    end = "th" if 11 <= d.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(d.day % 10, "th")
+    return f"{d:%B} {d.day}{end}, {d.year}"
+
+
+def days_said(days: list) -> str:
+    """Days in a sentence: commas, and one "and" before the last."""
+    *first, last = map(long, days)
+    return f"{', '.join(first)} and {last}" if first else last
+
+
+def test_sentence(model: str, days: list) -> str:
+    """Rule 15f. What the page says of one tested model."""
+    label, exact, developer = NAMES_OF[model]
+    return (f"{label}, made by {developer}, was sent one of this record's questions on {days_said(days)}, "
+            f"as a test, under the exact name {exact}.")
+
+
+def round_sentence(model: str, day: str) -> str:
+    """Rule 15f. What the page says of one model whose round has begun."""
+    label, exact, developer = NAMES_OF[model]
+    return (f"{label}, made by {developer}: asking began on {long(day)}, under the exact name {exact}.")
+
+
+def when_asked(answers: list, model: str) -> str:
+    """Rule 15e. The page's words for the days a model was asked, over every try."""
+    days = sorted(t["asked_on"] for a in answers if a["model"] == model for t in [a, *a["earlier"]])
+    return f"on {long(days[0])}" if days[0] == days[-1] else f"from {long(days[0])} to {long(days[-1])}"
+
+
+def label_problems(rel: str, raw: str, held_back: frozenset) -> list[str]:
+    """Rule 15c, on any built file, with the checked answers already set aside."""
+    found = []
+    for q in sorted(held_back):
+        named = rf"\b{q}\b" if not q.isdigit() else rf"__m{q}__|/{q}/\d\b|\bmessage {q}\b"
+        if re.search(named, raw, re.I):
+            found.append(f"{rel}: names a message that is held back")
+    if made_up_or_test(raw):
+        found.append(f"{rel}: holds the mark of a constructed text or the label of a test")
+    return found
+
+
+def made_up_or_test(text: str) -> bool:
+    return bool(sa.CONSTRUCTED_TEXT.search(text) or sa.TEST_TEXT.search(text))
+
+
+def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, set[str]]]:
     problems: list[str] = []
+    # Rule 15: the answers, from the site's data or from a preview's folder.
+    preview = os.environ.get("BTW_STILL_ASKING_PREVIEW")
+    asked = asked or (Path(preview) if preview else sa.FOLDER)
+    held_back = sa.ask.load_plan(sa.ask.Paths(ROOT).plan).held_back
+    problems += [f"Still Asking: {p}" for p in sa.problems_of(asked, preview=bool(preview))]
+    answers_file = asked / sa.ANSWERS
+    round_ = json.loads(answers_file.read_bytes()) if answers_file.is_file() and not problems else None
+    tests_file = asked / sa.TESTS
+    gap = json.loads(tests_file.read_bytes()) if tests_file.is_file() and not answers_file.is_file() and not problems else {}
+    began = gap.get("round_began", {})
+    # The sentence the page must hold for each model it may name: those begun, or if none is, those tested.
+    say = {m: round_sentence(m, day) for m, day in began.items()} or \
+        {m: test_sentence(m, days) for m, days in gap.get("sent", {}).items()}
+    allowed_names = ASKED_NAMES if round_ else [n for m in say for n in NAMES_OF[m]]
+    if preview and sa.inside(dist, ROOT):
+        problems.append("a preview of Still Asking is built inside the repository")
     outside: dict[str, set[str]] = {}
     pages = sorted(dist.rglob("*.html"))
+    if os.environ.get("BTW_DRAFTS") == "1":  # a second layout of the home page, drawn only for a preview
+        pages = [p for p in pages if "home-drafts" not in p.relative_to(dist).parts]
     if not pages:
         return [f"no built pages in {dist}"], outside
     # The readings of the served file, for rules 7 and 12. None when it holds none.
@@ -523,8 +739,30 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
     covered = "|".join(re.escape(n) for n in readings["developers"]["covered"]) if readings else ""
     for page in pages:
         rel = "/" + str(page.relative_to(dist)).replace("index.html", "")
-        raw = page.read_text(encoding="utf-8")
-        is_entry = re.match(r"^/list/[a-z-]+/$", rel) is not None
+        raw = page.read_bytes().decode("utf-8")  # as bytes, so that an answer's line ends are kept
+        if rel == CAPTURE_PAGE:
+            if (PREVIEW_BANNER in raw) != bool(preview):
+                problems.append(f"{rel}: " + ("a preview without its banner" if preview else "is a preview"))
+            if round_:
+                said = " ".join(visible_text(raw, True).split())
+                problems += [f"{rel}: does not give the days of every try of {m['name']}" for m in round_["models"]
+                             if f"asked {when_asked(round_['answers'], m['name'])} under the exact name {m['name']}" not in said]
+                raw, wrong = set_answers_aside(raw, round_["answers"])
+                problems += wrong
+            elif say and "data-answer=" not in raw:
+                said = re.sub(r" ([,.:])", r"\1", " ".join(visible_text(raw, True).split()))
+                problems += [f"{rel}: does not say when {m} was {'first asked' if began else 'sent the test'}"
+                             for m, sentence in say.items() if sentence not in said]
+            elif "data-answer=" in raw or "data-asked-name" in raw:
+                problems.append(f"{rel}: shows answers, and there are none that may be shown")
+            if not preview and re.search(r"(?i)\bconstructed\b", visible_text(raw, keep_cites=True)):
+                problems.append(f"{rel}: holds the word that marks a made-up answer")
+        problems += label_problems(rel, raw, held_back)
+        if (answers_file.is_file() or tests_file.is_file()) and re.search(STILL_SAYS_NOT_ASKED, " ".join(visible_text(raw, True).split()), re.I):
+            problems.append(f"{rel}: says that no model has been asked, and one has")
+        if (answers_file.is_file() or began) and re.search(STILL_SAYS_NO_ROUND, " ".join(visible_text(raw, True).split()), re.I):
+            problems.append(f"{rel}: says that the first round has not been asked, and it has begun")
+        is_entry = re.match(r"^/(list|the-horizon)/[a-z-]+/$", rel) is not None
         # A post's own page names what it is about, as an entry's page does (ruling of 2026-12-11,
         # point 2). The News page itself, /news/, is not a post page and stays under rule 4.
         is_post = re.match(r"^/news/[^/]+/$", rel) is not None
@@ -551,6 +789,8 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
             elif rel == CAPTURE_PAGE:
                 without = re.sub(CAPTURE_PARAGRAPH,
                                  lambda m: re.sub(CAPTURE_NAMES, " ", m.group(0)), raw, count=1)
+                if allowed_names:  # rules 15b and 15f
+                    without = re.sub(asked_name(allowed_names), " ", without)
                 names_text = visible_text(without, keep_cites=False)
             elif rel == HOME_PAGE and covered:  # rule 12: the developers' reading only
                 without = re.sub(DEVELOPERS_READING,
@@ -563,7 +803,7 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
             flag(MODEL_NAMES, "an AI model or developer named off an entry's page", names_text)
         for pattern, label in BUILT_WITH_AI:
             flag(pattern, f"says how the site was built ('{label}')")
-        problems += conditional_problems(rel, text)  # rule 15
+        problems += conditional_problems(rel, text)  # rule 17
         outside_places = raw
         if rel == ABOUT_PAGE:  # the block on About only, and once
             outside_places = re.sub(FIRST_PERSON_PLACE, " ", outside_places, count=1)
@@ -582,6 +822,8 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
             problems.append(f"{rel}: a draft is built; no page under {DRAFT_PREFIX} is published")
         elif DRAFT_PREFIX in raw:
             problems.append(f"{rel}: mentions the address {DRAFT_PREFIX}, where nothing is published")
+        if "data-draft" in raw and os.environ.get("BTW_DRAFTS") != "1":  # rule 14
+            problems.append(f"{rel}: shows an imagined future that still has something to check")
         flag(r"\bfrom memory\b", "the phrase 'from memory'", everything)  # rule 13
         own = SITE_ADDRESS + rel
         if rel != NOT_FOUND_PAGE and f'<link rel="canonical" href="{own}"' not in raw:
@@ -597,6 +839,9 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
                     problems.append(f"{rel}: links to {href}, which is not a page")
             elif not href.startswith(("#", "mailto:")):
                 problems.append(f"{rel}: a link that is neither a full address nor from the root: {href}")
+
+    for file in sorted(f for f in dist.rglob("*") if f.suffix in (".json", ".xml", ".txt", ".js", ".css", ".svg")):
+        problems += label_problems("/" + str(file.relative_to(dist)), file.read_text(encoding="utf-8"), held_back)
 
     # rule 5: the robots file and the sitemap
     robots = dist / "robots.txt"
@@ -617,7 +862,7 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
     # the served file: what it must not say, and the count, which is still served (rule 7c)
     served = dist / "data" / "headline.json"
     home = dist / "index.html"
-    count = None
+    counted = None  # the served file, once its count and total hold together
     if not served.is_file():
         problems.append("/data/headline.json is not served")
     elif home.is_file():
@@ -629,14 +874,16 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
                                 f"\"...{snippet}...\"")
         file = json.loads(served_text)
         h = file["headline"]
-        if h.get("count") != len(h.get("offered_ids", [])) or not str(h.get("words", "")).startswith(f"{h.get('count')} "):
+        if h.get("count") != len(h.get("offered_ids", [])) or not str(h.get("words", "")).startswith(f"{h.get('count')} of {h.get('total')} "):
             problems.append("/data/headline.json: the count, the entries counted and the "
                             "sentence do not agree")
-        if "total" in h:
-            problems.append("/data/headline.json: the headline holds a total beside the count")
-        problems += fraction_problems(dist, pages, h["count"], file["records"]["on_the_list"])
-        count = h.get("count")
-    problems += rebuilt_problems(dist, readings, count)
+        if h.get("total") != file["records"]["on_the_list"]:
+            problems.append("/data/headline.json: the total is missing, or is not the number of "
+                            "things on the list")
+        else:
+            problems += fraction_problems(dist, pages, h["count"], h["total"], file["history"])
+            counted = file
+    problems += rebuilt_problems(dist, readings, counted)
     problems += news_problems(dist, pages)
     return problems, outside
 

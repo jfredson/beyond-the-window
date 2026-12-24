@@ -37,7 +37,7 @@ that month or year.
 One rule of this site's own: a post marked `constructed: true` (a made-up example, used to draw the
 pages before any real post exists) is refused in site/src/content/news, the folder the site
 publishes from. It is allowed anywhere else, such as scripts/fixtures/news. The check of the built
-site (scripts/check_site.py, rule 14) refuses a built page that shows one, so a made-up post cannot
+site (scripts/check_site.py, rule 16) refuses a built page that shows one, so a made-up post cannot
 be published by building with NEWS_POSTS pointed at the fixtures either.
 
 Two refusals ruled by John on 2026-12-11 (docs/rulings/2026-12-11-the-news-section.md, point 6,

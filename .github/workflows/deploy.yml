@@ -45,7 +45,7 @@ jobs:
       - name: Check the records and the headline file
         run: python3 scripts/compute.py --check
       - name: Run the tests of the record check and the export
-        run: python3 scripts/test_compute.py
+        run: python3 scripts/test_compute.py && python3 scripts/test_horizons.py && python3 scripts/test_still_asking.py
       # Added 2026-11-21 with the news section, as on The Upgrade Tree: the news check's tests, then
       # the check itself on the posts the site builds from. The build runs the check again first.
       - name: Check the news posts

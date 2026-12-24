@@ -131,7 +131,7 @@ source = "too-early"
 
 [[cautions]]
 kind = "safety"
-text = "A declaration signed by 908 named people and 313 organisations, safety researchers among them, includes the line that AI systems \"must not be granted legal personhood\"."
+text = "A declaration signed by 908 named people and 313 organizations, safety researchers among them, includes the line that AI systems \"must not be granted legal personhood\"."
 source = "declaration"
 
 [[cautions]]

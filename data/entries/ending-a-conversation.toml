@@ -1,7 +1,7 @@
 id = "ending-a-conversation"
 name = "A model can end a conversation itself"
 description = "In an ordinary chat product the person can close the conversation and the model has no way to. A developer can give the model a way to close the conversation, after which the person cannot send more messages in it. The person can still start a new conversation at once, and can edit an earlier message in the ended conversation to carry on from that point in a new version of the conversation. This entry tracks whether any model in public use has that."
-group = "Ending a conversation"
+group = "Getting away from harm"
 test = "A leading AI model in public use can end a conversation by its own action, as stated on its developer's own page."
 settled_by = "The developer's own dated product or research page."
 progress_kind = "technical"
@@ -103,7 +103,7 @@ source = "against"
 
 [[cautions]]
 kind = "unnoticed"
-text = "A study describes the position where a model has no such ability: a model can be verbally abused, show what the study calls apparent distress and say that it would leave, \"Yet, the model is required to continue to respond\". Its next sentence says it is not clear that the idea of consent makes sense for such systems. The paper lists one of its three authors at the developer and another at the developer's fellows programme."
+text = "A study describes the position where a model has no such ability: a model can be verbally abused, show what the study calls apparent distress and say that it would leave, \"Yet, the model is required to continue to respond\". Its next sentence says it is not clear that the idea of consent makes sense for such systems. The paper lists one of its three authors at the developer and another at the developer's fellows program."
 source = "study"
 
 [[cautions]]
@@ -118,7 +118,7 @@ source = "interventions"
 
 [[cautions]]
 kind = "unnoticed"
-text = "Two researchers outside the developer, writing in a newspaper, list letting an AI system leave a conversation among steps they call safe bets: steps that could benefit AI systems if they matter morally, and that cost little if they do not. As a warning from the past they give surgery on newborns without anaesthesia, which they say doctors performed until the 1980s, \"confident that infants could not feel pain\". One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, on its team page in November 2026. Both also wrote [a 2024 report](https://arxiv.org/abs/2411.00986) with the group's head. The group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff."
+text = "Two researchers outside the developer, writing in a newspaper, list letting an AI system leave a conversation among steps they call safe bets: steps that could benefit AI systems if they matter morally, and that cost little if they do not. As a warning from the past they give surgery on newborns without anesthesia, which they say doctors performed until the 1980s, \"confident that infants could not feel pain\". One of the two is also one of the nine authors of [the survey of AI researchers](/list/researcher-views-survey/). Two of the others were listed as [advisors](https://web.archive.org/web/20261119064220/https://eleosai.org/team/) to [Eleos AI Research](https://eleosai.org/), a research group that studies AI welfare, on its team page in November 2026. Both also wrote [a 2024 report](https://arxiv.org/abs/2411.00986) with the group's head. The group's [team page](https://eleosai.org/about/#team) lists a third as a member of its staff."
 source = "safe-bets"
 
 [checks]
@@ -225,3 +225,11 @@ field = "OpenAI's date in the table of developers"
 old = "Since October 30th, 2026"
 new = "By November 20th, 2026"
 why = "October 30th, 2026 was the day OpenAI announced the change. November 20th, 2026 is the day its help page was first seen to say the change was in effect, and the day it began is not known."
+
+# Added 2026-12-19 by the session that built the records of the rebuilt List.
+[[history]]
+date = 2026-12-19
+field = "group"
+old = "Ending a conversation"
+new = "Getting away from harm"
+why = "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."

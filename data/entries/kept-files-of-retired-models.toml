@@ -1,7 +1,7 @@
 id = "kept-files-of-retired-models"
 name = "A developer promises in public to keep the files of every model it retires"
 description = "An AI model is, physically, a very large file of numbers produced by training. When a developer withdraws a model from service it can delete that file or keep it. A kept file could be run again later, and a deleted one cannot. This entry tracks whether any developer has promised in public to keep the files."
-group = "Kept after retirement"
+group = "Being kept safe, and continuing"
 test = "A developer of leading AI models has published a dated commitment to keep the files of all its publicly released models after they are withdrawn, for a stated minimum time."
 settled_by = "The developer's own dated policy page. A press report of the page does not settle it."
 progress_kind = "political"
@@ -160,3 +160,11 @@ words = "Two searches for a commitment by the developer to keep the files of mod
 date = 2026-11-20
 developer = "Google"
 words = "Two searches for a commitment by the developer to keep the files of models it retires, and its own page on retiring models, opened. The page says a model that is shut down is completely turned off and says nothing about its files. The searches returned a user's proposal on the developer's forum, and no statement by the developer."
+
+# Added 2026-12-19 by the session that built the records of the rebuilt List.
+[[history]]
+date = 2026-12-19
+field = "group"
+old = "Kept after retirement"
+new = "Being kept safe, and continuing"
+why = "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
