@@ -10,6 +10,7 @@ developer does.
 from __future__ import annotations
 
 import sys
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -85,6 +86,13 @@ class NewsCheck(unittest.TestCase):
     def test_file_name_and_date(self):
         self.assertTrue(self.run_check({"a-post.md": post()}))
         self.assertTrue(self.run_check({"2026-11-13-a-post.md": post()}))
+
+    def test_title_and_summary_name_no_developer(self):
+        good = post()
+        for field in ("title", "summary"):
+            bad = re.sub(rf"(?m)^{field}: .*$", f'{field}: "Anthropic did a thing"', good)
+            self.assertNotEqual(bad, good)
+            self.assertTrue(any(f"the {field} names" in p for p in self.run_check({"2026-11-12-a.md": bad})), field)
 
     def test_kind_outside_the_six(self):
         self.assertTrue(self.run_check({"2026-11-12-a-post.md": post(kind="rung-reached")}))

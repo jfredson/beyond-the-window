@@ -71,6 +71,9 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_site import MODEL_NAMES  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISHED = ROOT / "site" / "src" / "content" / "news"
 ENTRIES = ROOT / "data" / "entries"
@@ -287,6 +290,12 @@ def check(posts_dir: Path, window: dict, pictures_dir: Path | None = None,
         for field in ("title", "date", "kind", "summary"):
             if not fm.get(field):
                 problems.append(f"{name}: frontmatter has no {field}")
+        # The ruling of 2026-12-11, point 2: the News page and the feed show titles and summaries, so
+        # neither may name a developer or a model. Caught here, before a held post is put to John.
+        for field in ("title", "summary"):
+            named = re.search(MODEL_NAMES, str(fm.get(field) or ""), re.I)
+            if named:
+                problems.append(f"{name}: the {field} names an AI model or developer ({named.group(0)}); only the post itself may")
         if fm.get("date") and fm["date"] != m.group(1):
             problems.append(f"{name}: the frontmatter date {fm['date']} differs from the file name's {m.group(1)}")
         if fm.get("constructed") is True and published:
