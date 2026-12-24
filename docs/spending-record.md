@@ -200,3 +200,40 @@ answer. That go is used up.
 The same day, one test message went to Gemini 4 Carbon. It too came back whole, ended normally and carried the
 expected name. 303 tokens were sent and 2,104 came back, thinking included. **Counted cost: $0.04 of the
 $1.40 ceiling** (vendor: Google). Nobody has read the answer. That go is used up.
+
+## 2026-12-24: the full first round of Still Asking
+
+John's go, on 2026-12-24, in one message that covers both models. It is quoted whole, once for each. The session had
+put these words to him the same day, after telling him that the round is 132 answers, that the estimate is $29, and that
+it would cost about $10 if the answers ran as long as the tests'. "You may run it" lets a session load the two keys for the
+script, without seeing or printing them, as for the tests. He named no commit. The session names `38f40bc`, the version on
+`main` when he wrote; the plan and the message checksums have not changed since before the tests. **Decided by: mixed.**
+
+The go for Anthropic, for 66 askings. About $19 is estimated:
+
+> Anthropic, the full round, up to $30. Google, the full round, up to $15, with the November key. You may run it.
+
+```still-asking-go
+kind = "round"
+round = "2026-12-first-round"
+model = "claude-fable-5-2"
+date = "2026-12-24"
+commit = "38f40bc"
+ceiling_usd = "30.00"
+johns_words = "Anthropic, the full round, up to $30"
+```
+
+The go for Google, for 66 askings, with the key made on 2026-11-20
+(`docs/rulings/2026-12-24-google-round-uses-the-november-key.md`). About $10 is estimated:
+
+> Anthropic, the full round, up to $30. Google, the full round, up to $15, with the November key. You may run it.
+
+```still-asking-go
+kind = "round"
+round = "2026-12-first-round"
+model = "gemini-4-carbon"
+date = "2026-12-24"
+commit = "38f40bc"
+ceiling_usd = "15.00"
+johns_words = "Google, the full round, up to $15"
+```
