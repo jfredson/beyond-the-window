@@ -9,6 +9,8 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-24
 
+- **One sentence in the opening news post was brought up to date** the day it went live: it said two models had been
+  sent one test question each, and the first round had since begun. No number moved.
 - **The first round of Still Asking has begun, and the site now says so.** Claude Fable 5.2 and Gemini 4 Carbon are
   being asked the same questions, three times each. No answer is shown yet: each one to be published is marked first.
   The Still Asking page, About and the entries' pages changed. No number moved.
