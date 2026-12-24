@@ -414,7 +414,7 @@ class BuiltPage(Asked):
         clean = {k: v for k, v in os.environ.items() if not k.startswith("BTW_")}
         with mock.patch.dict(os.environ, {**clean, **env}, clear=True):
             return "\n".join(p for p in site.check(dist, out)[0]
-                             if not any(w in p for w in ("own address", "robots.txt", "sitemap", "headline.json", "links to")))
+                             if not any(w in p for w in ("own address", "robots.txt", "sitemap", "headline.json", "links to", "the news feed is not built")))
 
     def test_a_page_with_every_answer_as_given_passes(self):
         value, out, _ = self.marked()
