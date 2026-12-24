@@ -9,6 +9,9 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-24
 
+- **The first round of Still Asking has begun, and the site now says so.** Claude Fable 5.2 and Gemini 4 Carbon are
+  being asked the same questions, three times each. No answer is shown yet: each one to be published is marked first.
+  The Still Asking page, About and the entries' pages changed. No number moved.
 - **A News section, with its opening post, a weekly sweep and a place for held posts.** It goes live only when John
   approves the opening post (`docs/rulings/2026-12-11-the-news-section.md`). `docs/weekly-sweep.md` is the
   weekly search for stories; it changes no record. No number moved.
