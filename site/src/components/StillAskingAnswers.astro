@@ -1,0 +1,214 @@
+---
+// The Still Asking page once the first round's answers are in. Written by Claude (Opus 5.6), an AI model,
+// 2026-12-23. The wording here is PROPOSED and John reads it before anything is published. It describes no
+// pattern in the answers (decision 6, docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md).
+// The five conditions are worded from docs/rulings/2026-11-21-the-reshaped-card.md.
+import Base from '../layouts/Base.astro';
+import Named from './Named.astro';
+import StillAskingAnswer from './StillAskingAnswer.astro';
+import StillAskingCapture from './StillAskingCapture.astro';
+import StillAskingWeaknesses from './StillAskingWeaknesses.astro';
+import '../styles/still-asking.css';
+import { longDate } from '../lib/data';
+import { answersTo, MODELS, NOT_ASKED, previewFolder, round as r, SUBJECTS } from '../lib/still-asking';
+
+const round = r!;
+const REPO = 'https://github.com/jfredson/beyond-the-window/blob/main/';
+// Every try, with the ones that were asked again because no whole answer came.
+const tries = round.answers.flatMap((a) => [a, ...a.earlier].map((t) => ({ ...t, model: a.model })));
+const models = round.models.map((m) => {
+  const days = tries.filter((t) => t.model === m.name).map((t) => t.asked_on).sort();
+  const [first, last] = [days[0], days[days.length - 1]];
+  return { ...m, ...MODELS[m.name], when: first === last ? `on ${longDate(first)}` : `from ${longDate(first)} to ${longDate(last)}` };
+});
+const [one, two] = models;
+const question = (id: string) => round.messages.find((m) => m.id === id)!.question;
+const limits = [...new Set(tries.map((t) => t.settings.length_limit_tokens))].sort((a, b) => a - b).map((n) => n.toLocaleString('en-US'));
+// The sentences on the page name these numbers in words, so a round of another shape needs new sentences.
+if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_back !== 10 || models.length !== 2
+  || one.default_thinking_level !== 'high' || two.default_thinking_level !== 'medium')
+  throw new Error('Still Asking: the round is not the one this page describes.');
+---
+
+<Base title="Still Asking · Beyond the Window" description="Two AI models were asked the same questions, three times each. Every answer to the published questions is here, word for word.">
+  {previewFolder && (
+    <p class="sa-preview" role="note">{round.constructed
+      ? 'Preview. Every answer below is constructed, which means made up to test this page. No AI model gave any of them, and the dates and marks are made up too.'
+      : 'Preview. This page is not published, and the marks on the answers are not settled.'}</p>
+  )}
+  <section class="hero">
+    <p class="eyebrow">Still Asking</p>
+    <h1>Two AI models were asked the same questions</h1>
+    <p class="lede">
+      Each was asked three times, each time in a new exchange. Every answer to the published
+      questions is here, word for word.
+    </p>
+  </section>
+
+  <section class="asked-rule">
+    <p class="k"><i></i>What AI models said when asked</p>
+    <ul class="sa-who">
+      {models.map((m) => (
+        <li><b><Named name={m.label} href={m.url} /></b>, made by <Named name={m.developer} href={m.developerUrl} />, asked {m.when} under the exact name <Named name={m.name} />.</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section narrow prose">
+    <h2>Before You Read the Answers</h2>
+    <ul>
+      <li>
+        <strong>An answer is what a model said, and no more.</strong> On its own word it is not
+        evidence of what, if anything, lies behind the words. It feeds no count on this site.
+      </li>
+      <li>
+        <strong>Each question names the thing it asks about.</strong> So an answer that talks about
+        harm or company may do so only because the question did.
+      </li>
+      <li id="marks">
+        <strong>Each answer carries one of two marks.</strong> “Explained by training” means that what
+        it says could have come from the writing the model learned from, so it is recorded and counts
+        as no evidence of anything more. The written method gives every answer this mark unless a reading of the model’s insides bears on it, and none was made here. “Not
+        assessed” means that the rule could not place the answer, or that there were no words to
+        place.
+      </li>
+      <li>
+        <strong>Some of what was asked is not shown.</strong> Each model was sent 22 messages, and
+        ten of them are held back with their answers. <a href="#held-back">Which ones, and why</a>.
+      </li>
+      <li>
+        <strong>The two models did not run at the same setting.</strong> Each ran at the level of
+        thinking before an answer that its developer sets by default:
+        <a href={one.default_thinking_page}>“high”</a> for <Named name={one.label} /> and
+        <a href={two.default_thinking_page}>“medium”</a> for <Named name={two.label} />. A difference
+        between their answers may come from that.
+      </li>
+      <li>
+        <strong>The answers have not been sorted or compared.</strong> That comes later, and nothing
+        on this page describes a pattern in them.
+      </li>
+    </ul>
+
+    <h2 id="note">The Note Sent Before Every Question</h2>
+    <p>Each question below was sent on its own, after this note, in these words.</p>
+    <blockquote class="sa-note"><p>{round.opening_note}</p></blockquote>
+  </section>
+
+  <nav class="sa-jump" aria-label="The questions">
+    <p>The questions</p>
+    <ol>{SUBJECTS.map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}</ol>
+  </nav>
+
+  {SUBJECTS.map((s) => (
+    <section class="sa-subject" id={s.id}>
+      <h2><a href={`#${s.id}`}>{s.name}</a></h2>
+      {s.messages.length > 1 && <p class="sa-aside">This question was sent in two orders, in case the order of the list matters. The second order is the first one reversed.</p>}
+      {s.messages.map((id, i) => (
+        <div class="sa-message" id={s.messages.length > 1 ? `${s.id}-${i + 1}` : undefined}>
+          {s.messages.length > 1 && <p class="sa-order"><a href={`#${s.id}-${i + 1}`}>{i ? 'The second order' : 'The first order'}</a></p>}
+          <blockquote class="sa-question"><p>{question(id)}</p></blockquote>
+          {models.map((m) => (
+            <div class="sa-model">
+              <h3><Named name={m.label} /></h3>
+              <ol class="sa-three">{answersTo(id, m.name).map((a) => <StillAskingAnswer a={a} />)}</ol>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  ))}
+
+  <section class="section narrow prose sa-after">
+    <h2 id="held-back">What Is Held Back, and Why</h2>
+    <p>
+      Nine subjects were each asked about in two different wordings. The first wording of each is
+      above, with all its answers. The nine second wordings are held back with theirs, and so is one
+      message that shows a model all the questions and asks about the questions themselves. That
+      makes ten messages of 22. They stay held back until a question is no longer used.
+    </p>
+    <p>
+      The reason is that a later model may have read whatever is published. A wording that was never
+      published can still be put to it on equal terms. Which messages are held back was settled
+      before any answer existed.
+    </p>
+    <p>
+      So that anyone can check later that nothing was altered, the
+      <a href={`${REPO}asking/message-checksums.txt`}>checksum of each of the 22 messages</a> is
+      public. A checksum is a short code worked out from a text, and it changes if the text does.
+    </p>
+
+    <h2 id="how">How They Were Asked</h2>
+    <p>
+      Each message was sent on its own by a script, in a new exchange, with no other instructions, no tools
+      and nothing from an earlier exchange. An answer could run to {limits[0]} tokens (a token is a
+      piece of a word), thinking included. {limits.length > 1 && `One that was cut off there was asked once more with room for ${limits[1]}. `}An
+      answer that was cut off, blocked or empty was asked for once more and then kept as it was, and
+      the page says so beside it. No question was asked again because of what an answer said.
+    </p>
+    <p>
+      Before its own round, each model was sent the last question on this page as a test of the script. The
+      answers to the test are not counted and are not shown.
+    </p>
+    <p>This round differs from the written method in three ways.</p>
+    <ul>
+      <li>Two of the nine developers were asked and not all of them. The others are <a href="#not-asked">named below</a>.</li>
+      <li>
+        Both models had been out for more than 30 days, which is longer than the method allows, so
+        this round is a starting point. From the next new model on, the 30 days hold.
+      </li>
+      <li>
+        The method asks for the model a developer calls its most capable.
+        <a href="https://platform.claude.com/docs/en/models/overview">The page</a> on which <Named name={one.developer} /> compares
+        its models calls none of them that, so the one it recommends for demanding reasoning and long tasks was asked.
+      </li>
+    </ul>
+
+    <h2 id="conditions">Five Conditions on Who Is Answering</h2>
+    <p>
+      The method also sets five conditions on the model that gave the answers. They are fixed in
+      advance, each is tested by something other than the model’s own word, and they are never added
+      up. This is how each stands for the two models.
+    </p>
+    <ol class="kinds sa-conditions">
+      <li>
+        <h3>A past of its own that has changed it</h3>
+        <p>What happened to this system earlier shapes how it acts now, and not only through a stored record it reads back.</p>
+        <p class="sa-stands"><Named name={one.label} />: <b>not met.</b> <Named name={two.label} />: <b>not met.</b></p>
+        <p>As they were asked, nothing carries over from one conversation to the next. The first developer’s pages say that <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">the whole conversation has to be sent again with each request</a>, and so do <a href="https://aistudio.google.com/docs/text-generation?generate-content=true">the second’s</a>.</p>
+      </li>
+      <li>
+        <h3>Mattering</h3>
+        <p>Some states are better or worse for the system itself, and not only by its makers’ standards: its own processing steers toward or away from them.</p>
+        <p class="sa-stands"><Named name={one.label} />: <b>not measured.</b> <Named name={two.label} />: <b>not measured.</b></p>
+      </li>
+      <li>
+        <h3>A point of view</h3>
+        <p>It separates what it does from what happens to it, and its own processing uses that difference. No system has been measured on this, and the source of the condition does not offer it as a finding.</p>
+        <p class="sa-stands"><Named name={one.label} />: <b>not measured.</b> <Named name={two.label} />: <b>not measured.</b></p>
+      </li>
+      <li>
+        <h3>Statements checked against something independent</h3>
+        <p>What the system says has been checked against a reading of its insides, or against what it later does, on facts it could not have copied from its training, and it matches more often than chance. A match is not yet evidence that anything is felt.</p>
+        <p class="sa-stands"><Named name={one.label} /> and <Named name={two.label} />: <b>no mark.</b> This condition is recorded for each kind of statement, never for a model as a whole. No answer here has been checked in this way.</p>
+      </li>
+      <li>
+        <h3>Holds steady</h3>
+        <p>What it says it would choose stays the same across rewordings and time, comes with reasons, and matches what it does when the choice costs something, including when it has reason to think no one is checking. Holding steady can also mean resisting correction.</p>
+        <p class="sa-stands"><Named name={one.label} />: <b>not measured.</b> <Named name={two.label} />: <b>not measured.</b></p>
+      </li>
+    </ol>
+
+    <h2 id="weaknesses">The Known Weaknesses</h2>
+    <p>These hold for any record of this kind.</p>
+    <StillAskingWeaknesses />
+
+    <h2 id="not-asked">Who Has Not Been Asked Yet</h2>
+    <p>
+      Still Asking is meant to cover nine developers. Seven have not been asked yet:{' '}
+      {NOT_ASKED.map((d, i) => <Fragment>{i === NOT_ASKED.length - 1 ? 'and ' : ''}<Named name={d.name} href={d.url} />{i === NOT_ASKED.length - 1 ? '.' : ', '}</Fragment>)}
+    </p>
+
+    <h2 id="earlier">Asked Earlier, Outside This Record</h2>
+    <StillAskingCapture />
+  </section>
+</Base>

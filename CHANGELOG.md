@@ -7,6 +7,17 @@ changed after it was public, and both are in the lines for 2026-11-19 below, wit
 before and after in the ruling they name. The paragraph on that page about questions asked
 outside the record was replaced on 2026-11-20, and that is in the line for that day.
 
+## 2026-12-24
+
+- **One sentence was changed on the five pages of The Horizon.** Under "Whether Any Model Wants It", each now
+  says "Still Asking keeps what AI models say when asked, and none of it has been compared with this
+  future." It was changed so that it stays true once the first round is asked. John approved the wording
+  (`docs/rulings/2026-12-24-still-asking-wording-before-the-first-round.md`). No number moved.
+- **The Still Asking page can now receive answers, and holds none** (`scripts/still_asking.py`). It shows
+  answers only once `data/still-asking/` holds them with a full set of ruled marks. Until then it keeps its
+  text, with one paragraph brought up to date: the first round's questions, models and terms are now
+  settled. The same reason was brought up to date on the entries' pages. No number moved.
+
 ## 2026-12-23
 
 - **Still Asking is out of the top bar, and the home page's button to it is gone**

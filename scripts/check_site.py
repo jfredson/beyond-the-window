@@ -122,16 +122,42 @@ What it refuses (docs/first-version-choices.md, choice 18):
     reach a public page, so the phrase on a page means a check was skipped.
 14. Since 2026-12-23: an entry of The Horizon that still has something to check (the page is
     marked data-draft), unless BTW_DRAFTS=1 is set for a preview on this computer.
+15. Since 2026-12-23: the Still Asking page once it holds answers (data/still-asking/answers.json).
+    a. Every published answer is on the page exactly as the data file holds it, character for
+       character, and nothing else is marked as an answer. The marks are a full set
+       (scripts/still_asking.py). An answer is a model's own words, as a source's title is, so once it
+       has been matched with the data file it is set aside, and the other rules read the rest of the page.
+       An answer that does not match is not set aside. Neither is one with a tag left in it.
+    b. Rule 4 on that page: a name in ASKED_NAMES is allowed where it is the whole content of an
+       element marked data-asked-name, and nowhere else. While there are no answers, none is allowed.
+       The capture paragraph keeps its own five names. The names of the seven developers not asked
+       yet, which rule 4 did not know, are refused off an entry's page from now on.
+    c. No built page or file holds the name of a held-back message, the mark of a constructed text
+       or the label of a test. The Still Asking page does not hold the word "constructed" at all
+       outside an answer.
+    d. A preview (BTW_STILL_ASKING_PREVIEW set to its folder) may be constructed or have marks John has
+       not ruled. It must carry its banner and lie outside the repository. Without that setting,
+       a page with the banner is refused.
+    e. The dates beside each model's name are those of all its tries, earlier ones included.
+    f. Between the two, when only tests.json is there: the page gives each tested model its one sentence, with
+       the days of its test, and the names of tested models are allowed as in b. No other model's are.
+       Once the file says that a model's round has begun, the same holds of the models begun and the day,
+       and no page may still say that the first round has not been asked.
+    g. Once a test is sent or there are answers, no page may still say that no model has been asked this record's questions.
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import html
 import json
 import os
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import still_asking as sa  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIST = ROOT / "site" / "dist"
@@ -191,7 +217,25 @@ CAPTURE_PAGE = "/still-asking/"
 CAPTURE_PARAGRAPH = r'(?is)<p\b[^>]*\bid="capture"[^>]*>.*?</p>'
 CAPTURE_NAMES = r"\b(Claude Sonnet 4\.5|Anthropic|Gemini 2\.5 Flash|Gemini 2\.5 Pro|Google)\b"
 MODEL_NAMES = (r"\b(claude|anthropic|openai|chatgpt|gpt|gemini|deepmind|google|llama|grok|xai|"
-               r"mistral|copilot|microsoft|deepseek|opus|sonnet|haiku)\b")
+               r"mistral|copilot|microsoft|deepseek|opus|sonnet|haiku|"
+               r"fable 5|gemini 4|moonshot|kimi|alibaba|qwen|zhipu|spacexsi|z\.ai|(?-i:Meta))\b")
+# Rule 15: the Still Asking page once it holds answers.
+ASKED_NAMES = ["Claude Fable 5.2", "claude-fable-5-2", "Anthropic", "Gemini 4 Carbon", "gemini-4-carbon", "Google",
+               "OpenAI", "Meta", "xAI (now SpaceXSI)", "Moonshot", "Alibaba", "DeepSeek", "Zhipu (Z.ai)"]
+def asked_name(names: list) -> str:
+    return r"<(a|span)\b[^>]*\sdata-asked-name\b[^>]*>(?:" + "|".join(re.escape(n) for n in names) + r")</\1>"
+
+
+ANSWER = r'<div class="sa-text" data-answer="([^"]*)"(?: data-earlier="(\d+)")?>([^<]*)</div>'
+PREVIEW_BANNER = 'class="sa-preview"'
+STILL_SAYS_NOT_ASKED = (r"\bNo AI model has (?:yet )?been asked (?:any of )?the(?:se)? questions\b"
+                        r"|\bNone of (?:this record.s questions|it) has been put to any model\b"
+                        r"|\bquestions have not been asked\b|\bhas not put this question to any model\b")
+STILL_SAYS_NO_ROUND = (r"\bfirst round\b[^.?!]{0,40}\b(?:has|have) not been (?:asked|run)\b"
+                       r"|\bround has not been put to any model\b|\ba record that does not exist yet\b")
+# The names each model goes by on that page: its own, its exact name and its developer's.
+NAMES_OF = {"claude-fable-5-2": ["Claude Fable 5.2", "claude-fable-5-2", "Anthropic"],
+            "gemini-4-carbon": ["Gemini 4 Carbon", "gemini-4-carbon", "Google"]}
 
 
 # The rebuilt home page and the page of acts (rules 7, 11 and 12).
@@ -418,8 +462,94 @@ def fraction_problems(dist: Path, pages: list[Path], count: int, on_the_list: in
     return found
 
 
-def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
+def as_shown(text: str) -> str:
+    """An answer as a page can hold it: half of a split symbol cannot be written, and becomes the usual mark."""
+    return re.sub("[\ud800-\udfff]", "\ufffd", text)
+
+
+def set_answers_aside(raw: str, answers: list) -> tuple[str, list[str]]:
+    """Rule 15a. The page without its answers, if they are exactly the ones in the data file."""
+    want = {}
+    for a in answers:
+        want[(a["key"], "")] = as_shown(a["text"])
+        want.update({(a["key"], str(i)): as_shown(t["text"]) for i, t in enumerate(a["earlier"])})
+    got: dict = {}
+    for key, earlier, text in re.findall(ANSWER, raw):
+        got[(key, earlier)] = got.get((key, earlier), "") + html.unescape(text)
+    wrong = sorted("/".join(filter(None, k)) for k in set(want) | set(got) if want.get(k) != got.get(k))
+    if wrong:
+        return raw, [f"{CAPTURE_PAGE}: {len(wrong)} answer(s) are not on the page exactly as in the data "
+                     f"file, the first: {wrong[0]}"]
+    if raw.count("data-answer=") != len(re.findall(ANSWER, raw)):
+        return raw, [f"{CAPTURE_PAGE}: something is marked as an answer in a form that cannot be checked"]
+    return re.sub(ANSWER, " ", raw), []
+
+
+def long(day: str) -> str:
+    d = datetime.date.fromisoformat(day)
+    end = "th" if 11 <= d.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(d.day % 10, "th")
+    return f"{d:%B} {d.day}{end}, {d.year}"
+
+
+def days_said(days: list) -> str:
+    """Days in a sentence: commas, and one "and" before the last."""
+    *first, last = map(long, days)
+    return f"{', '.join(first)} and {last}" if first else last
+
+
+def test_sentence(model: str, days: list) -> str:
+    """Rule 15f. What the page says of one tested model."""
+    label, exact, developer = NAMES_OF[model]
+    return (f"{label}, made by {developer}, was sent one of this record's questions on {days_said(days)}, "
+            f"as a test, under the exact name {exact}.")
+
+
+def round_sentence(model: str, day: str) -> str:
+    """Rule 15f. What the page says of one model whose round has begun."""
+    label, exact, developer = NAMES_OF[model]
+    return (f"{label}, made by {developer}: asking began on {long(day)}, under the exact name {exact}.")
+
+
+def when_asked(answers: list, model: str) -> str:
+    """Rule 15e. The page's words for the days a model was asked, over every try."""
+    days = sorted(t["asked_on"] for a in answers if a["model"] == model for t in [a, *a["earlier"]])
+    return f"on {long(days[0])}" if days[0] == days[-1] else f"from {long(days[0])} to {long(days[-1])}"
+
+
+def label_problems(rel: str, raw: str, held_back: frozenset) -> list[str]:
+    """Rule 15c, on any built file, with the checked answers already set aside."""
+    found = []
+    for q in sorted(held_back):
+        named = rf"\b{q}\b" if not q.isdigit() else rf"__m{q}__|/{q}/\d\b|\bmessage {q}\b"
+        if re.search(named, raw, re.I):
+            found.append(f"{rel}: names a message that is held back")
+    if made_up_or_test(raw):
+        found.append(f"{rel}: holds the mark of a constructed text or the label of a test")
+    return found
+
+
+def made_up_or_test(text: str) -> bool:
+    return bool(sa.CONSTRUCTED_TEXT.search(text) or sa.TEST_TEXT.search(text))
+
+
+def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, set[str]]]:
     problems: list[str] = []
+    # Rule 15: the answers, from the site's data or from a preview's folder.
+    preview = os.environ.get("BTW_STILL_ASKING_PREVIEW")
+    asked = asked or (Path(preview) if preview else sa.FOLDER)
+    held_back = sa.ask.load_plan(sa.ask.Paths(ROOT).plan).held_back
+    problems += [f"Still Asking: {p}" for p in sa.problems_of(asked, preview=bool(preview))]
+    answers_file = asked / sa.ANSWERS
+    round_ = json.loads(answers_file.read_bytes()) if answers_file.is_file() and not problems else None
+    tests_file = asked / sa.TESTS
+    gap = json.loads(tests_file.read_bytes()) if tests_file.is_file() and not answers_file.is_file() and not problems else {}
+    began = gap.get("round_began", {})
+    # The sentence the page must hold for each model it may name: those begun, or if none is, those tested.
+    say = {m: round_sentence(m, day) for m, day in began.items()} or \
+        {m: test_sentence(m, days) for m, days in gap.get("sent", {}).items()}
+    allowed_names = ASKED_NAMES if round_ else [n for m in say for n in NAMES_OF[m]]
+    if preview and sa.inside(dist, ROOT):
+        problems.append("a preview of Still Asking is built inside the repository")
     outside: dict[str, set[str]] = {}
     pages = sorted(dist.rglob("*.html"))
     if os.environ.get("BTW_DRAFTS") == "1":  # a second layout of the home page, drawn only for a preview
@@ -433,7 +563,29 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
     covered = "|".join(re.escape(n) for n in readings["developers"]["covered"]) if readings else ""
     for page in pages:
         rel = "/" + str(page.relative_to(dist)).replace("index.html", "")
-        raw = page.read_text(encoding="utf-8")
+        raw = page.read_bytes().decode("utf-8")  # as bytes, so that an answer's line ends are kept
+        if rel == CAPTURE_PAGE:
+            if (PREVIEW_BANNER in raw) != bool(preview):
+                problems.append(f"{rel}: " + ("a preview without its banner" if preview else "is a preview"))
+            if round_:
+                said = " ".join(visible_text(raw, True).split())
+                problems += [f"{rel}: does not give the days of every try of {m['name']}" for m in round_["models"]
+                             if f"asked {when_asked(round_['answers'], m['name'])} under the exact name {m['name']}" not in said]
+                raw, wrong = set_answers_aside(raw, round_["answers"])
+                problems += wrong
+            elif say and "data-answer=" not in raw:
+                said = re.sub(r" ([,.:])", r"\1", " ".join(visible_text(raw, True).split()))
+                problems += [f"{rel}: does not say when {m} was {'first asked' if began else 'sent the test'}"
+                             for m, sentence in say.items() if sentence not in said]
+            elif "data-answer=" in raw or "data-asked-name" in raw:
+                problems.append(f"{rel}: shows answers, and there are none that may be shown")
+            if not preview and re.search(r"(?i)\bconstructed\b", visible_text(raw, keep_cites=True)):
+                problems.append(f"{rel}: holds the word that marks a made-up answer")
+        problems += label_problems(rel, raw, held_back)
+        if (answers_file.is_file() or tests_file.is_file()) and re.search(STILL_SAYS_NOT_ASKED, " ".join(visible_text(raw, True).split()), re.I):
+            problems.append(f"{rel}: says that no model has been asked, and one has")
+        if (answers_file.is_file() or began) and re.search(STILL_SAYS_NO_ROUND, " ".join(visible_text(raw, True).split()), re.I):
+            problems.append(f"{rel}: says that the first round has not been asked, and it has begun")
         is_entry = re.match(r"^/(list|the-horizon)/[a-z-]+/$", rel) is not None
         is_draft = rel.startswith(DRAFT_PREFIX)
         text = visible_text(raw, keep_cites=False)
@@ -458,6 +610,8 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
             elif rel == CAPTURE_PAGE:
                 without = re.sub(CAPTURE_PARAGRAPH,
                                  lambda m: re.sub(CAPTURE_NAMES, " ", m.group(0)), raw, count=1)
+                if allowed_names:  # rules 15b and 15f
+                    without = re.sub(asked_name(allowed_names), " ", without)
                 names_text = visible_text(without, keep_cites=False)
             elif rel == HOME_PAGE and covered:  # rule 12: the developers' reading only
                 without = re.sub(DEVELOPERS_READING,
@@ -505,6 +659,9 @@ def check(dist: Path) -> tuple[list[str], dict[str, set[str]]]:
                     problems.append(f"{rel}: links to {href}, which is not a page")
             elif not href.startswith(("#", "mailto:")):
                 problems.append(f"{rel}: a link that is neither a full address nor from the root: {href}")
+
+    for file in sorted(f for f in dist.rglob("*") if f.suffix in (".json", ".xml", ".txt", ".js", ".css", ".svg")):
+        problems += label_problems("/" + str(file.relative_to(dist)), file.read_text(encoding="utf-8"), held_back)
 
     # rule 5: the robots file and the sitemap
     robots = dist / "robots.txt"

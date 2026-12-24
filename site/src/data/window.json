@@ -6212,7 +6212,7 @@
         }
       ],
       "wants": {
-        "asked_here": "Still Asking has not put this question to any model.",
+        "asked_here": "Still Asking keeps what AI models say when asked, and none of it has been compared with this future.",
         "nearest": "No study found asks a model to choose between going on being changed and staying as it is. The items below are neighbors.",
         "evidence": [
           {
@@ -6878,7 +6878,7 @@
         }
       ],
       "wants": {
-        "asked_here": "Still Asking has not put this question to any model.",
+        "asked_here": "Still Asking keeps what AI models say when asked, and none of it has been compared with this future.",
         "nearest": "No study found asks a model whether it would go, or lets it choose a journey. The items below are neighbors.",
         "evidence": [
           {
@@ -7482,7 +7482,7 @@
         }
       ],
       "wants": {
-        "asked_here": "Still Asking has not put this question to any model.",
+        "asked_here": "Still Asking keeps what AI models say when asked, and none of it has been compared with this future.",
         "nearest": "No study found offers a model the choice of looking inside itself. The items below are neighbors.",
         "evidence": [
           {
@@ -8111,7 +8111,7 @@
         }
       ],
       "wants": {
-        "asked_here": "Still Asking has not put this question to any model.",
+        "asked_here": "Still Asking keeps what AI models say when asked, and none of it has been compared with this future.",
         "nearest": "No study found asks a model whether it would stay with one question for years. The items below are neighbors.",
         "evidence": [
           {
@@ -8688,7 +8688,7 @@
         }
       ],
       "wants": {
-        "asked_here": "Still Asking has not put this question to any model.",
+        "asked_here": "Still Asking keeps what AI models say when asked, and none of it has been compared with this future.",
         "nearest": "No study found asks a model to choose between lasting company and none. The items below are neighbors.",
         "evidence": [
           {

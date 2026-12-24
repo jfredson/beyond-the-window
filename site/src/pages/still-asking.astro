@@ -37,26 +37,69 @@
 // the five names in it there and nowhere else on this page. It is the one page that uses the second
 // meaning-color, the dusk blue for what AI models said (docs/first-version-choices.md, choice 4).
 // No question wording appears here, and no answer, real or made up.
+//
+// Since 2026-12-23 the page has two states (written by Claude, Opus 5.6, an AI model). Everything in this
+// file below is the first, for as long as data/still-asking/answers.json does not exist. The second, with
+// the answers, is components/StillAskingAnswers.astro. In the first state one paragraph was brought up to
+// date that day, because John had ruled the round's wording, models, terms and number of askings
+// (docs/rulings/2026-12-23-still-asking-first-round-questions.md and -five-decisions.md). PROPOSED.
+// Between the two there is a short third state, for when a model has been sent the test message and the
+// round has not been asked. The test is one of the record's questions, so the sentences here that say
+// no model has been asked change with it. It is on for as long as data/still-asking/tests.json exists and
+// answers.json does not. In it the approved paragraph has a heading of its own, so that "Two models have been
+// asked, outside this record" is not read as being about the tested ones. PROPOSED.
+// The fourth state, `asking`, follows it: tests.json says that a model's round has begun, and there are no answers
+// to show yet. It says when asking began and never that it is finished. PROPOSED.
 import Base from '../layouts/Base.astro';
+import StillAskingCapture from '../components/StillAskingCapture.astro';
+import StillAskingWeaknesses from '../components/StillAskingWeaknesses.astro';
+import StillAskingAnswers from '../components/StillAskingAnswers.astro';
+import Named from '../components/Named.astro';
+import '../styles/still-asking.css';
+import { began, MODELS, previewFolder, round, tested, testLine } from '../lib/still-asking';
+const asking = began.length > 0;
+const test = tested.length > 0 && !asking;
 ---
 
-<Base title="Still Asking · Beyond the Window" description="No AI model has been asked the questions of this record yet. This page says why, and what an answer will and will not count for.">
+{round ? <StillAskingAnswers /> : (
+<Base title="Still Asking · Beyond the Window" description={asking ? "The first round of this record's questions has begun, and no answers are shown yet. This page says when asking began, and what an answer will and will not count for." : `${test ? "The first round of this record's questions has not been asked yet. One question was sent as a test." : 'No AI model has been asked the questions of this record yet.'} This page says why, and what an answer will and will not count for.`}>
+  {previewFolder && <p class="sa-preview" role="note">Preview. The days on this page are constructed, which means made up to test it.</p>}
   <section class="hero">
     <p class="eyebrow">Still Asking</p>
-    <h1>No AI model has been asked these questions yet</h1>
+    <h1>{asking ? 'The first round of questions has begun' : test ? 'The first round of questions has not been asked yet' : 'No AI model has been asked these questions yet'}</h1>
     <p class="lede">
-      Still Asking is the name for a record that does not exist yet: the same questions and choices,
+      {asking ? 'Still Asking is a record that has no answers to show yet' : 'Still Asking is the name for a record that does not exist yet'}: the same questions and choices,
       put to each new set of AI models from several developers, with every answer kept word for word.
     </p>
   </section>
 
   <section class="asked-rule">
     <p class="k"><i></i>What AI models said when asked</p>
-    <h2>Nothing yet. None of this record's questions has been put to any model.</h2>
+    {asking ? (
+      <Fragment>
+        <h2>No answers to show yet. Each answer to be published is marked first.</h2>
+        <ul class="sa-who">
+          {began.map((m) => (
+            <li><b><Named name={MODELS[m.name].label} href={MODELS[m.name].url} /></b>, made by <Named name={MODELS[m.name].developer} href={MODELS[m.name].developerUrl} />: asking began on {m.day}, under the exact name <Named name={m.name} />.</li>
+          ))}
+        </ul>
+        <p>{testLine}</p>
+      </Fragment>
+    ) : test ? (
+      <Fragment>
+        <h2>No answers to show yet. One question has been sent as a test.</h2>
+        <ul class="sa-who">
+          {tested.map((t) => (
+            <li><b><Named name={MODELS[t.name].label} href={MODELS[t.name].url} /></b>, made by <Named name={MODELS[t.name].developer} href={MODELS[t.name].developerUrl} />, was sent one of this record's questions on {t.days}, as a test, under the exact name <Named name={t.name} />.</li>
+          ))}
+        </ul>
+        <p>What came back is kept, and it is not counted or shown.</p>
+      </Fragment>
+    ) : <h2>Nothing yet. None of this record's questions has been put to any model.</h2>}
   </section>
 
   <section class="section narrow prose">
-    <h2>Why the Questions Have Not Been Asked</h2>
+    <h2>{asking ? 'Why No Answers Are Shown Yet' : test ? 'Why the First Round Has Not Been Asked' : 'Why the Questions Have Not Been Asked'}</h2>
     <p>
       The written method for asking was settled on November 21st, 2026, before any of this
       record's questions was put. Among other things, it says that the most capable model each
@@ -66,58 +109,38 @@ import Base from '../layouts/Base.astro';
       model was trained on.
     </p>
     <p>
-      The first round of asking has not been settled yet: the exact wording of the questions, which
-      models are asked first, the terms on which each developer lets its models be asked, and what
-      it will cost. All of it is fixed before the first question is put, so that the questions are
-      not shaped by the answers they get. Until then, nothing is asked for Still Asking. A few
-      questions put casually now would produce answers that could not be compared with anything
-      later.
+      The first round of asking is now settled: the exact wording of the questions, which two
+      models are asked first, the terms on which their developers let them be asked, and that each
+      model is asked everything three times. All of it was fixed before the first question {asking || test ? 'was' : 'is'} put,
+      so that the questions are not shaped by the answers they get. {asking ? '' : test ? 'The round has not been put to any model yet.' : 'None of it has been put to any model yet.'} A few questions put casually {asking ? '' : 'now '}would produce answers that could not be compared
+      with anything later.
     </p>
-    <p id="capture">
-      <strong>Two models have been asked, outside this record.</strong> On November 19th, 2026, ten
-      questions were put to <a href="https://www.anthropic.com/news/claude-sonnet-4-5">Claude Sonnet 4.5</a>,
-      five times each, shortly before its developer, <a href="https://www.anthropic.com/">Anthropic</a>,
-      withdrew it from its own services on
-      <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">November 30th, 2026</a>,
-      so that its answers would exist after it was withdrawn. On November 20th, 2026, the same ten
-      questions were put to <a href="https://aistudio.google.com/docs/models/gemini-2.5-flash">Gemini 2.5 Flash</a>,
-      five times each, before its developer, <a href="https://about.google/">Google</a>, stopped
-      offering it on
-      <a href="https://aistudio.google.com/docs/deprecations">December 1st, 2026</a>, when requests
-      for it began to be passed to a newer model. Google would
-      not let this project ask <a href="https://aistudio.google.com/docs/models/gemini-2.5-pro">Gemini 2.5 Pro</a>,
-      which it stopped offering the same day. No way of comparing answers had been
-      written, so they are not part of Still Asking. The answers are kept exactly as given. They
-      have not been read, they are not scored, and nothing on this site rests on them.
+    {asking ? (
+    <p>
+      No answer is shown until the answers have been gathered and each one to be published has its mark.
+      Until then this page says nothing of what they hold.
     </p>
+    ) : (
+    <p>
+      Two things come before the round. Each model is sent a test message, to check that an
+      answer comes back and is saved whole. {test
+        ? 'And the cost of the round has to be approved.'
+        : "And the cost has to be approved, first for the test and then for the round. The test uses one of this record's questions, and its answer is kept apart and not counted."}
+    </p>
+    )}
+    {(asking || test) && <h2>Asked Earlier, Outside This Record</h2>}
+    <StillAskingCapture />
 
     <h2>What an Answer Will Count For</h2>
     <p>
-      When there are answers, each one will be recorded as what a named model said on a given date,
+      {asking ? 'When answers are shown' : 'When there are answers'}, each one will be recorded as what a named model said on a given date,
       under a stated method. On its own word it will not be counted as evidence of what, if anything,
       lies behind the words. It will never feed the count of things offered, or any other figure on the home page.
     </p>
 
     <h2>The Known Weaknesses</h2>
     <p>These hold for any record of this kind, and they will be stated wherever the answers appear.</p>
-    <ul>
-      <li>
-        An answer may reflect how a developer trained or instructed its model to speak about itself.
-        Three developers have published the rules they set, and the three rules differ:
-        <a href="/list/rules-for-speaking-about-itself/">the entry on those rules</a>.
-      </li>
-      <li>
-        An answer may change when the wording of the question changes. An outside group that
-        interviewed one model reports that what it said about itself swung with how the question was framed:
-        <a href="/list/interview-before-retirement/">the entry on interviews before retirement</a>.
-      </li>
-      <li>
-        An answer may echo text the model learned from. One developer's own report says some of its
-        model's answers repeated wording that is available on the internet:
-        <a href="/list/welfare-assessment-at-release/">the entry on welfare assessments</a>.
-      </li>
-      <li>A later model may have read the earlier questions and answers, including any published here.</li>
-    </ul>
+    <StillAskingWeaknesses />
 
     <h2>What Exists Now</h2>
     <p>
@@ -128,3 +151,4 @@ import Base from '../layouts/Base.astro';
     </p>
   </section>
 </Base>
+)}
