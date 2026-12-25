@@ -89,6 +89,9 @@ def entry_for_site(rec: dict, developers: dict[str, str]) -> dict:
     state["offered_today"] = None if beside else rec["state"]["offered_today"]
     state["offered_by"] = [{"name": n, "url": developers.get(n)}
                            for n in rec["state"].get("offered_by", [])]
+    # Organizations that are not developers, named and linked beside the developers (2026-12-25).
+    state["offered_by_organizations"] = [{"name": o["name"], "url": o["url"]} for o in
+                                         rec["state"].get("offered_by_organizations", [])]
     state.setdefault("detail", "")
     evidence = []
     for kind in c.EVIDENCE_KINDS:  # always all four, in the stated order, never added together

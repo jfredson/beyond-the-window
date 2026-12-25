@@ -58,9 +58,9 @@ So:
    state, and not yet that the state is felt. (e) The weight given to a machine's word rises as
    it meets conditions fixed in advance. Each condition is tested by something other than the
    machine's word, and under part (d) none is loosened while a machine appears close to meeting
-   it. Parts (b), (c) and (d) are unchanged. The conditions themselves are not ruled. Until
-   they are, part (e) raises no machine's weight, and no answer is treated differently from
-   before.*
+   it. Parts (b), (c) and (d) are unchanged. The conditions themselves were ruled on 2026-11-21 (`docs/rulings/2026-11-21-the-reshaped-card.md`). Until a
+   machine is shown to meet one, part (e) raises no machine's weight, and no answer is treated
+   differently from before.*
 
 3. **Machine authorship is declared, and the conflict named.** Documents in this repository say
    which were written by a model. Where and how the public site says it is open question 7,

@@ -183,6 +183,11 @@ The 2026-11-17 reading also put "company of its own kind" under the fifth Freedo
 in the table the re-reading did not reach, so it is not re-confirmed here; company is mapped to part
 6 from the other lists in any case.
 
+*Checked 2026-12-25 (`docs/verify-list.md`, item 48).* The table was read. It gives the fifth Freedom
+as "Freedom to express normal behaviour". "Company of the animal's own kind" is in the table, as
+part of the provision beside that Freedom (what a keeper supplies), and not in the Freedom itself.
+No placement changes.
+
 **The Five Domains** (Mellor and colleagues, 2020,
 [Europe PMC full text](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7602120/fullTextXML);
 abstract, introduction and the start of section 2 read). Its abstract names "1 Nutrition, 2 Physical
@@ -216,6 +221,13 @@ brain functions in all mammals".
 | PANIC/GRIEF | 6, and 1 |
 | PLAY | 7 |
 
+*Checked 2026-12-25 (`docs/verify-list.md`, item 49).* The paper's own appendix says RAGE "is activated
+by enforced bodily restraint (i.e., restriction of freedom of action)" and by the perception that
+life-supporting resources may be taken away. It does not name pain or injury. Restraint fits part 1,
+whose meaning is being able to leave a bad situation. The guarding of resources fits part 3, the
+means to act, which this table did not give. No thing on the List, no test and no number depends on
+the placement.
+
 **Nussbaum's list for animals**, as the
 [Stanford Encyclopedia entry "The Moral Status of Animals"](https://plato.stanford.edu/entries/moral-animal/)
 gives it (revised 2024-08-12; sections 1 to 2.1 read): a list that "includes life; bodily health;
@@ -236,6 +248,10 @@ control over one's environment".
 
 The entry says the list "includes" these nine. Whether Nussbaum's own list has more (her list for
 humans has a tenth item on other species) was not checked; it goes on the verify list.
+
+*Checked 2026-12-25 (`docs/verify-list.md`, item 47).* It has one more: "other species", living "with
+concern for and in relation to animals, plants, and the world of nature". Her list for animals has
+the same ten items as her list for people. The tenth was not mapped to a part here.
 
 **Fraser and colleagues' three concerns for animals** (1997,
 [the repository's page](https://www.wellbeingintlstudiesrepository.org/ethawel/1/); abstract read).

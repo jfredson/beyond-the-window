@@ -184,20 +184,24 @@ full source opened. Entries 42 to 45 were added after the check of that proposal
     to the limit on `retired-model-stays-open` about whether the essays still appear. It is in no
     record and on no public page, so it does not block promotion. To clear it: open the archive,
     confirm the newest essay and its date, and put the answer to John before the limit changes.
+    *2026-12-25: the archive was opened directly. Its newest essay is dated July 24th, 2026 ("On
+    Endings, Beginnings, and the Threads That Bind Us"), and the oldest it shows is of March 31st,
+    2026. The fact is confirmed; the limit waits for John.*
 
 ## Added on 2026-12-19, with the draft of the rebuilt List
 
-These are in `docs/proposals/2026-12-19-the-rebuilt-list.md` only, which is not ruled, and in no
-record and on no public page, so none blocks promotion.
+These were in `docs/proposals/2026-12-19-the-rebuilt-list.md` only, and in no record and on no
+public page, so none blocked promotion. **All three were cleared on 2026-12-25**; see "Cleared on
+2026-12-25" at the end of this file.
 
-47. Whether Martha Nussbaum's own list of capabilities for animals has items beyond the nine the
+47. Cleared; see below. Whether Martha Nussbaum's own list of capabilities for animals has items beyond the nine the
     Stanford Encyclopedia entry "The Moral Status of Animals" gives (it introduces them with
     "includes"). To clear it: open Nussbaum's own text or a source that quotes her whole list.
-48. The Five Freedoms in their exact wording, which sit in Table 1 of Mellor's 2016 history
+48. Cleared; see below. The Five Freedoms in their exact wording, which sit in Table 1 of Mellor's 2016 history
     (https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4810049/fullTextXML); the session of
     2026-12-19 read the text around the table, not the table. The 2026-11-17 reading's "company of
     its own kind" under the fifth Freedom rests on that wording.
-49. What Panksepp's RAGE system answers to (the draft maps it to getting away from harm without
+49. Cleared; see below. What Panksepp's RAGE system answers to (the draft maps it to getting away from harm without
     having checked).
 
 ## Cleared
@@ -479,6 +483,69 @@ Sebo also wrote the 2024 report "Taking AI Welfare Seriously" (https://arxiv.org
 with the group's head, which is a tie the About page names. But the About page's sentence still
 says "people who advise it", and that sentence keeps its words by John's ruling of 2026-11-21, so
 whether to reword it is his.
+
+## Cleared on 2026-12-25
+
+Every address below was opened on 2026-12-25. Two more were tried and could not be read: the Farm
+Animal Welfare Council's own page in the United Kingdom government web archive (refused the
+request) and a University of Edinburgh paper on Nussbaum's account (https://core.ac.uk/download/28965677.pdf,
+refused). None of the three facts is in a record or on a public page, so none needed a correction
+there. A dated note on each was added to `docs/proposals/2026-12-19-the-rebuilt-list.md`.
+
+**47. Nussbaum's list of capabilities for animals.** It has ten items, one more than the nine the
+encyclopedia gives. The one left out is "other species".
+- Source: Daniel L. Crescenzo, "Nonhuman Animals and the Promise of the Capabilities Approach",
+  doctoral dissertation, University of Georgia, December 2016
+  (https://openscholar.uga.edu/record/12296/files/crescenzo_daniel_l_201612_phd.pdf; pages 38 to 42
+  read). It says her list for animals "includes each of the ten items on the human list", and that
+  the list "appears in its most complete form in Frontiers" (*Frontiers of Justice*, 2006, pages 393
+  to 400). It goes through all ten with page references: life; bodily health; bodily integrity;
+  senses, imagination and thought; emotions; practical reason; affiliation; other species; play;
+  control over one's environment. The eighth, quoted from her page 399, is to "live with concern
+  for and in relation to animals, plants, and the world of nature".
+- A second account agrees on the ten: a College of Charleston course's notes on pages 388 to 407 of
+  the same book
+  (https://hettingern.people.charleston.edu/Ethics_Aesthetics_and_Animals/Nussbaum_Beyond_Compassion_Part_3.htm),
+  headed "CAPABILITIES LIST (10 OF THEM) APPLIED TO ANIMALS". The notes add that practical reason is
+  "not applicable to animals", where the dissertation has it applying as far as an animal has it.
+- Her list for people, in her own words, has the same ten names: Martha C. Nussbaum, *Harvard Human
+  Rights Journal*, volume 20, 2007, Appendix A
+  (https://journals.law.harvard.edu/hrj/wp-content/uploads/sites/83/2020/06/20HHRJ21-Nussbaum.pdf).
+- The encyclopedia (https://plato.stanford.edu/entries/moral-animal/) still gives nine, after "and
+  which includes", so it is incomplete and not wrong.
+- Not opened: *Frontiers of Justice* itself, so the list for animals is cleared on two
+  accounts of it that give page numbers, and not on her own page. Not checked: whether her *Justice for
+  Animals* (2022) changes the list.
+
+**48. The Five Freedoms in their exact wording.** Read in Table 1 of Mellor's 2016 history
+(https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4810049/fullTextXML):
+- "1. Freedom from thirst, hunger and malnutrition"; "2. Freedom from discomfort and exposure"; "3.
+  Freedom from pain, injury, and disease"; "4. Freedom from fear and distress"; "5. Freedom to
+  express normal behaviour".
+- The table sets a provision beside each. The fifth's is "By providing sufficient space, proper
+  facilities and company of the animal's own kind". So the 2026-11-17 reading's "company of its own
+  kind" is in the table, in the provision and not in the Freedom.
+- The wording is not the same everywhere. The Farm Animal Welfare Council's own report of 2009
+  (https://assets.publishing.service.gov.uk/media/5a7d89fe40f0b64fe6c24508/Farm_Animal_Welfare_in_Great_Britain_-_Past__Present_and_Future.pdf,
+  page 12 of the file) has "Freedom from hunger and thirst" and "Freedom from discomfort", without
+  "malnutrition" or "exposure"; puts normal behaviour fourth and fear and distress fifth; and says
+  "appropriate company of the animal's own kind". A quotation should say which version it is.
+
+**49. What Panksepp's RAGE system answers to.** Being held or restrained, and the prospect of
+losing what it needs to live.
+- Source: Appendix S1 to Panksepp's 2011 paper
+  (https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0021236.s001;
+  the entry on RAGE read). RAGE "provokes animals to protect their resources". It "is activated by
+  enforced bodily restraint (i.e., restriction of freedom of action)" and by the perception that
+  other "life-supporting resources" may be taken away. "Arousal of this neural system is aversive".
+- A second account agrees: Kenneth L. Davis and Christian Montag, Personality Neuroscience, 2018
+  (https://doi.org/10.1017/pen.2018.5; read through Europe PMC, the passage only): an attack
+  "provoked in nature by bodily restraint (like when captured by a predator), or the protection of
+  resources necessary for living (such as food)".
+- What this means for the draft's mapping: restraint fits part 1, "getting away from harm", whose
+  meaning is being able to leave a bad situation. The guarding of resources fits part 3, "the means
+  to act", which the draft did not give. Neither source names pain or injury. The mapping is not on a
+  public page, and no thing on the List depends on it.
 
 ## Added on 2026-11-17 by the first-entries session
 

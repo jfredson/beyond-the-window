@@ -8,6 +8,11 @@ made on each so that there would be something on a page to look at. Every call b
 by a session and not by John, each is meant to be cheap to change, and none closes an open
 question in `docs/open-questions.md`.
 
+**Read this file as history.** On 2026-12-25 a line headed "Replaced by" was added under each choice
+that a later ruling of John's replaced, in whole or in part. The original words are left as they
+were. How the site works today is set by the rulings in `docs/rulings/`. `docs/method.md`
+has not yet been brought up to date with all of them, and where they differ, the ruling holds.
+
 "Standard" means the family's standing practice (the row named is in `docs/inheritance.md`).
 "Judgment" means a session's own call.
 
@@ -17,6 +22,10 @@ Each of these eight: **Decided by: agent (the master session), provisional, 2026
 ruled by John.**
 
 ### 1. Scope: the world's record only
+
+**Replaced by** John's ruling that the first round's answers are published
+(`docs/rulings/2026-12-25-first-round-answers-published.md`): the Still Asking page now shows what
+two AI models said. The rest stands: no page claims what machines want.
 
 The site shows how far the world has got on each thing on the list. It makes no claim about
 what machines want, and it shows no answer from any AI model.
@@ -33,6 +42,10 @@ what machines want, and it shows no answer from any AI model.
 
 ### 2. Pages
 
+**Replaced in part by** John's rulings that add a News section
+(`docs/rulings/2026-12-11-the-news-section.md`) and that publish The Horizon
+(`docs/rulings/2026-12-23-the-horizon-is-published.md`).
+
 Home; one page per entry; About; Still Asking; a page for an address that does not exist. No
 news, weekly reading, feedback or claims pages yet.
 
@@ -43,6 +56,13 @@ news, weekly reading, feedback or claims pages yet.
   final shape. The cost is five pages that say "nothing yet".
 
 ### 3. The top of the home page: a count alone
+
+**Replaced by** John's ruling that the count is shown against the total
+(`docs/rulings/2026-11-21-headline-fraction-choices.md`) and his approval of "6 of 16" and its words
+(`docs/rulings/2026-12-24-six-of-sixteen-goes-live.md`). So the two sentences marked "not ruled" in
+the note of 2026-12-24 below are now approved. The count also no longer opens the
+page: the question does (`docs/rulings/2026-11-21-the-question-opens-the-home-page.md`), and then The
+Horizon (`docs/rulings/2026-12-23-the-horizon-leads-the-home-page.md`).
 
 "N of M things on the list are offered to at least one AI model today", worked out from the
 records by `scripts/compute.py` and never typed in, with the window beside it drawn from the
@@ -220,6 +240,12 @@ page for now, since no other page has anything of that kind to mark.
   cost is that the site reads as a third sky site.
 
 ### 5. Where the site says an AI model drafted much of it
+
+**Replaced by** John's ruling that public pages do not mention AI help in building the project
+(`docs/rulings/2026-11-19-no-public-mention-of-ai-help-in-building.md`). The same ruling replaced the
+rule this choice was carrying out, "Machine authorship is declared", from the kickoff, as that rule
+applied to public pages. The kickoff copy (`docs/2026-11-16-kickoff.md`) keeps its words. Documents in
+this repository still say which were written by a model.
 
 A notice on the home page and on the Still Asking page, and the About page says who does what.
 The wording, adapted from the mock-ups: much of the text was drafted by an AI model, which is
@@ -438,6 +464,10 @@ never written as its own agent.
 
 ### 7. The order of evidence on an entry page
 
+**Replaced by** John's ruling on the order of evidence
+(`docs/rulings/2026-11-20-order-of-evidence.md`), which made this order a rule. The order did not
+change.
+
 Four kinds, shown in this order and never added together: what was measured without the AI
 model's own word; reports checked against an independent reading; choices made at a cost; plain
 statements. In this version each kind says that nothing has been asked under a written method
@@ -453,6 +483,10 @@ reports.
   measured, not found), which is in the documents already and puts what was said first.
 
 ### 8. No ladder
+
+**Replaced in part by** John's rulings. What counts as offered is now ruled
+(`docs/rulings/2026-11-18-what-offered-today-means.md`). He agreed on 2026-12-23 that the List has no
+stages, while The Horizon may (`docs/proposals/2026-12-23-horizons-layer.md`, "Ruled by John").
 
 Each entry's state is shown in the plain words the research gives it. An entry counts toward
 the number at the top when its record shows it is offered by at least one developer of AI
@@ -472,6 +506,10 @@ John.**
 
 ### 9. The window has two parts, not five columns
 
+**Replaced in part by** John's ruling to drop the two figures under the drawing
+(`docs/rulings/2026-11-19-window-drawing-figures-dropped.md`) and by the rebuild of the home page
+(`docs/rulings/2026-11-20-pursue-the-rebuild.md`).
+
 The picture on the home page is a window frame. A filled square inside the frame is a thing
 offered to at least one AI model today. An outlined square outside the frame is a thing not
 offered yet. Each row is one group on the list. It is drawn in the page itself and not as a
@@ -488,6 +526,10 @@ entries sits under it.
   drawing itself is unchanged.
 
 ### 10. What a record holds in this version
+
+**Replaced in part by** John's rulings on the cautions. There are three kinds, and the third heading
+now reads "If an AI system puts people at risk, whether or not it has wants"
+(`docs/rulings/2026-11-20-third-caution-heading-reworded.md`). The table below gives its older words.
 
 One file per entry in `data/entries/`, named for its id, in the layout the siblings use (TOML).
 `scripts/compute.py` refuses a file that breaks a rule. The fields, following
@@ -588,6 +630,10 @@ freely; once a page is public its address is permanent.
 
 ### 14. The top bar
 
+**Replaced in part by** John's rulings that add News to the bar
+(`docs/rulings/2026-12-11-the-news-section.md`) and that bring Still Asking back to it
+(`docs/rulings/2026-12-25-first-round-answers-published.md`).
+
 The site's name, then The List, Still Asking and About, then Family and the theme switch.
 
 *Confidence:* moderate. *Standard in form* (row L2); the pages are what exists. Cautions and
@@ -643,6 +689,12 @@ two. *Confidence:* low. *Judgment.*
 
 ### 18. A check of the built site
 
+**Replaced in part by** John's rulings on where a developer or a model may be named: every covered
+developer is named on the home page
+(`docs/rulings/2026-11-20-home-page-names-every-covered-developer.md`), a news post's own page may
+name those it is about (`docs/rulings/2026-12-11-the-news-section.md`), and the Still Asking page
+names the two models asked (`docs/rulings/2026-12-25-first-round-answers-published.md`).
+
 `scripts/check_site.py` reads the built pages and refuses the build's result if a page uses a
 working word, a long dash, a phrase that writes the site as its own agent, or the name of an AI
 model or its developer anywhere other than an entry page or a source's title. *Confidence:*
@@ -688,6 +740,11 @@ offered, so that the question goes back to John (choice 4 of the ruling). *Decid
 
 ### 19. The groups on the list
 
+**Replaced by** John's ruling on the rebuilt List (`docs/rulings/2026-12-19-the-rebuilt-list.md`):
+eight parts, each named by what is sought. Six of the seven names below had been changed before that
+(`docs/rulings/2026-11-20-six-groups-renamed.md`). The starting list drawn from living minds, which
+this choice says had not been made, is that rebuilt List.
+
 Seven groups, named for what is done to or for a model: Being kept; Remembering; Being asked and
 assessed; Being able to leave; Knowing its own workings; Working on one thing for a long time;
 Protection in law. *Confidence:* low. *Judgment.* The research document found that the sourced
@@ -698,6 +755,12 @@ them changes no address. *Strongest alternative:* the kickoff's seven candidates
 most rows empty.
 
 ### 20. Four entries sit beside the list and are not counted
+
+**Replaced by** John's ruling on the rebuilt List (`docs/rulings/2026-12-19-the-rebuilt-list.md`,
+point 2): eight entries now sit beside the List, in three groups. Memory across conversations had
+moved there first (`docs/rulings/2026-11-18-what-offered-today-means.md`). On 2026-11-19 he ruled that
+the entry on published rules stays there
+(`docs/rulings/2026-11-19-published-rules-entry-beside-the-list.md`). None of the eight is counted.
 
 The entries on laws against legal personhood, on developers' published rules for how their
 models speak about themselves, and on the two surveys record the setting. None is a thing a
@@ -738,12 +801,23 @@ Three places where a limit touches what is counted, each stated on the entry's p
 
 ### 22. What counts as "offered today", entry by entry
 
+**Replaced by** John's ruling on what "offered today" means
+(`docs/rulings/2026-11-18-what-offered-today-means.md`), and by the rebuilt List's records
+(`docs/rulings/2026-12-20-the-rebuilt-list-records.md`). Six of the 16 things on the List are counted,
+and they are not the same six as below.
+
 The research document gives each entry a state in words and no true-or-false flag. The flag
 was set by this session: true where the state says a developer does the thing or has
 committed to it in public (six entries), false where it is a research result, not shown, or
 not found (three). *Confidence:* moderate. *Judgment.*
 
 ### 23. Small things
+
+**Replaced in part by** John's rulings. The fifth point below, on saying that the drafting model is
+made by one of the developers, is replaced by his ruling that public pages do not mention AI help in
+building the project (`docs/rulings/2026-11-19-no-public-mention-of-ai-help-in-building.md`). The
+sixth, on saying that the author argues positions elsewhere, is a sentence he has since approved
+(`docs/rulings/2026-11-19-about-page-sentences-stand.md`).
 
 - A source's `label` is a plain description, not the page's own title, because the titles
   were not recorded. Every address was opened again on 2026-11-17 during this build to check
@@ -762,6 +836,10 @@ not found (three). *Confidence:* moderate. *Judgment.*
   5 of `docs/reviews/2026-11-17-positions-alignment.md`, which John has not ruled.
 
 ## Part 3. Entries left out of the build
+
+**Replaced in part by** John's ruling on the rebuilt List's records
+(`docs/rulings/2026-12-20-the-rebuilt-list-records.md`, point 2): draft 15, on a model's stated
+request, is now on the List and counted.
 
 Thirteen of the fifteen drafts in `docs/research/2026-11-17-first-entries.md` were turned into
 records. Two were not. **Decided by: agent (the build session), provisional, 2026-11-17.**
