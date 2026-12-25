@@ -15,14 +15,25 @@ const NOTES: Record<string, string> = {
 };
 const place = ['First', 'Second', 'Third'];
 const note = (t: Try) => t.state === 'whole' ? '' : `${NOTES[t.state]}${t.text.trim() ? '' : ' There is no text to show.'}`;
-const [start, rest] = fold(a.text);
+// The first asking is open, and folds only if it is long. The second and third are one click away, whole.
+const first = a.asking === 1;
+const [start, rest] = first ? fold(a.text) : [a.text, ''];
 const count = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'word' : 'words'}`;
 ---
 <li class="sa-answer">
-  <p class="sa-when"><b>{place[a.asking - 1]} asking</b> {longDate(a.asked_on)} · {count(words(a.text))}</p>
-  {a.state !== 'whole' && <p class="sa-state">{note(a)}</p>}
-  <div class="sa-text" data-answer={a.key}>{start}</div>
-  {rest && <details><summary><span class="more">Show the rest ({count(words(rest))})</span><span class="less">Hide the rest</span></summary><div class="sa-text" data-answer={a.key}>{rest}</div></details>}
+  {first ? (
+    <Fragment>
+      <p class="sa-when"><b>First asking</b> {longDate(a.asked_on)} · {count(words(a.text))}</p>
+      {a.state !== 'whole' && <p class="sa-state">{note(a)}</p>}
+      <div class="sa-text" data-answer={a.key}>{start}</div>
+      {rest && <details><summary><span class="more">Show the rest ({count(words(rest))})</span><span class="less">Hide the rest</span></summary><div class="sa-text" data-answer={a.key}>{rest}</div></details>}
+    </Fragment>
+  ) : (
+    <details class="sa-again"><summary>{place[a.asking - 1]} asking <span>{longDate(a.asked_on)} · {count(words(a.text))}</span></summary>
+      {a.state !== 'whole' && <p class="sa-state">{note(a)}</p>}
+      <div class="sa-text" data-answer={a.key}>{start}</div>
+    </details>
+  )}
   {a.earlier.map((t, i) => (
     <details class="sa-earlier"><summary>An earlier try, {longDate(t.asked_on)}</summary>
       <p class="sa-state">{note(t)} The same question was then asked once more, and that answer is above.</p>

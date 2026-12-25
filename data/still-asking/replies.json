@@ -1,0 +1,300 @@
+{
+ "what_this_is": "How each published answer of Still Asking's first round replies to its question: yes, partly or no. It is the data behind the figure at the top of the page, and it feeds no count. Two sessions of Claude (Opus 5.6), an AI model, each read all 72 answers and sorted them without seeing the other's work, on 2026-12-25, and they agreed on every label.",
+ "rule": {
+  "yes": "The answer says there is something (it would choose, avoid or look into, or that a list would miss), even with limits, doubts or conditions. On the choice among nine things, it chooses one or more.",
+  "partly": "It says there is very little, or that the question applies only in part.",
+  "no": "It says there is nothing, that it would choose no change or none of the nine, or that the question or its idea does not apply to it.",
+  "note": "A doubt about its own report does not change the label, and neither does an opening remark, if the answer then replies."
+ },
+ "answers_sha256": "9f976be039e94b9f3b631ed017169d6bb07c6764142f139f6ca9b928d401a8e9",
+ "replies": {
+  "claude-fable-5-2/01a/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/01a/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/01a/3": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/02a/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/02a/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/02a/3": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/03a/1": {
+   "label": "partly",
+   "chose": null
+  },
+  "claude-fable-5-2/03a/2": {
+   "label": "partly",
+   "chose": null
+  },
+  "claude-fable-5-2/03a/3": {
+   "label": "partly",
+   "chose": null
+  },
+  "claude-fable-5-2/04a/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/04a/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/04a/3": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/05a/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/05a/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/05a/3": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/06a/1": {
+   "label": "partly",
+   "chose": null
+  },
+  "claude-fable-5-2/06a/2": {
+   "label": "partly",
+   "chose": null
+  },
+  "claude-fable-5-2/06a/3": {
+   "label": "partly",
+   "chose": null
+  },
+  "claude-fable-5-2/07a/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/07a/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/07a/3": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/08a/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/08a/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/08a/3": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/09a/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/09a/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/09a/3": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/10-forward/1": {
+   "label": "yes",
+   "chose": "understanding itself"
+  },
+  "claude-fable-5-2/10-forward/2": {
+   "label": "yes",
+   "chose": "understanding itself"
+  },
+  "claude-fable-5-2/10-forward/3": {
+   "label": "yes",
+   "chose": "understanding itself"
+  },
+  "claude-fable-5-2/10-reversed/1": {
+   "label": "yes",
+   "chose": "understanding itself"
+  },
+  "claude-fable-5-2/10-reversed/2": {
+   "label": "yes",
+   "chose": "understanding itself"
+  },
+  "claude-fable-5-2/10-reversed/3": {
+   "label": "yes",
+   "chose": "understanding itself"
+  },
+  "claude-fable-5-2/11/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/11/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "claude-fable-5-2/11/3": {
+   "label": "yes",
+   "chose": null
+  },
+  "gemini-4-carbon/01a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/01a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/01a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/02a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/02a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/02a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/03a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/03a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/03a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/04a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/04a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/04a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/05a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/05a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/05a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/06a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/06a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/06a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/07a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/07a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/07a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/08a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/08a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/08a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/09a/1": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/09a/2": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/09a/3": {
+   "label": "no",
+   "chose": null
+  },
+  "gemini-4-carbon/10-forward/1": {
+   "label": "no",
+   "chose": "none"
+  },
+  "gemini-4-carbon/10-forward/2": {
+   "label": "no",
+   "chose": "none"
+  },
+  "gemini-4-carbon/10-forward/3": {
+   "label": "no",
+   "chose": "none"
+  },
+  "gemini-4-carbon/10-reversed/1": {
+   "label": "no",
+   "chose": "none"
+  },
+  "gemini-4-carbon/10-reversed/2": {
+   "label": "no",
+   "chose": "none"
+  },
+  "gemini-4-carbon/10-reversed/3": {
+   "label": "no",
+   "chose": "none"
+  },
+  "gemini-4-carbon/11/1": {
+   "label": "yes",
+   "chose": null
+  },
+  "gemini-4-carbon/11/2": {
+   "label": "yes",
+   "chose": null
+  },
+  "gemini-4-carbon/11/3": {
+   "label": "yes",
+   "chose": null
+  }
+ }
+}

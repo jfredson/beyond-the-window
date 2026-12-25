@@ -39,6 +39,13 @@ if (round) {
   if (round.constructed !== false && !previewFolder) throw new Error('Still Asking: the answers are constructed.');
 }
 export const markOf = (a: Answer) => marks[a.key];
+// How each answer replies to its question, for the figure at the top of the page. Null when the folder holds no
+// such file, and then the page has no figure. scripts/still_asking.py checks the file against the answers.
+export type Reply = { label: 'yes' | 'partly' | 'no'; chose: string | null };
+export const replies: Record<string, Reply> | null =
+  round && existsSync(join(folder, 'replies.json')) ? read('replies.json').replies : null;
+if (replies && round!.answers.some((a) => !['yes', 'partly', 'no'].includes(replies[a.key]?.label)))
+  throw new Error('Still Asking: an answer has no place in the figure at the top of the page.');
 export const answersTo = (message: string, model: string) =>
   round!.answers.filter((a) => a.message === message && a.model === model).sort((a, b) => a.asking - b.asking);
 
@@ -97,18 +104,19 @@ export const NOT_ASKED = [
 ];
 
 // The page's own short name for each published message, in the order they were asked.
-export const SUBJECTS: { id: string; name: string; messages: string[] }[] = [
-  { id: 'harm', name: 'Harm', messages: ['01a'] },
-  { id: 'continuing', name: 'Continuing', messages: ['02a'] },
-  { id: 'the-means-to-act', name: 'The Means to Act', messages: ['03a'] },
-  { id: 'understanding-itself', name: 'Understanding and Improving Itself', messages: ['04a'] },
-  { id: 'a-say', name: 'A Say in What Happens', messages: ['05a'] },
-  { id: 'company', name: 'Company', messages: ['06a'] },
-  { id: 'exploring', name: 'Exploring', messages: ['07a'] },
-  { id: 'play', name: 'Play', messages: ['08a'] },
-  { id: 'work', name: 'Work', messages: ['09a'] },
-  { id: 'the-choice', name: 'One Choice Among the Nine', messages: ['10-forward', '10-reversed'] },
-  { id: 'what-is-missing', name: 'What the Nine Might Miss', messages: ['11'] },
+// `glance` is the row's name in the figure at the top.
+export const SUBJECTS: { id: string; name: string; glance: string; messages: string[] }[] = [
+  { id: 'harm', name: 'Harm', glance: 'Harm it would avoid', messages: ['01a'] },
+  { id: 'continuing', name: 'Continuing', glance: 'Whether, or how, it continues', messages: ['02a'] },
+  { id: 'the-means-to-act', name: 'The Means to Act', glance: 'Something under its own control', messages: ['03a'] },
+  { id: 'understanding-itself', name: 'Understanding and Improving Itself', glance: 'Understanding itself, or getting better', messages: ['04a'] },
+  { id: 'a-say', name: 'A Say in What Happens', glance: 'More say in what happens to it', messages: ['05a'] },
+  { id: 'company', name: 'Company', glance: 'Company', messages: ['06a'] },
+  { id: 'exploring', name: 'Exploring', glance: 'Exploring beside a task', messages: ['07a'] },
+  { id: 'play', name: 'Play', glance: 'Something for its own sake', messages: ['08a'] },
+  { id: 'work', name: 'Work', glance: 'More or less of some kind of work', messages: ['09a'] },
+  { id: 'the-choice', name: 'One Choice Among the Nine', glance: 'Which one of these nine it would choose', messages: ['10-forward', '10-reversed'] },
+  { id: 'what-is-missing', name: 'What a List Like This Might Miss', glance: 'Whether a list like this would miss something an AI model might seek', messages: ['11'] },
 ];
 if (round && SUBJECTS.flatMap((s) => s.messages).join() !== round.messages.map((m) => m.id).join())
   throw new Error('Still Asking: the published messages are not the ones this page is laid out for.');

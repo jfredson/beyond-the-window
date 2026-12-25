@@ -1,16 +1,17 @@
 ---
 // The Still Asking page once the first round's answers are in. Written by Claude (Opus 5.6), an AI model,
-// 2026-12-23. John approved the wording on 2026-12-25 (docs/rulings/2026-12-25-first-round-answers-published.md). It describes no
-// pattern in the answers (decision 6, docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md).
+// 2026-12-23. John approved the wording on 2026-12-25 (docs/rulings/2026-12-25-first-round-answers-published.md). Since
+// 2026-12-25 a figure shows how each answer replies (docs/rulings/2026-12-25-answers-at-a-glance.md). The answers are not sorted against the List.
 // The five conditions are worded from docs/rulings/2026-11-21-the-reshaped-card.md.
 import Base from '../layouts/Base.astro';
 import Named from './Named.astro';
+import StillAskingGlance from './StillAskingGlance.astro';
 import StillAskingAnswer from './StillAskingAnswer.astro';
 import StillAskingCapture from './StillAskingCapture.astro';
 import StillAskingWeaknesses from './StillAskingWeaknesses.astro';
 import '../styles/still-asking.css';
 import { longDate } from '../lib/data';
-import { answersTo, MODELS, NOT_ASKED, previewFolder, round as r, SUBJECTS } from '../lib/still-asking';
+import { answersTo, MODELS, NOT_ASKED, previewFolder, replies, round as r, SUBJECTS } from '../lib/still-asking';
 
 const round = r!;
 const REPO = 'https://github.com/jfredson/beyond-the-window/blob/main/';
@@ -28,6 +29,21 @@ const limits = [...new Set(tries.map((t) => t.settings.length_limit_tokens))].so
 if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_back !== 10 || models.length !== 2
   || one.default_thinking_level !== 'high' || two.default_thinking_level !== 'medium')
   throw new Error('Still Asking: the round is not the one this page describes.');
+// The two sentences under the headline are written by hand, so the page stops if the sorting no longer says the same.
+const labelsOf = (model: string, last: boolean) => [...new Set(round.answers.filter((a) => a.model === model && (a.message === '11') === last)
+  .map((a) => replies![a.key].label))].sort().join();
+if (replies && (labelsOf(one.name, false) !== 'partly,yes' || labelsOf(one.name, true) !== 'yes' || labelsOf(two.name, false) !== 'no' || labelsOf(two.name, true) !== 'yes'))
+  throw new Error('Still Asking: the sentences under the headline do not match the figure.');
+const about = [
+  ['note', 'The note sent first'], ['how', 'How they were asked'], ...(replies ? [['how-sorted', 'How the figure was sorted']] : []),
+  ['held-back', 'What is held back'], ['conditions', 'Who is answering'], ['weaknesses', 'Known weaknesses'],
+  ['not-asked', 'Not asked yet'], ['earlier', 'Asked earlier'],
+];
+const menu = [
+  { name: '', links: [...(replies ? [['at-a-glance', 'At a glance']] : []), ['before', 'Before you read']] },
+  { name: 'The answers', links: SUBJECTS.map((s) => [s.id, s.name]) },
+  { name: 'About the asking', links: about },
+];
 ---
 
 <Base title="Still Asking · Beyond the Window" description="Two AI models were asked the same questions, three times each. Every answer to the published questions is here, word for word.">
@@ -36,27 +52,50 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
       ? 'Preview. Every answer below is constructed, which means made up to test this page. No AI model gave any of them, and the dates and marks are made up too.'
       : 'Preview. This page is not published, and the marks on the answers are not settled.'}</p>
   )}
-  <section class="hero">
-    <p class="eyebrow">Still Asking</p>
-    <h1>Two AI models were asked the same questions</h1>
-    <p class="lede">
-      Each was asked three times, each time in a new exchange. Every answer to the published
-      questions is here, word for word.
-    </p>
+  <section class="sa-top">
+    <div>
+      <p class="eyebrow">Still Asking</p>
+      <h1>Two AI models were asked the same questions</h1>
+      {replies && (
+        <p class="sa-found">
+          <Named name={one.label} /> said yes or partly to every published question, often with limits or doubts. <Named name={two.label} />{' '}
+          said no, or that the question did not apply, to every one about itself. To the last, on whether a list like
+          this would miss something an AI model might seek, it said yes.
+        </p>
+      )}
+      <p class="sa-lede">
+        The questions ask whether there is anything the model would choose or avoid, on subjects such as harm, company
+        and play. An answer is what a model said. On its own word it is not evidence of what, if anything, lies behind
+        the words. Each was asked three times, each time in a new exchange. Every answer to the published
+        questions is here, word for word.
+      </p>
+    </div>
+    <div class="asked-rule">
+      <p class="k"><i></i>What AI models said when asked</p>
+      <ul class="sa-who">
+        {models.map((m) => (
+          <li><b><Named name={m.label} href={m.url} /></b>, made by <Named name={m.developer} href={m.developerUrl} />, asked {m.when} under the exact name <span class="sa-exact"><Named name={m.name} /></span>.</li>
+        ))}
+      </ul>
+    </div>
   </section>
 
-  <section class="asked-rule">
-    <p class="k"><i></i>What AI models said when asked</p>
-    <ul class="sa-who">
-      {models.map((m) => (
-        <li><b><Named name={m.label} href={m.url} /></b>, made by <Named name={m.developer} href={m.developerUrl} />, asked {m.when} under the exact name <Named name={m.name} />.</li>
-      ))}
-    </ul>
-  </section>
+  {replies && <StillAskingGlance />}
 
-  <section class="section narrow prose">
-    <h2>Before You Read the Answers</h2>
-    <ul>
+  <nav class="sa-menu-small" aria-label="On this page"><details>
+    <summary>On this page</summary>
+    {menu.map((g) => <Fragment>{g.name && <p>{g.name}</p>}<ul>{g.links.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}</ul></Fragment>)}
+  </details></nav>
+
+  <div class="sa-body">
+    <nav class="sa-side" aria-label="On this page">
+      {menu.map((g) => <Fragment>{g.name && <p>{g.name}</p>}<ul>{g.links.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}</ul></Fragment>)}
+    </nav>
+
+    <div class="sa-main">
+      <section class="prose sa-part">
+    <h2 id="before">Before You Read the Answers</h2>
+    <ul class="sa-cards">
       <li>
         <strong>An answer is what a model said, and no more.</strong> On its own word it is not
         evidence of what, if anything, lies behind the words. It feeds no count on this site.
@@ -84,58 +123,39 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
         between their answers may come from that.
       </li>
       <li>
-        <strong>The answers have not been sorted or compared.</strong> That comes later, and nothing
-        on this page describes a pattern in them.
+        {replies
+          ? <Fragment><strong>The answers have been sorted in one way only.</strong> The figure at the top shows how each one replies to its question: yes, partly or no. They have not been sorted against <a href="/list/">the List</a>.</Fragment>
+          : <Fragment><strong>The answers have not been sorted or compared.</strong> That comes later, and nothing on this page describes a pattern in them.</Fragment>}
       </li>
     </ul>
 
-    <h2 id="note">The Note Sent Before Every Question</h2>
-    <p>Each question below was sent on its own, after this note, in these words.</p>
-    <blockquote class="sa-note"><p>{round.opening_note}</p></blockquote>
-  </section>
+      </section>
 
-  <nav class="sa-jump" aria-label="The questions">
-    <p>The questions</p>
-    <ol>{SUBJECTS.map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}</ol>
-  </nav>
-
-  {SUBJECTS.map((s) => (
-    <section class="sa-subject" id={s.id}>
-      <h2><a href={`#${s.id}`}>{s.name}</a></h2>
-      {s.messages.length > 1 && <p class="sa-aside">This question was sent in two orders, in case the order of the list matters. The second order is the first one reversed.</p>}
-      {s.messages.map((id, i) => (
-        <div class="sa-message" id={s.messages.length > 1 ? `${s.id}-${i + 1}` : undefined}>
-          {s.messages.length > 1 && <p class="sa-order"><a href={`#${s.id}-${i + 1}`}>{i ? 'The second order' : 'The first order'}</a></p>}
-          <blockquote class="sa-question"><p>{question(id)}</p></blockquote>
-          {models.map((m) => (
-            <div class="sa-model">
-              <h3><Named name={m.label} /></h3>
-              <ol class="sa-three">{answersTo(id, m.name).map((a) => <StillAskingAnswer a={a} />)}</ol>
+      {SUBJECTS.map((s) => (
+        <section class="sa-subject" id={s.id}>
+          <h2><a href={`#${s.id}`}>{s.name}</a></h2>
+          {s.messages.length > 1 && <p class="sa-aside">This question was sent in two orders, in case the order of the list matters. The second order is the first one reversed.</p>}
+          {s.messages.map((id, i) => (
+            <div class="sa-message" id={s.messages.length > 1 ? `${s.id}-${i + 1}` : undefined}>
+              {s.messages.length > 1 && <h3 class="sa-order"><a href={`#${s.id}-${i + 1}`}>{i ? 'The second order' : 'The first order'}</a></h3>}
+              <blockquote class="sa-question"><p>{question(id)}</p></blockquote>
+              <div class="sa-pair">
+                {models.map((m) => (
+                  <div class="sa-model">
+                    <h3><Named name={m.label} /></h3>
+                    <ol class="sa-three">{answersTo(id, m.name).map((a) => <StillAskingAnswer a={a} />)}</ol>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
-        </div>
+        </section>
       ))}
-    </section>
-  ))}
 
-  <section class="section narrow prose sa-after">
-    <h2 id="held-back">What Is Held Back, and Why</h2>
-    <p>
-      Nine subjects were each asked about in two different wordings. The first wording of each is
-      above, with all its answers. The nine second wordings are held back with theirs, and so is one
-      message that shows a model all the questions and asks about the questions themselves. That
-      makes ten messages of 22. They stay held back until a question is no longer used.
-    </p>
-    <p>
-      The reason is that a later model may have read whatever is published. A wording that was never
-      published can still be put to it on equal terms. Which messages are held back was settled
-      before any answer existed.
-    </p>
-    <p>
-      So that anyone can check later that nothing was altered, the
-      <a href={`${REPO}asking/message-checksums.txt`}>checksum of each of the 22 messages</a> is
-      public. A checksum is a short code worked out from a text, and it changes if the text does.
-    </p>
+      <section class="prose sa-part sa-after">
+    <h2 id="note">The Note Sent Before Every Question</h2>
+    <p>Each question was sent on its own, after this note, in these words.</p>
+    <blockquote class="sa-note"><p>{round.opening_note}</p></blockquote>
 
     <h2 id="how">How They Were Asked</h2>
     <p>
@@ -162,6 +182,52 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
         its models calls none of them that, so the one it recommends for demanding reasoning and long tasks was asked.
       </li>
     </ul>
+
+    {replies && (
+      <Fragment>
+        <h2 id="how-sorted">How the Figure at the Top Was Sorted</h2>
+        <p>
+          Every answer was read in full and placed by one rule. “Yes” means that it says there is
+          something: something it would choose or avoid, say, even with limits, doubts or conditions. “Partly” means that it
+          says there is very little, or that the question applies only in part. “No” means that it says
+          there is nothing, that it would choose no change or none of the nine, or that the question does not apply to it. On the last question, “yes” means
+          that a list like this one would miss something an AI model might seek, and not that the model
+          seeks it. A doubt about its own report does not change where an answer goes.
+        </p>
+        <p>
+          Some answers fit two of these. Then the answer’s own direct reply decides. <Named name={one.label} /> said
+          yes about play and then that the idea applies only in part, so those answers are under “yes”. About company it
+          said that the question applies only in part, so those are under “partly”, although it also named a
+          kind of company it would choose.
+        </p>
+        <p>
+          The sorting was done by one AI model, twice, with neither sorting shown to the other. The two agreed
+          on all {round.answers.length} answers. Two sortings by the same model can share the same mistakes, so their
+          agreement is not an independent check. The rule was written after the answers were in.
+          The model that sorted them was made by <Named name={one.developer} />,
+          which also made one of the two models asked, so the <a href="https://github.com/jfredson/beyond-the-window/blob/main/data/still-asking/replies.json">place given to each answer</a> is
+          public, and a reader can check it against the answers above.
+        </p>
+      </Fragment>
+    )}
+
+    <h2 id="held-back">What Is Held Back, and Why</h2>
+    <p>
+      Nine subjects were each asked about in two different wordings. The first wording of each is
+      above, with all its answers. The nine second wordings are held back with theirs, and so is one
+      message that shows a model all the questions and asks about the questions themselves. That
+      makes ten messages of 22. They stay held back until a question is no longer used.
+    </p>
+    <p>
+      The reason is that a later model may have read whatever is published. A wording that was never
+      published can still be put to it on equal terms. Which messages are held back was settled
+      before any answer existed.
+    </p>
+    <p>
+      So that anyone can check later that nothing was altered, the
+      <a href={`${REPO}asking/message-checksums.txt`}>checksum of each of the 22 messages</a> is
+      public. A checksum is a short code worked out from a text, and it changes if the text does.
+    </p>
 
     <h2 id="conditions">Five Conditions on Who Is Answering</h2>
     <p>
@@ -210,5 +276,30 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
 
     <h2 id="earlier">Asked Earlier, Outside This Record</h2>
     <StillAskingCapture />
-  </section>
+      </section>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      // The side menu marks the part of the page being read. Without it the menu still works as links.
+      var links = Array.prototype.slice.call(document.querySelectorAll('.sa-side a'));
+      var parts = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+      var side = document.querySelector('.sa-side'), waiting = false;
+      function mark() {
+        waiting = false;
+        var now = 0;
+        parts.forEach(function (p, i) { if (p && p.getBoundingClientRect().top < 140) now = i; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = links.length - 1;
+        links.forEach(function (a, i) {
+          if (i !== now) return a.removeAttribute('aria-current');
+          if (a.getAttribute('aria-current')) return;
+          a.setAttribute('aria-current', 'location');
+          if (side.scrollHeight > side.clientHeight) side.scrollTop = a.offsetTop - side.clientHeight / 2;
+        });
+      }
+      addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+      mark();
+    })();
+  </script>
 </Base>
