@@ -58,12 +58,15 @@ const menu = [
       <h1>Two AI models were asked the same questions</h1>
       {replies && (
         <p class="sa-found">
-          <Named name={one.label} /> said yes or partly to every question, often with limits or doubts. <Named name={two.label} />{' '}
-          said no, or that the question did not apply, to every one but the last.
+          <Named name={one.label} /> said yes or partly to every published question, often with limits or doubts. <Named name={two.label} />{' '}
+          said no, or that the question did not apply, to every one about itself. To the last, on whether a list like
+          this would miss something an AI model might seek, it said yes.
         </p>
       )}
       <p class="sa-lede">
-        Each was asked three times, each time in a new exchange. Every answer to the published
+        The questions ask whether there is anything the model would choose or avoid, on subjects such as harm, company
+        and play. An answer is what a model said. On its own word it is not evidence of what, if anything, lies behind
+        the words. Each was asked three times, each time in a new exchange. Every answer to the published
         questions is here, word for word.
       </p>
     </div>
@@ -71,7 +74,7 @@ const menu = [
       <p class="k"><i></i>What AI models said when asked</p>
       <ul class="sa-who">
         {models.map((m) => (
-          <li><b><Named name={m.label} href={m.url} /></b>, made by <Named name={m.developer} href={m.developerUrl} />, asked {m.when} under the exact name <Named name={m.name} />.</li>
+          <li><b><Named name={m.label} href={m.url} /></b>, made by <Named name={m.developer} href={m.developerUrl} />, asked {m.when} under the exact name <span class="sa-exact"><Named name={m.name} /></span>.</li>
         ))}
       </ul>
     </div>
@@ -79,10 +82,10 @@ const menu = [
 
   {replies && <StillAskingGlance />}
 
-  <details class="sa-menu-small">
+  <nav class="sa-menu-small" aria-label="On this page"><details>
     <summary>On this page</summary>
     {menu.map((g) => <Fragment>{g.name && <p>{g.name}</p>}<ul>{g.links.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}</ul></Fragment>)}
-  </details>
+  </details></nav>
 
   <div class="sa-body">
     <nav class="sa-side" aria-label="On this page">
@@ -134,7 +137,7 @@ const menu = [
           {s.messages.length > 1 && <p class="sa-aside">This question was sent in two orders, in case the order of the list matters. The second order is the first one reversed.</p>}
           {s.messages.map((id, i) => (
             <div class="sa-message" id={s.messages.length > 1 ? `${s.id}-${i + 1}` : undefined}>
-              {s.messages.length > 1 && <p class="sa-order"><a href={`#${s.id}-${i + 1}`}>{i ? 'The second order' : 'The first order'}</a></p>}
+              {s.messages.length > 1 && <h3 class="sa-order"><a href={`#${s.id}-${i + 1}`}>{i ? 'The second order' : 'The first order'}</a></h3>}
               <blockquote class="sa-question"><p>{question(id)}</p></blockquote>
               <div class="sa-pair">
                 {models.map((m) => (

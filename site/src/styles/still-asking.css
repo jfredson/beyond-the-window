@@ -89,3 +89,9 @@
   .sa-menu-small a { display: block; padding: 7px 0; }
 }
 @media (max-width: 720px) { .sa-pair, .prose .sa-cards { grid-template-columns: minmax(0, 1fr); } }
+.sa-exact { white-space: nowrap; }
+@media print {
+  .sa-answer details::details-content { content-visibility: visible; height: auto; }
+  .sa-answer summary .more, .sa-side, .sa-menu-small { display: none; }
+  .sa-body { display: block; }
+}
