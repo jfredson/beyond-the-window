@@ -49,7 +49,7 @@ const RESEARCH_GROUP = { name: 'Eleos AI Research', url: 'https://eleosai.org/' 
 
 // How many of the things counted as offered rest on the first developer alone.
 const counted = data.entries.filter((e) => e.state.offered_today === true);
-const byThatDeveloperAlone = counted.filter((e) => e.state.offered_by.length === 1 && e.state.offered_by[0].name === MOST_COUNTED_DEVELOPER.name).length;
+const byThatDeveloperAlone = counted.filter((e) => e.state.offered_by.length === 1 && e.state.offered_by[0].name === MOST_COUNTED_DEVELOPER.name && e.state.offered_by_organizations.length === 0).length;
 // "All 5 things" when every counted thing rests on that developer alone, "4 of the 5 things" when not.
 const restOnThatDeveloper = byThatDeveloperAlone === headline.count ? `All ${headline.count} things` : `${byThatDeveloperAlone} of the ${headline.count} things`;
 // The paragraph names the developer most of the things counted rest on, so the build stops if the

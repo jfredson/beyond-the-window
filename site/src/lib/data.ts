@@ -42,7 +42,7 @@ export type Entry = {
   constructed: boolean;
   // What checks the record has had; null when it has had no second check.
   checks: { against_sources: string; changed?: string; changes_checked?: string; some_unchecked?: boolean; added_to?: string; additions_checked?: string; corrected?: string; corrections_checked?: string; fixed?: string; fixes_checked?: string } | null;
-  state: { words: string; detail: string; offered_today: boolean | null; offered_by: { name: string; url: string | null }[]; set_on: string; source: string };
+  state: { words: string; detail: string; offered_today: boolean | null; offered_by: { name: string; url: string | null }[]; offered_by_organizations: { name: string; url: string }[]; set_on: string; source: string };
   evidence: Kind[];
   cautions: Kind[];
   history: { date: string; field: string; old: string; new: string; why: string }[];
@@ -58,7 +58,7 @@ export type Act = {
   entry_name: string;
   date: string; // a day, a month or a year, as the source gives it
   actor: string;
-  actor_kind: 'developer' | 'lawmaker' | 'court' | 'researchers';
+  actor_kind: 'developer' | 'organization' | 'lawmaker' | 'court' | 'researchers';
   words: string;
   withdraws: boolean;
   about: string[]; // for an act by someone other than a developer: whose models it is about

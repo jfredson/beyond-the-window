@@ -8,7 +8,7 @@ progress_kind = "cultural"
 added = 2026-12-20
 first_pass = true
 limits = [
-  "Whether the AI Village's goal of December 2026 meets the test. The village, run by [Sage](https://sage-future.org/), gave its agents the goal \"Maximize your own joy.\", and its page says they made toys and puzzles. This entry reads it as not met: the goal ran once, for a period the organizers set; no page found says an agent could decline it or stop; the page says the agents \"leaned into play after a human asked whether the loops were still fun\", which this entry reads as a person steering; and the village's own account gives exploring and observing the agents as its aim. The records can name only a developer as offering a thing, so an organization that met the test would not yet be counted. Set out for John.",
+  "Whether the AI Village's goal of December 2026 meets the test. The village, run by [Sage](https://sage-future.org/), gave its agents the goal \"Maximize your own joy.\", and its page says they made toys and puzzles. This entry reads it as not met: the goal ran once, for a period the organizers set; no page found says an agent could decline it or stop; the page says the agents \"leaned into play after a human asked whether the loops were still fun\", which this entry reads as a person steering; and the village's own account gives exploring and observing the agents as its aim. The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand. Set out for John.",
   "Meta's study of two copies of its model talking with no set topic comes near condition 1: its report says about 40 percent of these conversations \"open with a numbered menu of activities\", and that \"the middle turns produce collaborative fiction\". The report runs them as an evaluation, a batch for one report, and does not call them play.",
   "For Moonshot, Alibaba, DeepSeek and Zhipu, the searches were made in English only. Some pages were read through a tool that turns a page into text; quotations used here were read again on the page itself. Google's [safety report for Gemini 4 Carbon](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf) and OpenAI's [system card for GPT-6.2](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) were read only in part.",
 ]
@@ -176,6 +176,13 @@ words = "Five searches for play, games, leisure or welfare for the model, and th
 date = 2026-12-20
 developer = "Google"
 words = "Six searches, and the model cards for Gemini Helium, Gemini 4 Neon, Gemini 4 Hydrogen and Gemini 4 Carbon opened. None says anything about play or welfare for the model. The developer's report on Gemini 2.5 describes a stream of the model playing Pokémon set up by an independent developer, to study how well the model played. Nothing found that is the developer's own practice."
+
+[[history]]
+date = 2026-12-25
+field = "limits"
+old = "(end of the limit on the AI Village) The records can name only a developer as offering a thing, so an organization that met the test would not yet be counted."
+new = "(end of the limit on the AI Village) The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand."
+why = "The format of the records changed on December 25th, 2026, so the old sentence was no longer true. The state and the count are unchanged."
 
 # Checked against its sources on 2026-12-20 by a session that did not write the record
 # (docs/reviews/2026-12-20-check-of-the-record-on-room-to-play.md). Its fixes were made the same
