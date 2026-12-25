@@ -187,10 +187,9 @@ why = "The format of the records changed on December 25th, 2026, so the old sent
 # Checked against its sources on 2026-12-20 by a session that did not write the record
 # (docs/reviews/2026-12-20-check-of-the-record-on-room-to-play.md). Its fixes were made the same
 # day and checked again the same day by another session that made none of them (same file,
-# last section). The lesser fixes that re-check asked for have not been checked again, so
-# some_unchecked is set.
+# "Re-check of the fixes"). The lesser fixes that re-check asked for were checked on 2026-12-25 by a
+# session that made none of them, and held (same file, last section).
 [checks]
 against_sources = 2026-12-20
 changed = 2026-12-20
-changes_checked = 2026-12-20
-some_unchecked = true
+changes_checked = 2026-12-25
