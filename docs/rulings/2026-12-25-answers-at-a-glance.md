@@ -15,3 +15,10 @@ wording and accessibility, which were shown to him before anything was published
 replies to its question. This changes one part of decision 6 of the first round
 (`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`): the answers are now sorted in this one way. They
 are still not sorted against the List, and the marks and every count stay as they are. The caution is part of the figure.
+
+**The layout, asked for the same day.** John's words: "we need to redesign the still asking page to use the full site width
+and perhaps we can include some kind of navigation side bar", and "The top section of the page also needs to be immediately
+useful to the user and give them a birds eye view of what the rest of the page elaborates on." He then wrote: "Yes the
+graphic is approved and can be utilized for this purpose". The page now opens with what the two models said and the figure,
+then a menu beside the answers, with the two models side by side. No answer, mark or label changed. The page itself waits for
+his yes before it is published.

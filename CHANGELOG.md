@@ -9,6 +9,8 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-25
 
+- **Still Asking has a new layout.** It opens with what the two models said and the figure, uses the full width, and has a
+  menu beside the answers. No answer, mark or label changed.
 - **Still Asking opens with a figure of the 72 answers.** Each is placed as yes, partly or no, by how it replies to its
   question. The rule is on the page, and the place of each answer is in `data/still-asking/replies.json`
   (`docs/rulings/2026-12-25-answers-at-a-glance.md`). The line saying that the answers had not been sorted or compared
