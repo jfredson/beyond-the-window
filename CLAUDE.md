@@ -58,7 +58,7 @@ So:
    state, and not yet that the state is felt. (e) The weight given to a machine's word rises as
    it meets conditions fixed in advance. Each condition is tested by something other than the
    machine's word, and under part (d) none is loosened while a machine appears close to meeting
-   it. Parts (b), (c) and (d) are unchanged. The conditions themselves are not ruled. Until
+   it. Parts (b), (c) and (d) are unchanged. The conditions themselves were ruled on 2026-11-21 (`docs/rulings/2026-11-21-the-reshaped-card.md`). Until
    they are, part (e) raises no machine's weight, and no answer is treated differently from
    before.*
 

@@ -28,7 +28,7 @@ digital minds, and the window is an excellent image for that".
 
 ## Status
 
-As of 2026-11-19.
+As of 2026-12-25.
 
 - **The repository is public,** like the sibling sites' repositories, by John's ruling of
   2026-11-19 (`docs/rulings/2026-11-19-repository-is-public.md`).
@@ -38,24 +38,17 @@ As of 2026-11-19.
   sibling sites (`docs/rulings/2026-11-19-every-push-publishes.md`). The steps GitHub runs are
   in `.github/workflows/deploy.yml`, and how the publishing was set up is in
   `docs/reviews/2026-11-19-deploy-files-written.md`.
-- **The records, as of 2026-12-24:** 24 entries, 16 on the list and 8 beside it, each a first pass
-  written from sources that were opened. 6 things are counted as offered today. A full check
-  of every page, link and fact on the site as it then stood was made on 2026-11-19
-  (`docs/reviews/2026-11-19-full-check-before-publishing.md`).
+- **The records:** 24 entries. 16 are things on the list, in eight parts (`data/groups.toml`), and 6 of them are
+  counted as offered today. The other 8 stand beside the list and are not counted. The list was rebuilt on
+  2026-12-19 and 2026-12-20, when eleven things were added, chosen from what people and other animals are known to seek and
+  from what some researchers expect anything with goals to seek (`docs/proposals/2026-12-19-the-rebuilt-list.md`).
+- **The other parts of the site:** The Horizon, which describes possible futures for a mind and says how far
+  machines have got toward each, and counts nothing (`data/horizons/`); Still Asking (below); and a News section, live since
+  2026-12-24 (`docs/rulings/2026-12-11-the-news-section.md`).
 - **What is ruled and what is not:** John's rulings are in `docs/rulings/`, each with his
   words. Every other design point is a choice made while building, listed in
   `docs/first-version-choices.md`, and the questions held open are in `docs/open-questions.md`.
-- **How far the asking of the record's own questions has got is on the site's
-  [Still Asking page](https://beyondthewindow.org/still-asking/)**, and not here. Two models have been asked
-  outside the record. On 2026-11-19 ten questions were put to Claude Sonnet 4.5, five times
-  each, before its developer withdrew it from its own services on 2026-11-30. On
-  2026-11-20 the same ten questions were put to Gemini 2.5 Flash, five times each, before
-  Google stopped offering it on 2026-12-01, passing requests for it to a newer model. Google refused the project's requests to Gemini
-  2.5 Pro, so that model was not asked. The 100 replies are kept unread, and nothing in the
-  records rests on them (see "Still Asking" below).
-- **Money spent:** $0.4797, the counted cost of those two askings. $0.2667 was for the first,
-  paid from the monthly Anthropic credits that come with John's plan. $0.2130 was for the
-  second, paid to Google by John (`docs/spending-record.md`).
+- **Money spent:** `docs/spending-record.md` has every spend, with John's go for each.
 
 To run the site on your own machine: `npm --prefix site install`, then
 `npm --prefix site run dev`. To check the records: `python3 scripts/compute.py --check`. To run
@@ -63,8 +56,7 @@ the tests: `python3 scripts/test_compute.py`. Python's standard library only.
 
 ## Two readings, kept apart
 
-The question has two parts, and the project keeps them apart. The site so far keeps only the
-first, as its About page says.
+The question has two parts, and the project keeps them apart.
 
 - **Reach.** How far the world has got toward making a thing possible. This is a question with
   evidence: research results, what developers offer, laws and commitments, changes in what
@@ -90,21 +82,20 @@ and may echo human wants. Later models may have read the earlier questions and a
 Asking records what models say and choose. What that means is argued elsewhere, and under the
 project's first rule it settles nothing.
 
-The site's [Still Asking page](https://beyondthewindow.org/still-asking/) says how far the asking has got: whether any
-question has been sent, to which models and when. It is worked out from `data/still-asking/`, and this file
-does not repeat it, so nothing here has to change when a test is sent or the round begins. The method was ruled on 2026-11-21
-(`docs/rulings/2026-11-21-still-asking-method-choices.md`) and its first round on 2026-12-23
-(`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`). The script that asks is in
-`asking/`. `scripts/still_asking.py` brings the answers to the site, and the top of that file has the
-steps. The repository also holds a written method for a separate, one-off asking, the sealed capture: ten questions
-to be put to models that are about to be withdrawn (`docs/capture/method.md`). Its first run
-was made on 2026-11-19: the ten questions were put to Claude Sonnet 4.5, five times each. Its
-second was made on 2026-11-20: Gemini 2.5 Flash answered all 50 askings, and Google refused
-the project's requests to Gemini 2.5 Pro, so that model was not asked. The 100 replies are
-saved outside the repository and nobody has read them; the list of their file names is
-`docs/capture/manifest.md`. They are not part of Still Asking, and the site's Still Asking page
-says that these askings happened. The runs planned for OpenAI's models have not been made, and
-John has given no go for them.
+**The first round** was asked on 2026-12-24. Claude Fable 5.2 and Gemini 4 Carbon were each sent 22 messages, three times.
+The 72 answers to the 12 published messages are on the
+[Still Asking page](https://beyondthewindow.org/still-asking/), word for word, since 2026-12-25. The other ten messages are
+held back with their answers, so that they can be put to later models on equal terms. Seven of the nine developers
+covered have not been asked yet. The method was ruled on 2026-11-21 (`docs/rulings/2026-11-21-still-asking-method-choices.md`),
+the round on 2026-12-23 (`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`) and the
+answers on 2026-12-25 (`docs/rulings/2026-12-25-first-round-answers-published.md`). The script that asks is in `asking/`, and
+`scripts/still_asking.py` brings the answers to the site.
+
+**The sealed capture** is a separate, one-off asking of models about to be withdrawn, with ten questions of its own
+(`docs/capture/method.md`). Claude Sonnet 4.5 was asked on 2026-11-19 and Gemini 2.5 Flash on 2026-11-20, five times
+each. Google refused the requests to Gemini 2.5 Pro, so that model was not asked. The runs planned for OpenAI's models have
+not been made. The 100 replies are saved outside the repository and nobody has read them. They are not part of
+Still Asking, and nothing in the records rests on them.
 
 ## What is here
 
@@ -122,10 +113,11 @@ John has given no go for them.
 | `docs/proposals/2026-11-17-statement-of-purpose.md` | A proposed statement of purpose: how the project could be useful to people and to machine minds, and six ways to build that in from the start. Not ruled. |
 | `docs/proposals/2026-11-17-what-thinkers-propose.md` | A proposed third record, beside the world's record and Still Asking: what named people propose should be done for or about machine minds, and how each person's view changes over time. Raised by John. Not ruled. |
 | `docs/inheritance.md` | Every practice, rule and lesson the sibling projects settled, where it is written, and whether it carries over here. Includes their recorded mistakes. |
-| `docs/open-questions.md` | Twenty questions held open on purpose, each with options and what exploring it would involve. Several are ruled in part, and the file says which. |
-| `docs/record-schema.md` | A proposed framework for the records, with the unsettled parts written as sketches. |
-| `docs/method.md` | A proposed framework for the method, with the unsettled parts written as sketches. |
-| `docs/still-asking-protocol.md` | An outline of what a protocol for Still Asking would have to cover. No question wording. |
+| `docs/open-questions.md` | The questions held open on purpose, each with options and what exploring it would involve. Several are ruled in part and some are closed, and the file says which. |
+| `docs/record-schema.md` | The format of the records, and which of its checks are built. |
+| `docs/method.md` | The method as proposed on 2026-11-17, with dated notes. Where it differs from a ruling in `docs/rulings/`, the ruling holds. |
+| `docs/still-asking-protocol.md` | A pointer to the ruled method for Still Asking, with its thirteen known weaknesses. No question wording. |
+| `asking/` | The script that asks Still Asking's questions, its plan, its checksums and its rehearsal. |
 | `docs/verify-list.md` | Facts written from memory, with the ones a session has since checked against a source moved to "Cleared". |
 | `docs/research/2026-11-17-first-entries.md` | Fifteen draft entries for the world's record, each from sources that were opened, with what surprised the session and what the drafts suggest about the open questions. A research document, not data. |
 | `docs/research/2026-11-17-model-retirement-dates.md` | Each major developer's published dates for withdrawing its current models, as read on 2026-11-17. |
@@ -162,8 +154,7 @@ minds; a written method for asking is needed before anything is asked; progress 
 technological, political or cultural; and every rule here is an opening guideline to be
 questioned and tested as the project is built.
 
-Not ruled: the list itself, each entry's test, where each entry stands, and the sentences on
-the pages other than those a ruling names. They are a first version, to be corrected in
+Not ruled: where each entry stands, and any test or sentence on the pages that no ruling names. They are a first version, to be corrected in
 public.
 
 Open: everything in `docs/open-questions.md`.

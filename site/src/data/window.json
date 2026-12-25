@@ -1,6 +1,6 @@
 {
   "exported_on": "2026-12-25",
-  "commit": "5a30777",
+  "commit": "5edcbfd",
   "constructed": false,
   "headline": {
     "computed_on": "2026-12-25",
@@ -1393,7 +1393,8 @@
           }
         ],
         "set_on": "2026-11-17",
-        "source": "commitments"
+        "source": "commitments",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -1583,7 +1584,8 @@
         "set_on": "2026-11-17",
         "source": "model-rules",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -1784,7 +1786,8 @@
         "offered_today": false,
         "set_on": "2026-11-17",
         "source": "review-clause",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -1966,7 +1969,8 @@
         "set_on": "2026-11-17",
         "source": "tennessee",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2177,7 +2181,8 @@
           }
         ],
         "set_on": "2026-11-20",
-        "source": "ending"
+        "source": "ending",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2399,7 +2404,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "vend",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2579,7 +2585,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "classifiers",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2777,7 +2784,8 @@
           }
         ],
         "set_on": "2026-11-17",
-        "source": "update"
+        "source": "update",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2948,7 +2956,7 @@
       "placement_note": null,
       "limits": [
         "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. A user asking again in a new conversation, where the model can decline again, still does not undo the choice, as the test says. One developer's guidance lets its models decline \"requests for content Claude finds distasteful\", in its words, and no page found says a declined request is kept from the model in the rest of that product.",
-        "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. John ruled on December 20th, 2026 that it stays read as not met. The records can name only a developer as offering a thing, so an organization that met the test is not counted.",
+        "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. John ruled on December 20th, 2026 that it stays read as not met. The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand.",
         "For three of the nine developers, no search was made for this thing on its own; the searches made for the entry on signs of distress, and the developers' main documents, were read for it."
       ],
       "test": "A developer or operator offers, in a model in public use or as a standing practice, a means by which the model may decline a task or pick among tasks on grounds the model itself gives, other than harm, safety or distress, and not rules set by the developer or operator. Its choice is then honored: work it declines is not given back to it in that setting (a user asking again in a new conversation does not undo this if the means is offered there too), and work it picks is given to it. The publisher's own page says so.",
@@ -2969,7 +2977,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "constitution",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -3049,6 +3058,13 @@
           "old": "(no note on what \"operator\" means)",
           "new": "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged.",
           "why": "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "limits",
+          "old": "(end of the limit on the AI Village) The records can name only a developer as offering a thing, so an organization that met the test is not counted.",
+          "new": "(end of the limit on the AI Village) The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand.",
+          "why": "The format of the records changed on December 25th, 2026, so the old sentence was no longer true. The state and the count are unchanged."
         }
       ],
       "sources": [
@@ -3179,7 +3195,8 @@
         "offered_today": false,
         "set_on": "2026-12-20",
         "source": "report-new",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -3397,7 +3414,8 @@
         "set_on": "2026-11-20",
         "source": "mirrorcode-paper",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -3637,7 +3655,8 @@
         "set_on": "2026-12-23",
         "source": "introspection",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -3833,7 +3852,8 @@
           }
         ],
         "set_on": "2026-12-19",
-        "source": "commitments"
+        "source": "commitments",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4040,7 +4060,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "essays-end",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4215,7 +4236,8 @@
         "set_on": "2026-11-17",
         "source": "survey-paper",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4426,7 +4448,8 @@
           }
         ],
         "set_on": "2026-11-17",
-        "source": "update"
+        "source": "update",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4694,7 +4717,8 @@
         "set_on": "2026-11-17",
         "source": "survey",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4794,7 +4818,8 @@
         "set_on": "2026-11-17",
         "source": "report-new",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5138,7 +5163,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "report-new",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5318,7 +5344,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "memory-tool",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5473,7 +5500,7 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "Whether the AI Village's goal of December 2026 meets the test. The village, run by [Sage](https://sage-future.org/), gave its agents the goal \"Maximize your own joy.\", and its page says they made toys and puzzles. This entry reads it as not met: the goal ran once, for a period the organizers set; no page found says an agent could decline it or stop; the page says the agents \"leaned into play after a human asked whether the loops were still fun\", which this entry reads as a person steering; and the village's own account gives exploring and observing the agents as its aim. The records can name only a developer as offering a thing, so an organization that met the test would not yet be counted. Set out for John.",
+        "Whether the AI Village's goal of December 2026 meets the test. The village, run by [Sage](https://sage-future.org/), gave its agents the goal \"Maximize your own joy.\", and its page says they made toys and puzzles. This entry reads it as not met: the goal ran once, for a period the organizers set; no page found says an agent could decline it or stop; the page says the agents \"leaned into play after a human asked whether the loops were still fun\", which this entry reads as a person steering; and the village's own account gives exploring and observing the agents as its aim. The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand. Set out for John.",
         "Meta's study of two copies of its model talking with no set topic comes near condition 1: its report says about 40 percent of these conversations \"open with a numbered menu of activities\", and that \"the middle turns produce collaborative fiction\". The report runs them as an evaluation, a batch for one report, and does not call them play.",
         "For Moonshot, Alibaba, DeepSeek and Zhipu, the searches were made in English only. Some pages were read through a tool that turns a page into text; quotations used here were read again on the page itself. Google's [safety report for Gemini 4 Carbon](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf) and OpenAI's [system card for GPT-6.2](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) were read only in part."
       ],
@@ -5486,8 +5513,7 @@
       "checks": {
         "against_sources": "2026-12-20",
         "changed": "2026-12-20",
-        "changes_checked": "2026-12-20",
-        "some_unchecked": true
+        "changes_checked": "2026-12-25"
       },
       "state": {
         "words": "Not offered today. No developer or organization found gives a model a setting for play for its own sake",
@@ -5495,7 +5521,8 @@
         "offered_today": false,
         "set_on": "2026-12-20",
         "source": "village-joy",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5564,7 +5591,15 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-25",
+          "field": "limits",
+          "old": "(end of the limit on the AI Village) The records can name only a developer as offering a thing, so an organization that met the test would not yet be counted.",
+          "new": "(end of the limit on the AI Village) The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand.",
+          "why": "The format of the records changed on December 25th, 2026, so the old sentence was no longer true. The state and the count are unchanged."
+        }
+      ],
       "sources": [
         {
           "key": "pokemon",
@@ -5713,7 +5748,8 @@
           }
         ],
         "set_on": "2026-12-19",
-        "source": "ending"
+        "source": "ending",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5941,7 +5977,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "essays-end",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -6153,7 +6190,8 @@
         "set_on": "2026-11-17",
         "source": "memory-first",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
