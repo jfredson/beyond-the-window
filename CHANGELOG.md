@@ -9,6 +9,10 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
 
 ## 2026-12-25
 
+- **Still Asking opens with a figure of the 72 answers.** Each is placed as yes, partly or no, by how it replies to its
+  question. The rule is on the page, and the place of each answer is in `data/still-asking/replies.json`
+  (`docs/rulings/2026-12-25-answers-at-a-glance.md`). The line saying that the answers had not been sorted or compared
+  is replaced. No mark and no number moved.
 - **The first answers in Still Asking are published.** Claude Fable 5.2 and Gemini 4 Carbon were each asked the same 22
   messages three times on 2026-12-24. The 72 answers to the 12 published messages are on the page, word for word, each
   marked "explained by training". The other 60 are held back with their questions. John approved the page and

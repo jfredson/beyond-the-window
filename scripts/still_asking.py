@@ -466,6 +466,28 @@ def write_tests(folder: Path, given: list, repo: Path = ROOT, began: bool = Fals
     return f"Wrote {path}."
 
 
+REPLIES = "replies.json"
+REPLY_LABELS = ("yes", "partly", "no")
+
+
+def problems_of_replies(folder: Path, value: dict, answers_sha: str) -> list:
+    """What is wrong with the file behind the figure at the top of the page. It may be missing: then there is no figure."""
+    path = folder / REPLIES
+    if not path.is_file():
+        return []
+    try:
+        file = json.loads(path.read_text(encoding="utf-8"))
+        placed = {k: (v["label"], v["chose"]) for k, v in file["replies"].items()}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return [f"the file behind the figure cannot be read ({type(e).__name__})"]
+    out = []
+    if set(placed) != {a["key"] for a in value["answers"]} or any(label not in REPLY_LABELS for label, _ in placed.values()):
+        out.append("the figure does not have one place for each answer")
+    if file.get("answers_sha256") != answers_sha:
+        out.append("the figure was made for another version of the answers")
+    return out
+
+
 def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
     """Why the answers in this folder may not be shown. An empty list if they may, or if there are none."""
     path = folder / ANSWERS
@@ -498,6 +520,7 @@ def problems_of(folder: Path, preview: bool = False, repo: Path = ROOT) -> list:
         out.append("an answer with no words is marked as explained by training")
     if sheet.get("answers_sha256") != sha(data):
         out.append("the marks were made for another version of the answers")
+    out += problems_of_replies(folder, value, sha(data))
     ruling = str(sheet.get("ruling") or "")
     if not preview and not (re.fullmatch(r"docs/rulings/[\w.-]+\.md", ruling) and (repo / ruling).is_file()):
         out.append("the marks name no ruling of John's")

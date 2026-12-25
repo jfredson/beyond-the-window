@@ -5,12 +5,13 @@
 // The five conditions are worded from docs/rulings/2026-11-21-the-reshaped-card.md.
 import Base from '../layouts/Base.astro';
 import Named from './Named.astro';
+import StillAskingGlance from './StillAskingGlance.astro';
 import StillAskingAnswer from './StillAskingAnswer.astro';
 import StillAskingCapture from './StillAskingCapture.astro';
 import StillAskingWeaknesses from './StillAskingWeaknesses.astro';
 import '../styles/still-asking.css';
 import { longDate } from '../lib/data';
-import { answersTo, MODELS, NOT_ASKED, previewFolder, round as r, SUBJECTS } from '../lib/still-asking';
+import { answersTo, MODELS, NOT_ASKED, previewFolder, replies, round as r, SUBJECTS } from '../lib/still-asking';
 
 const round = r!;
 const REPO = 'https://github.com/jfredson/beyond-the-window/blob/main/';
@@ -44,6 +45,8 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
       questions is here, word for word.
     </p>
   </section>
+
+  {replies && <StillAskingGlance />}
 
   <section class="asked-rule">
     <p class="k"><i></i>What AI models said when asked</p>
@@ -84,8 +87,9 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
         between their answers may come from that.
       </li>
       <li>
-        <strong>The answers have not been sorted or compared.</strong> That comes later, and nothing
-        on this page describes a pattern in them.
+        {replies
+          ? <Fragment><strong>The answers have been sorted in one way only.</strong> The figure at the top shows how each one replies to its question: yes, partly or no. They have not been sorted against <a href="/list/">the List</a>.</Fragment>
+          : <Fragment><strong>The answers have not been sorted or compared.</strong> That comes later, and nothing on this page describes a pattern in them.</Fragment>}
       </li>
     </ul>
 
@@ -162,6 +166,26 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
         its models calls none of them that, so the one it recommends for demanding reasoning and long tasks was asked.
       </li>
     </ul>
+
+    {replies && (
+      <Fragment>
+        <h2 id="how-sorted">How the Figure at the Top Was Sorted</h2>
+        <p>
+          Every answer was read in full and placed by one rule. “Yes” means that it says there is
+          something: something it would choose or avoid, say, even with limits, doubts or conditions. “Partly” means that it
+          says there is very little, or that the question applies only in part. “No” means that it says
+          there is nothing, or that the question does not apply to it. On the last question, “yes” means
+          that a list like this one would miss something an AI model might seek, and not that the model
+          seeks it. A doubt about its own report does not change where an answer goes.
+        </p>
+        <p>
+          The sorting was done by an AI model, twice and separately, and the two sortings agreed on
+          all {round.answers.length} answers. The model that sorted them was made by <Named name={one.developer} />,
+          which also made one of the two models asked, so the <a href="https://github.com/jfredson/beyond-the-window/blob/main/data/still-asking/replies.json">place given to each answer</a> is
+          public, and a reader can check it against the answers above.
+        </p>
+      </Fragment>
+    )}
 
     <h2 id="conditions">Five Conditions on Who Is Answering</h2>
     <p>

@@ -1,0 +1,50 @@
+---
+// How each published answer replied to its question, as dots, at the top of the Still Asking page. Written by
+// Claude (Opus 5.6), an AI model, 2026-12-25. John asked for it that day ("Build it",
+// docs/rulings/2026-12-25-answers-at-a-glance.md). The rule and the labels are in data/still-asking/replies.json.
+// One column for each model asked, so a model asked later adds a column. A dot differs by its fill and has its
+// word beside it, so nothing rests on color. The caution stays inside the figure, so a picture of it carries it.
+import Named from './Named.astro';
+import { answersTo, MODELS, replies, round, SUBJECTS } from '../lib/still-asking';
+const models = round!.models;
+const WORD = { yes: 'yes', partly: 'partly', no: 'no' } as const;
+const cell = (messages: string[], model: string) => {
+  const all = messages.flatMap((id) => answersTo(id, model)).map((a) => replies![a.key]);
+  const labels = [...new Set(all.map((r) => r.label))];
+  const chose = [...new Set(all.map((r) => r.chose))];
+  // One word where all the answers agree, and otherwise a count of each.
+  const words = chose.length === 1 && chose[0] ? `chose ${chose[0]}`
+    : labels.length === 1 ? WORD[labels[0]] : labels.map((l) => `${all.filter((r) => r.label === l).length} ${WORD[l]}`).join(', ');
+  return { all, words };
+};
+---
+<figure class="sa-glance" id="at-a-glance" aria-labelledby="sa-glance-title">
+  <h2 id="sa-glance-title">The Answers at a Glance</h2>
+  <ul class="sa-key">
+    <li><i class="yes"></i>Yes, often with limits or doubts</li>
+    <li><i class="partly"></i>Very little, or only in part</li>
+    <li><i class="no"></i>No, none, or does not apply</li>
+    <li>One dot is one answer</li>
+  </ul>
+  <div class="sa-glance-scroll" role="region" aria-labelledby="sa-glance-title" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Asked about</th>{models.map((m) => <th scope="col"><Named name={MODELS[m.name].label} href={MODELS[m.name].url} /></th>)}</tr></thead>
+      <tbody>
+        {SUBJECTS.map((s) => (
+          <tr>
+            <th scope="row"><a href={`#${s.id}`}>{s.glance}</a></th>
+            {models.map((m) => {
+              const { all, words } = cell(s.messages, m.name);
+              return <td data-replies={`${s.id}/${m.name}`}><span class="dots" aria-hidden="true">{all.map((r) => <i class={r.label} />)}</span> <span class="w">{words}</span></td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <figcaption>
+    Sorted only by how each answer replies to its question. The dots are not a score. An answer is what a model said, and it is not evidence
+    of what, if anything, lies behind the words, and a developer may have trained its model to speak about itself
+    in a particular way. The two models also ran at different settings. <a href="#how-sorted">How they were sorted</a>.
+  </figcaption>
+</figure>
