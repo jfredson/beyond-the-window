@@ -1,6 +1,6 @@
 {
-  "computed_on": "2026-12-24",
-  "last_read": "2026-12-23",
+  "computed_on": "2026-12-25",
+  "last_read": "2026-12-25",
   "method": {
     "document": "docs/first-version-choices.md",
     "status": "ruled by John Andrew Fredrickson on 2026-11-18: a thing on the list is counted when its record shows that at least one developer of AI models does it, provides it, or has publicly committed to it, and a dated public record that is still published says so; a plan, a research result, or a promise that has not yet taken effect is not counted; an entry beside the list is never counted (docs/rulings/2026-11-18-what-offered-today-means.md). Ruled on 2026-11-21: the count is shown against the number of things on the list (docs/rulings/2026-11-21-headline-fraction-choices.md), which replaces the ruling of 2026-11-18 of a count with no total. The sentence was ruled on 2026-11-19 for the count alone (docs/rulings/2026-11-19-home-page-sentence.md), and the total was added to it on 2026-12-24. Provisional and not ruled: no ladder, no probability and no year (docs/first-version-choices.md)"
@@ -499,26 +499,52 @@
       ]
     },
     "latest": {
-      "id": "ending-a-conversation-2026-11-20",
-      "entry": "ending-a-conversation",
-      "entry_name": "A model can end a conversation itself",
+      "id": "days-long-task-2026-11-20",
+      "entry": "days-long-task",
+      "entry_name": "A model works on one task for days without a person stepping in",
       "date": "2026-11-20",
-      "actor": "OpenAI",
-      "actor_kind": "developer",
-      "words": "says its chat product's safety interventions, which can end a conversation, are enabled for personal accounts worldwide in its chat mode and rolling out gradually",
+      "actor": "METR",
+      "actor_kind": "researchers",
+      "words": "publishes an update that estimates two models finish, half the time, tasks that would take a skilled person about 40 hours, with ranges running from about 12 hours to more than 1,000, and calls its estimates of the time people would need \"quite speculative\"",
       "withdraws": false,
-      "about": [],
-      "actor_url": null,
+      "about": [
+        "Anthropic",
+        "OpenAI"
+      ],
+      "actor_url": "https://metr.org/",
       "source": {
-        "key": "ended-help",
-        "label": "OpenAI's help page on why its chat product ended a conversation over concerns about violence",
-        "publisher": "OpenAI",
-        "url": "https://help.openai.com/articles/20001424",
-        "opened": "2026-11-20"
+        "key": "metr-november",
+        "label": "METR's update on what AI models can do, with new and harder tasks",
+        "publisher": "METR",
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+        "opened": "2026-12-25"
       },
-      "read_on": "2026-11-21"
+      "read_on": "2026-12-25"
     },
     "acts": [
+      {
+        "id": "days-long-task-2026-11-20",
+        "entry": "days-long-task",
+        "entry_name": "A model works on one task for days without a person stepping in",
+        "date": "2026-11-20",
+        "actor": "METR",
+        "actor_kind": "researchers",
+        "words": "publishes an update that estimates two models finish, half the time, tasks that would take a skilled person about 40 hours, with ranges running from about 12 hours to more than 1,000, and calls its estimates of the time people would need \"quite speculative\"",
+        "withdraws": false,
+        "about": [
+          "Anthropic",
+          "OpenAI"
+        ],
+        "actor_url": "https://metr.org/",
+        "source": {
+          "key": "metr-november",
+          "label": "METR's update on what AI models can do, with new and harder tasks",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "opened": "2026-12-25"
+        },
+        "read_on": "2026-12-25"
+      },
       {
         "id": "ending-a-conversation-2026-11-20",
         "entry": "ending-a-conversation",
@@ -598,6 +624,26 @@
           "opened": "2026-11-17"
         },
         "read_on": "2026-11-20"
+      },
+      {
+        "id": "retired-model-stays-open-2026-10-14",
+        "entry": "retired-model-stays-open",
+        "entry_name": "A retired model is kept available after its retirement date",
+        "date": "2026-10-14",
+        "actor": "OpenAI",
+        "actor_kind": "developer",
+        "words": "gives notice that an older model, already retired from its chat product, will shut down in its service for developers on January 14th, 2027",
+        "withdraws": true,
+        "about": [],
+        "actor_url": null,
+        "source": {
+          "key": "developer-shutdowns",
+          "label": "OpenAI's list of the models it is shutting down in its service for developers",
+          "publisher": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "opened": "2026-12-25"
+        },
+        "read_on": "2026-12-25"
       },
       {
         "id": "days-long-task-2026-09-08",
@@ -686,6 +732,28 @@
         "read_on": "2026-11-20"
       },
       {
+        "id": "welfare-assessment-at-release-2026-04-07",
+        "entry": "welfare-assessment-at-release",
+        "entry_name": "A welfare assessment is published when a model is released",
+        "date": "2026-04-07",
+        "actor": "Eleos AI Research",
+        "actor_kind": "researchers",
+        "words": "publishes its own welfare assessment of a developer's model, resting on 259 interviews, and the developer prints the findings in its report on the model",
+        "withdraws": false,
+        "about": [
+          "Anthropic"
+        ],
+        "actor_url": "https://eleosai.org/",
+        "source": {
+          "key": "outside-april",
+          "label": "An outside research group's welfare assessment of Claude Mythos Preview",
+          "publisher": "Eleos AI Research",
+          "url": "https://eleosai.org/research/claude-mythos-preview-welfare-assessment/",
+          "opened": "2026-12-25"
+        },
+        "read_on": "2026-12-25"
+      },
+      {
         "id": "retired-model-stays-open-2026-02-25",
         "entry": "retired-model-stays-open",
         "entry_name": "A retired model is kept available after its retirement date",
@@ -744,6 +812,48 @@
           "opened": "2026-11-19"
         },
         "read_on": "2026-11-20"
+      },
+      {
+        "id": "retired-model-stays-open-2026-02-13",
+        "entry": "retired-model-stays-open",
+        "entry_name": "A retired model is kept available after its retirement date",
+        "date": "2026-02-13",
+        "actor": "OpenAI",
+        "actor_kind": "developer",
+        "words": "retires from its chat product the older model it had earlier brought back, and keeps it open in its service for developers",
+        "withdraws": true,
+        "about": [],
+        "actor_url": null,
+        "source": {
+          "key": "chat-help",
+          "label": "OpenAI's help page on the models it has retired from its chat product",
+          "publisher": "OpenAI",
+          "url": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+          "opened": "2026-12-25"
+        },
+        "read_on": "2026-12-25"
+      },
+      {
+        "id": "days-long-task-2026-01-29",
+        "entry": "days-long-task",
+        "entry_name": "A model works on one task for days without a person stepping in",
+        "date": "2026-01-29",
+        "actor": "METR",
+        "actor_kind": "researchers",
+        "words": "publishes revised figures from a larger set of tasks, the longest being 320 minutes: a model finishes half the time a task that would take a skilled person that long, with a likely range of 170 to 729 minutes",
+        "withdraws": false,
+        "about": [
+          "Anthropic"
+        ],
+        "actor_url": "https://metr.org/",
+        "source": {
+          "key": "metr-january",
+          "label": "METR's revised figures from a larger set of tasks",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+          "opened": "2026-12-25"
+        },
+        "read_on": "2026-12-25"
       },
       {
         "id": "retired-model-stays-open-2026-01-29",

@@ -8,7 +8,7 @@ progress_kind = "political"
 added = 2026-11-17
 first_pass = true
 limits = [
-  "Whether each model retired after January 5th, 2026 was interviewed. The developer's retirement page lists six, and the commitment says they would be. No page was found reporting each one.",
+  "Whether each model retired after January 5th, 2026 was interviewed. The developer's retirement page lists seven, retired between February 19th and November 30th, 2026, and the commitment says they would be. Two searches on December 25th, 2026 found no page from the developer reporting an interview with any of the seven. That does not show that none took place.",
 ]
 notes = "From entry 2 of docs/research/2026-11-17-first-entries.md."
 # Until 2026-11-21 this entry marked the second caution as holding nothing from anyone but the
@@ -172,3 +172,24 @@ field = "group"
 old = "Asked and assessed"
 new = "A say in what it becomes"
 why = "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
+
+# Added 2026-12-25 from the news reviews of 2026-12-10. Every source below was opened that day.
+# The state's words, the test and the mark are unchanged. No check by a different session has
+# read what was written here yet, so the table of checks is left as it was.
+
+[[sources]]
+key = "retirements"
+label = "Anthropic's list of the models it has retired or will retire"
+publisher = "Anthropic"
+url = "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"
+opened = 2026-12-25
+from_maker = true
+note = "No date on the page."
+says = "Lists seven models retired between February 19th and November 30th, 2026, and one more due to be retired on January 22nd, 2027. It says nothing about an interview with any of them, and links the page of commitments."
+
+[[history]]
+date = 2026-12-25
+field = "what could not be confirmed"
+old = "The developer's retirement page lists six, and the commitment says they would be. No page was found reporting each one."
+new = "The developer's retirement page lists seven, retired between February 19th and November 30th, 2026, and the commitment says they would be. Two searches on December 25th, 2026 found no page from the developer reporting an interview with any of the seven. That does not show that none took place."
+why = "The developer retired a seventh model on November 30th, 2026, and its list was read again."
