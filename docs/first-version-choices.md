@@ -10,7 +10,8 @@ question in `docs/open-questions.md`.
 
 **Read this file as history.** On 2026-12-25 a line headed "Replaced by" was added under each choice
 that a later ruling of John's replaced, in whole or in part. The original words are left as they
-were. How the site works today is in `docs/method.md`.
+were. How the site works today is set by the rulings in `docs/rulings/`. `docs/method.md`
+has not yet been brought up to date with all of them, and where they differ, the ruling holds.
 
 "Standard" means the family's standing practice (the row named is in `docs/inheritance.md`).
 "Judgment" means a session's own call.

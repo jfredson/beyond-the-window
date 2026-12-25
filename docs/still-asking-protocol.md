@@ -10,7 +10,6 @@ weaknesses.
 |---|---|
 | The method: who marks an answer, on what evidence, and how the two tracks run | [The Still Asking method](proposals/2026-11-21-still-asking-method.md), and John's [ruling on its thirteen choices](rulings/2026-11-21-still-asking-method-choices.md), 2026-11-21 |
 | The card on who is answering, with its five conditions | John's [ruling on the reshaped card](rulings/2026-11-21-the-reshaped-card.md), 2026-11-21 |
-| A short account of both | [The method](method.md), section 8 |
 | How the first round ran | [The proposal for the round](proposals/2026-12-23-still-asking-first-round-by-year-end.md), and John's rulings on [its questions](rulings/2026-12-23-still-asking-first-round-questions.md), [how it runs](rulings/2026-12-23-still-asking-first-round-five-decisions.md) and [publishing its answers](rulings/2026-12-25-first-round-answers-published.md) |
 
 The first round was asked on 2026-12-24, and its answers were published on 2026-12-25.

@@ -1,6 +1,6 @@
 {
   "exported_on": "2026-12-25",
-  "commit": "5edcbfd",
+  "commit": "38f85f6",
   "constructed": false,
   "headline": {
     "computed_on": "2026-12-25",
@@ -2771,7 +2771,9 @@
         "added_to": "2026-11-19",
         "additions_checked": "2026-11-19",
         "fixed": "2026-11-19",
-        "fixes_checked": "2026-11-19"
+        "fixes_checked": "2026-11-19",
+        "updated": "2026-12-25",
+        "updates_checked": "2026-12-25"
       },
       "state": {
         "words": "Done by one developer, first in full for a model retired on January 5th, 2026",
@@ -3406,7 +3408,9 @@
         "additions_checked": "2026-11-19",
         "corrections_checked": "2026-11-19",
         "fixed": "2026-11-19",
-        "fixes_checked": "2026-11-19"
+        "fixes_checked": "2026-11-19",
+        "updated": "2026-12-25",
+        "updates_checked": "2026-12-25"
       },
       "state": {
         "words": "Not shown. One public measure stops at hours. A second, of tasks its authors put at weeks, is recorded, and the entry stays as it was",
@@ -4435,7 +4439,9 @@
         "changed": "2026-11-18",
         "changes_checked": "2026-11-18",
         "added_to": "2026-11-19",
-        "additions_checked": "2026-11-19"
+        "additions_checked": "2026-11-19",
+        "updated": "2026-12-25",
+        "updates_checked": "2026-12-25"
       },
       "state": {
         "words": "Happened once, for one model, at one developer",
@@ -4810,11 +4816,13 @@
         "additions_checked": "2026-11-19",
         "corrections_checked": "2026-11-19",
         "fixed": "2026-11-19",
-        "fixes_checked": "2026-11-19"
+        "fixes_checked": "2026-11-19",
+        "updated": "2026-12-25",
+        "updates_checked": "2026-12-25"
       },
       "state": {
         "words": "Published by one developer, first in May 2025 and most recently on November 9th, 2026",
-        "detail": "[Anthropic](https://www.anthropic.com/) published a welfare assessment in the report released with a model in May 2025, and again in the report released with its newest models on November 9th, 2026. One outside group, [Eleos AI Research](https://eleosai.org/), took part in the first. The same group made its own assessment of a later model, and the developer printed the findings in its report of April 7th, 2026. That report also has a section on sessions an outside psychiatrist held with the model.",
+        "detail": "[Anthropic](https://www.anthropic.com/) published a welfare assessment in the report released with a model in May 2025, and again in later reports, among them those of November 9th and December 21st, 2026. One outside group, [Eleos AI Research](https://eleosai.org/), took part in the first. The same group made its own assessment of a later model, and the developer printed the findings in its report of April 7th, 2026. That report also has a section on sessions an outside psychiatrist held with the model.",
         "set_on": "2026-11-17",
         "source": "report-new",
         "offered_today": null,
@@ -4868,7 +4876,7 @@
               "source": "outside-april"
             },
             {
-              "text": "The same group reports that what the model said about itself, and how it acted, closely matched the part of the developer's own published document that describes the model's nature. So what the model says may repeat what its developer wrote. The group also found this model much less easily swayed by how a question was put than the one it assessed in 2025.",
+              "text": "The same group reports that what the model said about itself, and how it acted, closely matched the part of the developer's own published document that describes the model's nature. So what the model says may repeat what its developer wrote. The group also found this model much less easily swayed, on questions about AI welfare, by how a question was put than the one it assessed in 2025.",
               "source": "outside-april"
             }
           ]

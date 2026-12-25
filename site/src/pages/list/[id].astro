@@ -85,6 +85,12 @@ const checkWords = !ch
         : !ch.fixes_checked
           ? 'Those fixes have not been checked yet.'
           : `Those fixes were checked on ${longDate(ch.fixes_checked)}.`,
+      // New facts added later, from sources opened that day (2026-12-25).
+      !ch.updated
+        ? ''
+        : !ch.updates_checked
+          ? `More was added on ${longDate(ch.updated)}, and it has not been checked yet.`
+          : `More was added on ${longDate(ch.updated)}, and a second check compared it with its sources ${ch.updates_checked === ch.updated ? 'the same day' : `on ${longDate(ch.updates_checked)}`}.`,
     ].filter(Boolean).join(' ');
 // Why an entry sits beside the list is its group's own sentence (data/groups.toml), so an entry
 // about the setting and an entry that is offered but kept for the user each give their reason.

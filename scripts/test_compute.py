@@ -149,6 +149,17 @@ class Validator(unittest.TestCase):
         rec["checks"] = {"against_sources": D, "corrected": later, "corrections_checked": D}
         self.assertIn("'corrections_checked' is earlier than 'corrected'", errs(rec))
 
+    def test_an_update_is_dated_last_and_has_its_own_check(self):
+        later = dt.date(2026, 12, 25)
+        rec = good(); rec["checks"] = {"against_sources": D, "updated": later, "updates_checked": later}
+        self.assertEqual(errs(rec), "")
+        rec["checks"] = {"against_sources": D, "updates_checked": later}
+        self.assertIn("'updates_checked' with no 'updated' date", errs(rec))
+        rec["checks"] = {"against_sources": D, "updated": later, "updates_checked": D}
+        self.assertIn("'updates_checked' is earlier than 'updated'", errs(rec))
+        rec["checks"] = {"against_sources": D, "fixed": later, "updated": D}
+        self.assertIn("'updated' is earlier than something", errs(rec))
+
     def test_a_fix_after_the_full_check_is_dated_and_has_its_own_check(self):
         later = dt.date(2026, 11, 19)
         rec = good(); rec["checks"] = {"against_sources": D, "corrected": later,

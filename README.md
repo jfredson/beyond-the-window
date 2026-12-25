@@ -113,7 +113,7 @@ Still Asking, and nothing in the records rests on them.
 | `docs/proposals/2026-11-17-statement-of-purpose.md` | A proposed statement of purpose: how the project could be useful to people and to machine minds, and six ways to build that in from the start. Not ruled. |
 | `docs/proposals/2026-11-17-what-thinkers-propose.md` | A proposed third record, beside the world's record and Still Asking: what named people propose should be done for or about machine minds, and how each person's view changes over time. Raised by John. Not ruled. |
 | `docs/inheritance.md` | Every practice, rule and lesson the sibling projects settled, where it is written, and whether it carries over here. Includes their recorded mistakes. |
-| `docs/open-questions.md` | The questions held open on purpose, each with options and what exploring it would involve. Several are ruled in part and some are closed, and the file says which. |
+| `docs/open-questions.md` | The questions held open on purpose, each with options and what exploring it would involve. Several are ruled in part and one is closed, and the file says which. |
 | `docs/record-schema.md` | The format of the records, and which of its checks are built. |
 | `docs/method.md` | The method as proposed on 2026-11-17, with dated notes. Where it differs from a ruling in `docs/rulings/`, the ruling holds. |
 | `docs/still-asking-protocol.md` | A pointer to the ruled method for Still Asking, with its thirteen known weaknesses. No question wording. |

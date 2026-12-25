@@ -130,9 +130,12 @@ HISTORY_FIELDS = ["date", "field", "old", "new", "why"]
 # fixes_checked: the date a check of those fixes was committed (left out until then).
 # PROPOSED 2026-11-19, for the same reason as the two before them: the full check confirmed the
 # additions and the corrections, and the fixes it asked for are newer text that no check has read.
+# updated: the latest date new facts were added from sources opened that day, after all of the above.
+# updates_checked: the date a session that did not write them compared them with those sources (left out
+#   until then). Added 2026-12-25 (decided by: agent).
 CHECKS_FIELDS = ["against_sources", "changed", "changes_checked", "some_unchecked",
                  "added_to", "additions_checked", "corrected", "corrections_checked",
-                 "fixed", "fixes_checked"]
+                 "fixed", "fixes_checked", "updated", "updates_checked"]
 
 # ---- the rebuild: dated acts, measures and searches ----------------------------------------
 # PROPOSED 2026-11-20 (docs/proposals/2026-11-20-rebuild-design.md, part 1), after John ruled
@@ -417,6 +420,17 @@ def validate_record(rec: dict, group_names: dict[str, bool], developer_names: se
                     bad("checks: 'fixed' is earlier than something it comes after")
                 if _is_date(ch.get("fixes_checked")) and ch["fixes_checked"] < ch["fixed"]:
                     bad("checks: 'fixes_checked' is earlier than 'fixed'")
+            for field in ("updated", "updates_checked"):
+                if field in ch and not _is_date(ch[field]):
+                    bad(f"checks: '{field}' is not a calendar date")
+            if "updates_checked" in ch and "updated" not in ch:
+                bad("checks: 'updates_checked' with no 'updated' date")
+            if _is_date(ch.get("updated")):
+                before = [ch[f] for f in CHECKS_FIELDS if f != "updates_checked" and _is_date(ch.get(f))]
+                if ch["updated"] < max(before):
+                    bad("checks: 'updated' is earlier than something it comes after")
+                if _is_date(ch.get("updates_checked")) and ch["updates_checked"] < ch["updated"]:
+                    bad("checks: 'updates_checked' is earlier than 'updated'")
             if _is_date(rec.get("added")) and _is_date(ch.get("against_sources")) \
                     and ch["against_sources"] < rec["added"]:
                 bad("checks: 'against_sources' is earlier than the record's 'added' date; a record cannot "
