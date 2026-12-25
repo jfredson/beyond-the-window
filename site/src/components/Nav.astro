@@ -3,14 +3,16 @@
 // the pages a reader would come for, then Family and the theme switch after a thin rule. It
 // folds behind a menu button on a narrow screen. Adapted from The Upgrade Tree's Nav.astro
 // (its main branch) on 2026-11-17. Which pages sit here is a provisional choice
-// (docs/first-version-choices.md, choice 14). Still Asking left the bar on 2026-12-23,
-// until it has answers; what brings it back is not ruled (docs/rulings/2026-12-23-still-asking-out-of-the-top-bar.md).
+// (docs/first-version-choices.md, choice 14). Still Asking is in the bar while it has answers to show
+// (docs/rulings/2026-12-25-first-round-answers-published.md, point 5).
 import { data } from '../lib/data';
+import { round } from '../lib/still-asking';
 const path = Astro.url.pathname;
 const primary = [
   // Shown once the section holds an entry (2026-12-23).
   ...(data.futures.length ? [{ href: '/the-horizon/', label: 'The Horizon' }] : []),
   { href: '/list/', label: 'The List' },
+  ...(round ? [{ href: '/still-asking/', label: 'Still Asking' }] : []),
   { href: '/news/', label: 'News' }, // tracker pattern rule 4.10; live with the opening post (ruling of 2026-12-11, point 1)
   { href: '/about/', label: 'About' },
 ];

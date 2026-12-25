@@ -7,6 +7,14 @@ changed after it was public, and both are in the lines for 2026-11-19 below, wit
 before and after in the ruling they name. The paragraph on that page about questions asked
 outside the record was replaced on 2026-11-20, and that is in the line for that day.
 
+## 2026-12-25
+
+- **The first answers in Still Asking are published.** Claude Fable 5.2 and Gemini 4 Carbon were each asked the same 22
+  messages three times on 2026-12-24. The 72 answers to the 12 published messages are on the page, word for word, each
+  marked "explained by training". The other 60 are held back with their questions. John approved the page and
+  the marks (`docs/rulings/2026-12-25-first-round-answers-published.md`). Still Asking is back in the top bar,
+  and About and the entries' pages say that two models have been asked. An answer feeds no count, so no number moved.
+
 ## 2026-12-24
 
 - **One sentence in the opening news post was brought up to date** the day it went live: it said two models had been
