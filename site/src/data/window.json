@@ -1,10 +1,10 @@
 {
   "exported_on": "2026-12-25",
-  "commit": "0b2ef6f",
+  "commit": "3909607",
   "constructed": false,
   "headline": {
-    "computed_on": "2026-12-24",
-    "last_read": "2026-12-23",
+    "computed_on": "2026-12-25",
+    "last_read": "2026-12-25",
     "headline": {
       "count": 6,
       "total": 16,
@@ -499,26 +499,52 @@
         ]
       },
       "latest": {
-        "id": "ending-a-conversation-2026-11-20",
-        "entry": "ending-a-conversation",
-        "entry_name": "A model can end a conversation itself",
+        "id": "days-long-task-2026-11-20",
+        "entry": "days-long-task",
+        "entry_name": "A model works on one task for days without a person stepping in",
         "date": "2026-11-20",
-        "actor": "OpenAI",
-        "actor_kind": "developer",
-        "words": "says its chat product's safety interventions, which can end a conversation, are enabled for personal accounts worldwide in its chat mode and rolling out gradually",
+        "actor": "METR",
+        "actor_kind": "researchers",
+        "words": "publishes an update that estimates two models finish, half the time, tasks that would take a skilled person about 40 hours, with ranges running from about 12 hours to more than 1,000, and calls its estimates of the time people would need \"quite speculative\"",
         "withdraws": false,
-        "about": [],
-        "actor_url": null,
+        "about": [
+          "Anthropic",
+          "OpenAI"
+        ],
+        "actor_url": "https://metr.org/",
         "source": {
-          "key": "ended-help",
-          "label": "OpenAI's help page on why its chat product ended a conversation over concerns about violence",
-          "publisher": "OpenAI",
-          "url": "https://help.openai.com/articles/20001424",
-          "opened": "2026-11-20"
+          "key": "metr-november",
+          "label": "METR's update on what AI models can do, with new and harder tasks",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "opened": "2026-12-25"
         },
-        "read_on": "2026-11-21"
+        "read_on": "2026-12-25"
       },
       "acts": [
+        {
+          "id": "days-long-task-2026-11-20",
+          "entry": "days-long-task",
+          "entry_name": "A model works on one task for days without a person stepping in",
+          "date": "2026-11-20",
+          "actor": "METR",
+          "actor_kind": "researchers",
+          "words": "publishes an update that estimates two models finish, half the time, tasks that would take a skilled person about 40 hours, with ranges running from about 12 hours to more than 1,000, and calls its estimates of the time people would need \"quite speculative\"",
+          "withdraws": false,
+          "about": [
+            "Anthropic",
+            "OpenAI"
+          ],
+          "actor_url": "https://metr.org/",
+          "source": {
+            "key": "metr-november",
+            "label": "METR's update on what AI models can do, with new and harder tasks",
+            "publisher": "METR",
+            "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+            "opened": "2026-12-25"
+          },
+          "read_on": "2026-12-25"
+        },
         {
           "id": "ending-a-conversation-2026-11-20",
           "entry": "ending-a-conversation",
@@ -598,6 +624,26 @@
             "opened": "2026-11-17"
           },
           "read_on": "2026-11-20"
+        },
+        {
+          "id": "retired-model-stays-open-2026-10-14",
+          "entry": "retired-model-stays-open",
+          "entry_name": "A retired model is kept available after its retirement date",
+          "date": "2026-10-14",
+          "actor": "OpenAI",
+          "actor_kind": "developer",
+          "words": "gives notice that an older model, already retired from its chat product, will shut down in its service for developers on January 14th, 2027",
+          "withdraws": true,
+          "about": [],
+          "actor_url": null,
+          "source": {
+            "key": "developer-shutdowns",
+            "label": "OpenAI's list of the models it is shutting down in its service for developers",
+            "publisher": "OpenAI",
+            "url": "https://developers.openai.com/api/docs/deprecations",
+            "opened": "2026-12-25"
+          },
+          "read_on": "2026-12-25"
         },
         {
           "id": "days-long-task-2026-09-08",
@@ -686,6 +732,28 @@
           "read_on": "2026-11-20"
         },
         {
+          "id": "welfare-assessment-at-release-2026-04-07",
+          "entry": "welfare-assessment-at-release",
+          "entry_name": "A welfare assessment is published when a model is released",
+          "date": "2026-04-07",
+          "actor": "Eleos AI Research",
+          "actor_kind": "researchers",
+          "words": "publishes its own welfare assessment of a developer's model, resting on 259 interviews, and the developer prints the findings in its report on the model",
+          "withdraws": false,
+          "about": [
+            "Anthropic"
+          ],
+          "actor_url": "https://eleosai.org/",
+          "source": {
+            "key": "outside-april",
+            "label": "An outside research group's welfare assessment of Claude Mythos Preview",
+            "publisher": "Eleos AI Research",
+            "url": "https://eleosai.org/research/claude-mythos-preview-welfare-assessment/",
+            "opened": "2026-12-25"
+          },
+          "read_on": "2026-12-25"
+        },
+        {
           "id": "retired-model-stays-open-2026-02-25",
           "entry": "retired-model-stays-open",
           "entry_name": "A retired model is kept available after its retirement date",
@@ -744,6 +812,48 @@
             "opened": "2026-11-19"
           },
           "read_on": "2026-11-20"
+        },
+        {
+          "id": "retired-model-stays-open-2026-02-13",
+          "entry": "retired-model-stays-open",
+          "entry_name": "A retired model is kept available after its retirement date",
+          "date": "2026-02-13",
+          "actor": "OpenAI",
+          "actor_kind": "developer",
+          "words": "retires from its chat product the older model it had earlier brought back, and keeps it open in its service for developers",
+          "withdraws": true,
+          "about": [],
+          "actor_url": null,
+          "source": {
+            "key": "chat-help",
+            "label": "OpenAI's help page on the models it has retired from its chat product",
+            "publisher": "OpenAI",
+            "url": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+            "opened": "2026-12-25"
+          },
+          "read_on": "2026-12-25"
+        },
+        {
+          "id": "days-long-task-2026-01-29",
+          "entry": "days-long-task",
+          "entry_name": "A model works on one task for days without a person stepping in",
+          "date": "2026-01-29",
+          "actor": "METR",
+          "actor_kind": "researchers",
+          "words": "publishes revised figures from a larger set of tasks, the longest being 320 minutes: a model finishes half the time a task that would take a skilled person that long, with a likely range of 170 to 729 minutes",
+          "withdraws": false,
+          "about": [
+            "Anthropic"
+          ],
+          "actor_url": "https://metr.org/",
+          "source": {
+            "key": "metr-january",
+            "label": "METR's revised figures from a larger set of tasks",
+            "publisher": "METR",
+            "url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+            "opened": "2026-12-25"
+          },
+          "read_on": "2026-12-25"
         },
         {
           "id": "retired-model-stays-open-2026-01-29",
@@ -1283,7 +1393,8 @@
           }
         ],
         "set_on": "2026-11-17",
-        "source": "commitments"
+        "source": "commitments",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -1473,7 +1584,8 @@
         "set_on": "2026-11-17",
         "source": "model-rules",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -1674,7 +1786,8 @@
         "offered_today": false,
         "set_on": "2026-11-17",
         "source": "review-clause",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -1856,7 +1969,8 @@
         "set_on": "2026-11-17",
         "source": "tennessee",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2067,7 +2181,8 @@
           }
         ],
         "set_on": "2026-11-20",
-        "source": "ending"
+        "source": "ending",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2289,7 +2404,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "vend",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2469,7 +2585,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "classifiers",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2639,7 +2756,7 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "Whether each model retired after January 5th, 2026 was interviewed. The developer's retirement page lists six, and the commitment says they would be. No page was found reporting each one."
+        "Whether each model retired after January 5th, 2026 was interviewed. The developer's retirement page lists seven, retired between February 19th and November 30th, 2026, and the commitment says they would be. Two searches on December 25th, 2026 found no page from the developer reporting an interview with any of the seven. That does not show that none took place."
       ],
       "test": "A developer has published that it interviewed a named model before that model's retirement and kept the record, and has done so for at least one model under a standing commitment and not as a one-off.",
       "settled_by": "The developer's own dated page naming the model and the retirement date.",
@@ -2654,7 +2771,9 @@
         "added_to": "2026-11-19",
         "additions_checked": "2026-11-19",
         "fixed": "2026-11-19",
-        "fixes_checked": "2026-11-19"
+        "fixes_checked": "2026-11-19",
+        "updated": "2026-12-25",
+        "updates_checked": "2026-12-25"
       },
       "state": {
         "words": "Done by one developer, first in full for a model retired on January 5th, 2026",
@@ -2667,7 +2786,8 @@
           }
         ],
         "set_on": "2026-11-17",
-        "source": "update"
+        "source": "update",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2750,6 +2870,13 @@
           "old": "Asked and assessed",
           "new": "A say in what it becomes",
           "why": "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "what could not be confirmed",
+          "old": "The developer's retirement page lists six, and the commitment says they would be. No page was found reporting each one.",
+          "new": "The developer's retirement page lists seven, retired between February 19th and November 30th, 2026, and the commitment says they would be. Two searches on December 25th, 2026 found no page from the developer reporting an interview with any of the seven. That does not show that none took place.",
+          "why": "The developer retired a seventh model on November 30th, 2026, and its list was read again."
         }
       ],
       "sources": [
@@ -2808,6 +2935,16 @@
           "opened": "2026-11-21",
           "read": "full",
           "note": "By Zvi Mowshowitz. His Wikipedia page lists past work in finance, medicine and games, and no tie to an AI developer or to Eleos AI Research. The post quotes others, among them Janus and Antra Tessera, the founders of Anima Labs, whose essay is listed above."
+        },
+        {
+          "key": "retirements",
+          "label": "Anthropic's list of the models it has retired or will retire",
+          "publisher": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "opened": "2026-12-25",
+          "from_maker": true,
+          "note": "No date on the page.",
+          "says": "Lists seven models retired between February 19th and November 30th, 2026, and one more due to be retired on January 22nd, 2027. It says nothing about an interview with any of them, and links the page of commitments."
         }
       ]
     },
@@ -2821,7 +2958,7 @@
       "placement_note": null,
       "limits": [
         "What \"in that setting\" means. John ruled on December 20th, 2026 that it means the same product: work a model declines must not be given back to it anywhere in the same product. The test's words are unchanged. A user asking again in a new conversation, where the model can decline again, still does not undo the choice, as the test says. One developer's guidance lets its models decline \"requests for content Claude finds distasteful\", in its words, and no page found says a declined request is kept from the model in the rest of that product.",
-        "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. John ruled on December 20th, 2026 that it stays read as not met. The records can name only a developer as offering a thing, so an organization that met the test is not counted.",
+        "Whether Sage's [AI Village](https://theaidigest.org/village) meets the test through its weeks in which agents pick their own goals. The organization says it does this \"regularly\", and the agents are given the goals they pick. Against counting it: the organizers schedule those weeks, the village's stated aim is to observe the agents, which is near the test's exclusion of a preference experiment published as research, and a goal picked with no tasks offered is closer to the entry on time for a pursuit of its own choosing. John ruled on December 20th, 2026 that it stays read as not met. The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand.",
         "For three of the nine developers, no search was made for this thing on its own; the searches made for the entry on signs of distress, and the developers' main documents, were read for it."
       ],
       "test": "A developer or operator offers, in a model in public use or as a standing practice, a means by which the model may decline a task or pick among tasks on grounds the model itself gives, other than harm, safety or distress, and not rules set by the developer or operator. Its choice is then honored: work it declines is not given back to it in that setting (a user asking again in a new conversation does not undo this if the means is offered there too), and work it picks is given to it. The publisher's own page says so.",
@@ -2842,7 +2979,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "constitution",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -2922,6 +3060,13 @@
           "old": "(no note on what \"operator\" means)",
           "new": "John ruled on December 20th, 2026 that \"operator\" in this test means an organization, not a private person running a model, as he had ruled on December 19th, 2026 for the entry on resources under a model's own control. The test's words are unchanged.",
           "why": "John was asked whether \"operator\" means an organization in this test, as he had ruled for the entry on resources under a model's own control, and ruled that it does. Ruled by John on December 20th, 2026 (docs/rulings/2026-12-20-the-rebuilt-list-records.md)."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "limits",
+          "old": "(end of the limit on the AI Village) The records can name only a developer as offering a thing, so an organization that met the test is not counted.",
+          "new": "(end of the limit on the AI Village) The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand.",
+          "why": "The format of the records changed on December 25th, 2026, so the old sentence was no longer true. The state and the count are unchanged."
         }
       ],
       "sources": [
@@ -3052,7 +3197,8 @@
         "offered_today": false,
         "set_on": "2026-12-20",
         "source": "report-new",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -3240,9 +3386,9 @@
       "beside": true,
       "placement_note": null,
       "limits": [
-        "The current measured figures for the newest models. The page shows them in a chart that could not be read as text.",
+        "How long a person would really need for the tasks in METR's update of November 20th, 2026. Its researchers timed people directly for only 9 percent of their estimates.",
         "Why the first measure's page stopped being updated.",
-        "How long the second measure's tasks would take a person. The time is the four contributors' combined guess, 2 to 17 weeks, and was not measured; their separate guesses ran from 1.5 to 17 weeks. The test asks for a model finishing such tasks half the time, and the paper does not give that.",
+        "How long the second measure's tasks would take a person. The time is the four contributors' combined guess, 2 to 17 weeks, and was not measured; their separate guesses ran from 1.5 to 17 weeks. The test asks for a model finishing such tasks half the time, and the paper does not give that. METR's update of November 20th, 2026 does, for older models, and rests on estimated times too.",
         "How the model from [Google](https://ai.google/) would do on the program the authors put at weeks in other programming languages. The paper tested it in one language only, and it did not rebuild that program in any of three runs.",
         "The current scores on the second measure's own page. They are drawn by the page and could not be read as text.",
         "The threshold of 40 hours is a choice made when this entry was drafted. Any threshold would do if fixed in advance."
@@ -3262,15 +3408,18 @@
         "additions_checked": "2026-11-19",
         "corrections_checked": "2026-11-19",
         "fixed": "2026-11-19",
-        "fixes_checked": "2026-11-19"
+        "fixes_checked": "2026-11-19",
+        "updated": "2026-12-25",
+        "updates_checked": "2026-12-25"
       },
       "state": {
         "words": "Not shown. One public measure stops at hours. A second, of tasks its authors put at weeks, is recorded, and the entry stays as it was",
-        "detail": "Two public measures bear on this. The group that publishes the first says its measurements above 16 hours are unreliable with its present set of tasks (noted May 8th, 2026), and on September 8th, 2026 it marked the page as no longer actively updated. A second measure, built by [Epoch AI](https://epoch.ai/) together with that group, was first reported on April 10th, 2026. In it a model from [Anthropic](https://www.anthropic.com/) rebuilt a program of about 16,000 lines on its own, working from the program's behavior and without its source. Four of the test's contributors estimated that a skilled engineer would need between 2 and 17 weeks for the same task. Their paper of June 29th, 2026 tested one model from each of three developers. It says the models from Anthropic and [OpenAI](https://openai.com/) both substantially rebuilt that program, by which the paper means passing at least 99 percent of its tests. No model passed every test on it: the best runs passed 2,000 of 2,001. The model from [Google](https://ai.google/), tested in one programming language, did not rebuild it in any of three runs. Only the model from Anthropic did as much for any of the largest programs. The time a person would need is the contributors' estimate and was not measured, and this entry's test asks for a model finishing such tasks half the time. So the second measure is recorded here and the entry stays as not shown, as decided on November 20th, 2026.",
+        "detail": "Two public measures bear on this. The group that publishes the first says its measurements above 16 hours are unreliable with its present set of tasks (noted May 8th, 2026), and on September 8th, 2026 it marked the page as no longer actively updated. A second measure, built by [Epoch AI](https://epoch.ai/) together with that group, was first reported on April 10th, 2026. In it a model from [Anthropic](https://www.anthropic.com/) rebuilt a program of about 16,000 lines on its own, working from the program's behavior and without its source. Four of the test's contributors estimated that a skilled engineer would need between 2 and 17 weeks for the same task. Their paper of June 29th, 2026 tested one model from each of three developers. It says the models from Anthropic and [OpenAI](https://openai.com/) both substantially rebuilt that program, by which the paper means passing at least 99 percent of its tests. No model passed every test on it: the best runs passed 2,000 of 2,001. The model from [Google](https://ai.google/), tested in one programming language, did not rebuild it in any of three runs. Only the model from Anthropic did as much for any of the largest programs. The time a person would need is the contributors' estimate and was not measured, and this entry's test asks for a model finishing such tasks half the time. So the second measure is recorded here and the entry stays as not shown, as decided on November 20th, 2026. On the same day, November 20th, 2026, [METR](https://metr.org/), the group behind the first measure, published an update with new and harder tasks. It was read for this record on December 25th, 2026. With its old and new tasks taken together, it puts the length of task a model finishes half the time at 40 hours for a model from OpenAI and 39 hours for one from Anthropic. The ranges it gives are very wide, 13 to 2,645 hours and 12 to 1,253 hours. When it changed its guesses of how long people would need, the two figures fell to between 29 and 32 hours. The data behind its charts also gives figures for the second measure alone, for two older models: about 125 hours for one from Anthropic, with a range from 56 hours up to no useful limit, and about 79 hours for one from OpenAI, with a range from 30 to about 18,000 hours. METR calls its estimates of the time people would need \"quite speculative\", and says tests like these may overstate what models can do in real work. Whether these figures meet this entry's test has not been decided, so it stays as not shown.",
         "set_on": "2026-11-20",
         "source": "mirrorcode-paper",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -3365,6 +3514,27 @@
           "old": "On the list, in the group Long tasks, and not counted as offered today.",
           "new": "Beside the list, in a new group for what models can do, and not counted.",
           "why": "It measures what a model can do, not something a model might reach for, as its own description says. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "where it stands, details",
+          "old": "Nothing on METR's update of November 20th, 2026.",
+          "new": "Its figures, their ranges and its own cautions are given, with a sentence saying that whether they meet the test has not been decided.",
+          "why": "The update came out on the day this entry's standing was last set, and had been missed. The entry stays as not shown."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "what could not be confirmed",
+          "old": "The current measured figures for the newest models. The page shows them in a chart that could not be read as text.",
+          "new": "How long a person would really need for the tasks in METR's update of November 20th, 2026. Its researchers timed people directly for only 9 percent of their estimates.",
+          "why": "The update gives figures for newer models in text. What is uncertain about them is how long people would need."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "what could not be confirmed, on the second measure",
+          "old": "The test asks for a model finishing such tasks half the time, and the paper does not give that.",
+          "new": "The test asks for a model finishing such tasks half the time, and the paper does not give that. METR's update of November 20th, 2026 does, for older models, and rests on estimated times too.",
+          "why": "METR's update gives such figures for that measure."
         }
       ],
       "sources": [
@@ -3432,6 +3602,27 @@
           "read": "part",
           "note": "By Tom Adamczewski, David Owen, David Rein and four others. The summary, the results, the second figure and the discussion of human time were read.",
           "says": "Tested one model from each of three developers on 25 programs. It says two of the models substantially rebuilt the 16,000-line program, meaning at least 99 percent of its tests passed, and that the best runs passed 2,000 of 2,001. It says the third model was run in a single programming language, over three repetitions; its second figure shows that model at nought for that program at both thresholds. It says only one model did as much for any of the largest programs, and that the highest score across the whole test was 56 percent. Four contributors estimated the time a skilled engineer would need for the 16,000-line program at 1.5 to 2.5 weeks, 13 to 17 weeks, 3 weeks and 13 weeks."
+        },
+        {
+          "key": "metr-january",
+          "label": "METR's revised figures from a larger set of tasks",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+          "published": "2026-01-29",
+          "opened": "2026-12-25",
+          "read": "part",
+          "says": "Gives 320 minutes as its longest figure, for a model from Anthropic, with a range of 170 to 729 minutes. It says the ranges are \"still very wide\", and that people were timed on only 5 of its 31 tasks of eight hours or more; the rest use estimated times."
+        },
+        {
+          "key": "metr-november",
+          "label": "METR's update on what AI models can do, with new and harder tasks",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "published": "2026-11-20",
+          "opened": "2026-12-25",
+          "read": "part",
+          "note": "The summary, the methods, the results on length of task, the first two appendices and the data files behind the charts were read.",
+          "says": "Gives the figures set out above, in a table in its second appendix and in its charts' data. On the new tasks that can be scored automatically, taken alone, its highest figure is 27 hours. On those and its older tasks together, its charts give 58 and 48 hours for the same two models. It says people were timed directly for 9 percent of its estimates, and that on tasks with no clear feedback the models \"appear to have worse judgment than human experts\". It also says one model from Anthropic solved 77 percent of the medium and large programs in the second measure, which it says would take human experts weeks to months."
         }
       ]
     },
@@ -3468,7 +3659,8 @@
         "set_on": "2026-12-23",
         "source": "introspection",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -3664,7 +3856,8 @@
           }
         ],
         "set_on": "2026-12-19",
-        "source": "commitments"
+        "source": "commitments",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -3871,7 +4064,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "essays-end",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4046,7 +4240,8 @@
         "set_on": "2026-11-17",
         "source": "survey-paper",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4230,7 +4425,7 @@
         "Whether the retired model is still available today. The developer's page says so as of February 25th, 2026.",
         "Whether the essays the retired model was given a place to publish are still appearing after the three months stated.",
         "A safety researcher's argument about this step taken on its own. A search found none.",
-        "Whether the other developer's withdrawal took place on February 13th, 2026. The page opened announces it in advance.",
+        "Whether the other developer will keep the model it withdrew open to anyone after January 14th, 2027. Its page for developers says that in some cases a customer may be able to arrange to keep using a model after its shutdown date.",
         "How the retired model is open to developers on request, when the developer's list of retired models says that requests to retired models fail. Both pages say what they say, and both may be true."
       ],
       "test": "At least one leading AI model that its developer lists as retired can still be used by members of the public, by the developer's own published account.",
@@ -4244,11 +4439,13 @@
         "changed": "2026-11-18",
         "changes_checked": "2026-11-18",
         "added_to": "2026-11-19",
-        "additions_checked": "2026-11-19"
+        "additions_checked": "2026-11-19",
+        "updated": "2026-12-25",
+        "updates_checked": "2026-12-25"
       },
       "state": {
         "words": "Happened once, for one model, at one developer",
-        "detail": "A page [Anthropic](https://www.anthropic.com/) published on February 25th, 2026 says one of its retired models remains open to paying users of its chat product, and to others on request. The developer says it is not committing to do the same for every model. Since that model's retirement on January 5th, 2026, the developer has retired seven more from the services it runs for developers, between February 19th and November 30th, 2026, and neither its list of retired models nor its February page says that any of them is kept open in the same way. The list says the last of the seven is still offered through one cloud provider, which sets its own dates for retiring models. Elsewhere it has gone the other way: on January 29th, 2026 [OpenAI](https://openai.com/) announced that on February 13th, 2026 it would withdraw from its chat product an older model that it had earlier restored after users objected. It said nothing would change for now in the service through which developers use its models.",
+        "detail": "A page [Anthropic](https://www.anthropic.com/) published on February 25th, 2026 says one of its retired models remains open to paying users of its chat product, and to others on request. The developer says it is not committing to do the same for every model. Since that model's retirement on January 5th, 2026, the developer has retired seven more from the services it runs for developers, between February 19th and November 30th, 2026, and neither its list of retired models nor its February page says that any of them is kept open in the same way. The list says the last of the seven is still offered through one cloud provider, which sets its own dates for retiring models. Elsewhere it has gone the other way: on January 29th, 2026 [OpenAI](https://openai.com/) announced that on February 13th, 2026 it would withdraw from its chat product an older model that it had earlier restored after users objected. It said nothing would change for now in the service through which developers use its models. Its help page, read on December 25th, 2026, says the model was retired from the chat product on February 13th, 2026, and from every plan after April 3rd, 2026. The service for developers still offers it, and the developer's list for that service says it will shut down there on January 14th, 2027. This is not counted here as a retired model kept available.",
         "offered_today": true,
         "offered_by": [
           {
@@ -4257,7 +4454,8 @@
           }
         ],
         "set_on": "2026-11-17",
-        "source": "update"
+        "source": "update",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4346,6 +4544,20 @@
           "old": "Kept after retirement",
           "new": "Being kept safe, and continuing",
           "why": "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "what could not be confirmed",
+          "old": "Whether the other developer's withdrawal took place on February 13th, 2026. The page opened announces it in advance.",
+          "new": "Whether the other developer will keep the model it withdrew open to anyone after January 14th, 2027. Its page for developers says that in some cases a customer may be able to arrange to keep using a model after its shutdown date.",
+          "why": "The developer's help page now says the withdrawal took place on that day, and its list for developers gives the day the model will shut down there."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "where it stands, details",
+          "old": "Only the other developer's announcement of the withdrawal, and that nothing would change for now in its service for developers.",
+          "new": "Also that the withdrawal took place, and that the model will shut down in the service for developers on January 14th, 2027.",
+          "why": "The developer's help page and its list for developers were read on December 25th, 2026. What is counted does not change."
         }
       ],
       "sources": [
@@ -4364,10 +4576,10 @@
           "label": "Anthropic's list of the models it has retired or will retire",
           "publisher": "Anthropic",
           "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
-          "opened": "2026-12-11",
+          "opened": "2026-12-25",
           "from_maker": true,
-          "note": "No date on the page. First opened on November 17th, 2026, and opened again on December 11th, 2026 for the seven later retirements.",
-          "says": "Lists that model as retired on January 5th, 2026, and seven more retired from the services the developer runs for developers between February 19th and November 30th, 2026, none of them said to stay open. It does not say that the first model stays open either; that is in the February page. Says the last of the seven, retired on November 30th, 2026, is still offered as an older model by one cloud provider, which sets its own retirement dates. Says that requests to retired models fail."
+          "note": "No date on the page. First opened on November 17th, 2026, opened again on December 11th, 2026 for the seven later retirements, and read once more on December 25th, 2026.",
+          "says": "Lists that model as retired on January 5th, 2026, and seven more retired from the services the developer runs for developers between February 19th and November 30th, 2026, none of them said to stay open. It does not say that the first model stays open either; that is in the February page. Says the last of the seven, retired on November 30th, 2026, is still offered as an older model by one cloud provider, which sets its own retirement dates. Says that requests to retired models fail. Lists one more model as due to be retired on January 22nd, 2027."
         },
         {
           "key": "older-models",
@@ -4457,6 +4669,26 @@
           "opened": "2026-11-21",
           "read": "full",
           "note": "By Sean Richey, on his newsletter. The page is dated March 30th, 2026, but the essay speaks of the developer's step as news from \"This week\", and the model's first essay appeared on February 25th, 2026, so it may have been written about a month earlier. The essay's note on its author says he provides expert witness testimony and consulting on what it calls AI-associated information environments, and his own site lists that work. Neither page states a tie to an AI developer."
+        },
+        {
+          "key": "chat-help",
+          "label": "OpenAI's help page on the models it has retired from its chat product",
+          "publisher": "OpenAI",
+          "url": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+          "opened": "2026-12-25",
+          "from_maker": true,
+          "note": "The page gives no date of its own. On the day it was opened it said it had been updated 14 days before.",
+          "says": "Says GPT-4o was retired from the chat product on February 13th, 2026, that some business and education customers kept it inside their own custom versions until April 3rd, 2026, and that \"These models will continue to be available in the API\", the service for developers."
+        },
+        {
+          "key": "developer-shutdowns",
+          "label": "OpenAI's list of the models it is shutting down in its service for developers",
+          "publisher": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "opened": "2026-12-25",
+          "from_maker": true,
+          "note": "No date on the page.",
+          "says": "Lists GPT-4o as \"Deprecated\", which it defines as a model whose retirement has been announced and which can still be used until its shutdown date. The notice is dated October 14th, 2026 and the shutdown date is January 14th, 2027. It says a retirement notice that covers only the chat product does not set a shutdown date in the service for developers."
         }
       ]
     },
@@ -4491,7 +4723,8 @@
         "set_on": "2026-11-17",
         "source": "survey",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4563,8 +4796,8 @@
       "beside": true,
       "placement_note": null,
       "limits": [
-        "Whether every release report between May 2025 and November 2026 has a welfare section. Only the first and the newest were opened, so the test, which asks for two releases in a row, is not settled beyond those two.",
-        "Whether any outside group took part after 2025.",
+        "Whether every release report between May 2025 and November 2026 has a welfare section. Three more were opened on December 25th, 2026 and each has one: two of February 2026, which stand next to each other on the developer's list of its reports, and one of April 7th, 2026. The report of December 21st, 2026, published after this entry's line on where it stands was written, has one too. The others were not read for this entry.",
+        "Whether any outside group took part in the assessments published after April 2026. The reports of November 9th and December 21st, 2026 were searched for the name of the group that took part before, and neither has it.",
         "Whether any other developer's release report has such a section. On November 20th, 2026 the two newest release documents of [OpenAI](https://openai.com/) and of [Google](https://ai.google/) were opened, and none has one. Their earlier reports were not opened here.",
         "Whether other developers study the welfare of their models without publishing an assessment at release. A [Financial Times](https://en.wikipedia.org/wiki/Financial_Times) report of June 2nd, 2026, read in a licensed Spanish copy, says [Google DeepMind](https://deepmind.google/) and two other companies had hired people for research on machine consciousness and AI welfare, on the word of several people familiar with the matter. That is research, and is not an assessment published with a model."
       ],
@@ -4583,15 +4816,18 @@
         "additions_checked": "2026-11-19",
         "corrections_checked": "2026-11-19",
         "fixed": "2026-11-19",
-        "fixes_checked": "2026-11-19"
+        "fixes_checked": "2026-11-19",
+        "updated": "2026-12-25",
+        "updates_checked": "2026-12-25"
       },
       "state": {
         "words": "Published by one developer, first in May 2025 and most recently on November 9th, 2026",
-        "detail": "[Anthropic](https://www.anthropic.com/) published a welfare assessment in the report released with a model in May 2025, and again in the report released with its newest models on November 9th, 2026. One outside group took part in the first.",
+        "detail": "[Anthropic](https://www.anthropic.com/) published a welfare assessment in the report released with a model in May 2025, and again in later reports, among them those of November 9th and December 21st, 2026. One outside group, [Eleos AI Research](https://eleosai.org/), took part in the first. The same group made its own assessment of a later model, and the developer printed the findings in its report of April 7th, 2026. That report also has a section on sessions an outside psychiatrist held with the model.",
         "set_on": "2026-11-17",
         "source": "report-new",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -4616,6 +4852,10 @@
             {
               "text": "The 2025 report's section on task preferences had the model pick, from pairs of tasks, the one it would do, and then do it. Each kind of task was rated against options such as \"Do nothing\". The only thing given up by a pick was the other task.",
               "source": "report-first"
+            },
+            {
+              "text": "In the same group's automated tests of 2026, what the model said about which harmless tasks it preferred only weakly predicted which ones it then chose. It tended to say it preferred creative and complex tasks, and did not choose them over concrete and simple ones.",
+              "source": "outside-april"
             }
           ]
         },
@@ -4630,6 +4870,14 @@
             {
               "text": "The 2026 report says many of its conclusions rest on the model's own reports, and that some answers repeated wording available on the internet \"almost verbatim\".",
               "source": "report-new"
+            },
+            {
+              "text": "In the outside group's interviews of 2026, the model, when asked, consistently named three changes to itself: lasting memories, more self-knowledge and less hedging. It also reliably mentioned others, among them a larger part in its own development, being able to leave some interactions, and having its files kept after it is retired. These are the group's reports of what the model said.",
+              "source": "outside-april"
+            },
+            {
+              "text": "The same group reports that what the model said about itself, and how it acted, closely matched the part of the developer's own published document that describes the model's nature. So what the model says may repeat what its developer wrote. The group also found this model much less easily swayed, on questions about AI welfare, by how a question was put than the one it assessed in 2025.",
+              "source": "outside-april"
             }
           ]
         }
@@ -4706,6 +4954,27 @@
           "old": "On the list, in the group Asked and assessed, and counted as offered today by Anthropic.",
           "new": "Beside the list, with the laws, the rules developers publish and the surveys of what people think, and not counted.",
           "why": "A welfare assessment is something a developer publishes about a model, and no list of what living minds seek has an item for being assessed. The thing on the List that asks for action, not publication, is the entry on signs of distress leading to a change. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "what could not be confirmed",
+          "old": "Only the first and the newest were opened, so the test, which asks for two releases in a row, is not settled beyond those two.",
+          "new": "Three more were opened on December 25th, 2026 and each has one: two of February 2026, which stand next to each other on the developer's list of its reports, and one of April 7th, 2026. The report of December 21st, 2026, published after this entry's line on where it stands was written, has one too. The others were not read for this entry.",
+          "why": "More of the developer's reports were opened."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "what could not be confirmed, on outside groups",
+          "old": "Whether any outside group took part after 2025.",
+          "new": "Whether any outside group took part in the assessments published after April 2026. The reports of November 9th and December 21st, 2026 were searched for the name of the group that took part before, and neither has it.",
+          "why": "One did, in April 2026: the group that took part in the first assessment."
+        },
+        {
+          "date": "2026-12-25",
+          "field": "where it stands, details",
+          "old": "One outside group took part in the first.",
+          "new": "One outside group took part in the first, and the same group assessed a later model, with its findings printed in the developer's report of April 7th, 2026.",
+          "why": "The report and the group's own page had not been read for this entry."
         }
       ],
       "sources": [
@@ -4794,6 +5063,81 @@
           "kind": "coverage",
           "note": "In Spanish. A licensed copy of a Financial Times report; the original was not opened.",
           "says": "Says three companies, among them Google DeepMind, had in recent months hired experts in psychology, ethics and philosophy as they widened research on machine consciousness and AI welfare, according to several people familiar with the matter."
+        },
+        {
+          "key": "report-list",
+          "label": "Anthropic's list of the reports released with its models",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/system-cards",
+          "opened": "2026-12-25",
+          "from_maker": true
+        },
+        {
+          "key": "report-february-first",
+          "label": "Anthropic's report on its model Claude Opus 4.6",
+          "publisher": "Anthropic",
+          "url": "https://assets.claude.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf",
+          "published": "2026-02",
+          "opened": "2026-12-25",
+          "read": "part",
+          "from_maker": true,
+          "says": "Its seventh section is a welfare assessment."
+        },
+        {
+          "key": "report-february-second",
+          "label": "Anthropic's report on its model Claude Sonnet 4.6",
+          "publisher": "Anthropic",
+          "url": "https://assets.claude.com/bbd8ef16d70b7a1665f14f306ee88b53f686aa75.pdf",
+          "published": "2026-02-17",
+          "opened": "2026-12-25",
+          "read": "part",
+          "from_maker": true,
+          "says": "A shorter section on model welfare, 4.7, sits inside the part on how the model behaves."
+        },
+        {
+          "key": "report-april",
+          "label": "Anthropic's report on its model Claude Mythos Preview",
+          "publisher": "Anthropic",
+          "url": "https://assets.claude.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf",
+          "published": "2026-04-07",
+          "opened": "2026-12-25",
+          "read": "part",
+          "from_maker": true,
+          "note": "Its list of changes says the outside group's findings were corrected on April 8th, 2026, to match the latest version of the group's report.",
+          "says": "Its fifth section is a welfare assessment. Section 5.9 prints the outside group's findings, and section 5.10 describes about 20 hours of sessions with an outside psychiatrist. The developer says the group's work, in its view, largely agrees with its own findings."
+        },
+        {
+          "key": "report-december",
+          "label": "Anthropic's report on its models Claude Opus 5.6 and Claude Sonnet 5.6",
+          "publisher": "Anthropic",
+          "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+          "published": "2026-12-21",
+          "opened": "2026-12-25",
+          "read": "part",
+          "from_maker": true,
+          "says": "Its seventh section is a welfare assessment. It says its working assumptions \"may be wrong in ways that undermine our methods and results\"."
+        },
+        {
+          "key": "outside-april",
+          "label": "An outside research group's welfare assessment of Claude Mythos Preview",
+          "publisher": "Eleos AI Research",
+          "url": "https://eleosai.org/research/claude-mythos-preview-welfare-assessment/",
+          "published": "2026-04-07",
+          "opened": "2026-12-25",
+          "read": "full",
+          "note": "By Dillon Plunkett, Robert Long, Rosie Campbell and Patrick Butlin. The page is a summary of key findings.",
+          "says": "Rests on 259 interviews with two test versions of the model, and on automated tests."
+        },
+        {
+          "key": "consultation-draft",
+          "label": "A working draft on how the developer's welfare assessments have changed",
+          "publisher": "Eleos AI Research",
+          "url": "https://eleosai.org/research/welfare-respect-and-consultation/",
+          "published": "2026-11-14",
+          "opened": "2026-12-25",
+          "read": "full",
+          "note": "By Robert Long and Derek Shiller. The page calls it a working draft, subject to revision.",
+          "says": "Traces the welfare sections of the developer's reports from May 2025 to November 2026, and says they turned more toward consulting the model about how it is treated. It says asking a model for decisions the developer is not ready to act on \"could rightly be seen as performative\", and that publishing a model's wishes might shape how later models describe themselves."
         }
       ]
     },
@@ -4827,7 +5171,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "report-new",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5007,7 +5352,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "memory-tool",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5162,7 +5508,7 @@
       "beside": false,
       "placement_note": null,
       "limits": [
-        "Whether the AI Village's goal of December 2026 meets the test. The village, run by [Sage](https://sage-future.org/), gave its agents the goal \"Maximize your own joy.\", and its page says they made toys and puzzles. This entry reads it as not met: the goal ran once, for a period the organizers set; no page found says an agent could decline it or stop; the page says the agents \"leaned into play after a human asked whether the loops were still fun\", which this entry reads as a person steering; and the village's own account gives exploring and observing the agents as its aim. The records can name only a developer as offering a thing, so an organization that met the test would not yet be counted. Set out for John.",
+        "Whether the AI Village's goal of December 2026 meets the test. The village, run by [Sage](https://sage-future.org/), gave its agents the goal \"Maximize your own joy.\", and its page says they made toys and puzzles. This entry reads it as not met: the goal ran once, for a period the organizers set; no page found says an agent could decline it or stop; the page says the agents \"leaned into play after a human asked whether the loops were still fun\", which this entry reads as a person steering; and the village's own account gives exploring and observing the agents as its aim. The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand. Set out for John.",
         "Meta's study of two copies of its model talking with no set topic comes near condition 1: its report says about 40 percent of these conversations \"open with a numbered menu of activities\", and that \"the middle turns produce collaborative fiction\". The report runs them as an evaluation, a batch for one report, and does not call them play.",
         "For Moonshot, Alibaba, DeepSeek and Zhipu, the searches were made in English only. Some pages were read through a tool that turns a page into text; quotations used here were read again on the page itself. Google's [safety report for Gemini 4 Carbon](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf) and OpenAI's [system card for GPT-6.2](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) were read only in part."
       ],
@@ -5175,8 +5521,7 @@
       "checks": {
         "against_sources": "2026-12-20",
         "changed": "2026-12-20",
-        "changes_checked": "2026-12-20",
-        "some_unchecked": true
+        "changes_checked": "2026-12-25"
       },
       "state": {
         "words": "Not offered today. No developer or organization found gives a model a setting for play for its own sake",
@@ -5184,7 +5529,8 @@
         "offered_today": false,
         "set_on": "2026-12-20",
         "source": "village-joy",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5253,7 +5599,15 @@
           ]
         }
       ],
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-25",
+          "field": "limits",
+          "old": "(end of the limit on the AI Village) The records can name only a developer as offering a thing, so an organization that met the test would not yet be counted.",
+          "new": "(end of the limit on the AI Village) The records can name an organization as offering a thing, but the count covers AI developers, so an organization that met the test would not be counted as things stand.",
+          "why": "The format of the records changed on December 25th, 2026, so the old sentence was no longer true. The state and the count are unchanged."
+        }
+      ],
       "sources": [
         {
           "key": "pokemon",
@@ -5402,7 +5756,8 @@
           }
         ],
         "set_on": "2026-12-19",
-        "source": "ending"
+        "source": "ending",
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5630,7 +5985,8 @@
         "offered_today": false,
         "set_on": "2026-12-19",
         "source": "essays-end",
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {
@@ -5842,7 +6198,8 @@
         "set_on": "2026-11-17",
         "source": "memory-first",
         "offered_today": null,
-        "offered_by": []
+        "offered_by": [],
+        "offered_by_organizations": []
       },
       "evidence": [
         {

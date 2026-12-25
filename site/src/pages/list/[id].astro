@@ -36,7 +36,8 @@ const stateSource = sourceOf(entry, s.source);
 // The three labels lost the word "progress" on 2026-11-20, by John's ruling ("Yes, drop it",
 // docs/rulings/2026-11-20-progress-dropped-from-the-kind-labels.md). The records' field keeps its name.
 const kindWords = { technical: 'Technical', political: 'Political', cultural: 'Cultural' }[entry.progress_kind];
-const by = s.offered_by;
+// Developers first, then any organization that is not a developer (2026-12-25).
+const by = [...s.offered_by, ...s.offered_by_organizations];
 const anyEvidence = entry.evidence.some((k) => k.items.length > 0);
 // What this record's checks were, read from its own record, so that no page claims a check,
 // or a correction, that its record did not have.
@@ -84,6 +85,12 @@ const checkWords = !ch
         : !ch.fixes_checked
           ? 'Those fixes have not been checked yet.'
           : `Those fixes were checked on ${longDate(ch.fixes_checked)}.`,
+      // New facts added later, from sources opened that day (2026-12-25).
+      !ch.updated
+        ? ''
+        : !ch.updates_checked
+          ? `More was added on ${longDate(ch.updated)}, and it has not been checked yet.`
+          : `More was added on ${longDate(ch.updated)}, and a second check compared it with its sources ${ch.updates_checked === ch.updated ? 'the same day' : `on ${longDate(ch.updates_checked)}`}.`,
     ].filter(Boolean).join(' ');
 // Why an entry sits beside the list is its group's own sentence (data/groups.toml), so an entry
 // about the setting and an entry that is offered but kept for the user each give their reason.

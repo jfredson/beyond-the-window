@@ -14,7 +14,7 @@ interface Props {
 }
 const { named = false } = Astro.props;
 const acts = readings?.acts ?? [];
-const KIND = { developer: 'Developer', lawmaker: 'Law', court: 'Court', researchers: 'Researchers' };
+const KIND = { developer: 'Developer', organization: 'Organization', lawmaker: 'Law', court: 'Court', researchers: 'Researchers' };
 // Where a name leads: a developer's page from data/developers.toml, or the page an act gives
 // for an actor that is not a developer. Each name is linked at its first mention in the list.
 const urls = new Map<string, string | null>((readings?.developers.by_developer ?? []).map((d) => [d.name, d.url]));

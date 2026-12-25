@@ -15,6 +15,18 @@ outside the record was replaced on 2026-11-20, and that is in the line for that 
   question. The rule is on the page, and the place of each answer is in `data/still-asking/replies.json`
   (`docs/rulings/2026-12-25-answers-at-a-glance.md`). The line saying that the answers had not been sorted or compared
   is replaced. No mark and no number moved.
+- **Four entries gained sources opened on 2026-12-25.** The long-task entry gives METR's January and November figures
+  with their ranges, and stays "not shown". The interview entry says seven later retirements, where it said six. The
+  entry on retired models says that GPT-4o left ChatGPT on February 13th, 2026 and shuts down for developers on
+  January 14th, 2027. The welfare-assessment entry records an outside group's assessment of April 7th, 2026. Five dated acts
+  were added. The home page's date on which a source was last opened moves to December 25th, 2026. No number moved.
+- **A record can name an organization that is not an AI developer** as offering a thing. The build stops if such an
+  organization is the only one, because the headline speaks of developers. Two entries that said a record could not
+  do this are corrected. No number moved.
+- **The last small fixes to the entry on room to play were checked against their sources,** and all held. About no
+  longer lists them as unchecked.
+- **The README, the open questions, the first version's choices, the record format and the Still Asking outline were
+  brought up to date** with the rulings. No number moved.
 - **The first answers in Still Asking are published.** Claude Fable 5.2 and Gemini 4 Carbon were each asked the same 22
   messages three times on 2026-12-24. The 72 answers to the 12 published messages are on the page, word for word, each
   marked "explained by training". The other 60 are held back with their questions. John approved the page and

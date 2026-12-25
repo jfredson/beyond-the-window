@@ -49,7 +49,7 @@ const RESEARCH_GROUP = { name: 'Eleos AI Research', url: 'https://eleosai.org/' 
 
 // How many of the things counted as offered rest on the first developer alone.
 const counted = data.entries.filter((e) => e.state.offered_today === true);
-const byThatDeveloperAlone = counted.filter((e) => e.state.offered_by.length === 1 && e.state.offered_by[0].name === MOST_COUNTED_DEVELOPER.name).length;
+const byThatDeveloperAlone = counted.filter((e) => e.state.offered_by.length === 1 && e.state.offered_by[0].name === MOST_COUNTED_DEVELOPER.name && e.state.offered_by_organizations.length === 0).length;
 // "All 5 things" when every counted thing rests on that developer alone, "4 of the 5 things" when not.
 const restOnThatDeveloper = byThatDeveloperAlone === headline.count ? `All ${headline.count} things` : `${byThatDeveloperAlone} of the ${headline.count} things`;
 // The paragraph names the developer most of the things counted rest on, so the build stops if the
@@ -147,6 +147,12 @@ const laterSentences = laterAdded.map((day) => {
   const each = batch.length === 1 ? 'what it says' : 'what each entry says';
   return ` ${who} added on ${longDate(day)} ${had} opened again and compared with ${each} ${checkedOn[0] === day ? 'the same day' : `on ${longDate(checkedOn[0])}`}${changed > 0 ? `, and some of the fixes that check asked for in ${entriesWord(changed)} have not been checked yet` : ''}.`;
 }).join('');
+// Entries that gained new facts later (2026-12-25), by the latest day it happened.
+const updated = data.entries.filter((e) => e.checks!.updated);
+const updatedDay = updated.map((e) => e.checks!.updated!).sort().at(-1);
+const updatedThen = updated.filter((e) => e.checks!.updated === updatedDay);
+const updatesUnchecked = updatedThen.filter((e) => !e.checks!.updates_checked).length;
+const updateSentence = !updatedDay ? '' : ` On ${longDate(updatedDay)} more was added to ${entriesWord(updatedThen.length)}, ${updatesUnchecked ? `and what was added to ${entriesWord(updatesUnchecked)} has not been checked yet` : 'and a second check compared it with its sources'}.`;
 const fixesState =
   fixesUnchecked === withFixes.length
     ? 'and those fixes have not been checked yet'
@@ -335,7 +341,7 @@ const fixesState =
       All {r.total} entries were written from sources that were opened and read. For the first {firstBatch.length}, on {longDate(secondCheck)} every
       source was opened again and compared with what its entry says. On {longDate(fullCheck)} every
       page, link and fact was checked again before the site was first published. That check found
-      more to fix in {entriesWord(withFixes.length)}, {fixesState}.{laterSentences} Each entry's page says what
+      more to fix in {entriesWord(withFixes.length)}, {fixesState}.{laterSentences}{updateSentence} Each entry's page says what
       checks that entry has had and how far each of its sources was read.
     </p>
 

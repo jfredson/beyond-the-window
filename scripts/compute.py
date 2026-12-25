@@ -91,7 +91,13 @@ OPTIONAL_TOP = ["beside", "limits", "constructed", "notes", "evidence", "caution
                 "verify", "checks", "only_the_developer", "acts", "measures", "searches",
                 "done_by", "found", "placement_note", "placement_note_ruling"]
 STATE_REQUIRED = ["words", "set_on", "source"]
-STATE_OPTIONAL = ["offered_today", "offered_by", "detail"]
+STATE_OPTIONAL = ["offered_today", "offered_by", "offered_by_organizations", "detail"]
+# Organizations that offer the thing and are not developers of AI models (added 2026-12-25;
+# decided by: agent, on the later task in docs/rulings/2026-12-20-the-rebuilt-list-records.md,
+# point 5). `offered_by` still holds developers only. Each organization carries its own public
+# page and the day it was opened, as a developer does in data/developers.toml. Only a record
+# whose test says "operator" may name one. See organization_counted_problem for the count.
+ORGANIZATION_FIELDS = ["name", "url", "opened"]
 SOURCE_REQUIRED = ["key", "label", "publisher", "url", "opened"]
 SOURCE_OPTIONAL = ["published", "from_maker", "kind", "read", "says", "note", "draft"]
 # `draft` (PROPOSED 2026-11-20): true on a source that was added for an act of the rebuild and
@@ -124,9 +130,12 @@ HISTORY_FIELDS = ["date", "field", "old", "new", "why"]
 # fixes_checked: the date a check of those fixes was committed (left out until then).
 # PROPOSED 2026-11-19, for the same reason as the two before them: the full check confirmed the
 # additions and the corrections, and the fixes it asked for are newer text that no check has read.
+# updated: the latest date new facts were added from sources opened that day, after all of the above.
+# updates_checked: the date a session that did not write them compared them with those sources (left out
+#   until then). Added 2026-12-25 (decided by: agent).
 CHECKS_FIELDS = ["against_sources", "changed", "changes_checked", "some_unchecked",
                  "added_to", "additions_checked", "corrected", "corrections_checked",
-                 "fixed", "fixes_checked"]
+                 "fixed", "fixes_checked", "updated", "updates_checked"]
 
 # ---- the rebuild: dated acts, measures and searches ----------------------------------------
 # PROPOSED 2026-11-20 (docs/proposals/2026-11-20-rebuild-design.md, part 1), after John ruled
@@ -171,7 +180,7 @@ ACT_OPTIONAL = ["withdraws", "about", "actor_url", "announces", "seen_in_effect"
 # is a source on the record that says it.
 FOUND_REQUIRED = ["developer", "date", "words", "source", "counts"]
 FOUND_COUNTS = ["undecided", "no"]
-ACTOR_KINDS = ["developer", "lawmaker", "court", "researchers"]
+ACTOR_KINDS = ["developer", "organization", "lawmaker", "court", "researchers"]
 # A measure: one figure from a survey, so that a figure on the home page is read from a record
 # and never typed. `words` is the rest of a sentence that opens with the figure. The design
 # called this field `of`; it is `words` here because not every figure is a share of a group.
@@ -411,6 +420,17 @@ def validate_record(rec: dict, group_names: dict[str, bool], developer_names: se
                     bad("checks: 'fixed' is earlier than something it comes after")
                 if _is_date(ch.get("fixes_checked")) and ch["fixes_checked"] < ch["fixed"]:
                     bad("checks: 'fixes_checked' is earlier than 'fixed'")
+            for field in ("updated", "updates_checked"):
+                if field in ch and not _is_date(ch[field]):
+                    bad(f"checks: '{field}' is not a calendar date")
+            if "updates_checked" in ch and "updated" not in ch:
+                bad("checks: 'updates_checked' with no 'updated' date")
+            if _is_date(ch.get("updated")):
+                before = [ch[f] for f in CHECKS_FIELDS if f != "updates_checked" and _is_date(ch.get(f))]
+                if ch["updated"] < max(before):
+                    bad("checks: 'updated' is earlier than something it comes after")
+                if _is_date(ch.get("updates_checked")) and ch["updates_checked"] < ch["updated"]:
+                    bad("checks: 'updates_checked' is earlier than 'updated'")
             if _is_date(rec.get("added")) and _is_date(ch.get("against_sources")) \
                     and ch["against_sources"] < rec["added"]:
                 bad("checks: 'against_sources' is earlier than the record's 'added' date; a record cannot "
@@ -535,7 +555,8 @@ def validate_record(rec: dict, group_names: dict[str, bool], developer_names: se
             # a survey) or is something offered and kept for the user (memory across
             # conversations, moved by John's ruling of 2026-11-18). So it carries no such flag,
             # and so it cannot reach the count.
-            if beside and ("offered_today" in state or "offered_by" in state):
+            if beside and any(f in state for f in ("offered_today", "offered_by",
+                                                   "offered_by_organizations")):
                 bad("state: an entry beside the list cannot be marked as offered or not offered; "
                     "it is kept out of the count")
             if not beside and "offered_today" not in state:
@@ -551,7 +572,29 @@ def validate_record(rec: dict, group_names: dict[str, bool], developer_names: se
             if not (isinstance(by, list) and all(_text(b) for b in by)):
                 bad("state: 'offered_by' is not a list of names")
                 by = []
-            if offered is True and not by:
+            orgs = state.get("offered_by_organizations", [])
+            if not isinstance(orgs, list):
+                bad("state: 'offered_by_organizations' is not a list")
+                orgs = []
+            for i, o in enumerate(orgs, 1):
+                if not isinstance(o, dict) or not _text(o.get("name")):
+                    bad(f"state: organization {i} has no name")
+                    continue
+                for field in o:
+                    if field not in ORGANIZATION_FIELDS:
+                        bad(f"state: organization '{o['name']}' has an unknown field '{field}'")
+                if not (isinstance(o.get("url"), str) and re.match(r"^https?://\S+$", o["url"])):
+                    bad(f"state: organization '{o['name']}' has no web address")
+                if not _is_date(o.get("opened")):
+                    bad(f"state: organization '{o['name']}' has no date its page was opened")
+                if o["name"] in (developer_names or ()) or o["name"] in by:
+                    bad(f"state: '{o['name']}' is a developer, so it belongs in 'offered_by'")
+            if orgs and "operator" not in str(rec.get("test", "")).lower():
+                bad("state: names an organization that is not a developer, and the test asks for "
+                    "a developer; only a test that says \"operator\" can be met by one")
+            if orgs and offered is False:
+                bad("state: names an organization that offers it, and is marked as not offered today")
+            if offered is True and not by and not orgs:
                 bad("state: marked as offered today, and names no developer that offers it")
             if offered is False and by:
                 bad("state: names a developer that offers it, and is marked as not offered today")
@@ -686,6 +729,14 @@ def validate_record(rec: dict, group_names: dict[str, bool], developer_names: se
                        for a in acts):
                 bad(f"marked as offered by '{b}', and holds no act by that developer that is "
                     f"not an announcement or a withdrawal")
+        orgs = state.get("offered_by_organizations", [])
+        for o in orgs if isinstance(orgs, list) else []:
+            if isinstance(o, dict) and _text(o.get("name")) and not any(
+                    isinstance(a, dict) and a.get("actor") == o["name"]
+                    and a.get("actor_kind") == "organization" and a.get("withdraws") is not True
+                    for a in acts):
+                bad(f"marked as offered by the organization '{o['name']}', and holds no act by it "
+                    f"that is not a withdrawal")
     for i, m in enumerate(rec.get("measures", []) if isinstance(rec.get("measures", []), list) else [], 1):
         if not isinstance(m, dict):
             bad(f"measure {i} is not a table")
@@ -1404,6 +1455,24 @@ def law_counted_problem(records: list[dict]) -> str | None:
     return None
 
 
+def organization_counted_problem(records: list[dict]) -> str | None:
+    """The sentence at the top of the site says each thing counted is offered "by at least one AI
+    developer", and the ruling on what "offered today" means says the same
+    (docs/rulings/2026-11-18-what-offered-today-means.md). A record may name an organization that
+    is not a developer. If no developer offers the thing too, counting it would make that sentence
+    untrue, so the build stops. A thing a developer also offers is counted as before."""
+    for r in records:
+        state = r.get("state")
+        if (isinstance(state, dict) and state.get("offered_today")
+                and state.get("offered_by_organizations") and not state.get("offered_by")):
+            return (f"'{r.get('id')}' is marked as offered today by an organization and by no AI "
+                    "developer. Counting it would make the sentence at the top of the site untrue "
+                    "(\"offered today by at least one AI developer\"). Whether it counts, and what "
+                    "the sentence then says, goes to John before the site is built "
+                    "(docs/rulings/2026-11-18-what-offered-today-means.md)")
+    return None
+
+
 # ---- where the things on the list came from ------------------------------------------------
 # About and the list's own page say how many things came from the first list and how many the
 # rebuild added (docs/proposals/2026-12-19-the-rebuilt-list.md; Room to play came a day later, as
@@ -1444,7 +1513,8 @@ def origins_problem(records: list[dict]) -> str | None:
 def checked(data_dir: Path) -> tuple[list[dict], list[dict]]:
     """Load and validate, or raise Refused with every broken rule."""
     groups, records, errors = load(data_dir)
-    problem = law_counted_problem(records)  # first, so no other rule's message hides this one
+    # first, so no other rule's message hides these two
+    problem = law_counted_problem(records) or organization_counted_problem(records)
     if problem:
         raise Refused(problem)
     developers, dev_errors = load_developers(data_dir)

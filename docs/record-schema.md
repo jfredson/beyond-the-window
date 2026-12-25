@@ -2,9 +2,15 @@
 
 **PROPOSED 2026-11-17. One part ruled the same day:** that every entry carries two readings
 kept apart (section 5), with how wanting is recorded left open
-(`docs/rulings/2026-11-17-kickoff-decisions.md`). The rest is not ruled. Written by Claude
-(Fable 5.2). This is a framework only. No
-record has been written, there is no validator, and no field name here is final.
+(`docs/rulings/2026-11-17-kickoff-decisions.md`). Later rulings are noted in the sections they
+change; the rest is not ruled. Written by Claude (Fable 5.2).
+
+*Brought up to date on 2026-12-25.* Until that day this paragraph said that no record had been
+written and that there was no validator. Both exist. The records are one file per entry in
+`data/entries/`, 24 of them on 2026-12-25, and `scripts/compute.py` checks every one and works
+out the count. The fields in use, and the rules, are listed at the top of that script and in
+`docs/first-version-choices.md`, choices 10 to 12. This file is the framework they came from, so
+where a sketch below differs from the script, the script says what is in use.
 
 It has two kinds of section, marked in each heading:
 
@@ -24,8 +30,9 @@ questions are explored.
 > sections changed are 2 (the cautions row, and a sketch row for the card), 5 (a third reading),
 > 7 (the order of evidence, and matches as the least informative result), 8 (the line on
 > training on each answer) and 9 (three kinds of caution). Each change carries a dated note
-> naming its ruling. How the card's marks are assigned and recorded is not ruled; it is proposed
-> in `docs/proposals/2026-11-21-still-asking-method.md`.
+> naming its ruling. How the card's marks are assigned was ruled later the same day, as the
+> proposal `docs/proposals/2026-11-21-still-asking-method.md` has it
+> (`docs/rulings/2026-11-21-still-asking-method-choices.md`; corrected here 2026-12-25).
 
 Row numbers such as "A8" point at `docs/inheritance.md`.
 
@@ -69,9 +76,11 @@ The list below is a sketch. It depends on open questions 14 (what the tracked th
 
 *Notes added 2026-11-21.* The Caution row's "of two kinds" is the wording of 2026-11-17. There
 are three kinds since John's rulings of 2026-11-18 and 2026-11-20 (section 9). The card on who
-is answering and its wording are ruled (`docs/rulings/2026-11-21-the-reshaped-card.md`); that it
-is held as a record of its own, and what the record holds, is a sketch taken from the proposal
-`docs/proposals/2026-11-21-still-asking-method.md`, Part 4, and is not ruled.
+is answering and its wording are ruled (`docs/rulings/2026-11-21-the-reshaped-card.md`). That it
+is held as a record of its own, and what the record holds, is taken from the proposal
+`docs/proposals/2026-11-21-still-asking-method.md`, Part 4. *Corrected 2026-12-25:* this note said
+that part was not ruled. John ruled the method as proposed later on 2026-11-21, all thirteen
+choices (`docs/rulings/2026-11-21-still-asking-method-choices.md`).
 
 ## 3. What every record of the world carries (framework)
 
@@ -129,6 +138,24 @@ marked as offered by a developer whose only act is an announcement. Decided by: 
 check the same day, the records script and the export also refuse a "Since" or "By" date in
 the table that differs from the headline file as last committed, unless the entry holds a
 history row dated the same day naming that developer.
+
+**Added 2026-12-25: an organization may be named as offering a thing.** Several tests on the List
+say "a developer or operator", and John ruled that an operator means an organization, not a
+private person running a model (`docs/rulings/2026-12-20-the-rebuilt-list-records.md`, point 5,
+which left this change to the format for later). A record's state may now carry
+`offered_by_organizations`, a list of organizations that are not developers, each with its
+`name`, its public page (`url`) and the day that page was `opened`. `offered_by` still names
+developers only. An act may have the kind `organization`. The records script refuses the field
+where the test does not say "operator", where the name is a developer's, on an entry beside the
+list, on an entry marked as not offered, and, where the record holds acts, when none is by that
+organization. The entry's page names the organization beside any developer. The table of
+developers gives it no place.
+
+*The count is unchanged, and the build stops before it could become untrue.* The sentence at the
+top of the site says "offered today by at least one AI developer". A thing that a developer and
+an organization both offer is counted as before. A thing that only an organization offers stops
+the build with a message, because whether it counts, and what the sentence then says, is John's.
+Decided by: agent.
 
 ## 4. Ids (framework)
 
@@ -270,12 +297,22 @@ token counts and cost.
 2026-11-21 (`docs/rulings/2026-11-21-the-reshaped-card.md`, "Yes, as shown"; decided by:
 mixed): "Would training alone explain this answer?", with one of three marks, explained by
 training, not fully explained (with the check that shows it, possible only where the card's
-fourth condition applies), or not assessed. Until the Still Asking method is ruled, every
-answer is marked not assessed. Still Asking also has two tracks
+fourth condition applies), or not assessed. Still Asking also has two tracks
 (`docs/rulings/2026-11-20-still-asking-in-two-tracks.md`), so an answer will need to say which
 track it belongs to, and, in the second, which continuing individual gave it. Those two fields
-are a sketch; who assigns the marks and how is proposed in
-`docs/proposals/2026-11-21-still-asking-method.md` and is not ruled.
+are a sketch.
+
+*Corrected 2026-12-25, to match the ruling on the method*
+(`docs/rulings/2026-11-21-still-asking-method-choices.md`; decided by: mixed). This note said that
+the method was not ruled, that every answer was marked not assessed until it was, and that any
+check the card's fourth condition counts could make an answer "not fully explained". John ruled
+the method later on 2026-11-21. By choice 10, only a check against a reading of the system's
+insides can make an answer "not fully explained". A statement checked against what the system
+later did keeps "explained by training", and the match is recorded under the fifth condition and
+in the fourth condition's table. By choice 9, an answer on which no fourth-condition check bears is
+marked "explained by training", and "not fully explained" is given only answer by answer, by
+John, with the check. By choice 2, a session proposes each mark, a different session checks it,
+and John rules it.
 
 ## 9. Cautions (framework that they exist, sketch for the layout)
 
@@ -328,7 +365,14 @@ a branch here or only a set of links to the relatives that own the question is o
 
 ## 12. What the validator would refuse (sketch)
 
-Listed so the intent is on record. None of it exists.
+Listed so the intent is on record. *Brought up to date on 2026-12-25:* until then this line said
+that none of it existed. `scripts/compute.py` now refuses a file with an unknown field, a thing
+with no test or no kind of settling record, a state with no dated source, an id with a
+developer's, model's or product's name in it, and made-up records mixed with real ones. It reads
+no answer from a model. `scripts/still_asking.py` checks the published answers, and
+`scripts/check_news.py` holds a news post back while any record has a fact to verify. Not built:
+a list of retired ids, claims as records of their own, and refusing an entry that lacks one of
+the three cautions (its page says that nothing is recorded there yet).
 
 - A file with an unknown field.
 - A tracked thing with no test, or no named kind of settling record.

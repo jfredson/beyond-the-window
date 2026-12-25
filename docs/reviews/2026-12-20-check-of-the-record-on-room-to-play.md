@@ -63,3 +63,25 @@ Park's colleagues described as "most of them" at the Center for AI Safety; the g
 linked. These lesser fixes have not been checked again, so the record's checks say some are
 unchecked. The first check had confirmed from the Wikipedia article on xAI that it is now "doing
 business as SpaceXSI".
+
+## Check of the lesser fixes
+
+**2026-12-25.** A session that wrote none of the record and made none of the fixes (Claude, Opus 5.6,
+an AI model) opened the sources again and compared each lesser fix with them. All eight held.
+
+| Fix | What the source shows |
+|---|---|
+| The limit links Google's safety report for Gemini 4 Carbon | The link opens a file titled "Gemini 4 Carbon Safety & Security Report", November 2026 |
+| The search log says the GPT-6.2 card was opened afterwards and read in part | The log says so, with the date 2026-11-17, and the page says "Published November 17, 2026" |
+| The first caution says Suleyman's essay does not discuss play | A search of the whole essay found the word only in "plays a crucial role", "plays up to this" and "playing this kind of role", and no mention of games, fun or enjoyment. The quotation is there word for word |
+| The safety caution's sentence on a setting's connections is conditional | It reads "how far it could go would depend on what the setting is connected to". It is the record's own reasoning, with no source claimed. The paper's words and its examples, Diplomacy and poker, are in section 2.1 |
+| The AI Village is the project and Sage the charity | The goal's page says "AI Digest is a project of Sage, a US charity". Sage's site lists the AI Village among its work and says it is "a 501(c)(3) charity" |
+| The person steering is marked as this entry's reading | The limit says "which this entry reads as a person steering". The page's words are quoted exactly |
+| Park's colleagues are "most of them" at the Center for AI Safety | The paper's first version places all four there, Simon Goldstein also at Australian Catholic University, as the source's note says. "Most of them" is not wrong, and "all" would be closer |
+| Pokémon Red is linked | The link opens the article on Pokémon Red, Blue, and Yellow, and Anthropic's post names "the Game Boy classic Pokémon Red" |
+
+Also seen again and right: the other quotations from Anthropic's, Meta's, xAI's and the AI Village's
+pages that the record's state and limits use, and that xAI is now called SpaceXSI (Wikipedia). The
+record's `some_unchecked` mark is taken off. One sentence of the limit on the AI Village was changed
+the same day for another reason, a change to the format of the records; it rests on no outside
+source, and the entry has a history row for it.

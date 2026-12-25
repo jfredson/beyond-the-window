@@ -1,5 +1,8 @@
 # What this project inherits from the sibling trackers
 
+**This is a dated reference: it records what the sibling sites had settled by 2026-11-17, and its
+rows are not proposals still waiting for rulings.**
+
 Written 2026-11-17 by Claude (Fable 5.2) in a Claude Code session. **PROPOSED, not ruled.** Each
 row's verdict is a proposal for John.
 

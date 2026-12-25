@@ -149,6 +149,17 @@ class Validator(unittest.TestCase):
         rec["checks"] = {"against_sources": D, "corrected": later, "corrections_checked": D}
         self.assertIn("'corrections_checked' is earlier than 'corrected'", errs(rec))
 
+    def test_an_update_is_dated_last_and_has_its_own_check(self):
+        later = dt.date(2026, 12, 25)
+        rec = good(); rec["checks"] = {"against_sources": D, "updated": later, "updates_checked": later}
+        self.assertEqual(errs(rec), "")
+        rec["checks"] = {"against_sources": D, "updates_checked": later}
+        self.assertIn("'updates_checked' with no 'updated' date", errs(rec))
+        rec["checks"] = {"against_sources": D, "updated": later, "updates_checked": D}
+        self.assertIn("'updates_checked' is earlier than 'updated'", errs(rec))
+        rec["checks"] = {"against_sources": D, "fixed": later, "updated": D}
+        self.assertIn("'updated' is earlier than something", errs(rec))
+
     def test_a_fix_after_the_full_check_is_dated_and_has_its_own_check(self):
         later = dt.date(2026, 11, 19)
         rec = good(); rec["checks"] = {"against_sources": D, "corrected": later,
@@ -255,6 +266,30 @@ class Count(unittest.TestCase):
                 self.assertTrue(str(said.exception).startswith(f"'{c.LAW_PROTECTING_ID}' is not a developer's"),
                                 done_by)
                 self.assertNotIn("\n", str(said.exception))
+
+    def test_a_thing_offered_by_an_organization_and_no_developer_stops_the_build(self):
+        # The sentence at the top says "by at least one AI developer", so such a thing goes to John.
+        orgs = [{"name": "A made-up charity", "url": "https://example.com/c", "opened": D}]
+        both = good(offered=True); both["state"]["offered_by_organizations"] = orgs
+        self.assertIsNone(c.organization_counted_problem([good(), both]))
+        self.assertEqual(c.compute([both])["headline"]["count"], 1)
+        alone = copy.deepcopy(both); del alone["state"]["offered_by"]
+        self.assertIn("goes to John", c.organization_counted_problem([good(), alone]))
+
+    def test_a_real_record_offered_by_an_organization_alone_is_refused_before_any_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            shutil.copytree(c.DEFAULT_DATA, data)
+            f = data / "entries" / "room-to-play.toml"
+            text = f.read_text(encoding="utf-8")
+            self.assertEqual(text.count("offered_today = false"), 1)
+            f.write_text(text.replace("offered_today = false", 'offered_today = true\n'
+                         'offered_by_organizations = [{ name = "A made-up charity", '
+                         'url = "https://example.com/c", opened = 2026-12-25 }]'), encoding="utf-8")
+            with self.assertRaises(c.Refused) as said:
+                c.checked(data)
+            self.assertIn("by an organization and by no AI developer", str(said.exception))
+            self.assertNotIn("\n", str(said.exception))
 
     def test_a_record_with_facts_to_verify_is_left_out(self):
         a, b = good("one-thing", offered=True), good("another-thing", offered=True)
@@ -804,6 +839,46 @@ class Acts(unittest.TestCase):
         self.assertIn("holds no act by that developer", errs_with(rec))
         rec = good(offered=True); rec["acts"] = [act(withdraws=True)]
         self.assertIn("holds no act by that developer", errs_with(rec))
+
+    def test_a_record_may_name_an_organization_as_offering_a_thing(self):
+        # Added 2026-12-25: the tests of some things on the list say "operator", an organization.
+        def rec():
+            r = good(offered=True); r["test"] = "A constructed developer or operator does it."
+            r["state"]["offered_by_organizations"] = [
+                {"name": "A made-up charity", "url": "https://example.com/c", "opened": D}]
+            return r
+        r = rec()
+        self.assertEqual(errs_with(r), "")
+        r["acts"] = [act(), act(actor="A made-up charity", kind="organization",
+                                actor_url="https://example.com/c")]
+        self.assertEqual(errs_with(r), "")
+        # the export keeps the two apart, and the table of developers gives it no place
+        state = x.entry_for_site(r, {})["state"]
+        self.assertEqual([o["name"] for o in state["offered_by"]], ["A made-up developer"])
+        self.assertEqual(state["offered_by_organizations"],
+                         [{"name": "A made-up charity", "url": "https://example.com/c"}])
+        self.assertEqual(c.developer_grid([r], DEVS)["counts"]["offered"], 1)
+        r["acts"] = [act()]
+        self.assertIn("holds no act by it", errs_with(r))
+        r = rec(); r["test"] = "A constructed developer does it."
+        self.assertIn('only a test that says "operator"', errs_with(r))
+        r = rec(); r["state"]["offered_today"] = False; del r["state"]["offered_by"]
+        self.assertIn("names an organization that offers it, and is marked as not offered",
+                      errs_with(r))
+        r = rec(); r["state"]["offered_by_organizations"][0]["name"] = "Another made-up developer"
+        self.assertIn("so it belongs in 'offered_by'", errs_with(r))
+        for field, said in (("url", "no web address"), ("opened", "no date its page was opened"),
+                            ("name", "organization 1 has no name")):
+            r = rec(); del r["state"]["offered_by_organizations"][0][field]
+            self.assertIn(said, errs_with(r), field)
+        r = rec(); r["state"]["offered_by_organizations"][0]["size"] = 3
+        self.assertIn("unknown field 'size'", errs_with(r))
+        r = rec(); r["state"]["offered_by_organizations"] = "A made-up charity"
+        self.assertIn("is not a list", errs_with(r))
+        groups = GROUPS + [{"name": "The setting", "beside": True}]
+        r = rec(); r["beside"] = True; r["group"] = "The setting"
+        del r["state"]["offered_today"], r["state"]["offered_by"]
+        self.assertIn("cannot be marked as offered", "\n".join(c.validate(groups, [r], DEVS)))
 
     def test_a_measure_is_a_number_with_a_source(self):
         rec = good(); m = measure("seventeen"); rec["measures"] = [m]

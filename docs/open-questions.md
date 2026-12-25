@@ -1,8 +1,10 @@
 # Open questions
 
 A living document. Started 2026-11-17 by Claude (Fable 5.2) from the kickoff's thirteen open
-questions, with six added in this session. **Nothing here is answered.** Each question says
-what it is, why it matters, what the sibling projects' experience says about it, the options I
+questions, with six added in this session and one more the same day. **Brought up to date on
+2026-12-25:** one question is closed (13, on timing), several are ruled in part, and each says
+which part. The text of each question is as it was first written, with dated notes added. Each
+question says what it is, why it matters, what the sibling projects' experience says about it, the options I
 can see, and what exploring it would involve. A question closes only when John rules, and the
 ruling is recorded here with the date and his words.
 
@@ -101,6 +103,12 @@ open.
 
 ## 2. What counts as wanting?
 
+**Ruled in part, note added 2026-12-25.** Option 2 below is the one in use for how evidence is
+shown: four kinds, in a fixed order, never added together
+(`docs/rulings/2026-11-20-order-of-evidence.md`, John's ruling on the order of evidence; decided by:
+mixed). Whether any observation can count as evidence of wanting, and what a costly choice shows,
+stay open.
+
 **The question.** Whether any observation can count as evidence that a system like this wants
 something, whether a choice experiment can mean anything for it, and what "at some cost" could
 be for a system that does not obviously pay costs.
@@ -149,6 +157,13 @@ on the verify list); writing out, for two or three candidate aspirations, what e
 record would look like; and asking what "cost" could mean in each case.
 
 ## 3. Trained answers
+
+**Ruled in part, note added 2026-12-25.** In Still Asking's first track a model is asked with no
+added instructions (choice 11 of the Still Asking method,
+`docs/rulings/2026-11-21-still-asking-method-choices.md`). An answer is marked "explained by
+training" unless a check against a reading of the system's insides bears on it (choices 9 and 10,
+same file; decided by: mixed). Whether to ask models as shipped as well stays open, and so does
+whether the line can be drawn at all.
 
 **The question.** How to tell what a developer trained or instructed a model to say about
 itself from anything else, and whether that line exists at all.
@@ -237,6 +252,14 @@ at the top.
 
 ## 5. The branches, and the starting list from biological minds
 
+**Ruled in part, note added 2026-12-25.** The List was rebuilt from accounts of what people and other
+animals seek, in eight parts (`docs/rulings/2026-12-19-the-rebuilt-list.md`, John's ruling on the
+rebuilt List; decided by: mixed). That settles which accounts it is drawn from, how many parts it
+has. Where the kickoff's seven candidates went is the drafting session's mapping
+(`docs/proposals/2026-12-19-the-rebuilt-list.md`, "The kickoff's seven, placed"). Still open: how a
+departure from the list is recorded and in what words, and where something nobody thought of would
+go.
+
 **The question.** Which aspirations the site starts with.
 
 **What is now given.** John's guiding principle of 2026-11-17: the first assumptions come from
@@ -278,6 +301,14 @@ minds want, grouped into a few branches, with the mapping shown.
 with its mapping; and a first pass on which entries have any machine counterpart.
 
 ## 6. Hope and risk together
+
+**Ruled in part, note added 2026-12-25.** Every entry has a place for three cautions, under headings
+and in an order John ruled (`docs/rulings/2026-11-18-a-third-caution.md`, which added the third;
+`docs/rulings/2026-11-19-order-of-the-three-cautions.md`, their order;
+`docs/rulings/2026-11-20-third-caution-heading-reworded.md`, the last change to their words). The
+site states the stakes in all three directions and does not campaign
+(`docs/rulings/2026-11-21-the-site-states-the-stakes.md`). Whether that is enough to keep a page
+from reading as advocacy or alarm stays open.
 
 **The question.** How one entry carries both readings, the hope and the safety concern, without
 the site becoming advocacy or alarm.
@@ -452,6 +483,10 @@ comes from published sources and Still Asking's own record. The rest of this que
 by: mixed). In the second track, follow-ups are registered in advance, offered for real and
 honoured: no offer is made that will not be honoured. The rest of this question stays open.
 
+**Ruled in part, a third point, note added 2026-12-25.** By choice 11 of the same method, approved
+with the rest that day, a model in the first track is told the truth, including that its answers may
+be published. The rest of this question stays open.
+
 ## 11. The picture, and the design
 
 **The question.** What the site's central image is, and what the site looks like. John asked on
@@ -476,6 +511,13 @@ against what was said, with no image at all.
 **Explored 2026-11-17, not ruled.** `docs/design/2026-11-17-design-proposal.md` draws two of
 these as pictures (a window, and a typed page seen from the machine's side) and shows three of
 question 4's headline forms on a first screen. The question stays open until John rules.
+
+**Ruled in part, note added 2026-12-25.** John chose the direction called Glass, the window-based
+look, on 2026-11-17 (`docs/rulings/2026-11-17-design-direction.md`; decided by: mixed). What opens
+the home page has been ruled since: the question, then The Horizon, then the count
+(`docs/rulings/2026-11-21-the-question-opens-the-home-page.md` and
+`docs/rulings/2026-12-23-the-horizon-leads-the-home-page.md`). The default theme, the two
+meaning-colors and the skin's name are not ruled.
 
 **What exploring it involves.** A skin proposal on the family's form: the direction in a
 paragraph, pictures in both themes and on a phone, the strongest alternative as a variant, the
@@ -504,7 +546,15 @@ recorded when a model is retired before it was asked.
 **What exploring it involves.** Looking up each developer's published retirement schedule for
 its current models, which also answers part of question 13.
 
+**Ruled in part, note added 2026-12-25.** In Still Asking's first track a model is asked within 30
+days of its release and again before an announced retirement (choice 11 of the Still Asking method,
+`docs/rulings/2026-11-21-still-asking-method-choices.md`; decided by: mixed). Still open: what is
+recorded when a model is retired before it was asked, and what a yearly review means here.
+
 ## 13. Timing
+
+**Closed: overtaken by events, note added 2026-12-25.** See "Closed questions" at the end of this
+file. The text below is kept as it was written.
 
 **The question.** What, if anything, starts before early 2027, given that John's plan of
 2026-10-03 puts other work first through the end of 2026. The kickoff's consideration: a
@@ -529,6 +579,14 @@ run without John's go for the spend (row N1).
 protocol could be ready, option 1 costs nothing.
 
 ## 14. What the tracked things are, and whether one ladder fits three kinds of progress
+
+**Ruled in part, note added 2026-12-25.** The things are the 16 on the rebuilt List, each with a
+test (`docs/rulings/2026-12-19-the-rebuilt-list.md`, John's ruling on the rebuilt List). What is
+recorded is a dated act by a named actor (`docs/rulings/2026-11-20-pursue-the-rebuild.md`, his
+ruling to pursue the rebuild). On stages, he agreed on 2026-12-23 that The Horizon may show them
+and that the rule against them stays in force for the List
+(`docs/proposals/2026-12-23-horizons-layer.md`, "Ruled by John"). So the List has no ladder today.
+Still open: the wording of most tests.
 
 *Added 2026-11-17.*
 
@@ -559,6 +617,12 @@ and trying each option on them.
 
 ## 15. Publishing the questions and answers without spoiling the instrument
 
+**Ruled in part, note added 2026-12-25.** For Still Asking's first round, one wording of each question
+is published with its answers and the other wordings are held back with theirs, which is option 2
+below (`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`, John's five decisions
+on the round; decided by: mixed). Later rounds are not ruled. The sealed capture's ten questions are
+public, because the repository is (`docs/rulings/2026-11-19-repository-is-public.md`).
+
 *Added 2026-11-17.*
 
 **The question.** If the exact questions and every generation's answers are public, later
@@ -585,6 +649,15 @@ Minimum Viable Mind had a comparison voided when a model quoted the question's f
 problem; weighing it against the family's openness; deciding it with question 9.
 
 ## 16. Which models are asked, how, and on what terms
+
+**Ruled in part, note added 2026-12-25.** The record covers nine developers, by a rule
+(`docs/rulings/2026-11-21-which-developers-choices.md`; decided by: mixed). Still Asking's first
+track asks each one's most capable generally available model through its programming interface
+(choice 11 of the Still Asking method, `docs/rulings/2026-11-21-still-asking-method-choices.md`). The
+first round asked two, Claude Fable 5.2 and Gemini 4 Carbon, and John took the terms of Anthropic and
+Google as allowing it (`docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md`). Still
+open: when the other seven are asked, on what terms and at what cost, and whether openly released
+models that can be kept are included.
 
 *Added 2026-11-17.*
 
@@ -700,6 +773,12 @@ Horizons: it works and is free, but every record's page address is treated as pe
 this family, so moving later means forwarding every page; at this price, registering the .org
 first avoids that.
 
+**Settled in part: the address is beyondthewindow.org, and the site is served there.** *Note added
+2026-12-25.* The site has been public at that address since 2026-11-19
+(`docs/rulings/2026-11-19-the-go-to-publish.md`, John's go to publish), so the sentence below saying
+that nothing is served there yet is out of date. The name was kept. What is still open is the last
+paragraph of this question.
+
 **Settled in part, 2026-11-17.** John registered the address himself and reported: "the domain
 is registered at beyondthewindow.org". Decided by: John. The site's address is
 beyondthewindow.org. Nothing is served there yet. Questions a .org address is likely to draw, discussed in the
@@ -752,6 +831,11 @@ answer's weight is shown on its card and never acted on: never summed, never fee
 Still open: whether the conditions are also tracked as things on the list, and whether a system
 meeting them may ever put forward entries.
 
+**Ruled in part a second time, note added 2026-12-25.** The five conditions were reworded, and each
+was given a test, in John's ruling on the card (`docs/rulings/2026-11-21-the-reshaped-card.md`;
+decided by: mixed). They replace the five listed above. The proposal named above was ruled change by
+change on 2026-11-20 and 2026-11-21.
+
 ## 20. What human thinkers propose for machine minds
 
 *Added 2026-11-17.*
@@ -783,4 +867,18 @@ whether the layout shows one person's change of view clearly.
 
 ## Closed questions
 
-None yet.
+### 13. Timing: what starts before early 2027
+
+**Closed 2026-12-25, because events answered it.** No ruling of John's was put to this question as a
+whole. His rulings and goes on the steps settled it one at a time, and a session closed it here for
+that reason (decided by: agent; he can reopen it).
+
+- He allowed a sealed capture before there was a method, for models about to be withdrawn
+  (`docs/rulings/2026-11-17-sealed-capture.md`), and its two runs were made on 2026-11-19 and
+  2026-11-20.
+- The site went out on 2026-11-19. The ruling that records his go says that this question "is answered
+  by the fact" (`docs/rulings/2026-11-19-the-go-to-publish.md`).
+- Still Asking's first round was asked on 2026-12-24 and published on 2026-12-25
+  (`docs/rulings/2026-12-25-first-round-answers-published.md`).
+
+What is left of it is in question 12: what is recorded when a model is retired before it was asked.

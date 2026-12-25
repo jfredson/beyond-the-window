@@ -20,5 +20,5 @@ are still not sorted against the List, and the marks and every count stay as the
 and perhaps we can include some kind of navigation side bar", and "The top section of the page also needs to be immediately
 useful to the user and give them a birds eye view of what the rest of the page elaborates on." He then wrote: "Yes the
 graphic is approved and can be utilized for this purpose". The page now opens with what the two models said and the figure,
-then a menu beside the answers, with the two models side by side. No answer, mark or label changed. The page itself waits for
-his yes before it is published.
+then a menu beside the answers, with the two models side by side. No answer, mark or label changed. He was shown the page,
+with the opening reworded after a separate check, and wrote: "Publish the page".
