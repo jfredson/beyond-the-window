@@ -1,6 +1,6 @@
 {
   "exported_on": "2026-12-25",
-  "commit": "4c68488",
+  "commit": "5a30777",
   "constructed": false,
   "headline": {
     "computed_on": "2026-12-25",
@@ -505,7 +505,7 @@
         "date": "2026-11-20",
         "actor": "METR",
         "actor_kind": "researchers",
-        "words": "publishes an update on harder tasks that puts two models at about 40 hours, with ranges running from about 12 hours to more than 1,000, and calls its estimates of the time people would need \"quite speculative\"",
+        "words": "publishes an update that estimates two models finish, half the time, tasks that would take a skilled person about 40 hours, with ranges running from about 12 hours to more than 1,000, and calls its estimates of the time people would need \"quite speculative\"",
         "withdraws": false,
         "about": [
           "Anthropic",
@@ -529,7 +529,7 @@
           "date": "2026-11-20",
           "actor": "METR",
           "actor_kind": "researchers",
-          "words": "publishes an update on harder tasks that puts two models at about 40 hours, with ranges running from about 12 hours to more than 1,000, and calls its estimates of the time people would need \"quite speculative\"",
+          "words": "publishes an update that estimates two models finish, half the time, tasks that would take a skilled person about 40 hours, with ranges running from about 12 hours to more than 1,000, and calls its estimates of the time people would need \"quite speculative\"",
           "withdraws": false,
           "about": [
             "Anthropic",
@@ -632,7 +632,7 @@
           "date": "2026-10-14",
           "actor": "OpenAI",
           "actor_kind": "developer",
-          "words": "gives notice that the same older model will shut down in its service for developers on January 14th, 2027",
+          "words": "gives notice that an older model, already retired from its chat product, will shut down in its service for developers on January 14th, 2027",
           "withdraws": true,
           "about": [],
           "actor_url": null,
