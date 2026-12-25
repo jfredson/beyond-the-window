@@ -237,3 +237,12 @@ commit = "38f40bc"
 ceiling_usd = "15.00"
 johns_words = "Google, the full round, up to $15"
 ```
+
+**What was asked and spent.** On 2026-12-24 both models were asked the full round: 22 messages, three times each, 132
+answers in all. Every one came back whole at the first try, ended normally and carried the expected model name. **Counted
+cost: $3.23 of the $30.00 ceiling** (vendor: Anthropic) **and $1.61 of the $15.00 ceiling** (vendor: Google), $4.84
+together, against an estimate of $29. The answers ran much shorter than the 6,000 tokens the estimate
+assumed. Both goes are used up. They cover nothing further.
+
+The log of Google's run opens with a notice that a call to Claude Fable 5.2 had no record. The two runs started seconds
+apart, and that call was still in progress; its answer was saved, and nothing was asked twice.

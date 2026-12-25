@@ -4,7 +4,8 @@ Written 2026-12-23 by Claude (Opus 5.6), an AI model, for the round designed in
 `docs/proposals/2026-12-23-still-asking-first-round-by-year-end.md`.
 
 **One test message has been sent with it to each model, on 2026-12-24, for $0.14 in all. The round
-began the same day.** A session that did not
+began and finished the same day: 132 answers, all whole, for $4.84. The answers to the published questions went on
+the site on 2026-12-25.** A session that did not
 write it checked it on 2026-12-23 and found 16 things to fix. They are fixed here, and the fixes
 have still to be checked. John has ruled the wording
 (`docs/rulings/2026-12-23-still-asking-first-round-questions.md`) and decisions 2 to 6
