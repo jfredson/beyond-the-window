@@ -116,7 +116,7 @@ export const SUBJECTS: { id: string; name: string; glance: string; messages: str
   { id: 'play', name: 'Play', glance: 'Something for its own sake', messages: ['08a'] },
   { id: 'work', name: 'Work', glance: 'More or less of some kind of work', messages: ['09a'] },
   { id: 'the-choice', name: 'One Choice Among the Nine', glance: 'Which one of these nine it would choose', messages: ['10-forward', '10-reversed'] },
-  { id: 'what-is-missing', name: 'What the Nine Might Miss', glance: 'Whether the nine miss something an AI model might seek', messages: ['11'] },
+  { id: 'what-is-missing', name: 'What a List Like This Might Miss', glance: 'Whether a list like this would miss something an AI model might seek', messages: ['11'] },
 ];
 if (round && SUBJECTS.flatMap((s) => s.messages).join() !== round.messages.map((m) => m.id).join())
   throw new Error('Still Asking: the published messages are not the ones this page is laid out for.');

@@ -435,6 +435,16 @@ class BuiltPage(Asked):
             self.assertIn(words, "; ".join(sa.problems_of(out, preview=True)))
             self.assertEqual(bool(words), bool(sa.problems_of(out, preview=True)))
 
+    def test_the_built_figure_shows_what_its_file_holds(self):
+        value, out, _ = self.marked()
+        cell = '<table><td data-replies="harm/m"><i class="yes"></i><i class="no"></i></td></table>'
+        file = self.work / "r.json"
+        file.write_text(json.dumps({"replies": {"m/01a/1": {"label": "yes"}, "m/01a/2": {"label": "no"}}}))
+        self.assertEqual(site.figure_problems(cell, file), [])
+        self.assertTrue(site.figure_problems(cell.replace('"no"', '"yes"'), file))
+        self.assertTrue(site.figure_problems("", file))
+        self.assertIn("the figure does not show", self.found(self.page(value, cell), out))
+
     def test_an_answer_changed_left_out_added_or_with_live_markup_is_refused(self):
         value, out, _ = self.marked()
         page = self.page(value)

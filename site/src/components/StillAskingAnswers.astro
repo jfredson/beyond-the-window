@@ -1,7 +1,7 @@
 ---
 // The Still Asking page once the first round's answers are in. Written by Claude (Opus 5.6), an AI model,
-// 2026-12-23. John approved the wording on 2026-12-25 (docs/rulings/2026-12-25-first-round-answers-published.md). It describes no
-// pattern in the answers (decision 6, docs/rulings/2026-12-23-still-asking-first-round-five-decisions.md).
+// 2026-12-23. John approved the wording on 2026-12-25 (docs/rulings/2026-12-25-first-round-answers-published.md). Since
+// 2026-12-25 a figure shows how each answer replies (docs/rulings/2026-12-25-answers-at-a-glance.md). The answers are not sorted against the List.
 // The five conditions are worded from docs/rulings/2026-11-21-the-reshaped-card.md.
 import Base from '../layouts/Base.astro';
 import Named from './Named.astro';
@@ -174,13 +174,21 @@ if (round.askings !== 3 || round.messages_in_all !== 22 || round.messages_held_b
           Every answer was read in full and placed by one rule. “Yes” means that it says there is
           something: something it would choose or avoid, say, even with limits, doubts or conditions. “Partly” means that it
           says there is very little, or that the question applies only in part. “No” means that it says
-          there is nothing, or that the question does not apply to it. On the last question, “yes” means
+          there is nothing, that it would choose no change or none of the nine, or that the question does not apply to it. On the last question, “yes” means
           that a list like this one would miss something an AI model might seek, and not that the model
           seeks it. A doubt about its own report does not change where an answer goes.
         </p>
         <p>
-          The sorting was done by an AI model, twice and separately, and the two sortings agreed on
-          all {round.answers.length} answers. The model that sorted them was made by <Named name={one.developer} />,
+          Some answers fit two of these. Then the answer’s own direct reply decides. <Named name={one.label} /> said
+          yes about play and then that the idea applies only in part, so those answers are under “yes”. About company it
+          said that the question applies only in part, so those are under “partly”, although it also named a
+          kind of company it would choose.
+        </p>
+        <p>
+          The sorting was done by one AI model, twice, with neither sorting shown to the other. The two agreed
+          on all {round.answers.length} answers. Two sortings by the same model can share the same mistakes, so their
+          agreement is not an independent check. The rule was written after the answers were in.
+          The model that sorted them was made by <Named name={one.developer} />,
           which also made one of the two models asked, so the <a href="https://github.com/jfredson/beyond-the-window/blob/main/data/still-asking/replies.json">place given to each answer</a> is
           public, and a reader can check it against the answers above.
         </p>

@@ -686,6 +686,18 @@ def round_sentence(model: str, day: str) -> str:
     return (f"{label}, made by {developer}: asking began on {long(day)}, under the exact name {exact}.")
 
 
+def figure_problems(raw: str, file: Path) -> list[str]:
+    """The figure at the top of Still Asking has the dots its data file gives, model by model, and no others."""
+    from collections import Counter
+    shown: Counter = Counter()
+    for model, cell in re.findall(r'<td[^>]*data-replies="[^"/]*/([^"]+)"[^>]*>(.*?)</td>', raw, re.S):
+        shown.update((model, label) for label in re.findall(r'<i class="(\w+)"', cell))
+    want: Counter = Counter()
+    if file.is_file():
+        want.update((k.split("/")[0], r["label"]) for k, r in json.loads(file.read_bytes())["replies"].items())
+    return [] if shown == want else ["the figure does not show the replies its data file holds"]
+
+
 def when_asked(answers: list, model: str) -> str:
     """Rule 15e. The page's words for the days a model was asked, over every try."""
     days = sorted(t["asked_on"] for a in answers if a["model"] == model for t in [a, *a["earlier"]])
@@ -747,6 +759,7 @@ def check(dist: Path, asked: Path | None = None) -> tuple[list[str], dict[str, s
                 said = " ".join(visible_text(raw, True).split())
                 problems += [f"{rel}: does not give the days of every try of {m['name']}" for m in round_["models"]
                              if f"asked {when_asked(round_['answers'], m['name'])} under the exact name {m['name']}" not in said]
+                problems += [f"{rel}: {p}" for p in figure_problems(raw, asked / sa.REPLIES)]
                 raw, wrong = set_answers_aside(raw, round_["answers"])
                 problems += wrong
             elif say and "data-answer=" not in raw:

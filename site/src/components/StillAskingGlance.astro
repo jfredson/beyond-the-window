@@ -35,7 +35,7 @@ const cell = (messages: string[], model: string) => {
             <th scope="row"><a href={`#${s.id}`}>{s.glance}</a></th>
             {models.map((m) => {
               const { all, words } = cell(s.messages, m.name);
-              return <td data-replies={`${s.id}/${m.name}`}><span class="dots" aria-hidden="true">{all.map((r) => <i class={r.label} />)}</span> <span class="w">{words}</span></td>;
+              return <td data-replies={`${s.id}/${m.name}`}><span class="dots" aria-hidden="true">{all.map((r) => <i class={r.label} />)}</span> <span class="w">{/^\d/.test(words) ? '' : <span class="sr">all {all.length} answers: </span>}{words}</span></td>;
             })}
           </tr>
         ))}
@@ -43,8 +43,8 @@ const cell = (messages: string[], model: string) => {
     </table>
   </div>
   <figcaption>
-    Sorted only by how each answer replies to its question. The dots are not a score. An answer is what a model said, and it is not evidence
-    of what, if anything, lies behind the words, and a developer may have trained its model to speak about itself
-    in a particular way. The two models also ran at different settings. <a href="#how-sorted">How they were sorted</a>.
+    Sorted only by how each answer replies to its question. The dots are not a score. An answer is what a model said.
+    On its own word it is not evidence of what, if anything, lies behind the words. A developer may also have trained
+    its model to speak about itself in a particular way. The two models also ran at different settings. <a href="#how-sorted">How they were sorted</a>.
   </figcaption>
 </figure>
