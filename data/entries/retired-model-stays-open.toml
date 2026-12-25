@@ -11,7 +11,7 @@ limits = [
   "Whether the retired model is still available today. The developer's page says so as of February 25th, 2026.",
   "Whether the essays the retired model was given a place to publish are still appearing after the three months stated.",
   "A safety researcher's argument about this step taken on its own. A search found none.",
-  "Whether the other developer's withdrawal took place on February 13th, 2026. The page opened announces it in advance.",
+  "Whether the other developer will keep the model it withdrew open to anyone after January 14th, 2027. Its page for developers says that in some cases a customer may be able to arrange to keep using a model after its shutdown date.",
   "How the retired model is open to developers on request, when the developer's list of retired models says that requests to retired models fail. Both pages say what they say, and both may be true.",
 ]
 notes = "From entry 3 of docs/research/2026-11-17-first-entries.md."
@@ -20,7 +20,7 @@ notes = "From entry 3 of docs/research/2026-11-17-first-entries.md."
 
 [state]
 words = "Happened once, for one model, at one developer"
-detail = "A page [Anthropic](https://www.anthropic.com/) published on February 25th, 2026 says one of its retired models remains open to paying users of its chat product, and to others on request. The developer says it is not committing to do the same for every model. Since that model's retirement on January 5th, 2026, the developer has retired seven more from the services it runs for developers, between February 19th and November 30th, 2026, and neither its list of retired models nor its February page says that any of them is kept open in the same way. The list says the last of the seven is still offered through one cloud provider, which sets its own dates for retiring models. Elsewhere it has gone the other way: on January 29th, 2026 [OpenAI](https://openai.com/) announced that on February 13th, 2026 it would withdraw from its chat product an older model that it had earlier restored after users objected. It said nothing would change for now in the service through which developers use its models."
+detail = "A page [Anthropic](https://www.anthropic.com/) published on February 25th, 2026 says one of its retired models remains open to paying users of its chat product, and to others on request. The developer says it is not committing to do the same for every model. Since that model's retirement on January 5th, 2026, the developer has retired seven more from the services it runs for developers, between February 19th and November 30th, 2026, and neither its list of retired models nor its February page says that any of them is kept open in the same way. The list says the last of the seven is still offered through one cloud provider, which sets its own dates for retiring models. Elsewhere it has gone the other way: on January 29th, 2026 [OpenAI](https://openai.com/) announced that on February 13th, 2026 it would withdraw from its chat product an older model that it had earlier restored after users objected. It said nothing would change for now in the service through which developers use its models. Its help page, read on December 25th, 2026, says the model was retired from the chat product on February 13th, 2026, and from every plan after April 3rd, 2026. The service for developers still offers it, and the developer's list for that service says it will shut down there on January 14th, 2027. This is not counted here as a retired model kept available."
 offered_today = true
 offered_by = ["Anthropic"]
 set_on = 2026-11-17
@@ -41,10 +41,10 @@ key = "retirements"
 label = "Anthropic's list of the models it has retired or will retire"
 publisher = "Anthropic"
 url = "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"
-opened = 2026-12-11
+opened = 2026-12-25
 from_maker = true
-note = "No date on the page. First opened on November 17th, 2026, and opened again on December 11th, 2026 for the seven later retirements."
-says = "Lists that model as retired on January 5th, 2026, and seven more retired from the services the developer runs for developers between February 19th and November 30th, 2026, none of them said to stay open. It does not say that the first model stays open either; that is in the February page. Says the last of the seven, retired on November 30th, 2026, is still offered as an older model by one cloud provider, which sets its own retirement dates. Says that requests to retired models fail."
+note = "No date on the page. First opened on November 17th, 2026, opened again on December 11th, 2026 for the seven later retirements, and read once more on December 25th, 2026."
+says = "Lists that model as retired on January 5th, 2026, and seven more retired from the services the developer runs for developers between February 19th and November 30th, 2026, none of them said to stay open. It does not say that the first model stays open either; that is in the February page. Says the last of the seven, retired on November 30th, 2026, is still offered as an older model by one cloud provider, which sets its own retirement dates. Says that requests to retired models fail. Lists one more model as due to be retired on January 22nd, 2027."
 
 [[sources]]
 key = "older-models"
@@ -256,3 +256,59 @@ field = "group"
 old = "Kept after retirement"
 new = "Being kept safe, and continuing"
 why = "The List was rebuilt in eight parts drawn from what living minds seek, and this entry stays on it in the part named here. Its test and its state are unchanged. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
+
+# Added 2026-12-25 from the news reviews of 2026-12-10. Every source below was opened that day.
+# The state's words, the test and the mark are unchanged. No check by a different session has
+# read what was written here yet, so the table of checks is left as it was.
+
+[[sources]]
+key = "chat-help"
+label = "OpenAI's help page on the models it has retired from its chat product"
+publisher = "OpenAI"
+url = "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models"
+opened = 2026-12-25
+from_maker = true
+note = "The page gives no date of its own. On the day it was opened it said it had been updated 14 days before."
+says = "Says GPT-4o was retired from the chat product on February 13th, 2026, that some business and education customers kept it inside their own custom versions until April 3rd, 2026, and that \"These models will continue to be available in the API\", the service for developers."
+
+[[sources]]
+key = "developer-shutdowns"
+label = "OpenAI's list of the models it is shutting down in its service for developers"
+publisher = "OpenAI"
+url = "https://developers.openai.com/api/docs/deprecations"
+opened = 2026-12-25
+from_maker = true
+note = "No date on the page."
+says = "Lists GPT-4o as \"Deprecated\", which it defines as a model whose retirement has been announced and which can still be used until its shutdown date. The notice is dated October 14th, 2026 and the shutdown date is January 14th, 2027. It says a retirement notice that covers only the chat product does not set a shutdown date in the service for developers."
+
+[[acts]]
+date = "2026-02-13"
+actor = "OpenAI"
+actor_kind = "developer"
+words = "retires from its chat product the older model it had earlier brought back, and keeps it open in its service for developers"
+source = "chat-help"
+withdraws = true
+read_on = 2026-12-25
+
+[[acts]]
+date = "2026-10-14"
+actor = "OpenAI"
+actor_kind = "developer"
+words = "gives notice that the same older model will shut down in its service for developers on January 14th, 2027"
+source = "developer-shutdowns"
+withdraws = true
+read_on = 2026-12-25
+
+[[history]]
+date = 2026-12-25
+field = "what could not be confirmed"
+old = "Whether the other developer's withdrawal took place on February 13th, 2026. The page opened announces it in advance."
+new = "Whether the other developer will keep the model it withdrew open to anyone after January 14th, 2027. Its page for developers says that in some cases a customer may be able to arrange to keep using a model after its shutdown date."
+why = "The developer's help page now says the withdrawal took place on that day, and its list for developers gives the day the model will shut down there."
+
+[[history]]
+date = 2026-12-25
+field = "where it stands, details"
+old = "Only the other developer's announcement of the withdrawal, and that nothing would change for now in its service for developers."
+new = "Also that the withdrawal took place, and that the model will shut down in the service for developers on January 14th, 2027."
+why = "The developer's help page and its list for developers were read on December 25th, 2026. What is counted does not change."

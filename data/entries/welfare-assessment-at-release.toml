@@ -9,8 +9,8 @@ progress_kind = "political"
 added = 2026-11-17
 first_pass = true
 limits = [
-  "Whether every release report between May 2025 and November 2026 has a welfare section. Only the first and the newest were opened, so the test, which asks for two releases in a row, is not settled beyond those two.",
-  "Whether any outside group took part after 2025.",
+  "Whether every release report between May 2025 and November 2026 has a welfare section. Three more were opened on December 25th, 2026 and each has one: two of February 2026, which stand next to each other on the developer's list of its reports, and one of April 7th, 2026. The report of December 21st, 2026, published after this entry's line on where it stands was written, has one too. The others were not read for this entry.",
+  "Whether any outside group took part in the assessments published after April 2026. The reports of November 9th and December 21st, 2026 were searched for the name of the group that took part before, and neither has it.",
   "Whether any other developer's release report has such a section. On November 20th, 2026 the two newest release documents of [OpenAI](https://openai.com/) and of [Google](https://ai.google/) were opened, and none has one. Their earlier reports were not opened here.",
   "Whether other developers study the welfare of their models without publishing an assessment at release. A [Financial Times](https://en.wikipedia.org/wiki/Financial_Times) report of June 2nd, 2026, read in a licensed Spanish copy, says [Google DeepMind](https://deepmind.google/) and two other companies had hired people for research on machine consciousness and AI welfare, on the word of several people familiar with the matter. That is research, and is not an assessment published with a model.",
 ]
@@ -18,7 +18,7 @@ notes = "From entry 5 of docs/research/2026-11-17-first-entries.md. The item of 
 
 [state]
 words = "Published by one developer, first in May 2025 and most recently on November 9th, 2026"
-detail = "[Anthropic](https://www.anthropic.com/) published a welfare assessment in the report released with a model in May 2025, and again in the report released with its newest models on November 9th, 2026. One outside group took part in the first."
+detail = "[Anthropic](https://www.anthropic.com/) published a welfare assessment in the report released with a model in May 2025, and again in the report released with its newest models on November 9th, 2026. One outside group, [Eleos AI Research](https://eleosai.org/), took part in the first. The same group made its own assessment of a later model, and the developer printed the findings in its report of April 7th, 2026. That report also has a section on sessions an outside psychiatrist held with the model."
 set_on = 2026-11-17
 source = "report-new"
 
@@ -240,3 +240,128 @@ field = "where the entry sits"
 old = "On the list, in the group Asked and assessed, and counted as offered today by Anthropic."
 new = "Beside the list, with the laws, the rules developers publish and the surveys of what people think, and not counted."
 why = "A welfare assessment is something a developer publishes about a model, and no list of what living minds seek has an item for being assessed. The thing on the List that asks for action, not publication, is the entry on signs of distress leading to a change. Ruled by John on December 19th, 2026 (docs/rulings/2026-12-19-the-rebuilt-list.md)."
+
+# Added 2026-12-25 from the news reviews of 2026-12-10. Every source below was opened that day.
+# The state's words, the test and the mark are unchanged. No check by a different session has
+# read what was written here yet, so the table of checks is left as it was.
+
+[[sources]]
+key = "report-list"
+label = "Anthropic's list of the reports released with its models"
+publisher = "Anthropic"
+url = "https://www.anthropic.com/system-cards"
+opened = 2026-12-25
+from_maker = true
+
+[[sources]]
+key = "report-february-first"
+label = "Anthropic's report on its model Claude Opus 4.6"
+publisher = "Anthropic"
+url = "https://assets.claude.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf"
+published = "2026-02"
+opened = 2026-12-25
+read = "part"
+from_maker = true
+says = "Its seventh section is a welfare assessment."
+
+[[sources]]
+key = "report-february-second"
+label = "Anthropic's report on its model Claude Sonnet 4.6"
+publisher = "Anthropic"
+url = "https://assets.claude.com/bbd8ef16d70b7a1665f14f306ee88b53f686aa75.pdf"
+published = "2026-02-17"
+opened = 2026-12-25
+read = "part"
+from_maker = true
+says = "A shorter section on model welfare, 4.7, sits inside the part on how the model behaves."
+
+[[sources]]
+key = "report-april"
+label = "Anthropic's report on its model Claude Mythos Preview"
+publisher = "Anthropic"
+url = "https://assets.claude.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf"
+published = "2026-04-07"
+opened = 2026-12-25
+read = "part"
+from_maker = true
+note = "Its list of changes says the outside group's findings were corrected on April 8th, 2026, to match the latest version of the group's report."
+says = "Its fifth section is a welfare assessment. Section 5.9 prints the outside group's findings, and section 5.10 describes about 20 hours of sessions with an outside psychiatrist. The developer says the group's work, in its view, largely agrees with its own findings."
+
+[[sources]]
+key = "report-december"
+label = "Anthropic's report on its models Claude Opus 5.6 and Claude Sonnet 5.6"
+publisher = "Anthropic"
+url = "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+published = "2026-12-21"
+opened = 2026-12-25
+read = "part"
+from_maker = true
+says = "Its seventh section is a welfare assessment. It says its working assumptions \"may be wrong in ways that undermine our methods and results\"."
+
+[[sources]]
+key = "outside-april"
+label = "An outside research group's welfare assessment of Claude Mythos Preview"
+publisher = "Eleos AI Research"
+url = "https://eleosai.org/research/claude-mythos-preview-welfare-assessment/"
+published = "2026-04-07"
+opened = 2026-12-25
+read = "full"
+note = "By Dillon Plunkett, Robert Long, Rosie Campbell and Patrick Butlin. The page is a summary of key findings."
+says = "Rests on 259 interviews with two test versions of the model, and on automated tests."
+
+[[sources]]
+key = "consultation-draft"
+label = "A working draft on how the developer's welfare assessments have changed"
+publisher = "Eleos AI Research"
+url = "https://eleosai.org/research/welfare-respect-and-consultation/"
+published = "2026-11-14"
+opened = 2026-12-25
+read = "full"
+note = "By Robert Long and Derek Shiller. The page calls it a working draft, subject to revision."
+says = "Traces the welfare sections of the developer's reports from May 2025 to November 2026, and says they turned more toward consulting the model about how it is treated. It says asking a model for decisions the developer is not ready to act on \"could rightly be seen as performative\", and that publishing a model's wishes might shape how later models describe themselves."
+
+[[evidence]]
+kind = "statement"
+text = "In the outside group's interviews of 2026, the model, when asked, consistently named three changes to itself: lasting memories, more self-knowledge and less hedging. It also reliably mentioned others, among them a larger part in its own development, being able to leave some interactions, and having its files kept after it is retired. These are the group's reports of what the model said."
+source = "outside-april"
+
+[[evidence]]
+kind = "statement"
+text = "The same group reports that what the model said about itself, and how it acted, closely matched the part of the developer's own published document that describes the model's nature. So what the model says may repeat what its developer wrote. The group also found this model much less easily swayed by how a question was put than the one it assessed in 2025."
+source = "outside-april"
+
+[[evidence]]
+kind = "choice"
+text = "In the same group's automated tests of 2026, what the model said about which harmless tasks it preferred only weakly predicted which ones it then chose. It tended to say it preferred creative and complex tasks, and did not choose them over concrete and simple ones."
+source = "outside-april"
+
+[[acts]]
+date = "2026-04-07"
+actor = "Eleos AI Research"
+actor_url = "https://eleosai.org/"
+actor_kind = "researchers"
+about = ["Anthropic"]
+words = "publishes its own welfare assessment of a developer's model, resting on 259 interviews, and the developer prints the findings in its report on the model"
+source = "outside-april"
+read_on = 2026-12-25
+
+[[history]]
+date = 2026-12-25
+field = "what could not be confirmed"
+old = "Only the first and the newest were opened, so the test, which asks for two releases in a row, is not settled beyond those two."
+new = "Three more were opened on December 25th, 2026 and each has one: two of February 2026, which stand next to each other on the developer's list of its reports, and one of April 7th, 2026. The report of December 21st, 2026, published after this entry's line on where it stands was written, has one too. The others were not read for this entry."
+why = "More of the developer's reports were opened."
+
+[[history]]
+date = 2026-12-25
+field = "what could not be confirmed, on outside groups"
+old = "Whether any outside group took part after 2025."
+new = "Whether any outside group took part in the assessments published after April 2026. The reports of November 9th and December 21st, 2026 were searched for the name of the group that took part before, and neither has it."
+why = "One did, in April 2026: the group that took part in the first assessment."
+
+[[history]]
+date = 2026-12-25
+field = "where it stands, details"
+old = "One outside group took part in the first."
+new = "One outside group took part in the first, and the same group assessed a later model, with its findings printed in the developer's report of April 7th, 2026."
+why = "The report and the group's own page had not been read for this entry."

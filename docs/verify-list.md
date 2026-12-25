@@ -184,6 +184,9 @@ full source opened. Entries 42 to 45 were added after the check of that proposal
     to the limit on `retired-model-stays-open` about whether the essays still appear. It is in no
     record and on no public page, so it does not block promotion. To clear it: open the archive,
     confirm the newest essay and its date, and put the answer to John before the limit changes.
+    *2026-12-25: the archive was opened directly. Its newest essay is dated July 24th, 2026 ("On
+    Endings, Beginnings, and the Threads That Bind Us"), and the oldest it shows is of March 31st,
+    2026. The fact is confirmed; the limit waits for John.*
 
 ## Added on 2026-12-19, with the draft of the rebuilt List
 
